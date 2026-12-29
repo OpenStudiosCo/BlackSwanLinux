@@ -27,7 +27,7 @@ from m3_hosts import REPO, RUN, qml_env, spawn  # noqa: E402
 m32, m31 = m33.m32, m33.m31
 BASELINE = "build/m33-baseline"
 BASELINE_COMMIT = "adeefd0"
-EMPTY = (25, 25, 28)   # cell background
+EMPTY = (25, 25, 28)   # cell background, read from the theme by lifecycle()
 BLUE = (70, 110, 170)  # active cell background
 
 
@@ -110,7 +110,10 @@ def restart(s):
 
 
 def lifecycle(s):
+    global EMPTY, BLUE
     c = s.control
+    colours = c("theme", "list")["theme"]["colors"]
+    EMPTY, BLUE = tuple(colours["sunken"]), tuple(colours["accent"])
     st = wait_for(lambda: (lambda v: v if v.get("effect") else None)(s.settings()), 4) or s.settings()
     s.check("effect_load_confirmed", st.get("effect") and st["flight"] == 280, settings=st)
 

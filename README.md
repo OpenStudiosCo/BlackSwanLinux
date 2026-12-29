@@ -53,6 +53,7 @@ benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results b
 | --- | --- |
 | M3.2 | Preview resource scheduling (measured) |
 | M3.3 | Responsive application presentation (prototyped) |
+| M3.4.0 | [Native KDE theme integration](docs/architecture/theming.md) (in review) |
 | M3.4 | Spatial presentation |
 | M3.5 | Implementation language |
 | M4 | Application and service integration |

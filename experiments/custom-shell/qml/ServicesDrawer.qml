@@ -6,18 +6,20 @@ Rectangle {
     id: drawer
 
     required property var applications
+    // Optional KDE theme roles. Without them the M3.2 colours are used.
+    property var theme: null
     signal chosen(string id)
 
-    readonly property int rowHeight: 36
+    readonly property int rowHeight: theme ? Math.max(36, theme.size(36)) : 36
     readonly property int pad: 8
-    implicitWidth: 248
+    implicitWidth: theme ? Math.max(248, theme.size(248)) : 248
     implicitHeight: Math.min(8 + applications.length * rowHeight, 8 + 9 * rowHeight)
     width: implicitWidth
     height: implicitHeight
     radius: 6
-    color: "#16161a"
+    color: theme ? theme.surface : "#16161a"
     border.width: 1
-    border.color: "#2c2c32"
+    border.color: theme ? theme.separator : "#2c2c32"
     clip: true
 
     Flickable {
@@ -40,7 +42,7 @@ Rectangle {
                     width: column.width
                     height: drawer.rowHeight
                     radius: 4
-                    color: pointer.containsMouse ? "#ffffff14" : "transparent"
+                    color: !pointer.containsMouse ? "transparent" : drawer.theme ? drawer.theme.rowHover : "#ffffff14"
 
                     Kirigami.Icon {
                         x: 8
@@ -48,6 +50,12 @@ Rectangle {
                         width: 22
                         height: 22
                         source: row.modelData.icon
+                        readonly property int revision: drawer.theme ? drawer.theme.session.iconRevision : 0
+                        // Re-polish to pick up a new icon theme.
+                        onRevisionChanged: {
+                            smooth = false
+                            smooth = true
+                        }
                     }
 
                     Text {
@@ -57,8 +65,8 @@ Rectangle {
                         anchors.rightMargin: 8
                         anchors.verticalCenter: parent.verticalCenter
                         text: row.modelData.name
-                        color: "#ececf0"
-                        font.pixelSize: 13
+                        color: drawer.theme ? drawer.theme.text : "#ececf0"
+                        font: drawer.theme ? drawer.theme.text13 : Qt.font({ pixelSize: 13 })
                         elide: Text.ElideRight
                     }
 

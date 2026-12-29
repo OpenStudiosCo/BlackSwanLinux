@@ -19,7 +19,7 @@ find_package(KF6Config REQUIRED)
 
 add_executable(blackswan-shell main.cpp capture/runtime.cpp capture/lockwatcher.cpp capture/pipewirebridge.cpp
                capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
-               presentation/controller.cpp presentation/geometry.cpp)
+               presentation/controller.cpp presentation/geometry.cpp theme/themesession.cpp)
 target_include_directories(blackswan-shell PRIVATE services)
 target_link_libraries(blackswan-shell PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire KF6::ConfigCore)
 
@@ -58,7 +58,7 @@ add_test(NAME presentation COMMAND test_presentation)
 # Needs the installed QML modules, so it is run on request.
 add_executable(test_qml tests/test_qml.cpp capture/runtime.cpp capture/lockwatcher.cpp capture/pipewirebridge.cpp
                capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
-               presentation/controller.cpp presentation/geometry.cpp)
+               presentation/controller.cpp presentation/geometry.cpp theme/themesession.cpp)
 target_include_directories(test_qml PRIVATE capture services)
 target_compile_definitions(test_qml PRIVATE BLACKSWAN_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/../..")
 target_link_libraries(test_qml PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire KF6::ConfigCore)

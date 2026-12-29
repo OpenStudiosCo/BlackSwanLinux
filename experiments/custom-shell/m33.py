@@ -37,6 +37,8 @@ PAGE = "experiments/custom-shell/presentation/responsive.html"
 
 
 class PresentationHost(m32.ScheduledHost):
+    extra = ()
+
     def __init__(self, args, test=True):
         super().__init__(test=test)
         self.args = args
@@ -51,7 +53,7 @@ class PresentationHost(m32.ScheduledHost):
             env["BLACKSWAN_DEBUG"] = "1"
         if self.args.no_animations:
             env["BLACKSWAN_ANIMATIONS"] = "0"
-        self.proc = spawn("shell", [str(REPO / "build/custom-shell/blackswan-shell"), str(REPO / SHELL)], env)
+        self.proc = spawn("shell", [str(REPO / "build/custom-shell/blackswan-shell"), str(REPO / SHELL), *self.extra], env)
 
     def crash(self):
         self.proc.send_signal(signal.SIGKILL)

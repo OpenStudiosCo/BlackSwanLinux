@@ -3,6 +3,7 @@ import org.kde.layershell 1.0 as LayerShell
 import BlackSwan 1.0
 import BlackSwan.Services 1.0
 import "qml"
+import "theme"
 
 // M3.3 experimental taskbar with responsive presentation.
 Window {
@@ -74,13 +75,19 @@ Window {
 
     onServicesOpenChanged: bar.servicesOpen = servicesOpen
 
+    // Review panel for the M3.4.0 demonstration.
+    Loader {
+        active: Qt.application.arguments.indexOf("--theme-review") >= 0
+        source: "theme/ThemeReview.qml"
+    }
+
     Component.onCompleted: bar.presentation.start(Qt.resolvedUrl("kwin/geometry.js").toString().replace("file://", ""))
 
     Window {
         transientParent: null
         visible: true
         flags: Qt.FramelessWindowHint
-        color: "#26303a"
+        color: Theme.desktop
         width: shell.Screen.width
         height: shell.Screen.height
         title: "BlackSwan Desktop"
@@ -113,6 +120,7 @@ Window {
         id: drawer
         visible: shell.servicesOpen
         applications: catalog.applications
+        theme: Theme
         x: chrome.x
         y: chrome.y - height - 8
         z: 2
@@ -128,7 +136,7 @@ Window {
         width: Math.min(shell.width, Math.max(64, servicesButton.width + bar.implicitWidth + 20 + debugWidth))
         height: chromeHeight
         radius: 6
-        color: "#121214"
+        color: Theme.surface
         visible: bar.taskbarShown
         z: 1
 
@@ -137,6 +145,7 @@ Window {
             x: 8
             anchors.verticalCenter: parent.verticalCenter
             open: shell.servicesOpen
+            theme: Theme
             onToggled: shell.setServicesOpen(!shell.servicesOpen)
         }
 

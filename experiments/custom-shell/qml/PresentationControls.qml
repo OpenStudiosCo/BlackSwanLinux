@@ -1,4 +1,5 @@
 import QtQuick
+import "../theme"
 
 // Debug controls for the presentation experiment. Loaded only with --debug.
 Column {
@@ -18,14 +19,14 @@ Column {
         width: 112
         height: 32
         radius: 4
-        color: on ? "#2f4a6e" : pointer.containsMouse ? "#2a2a30" : "#1a1a1e"
+        color: on ? Theme.accent : pointer.containsMouse ? Theme.controlHover : Theme.control
         border.width: 1
-        border.color: on ? "#5aa0ff" : "#2c2c32"
+        border.color: on ? Theme.focusRing : Theme.separator
         Text {
             anchors.centerIn: parent
             text: parent.text
-            color: "#e6e6ea"
-            font.pixelSize: 11
+            color: parent.on ? Theme.accentText : Theme.controlText
+            font: Theme.text11
         }
         MouseArea {
             id: pointer

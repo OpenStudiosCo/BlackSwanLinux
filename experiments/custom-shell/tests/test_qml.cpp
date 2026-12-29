@@ -55,7 +55,7 @@ private Q_SLOTS:
                                  "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/TestChannel.qml",
                                  "qml/ServicesButton.qml", "qml/ServicesDrawer.qml", "PresentationShell.qml",
                                  "qml/PresentationBar.qml", "qml/PresentationCell.qml",
-                                 "qml/PresentationControls.qml"})
+                                 "qml/PresentationControls.qml", "theme/ThemeIcon.qml", "theme/ThemeReview.qml"})
             QTest::newRow(name) << Shell + QLatin1Char('/') + QLatin1String(name);
         for (const char *name : {"KWinAdapter.qml", "KWinWindow.qml", "KWinPreview.qml"})
             QTest::newRow(name) << Adapter + QStringLiteral("/BlackSwan/") + QLatin1String(name);
@@ -92,6 +92,15 @@ private Q_SLOTS:
         QCOMPARE(controller->defaultMode(), QStringLiteral("scale"));
         QVERIFY(!controller->debug());
         QVERIFY(shell->findChild<ApplicationLauncher *>());
+    }
+
+    void createsThemeReview()
+    {
+        auto review = create(Shell + QStringLiteral("/theme/ThemeReview.qml"));
+        QVERIFY(review);
+        QVERIFY(!ThemeSession::instance()->applyColorScheme(QStringLiteral("BlackSwanMissing")));
+        QVERIFY(!ThemeSession::instance()->applyIconTheme(QStringLiteral("blackswan-missing")));
+        QVERIFY(!ThemeSession::instance()->applyFont(QStringLiteral("BlackSwan Missing"), 10));
     }
 
     void createsCaptureStream()

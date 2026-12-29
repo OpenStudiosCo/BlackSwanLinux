@@ -1,0 +1,144 @@
+{
+  "mode": "shots",
+  "size": "1920x1080",
+  "session": "headless",
+  "screenshots": [
+    "dark-desktop.png",
+    "dark-services.png",
+    "dark-menu.png",
+    "light-desktop.png",
+    "light-services.png",
+    "light-menu.png",
+    "light-services-Papirus.png",
+    "dark-icons-breeze.png",
+    "dark-icons-breeze-dark.png",
+    "dark-icons-Papirus.png",
+    "dark-icons-Papirus-Dark.png",
+    "dark-icons-oxygen.png",
+    "dark-icons-Numix.png",
+    "dark-icons-elementary.png",
+    "dark-icons-suru.png",
+    "dark-icons-Yaru.png",
+    "dark-icons-Pop.png",
+    "light-icons-breeze.png",
+    "light-icons-breeze-dark.png",
+    "light-icons-Papirus.png",
+    "light-icons-Papirus-Dark.png",
+    "light-icons-oxygen.png",
+    "light-icons-Numix.png",
+    "light-icons-elementary.png",
+    "light-icons-suru.png",
+    "light-icons-Yaru.png",
+    "light-icons-Pop.png",
+    "light-font-Noto-Sans.png",
+    "light-font-Inter.png",
+    "light-font-Adwaita-Sans.png",
+    "light-font-Source-Sans-3.png",
+    "light-font-Fira-Sans.png",
+    "light-font-Atkinson-Hyperlegible.png"
+  ],
+  "checks": {
+    "shot_dark-desktop": {
+      "ok": true
+    },
+    "shot_dark-services": {
+      "ok": true
+    },
+    "shot_dark-menu": {
+      "ok": true
+    },
+    "shot_light-desktop": {
+      "ok": true
+    },
+    "shot_light-services": {
+      "ok": true
+    },
+    "shot_light-menu": {
+      "ok": true
+    },
+    "shot_light-services-Papirus": {
+      "ok": true
+    },
+    "review_panel_opens": {
+      "ok": true
+    },
+    "shot_dark-icons-breeze": {
+      "ok": true
+    },
+    "shot_dark-icons-breeze-dark": {
+      "ok": true
+    },
+    "shot_dark-icons-Papirus": {
+      "ok": true
+    },
+    "shot_dark-icons-Papirus-Dark": {
+      "ok": true
+    },
+    "shot_dark-icons-oxygen": {
+      "ok": true
+    },
+    "shot_dark-icons-Numix": {
+      "ok": true
+    },
+    "shot_dark-icons-elementary": {
+      "ok": true
+    },
+    "shot_dark-icons-suru": {
+      "ok": true
+    },
+    "shot_dark-icons-Yaru": {
+      "ok": true
+    },
+    "shot_dark-icons-Pop": {
+      "ok": true
+    },
+    "shot_light-icons-breeze": {
+      "ok": true
+    },
+    "shot_light-icons-breeze-dark": {
+      "ok": true
+    },
+    "shot_light-icons-Papirus": {
+      "ok": true
+    },
+    "shot_light-icons-Papirus-Dark": {
+      "ok": true
+    },
+    "shot_light-icons-oxygen": {
+      "ok": true
+    },
+    "shot_light-icons-Numix": {
+      "ok": true
+    },
+    "shot_light-icons-elementary": {
+      "ok": true
+    },
+    "shot_light-icons-suru": {
+      "ok": true
+    },
+    "shot_light-icons-Yaru": {
+      "ok": true
+    },
+    "shot_light-icons-Pop": {
+      "ok": true
+    },
+    "shot_light-font-Noto-Sans": {
+      "ok": true
+    },
+    "shot_light-font-Inter": {
+      "ok": true
+    },
+    "shot_light-font-Adwaita-Sans": {
+      "ok": true
+    },
+    "shot_light-font-Source-Sans-3": {
+      "ok": true
+    },
+    "shot_light-font-Fira-Sans": {
+      "ok": true
+    },
+    "shot_light-font-Atkinson-Hyperlegible": {
+      "ok": true
+    }
+  }
+}

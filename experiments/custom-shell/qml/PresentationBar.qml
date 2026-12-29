@@ -1,5 +1,6 @@
 import QtQuick
 import BlackSwan.Presentation 1.0
+import "../theme"
 
 // Scheduled taskbar extended with presentation behaviour.
 ScheduledBar {
@@ -52,6 +53,15 @@ ScheduledBar {
 
     extendCommand: function(verb, id, arg) {
         switch (verb) {
+        case "theme":
+            var applied = true
+            if (id === "scheme") applied = Theme.session.applyColorScheme(arg)
+            else if (id === "icons") applied = Theme.session.applyIconTheme(arg)
+            else if (id === "font") {
+                var at = arg.lastIndexOf(":")
+                applied = Theme.session.applyFont(arg.substring(0, at), parseInt(arg.substring(at + 1)))
+            }
+            return { ok: applied, theme: Theme.describe() }
         case "presentation":
             if (id === "default") controller.defaultMode = arg
             else if (id === "animations") controller.animations = arg === "1"
@@ -75,7 +85,7 @@ ScheduledBar {
                 if (arg === "open") c.openMenu()
                 else if (arg === "close") c.closeMenu()
                 else if (arg) picked = c.pickMenu(arg)
-                return { ok: picked, items: c.menuState() }
+                return { ok: picked, items: c.menuState(), height: c.menu.implicitHeight }
             }
             else c.show()
             return { ok: true }

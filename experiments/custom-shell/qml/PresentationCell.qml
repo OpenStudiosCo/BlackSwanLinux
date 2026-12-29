@@ -1,8 +1,9 @@
 import QtQuick
-import QtQuick.Controls.Basic
+import QtQuick.Controls
 import org.kde.kirigami as Kirigami
 import BlackSwan.Capture 1.0
 import BlackSwan.Presentation 1.0
+import "../theme"
 
 // Taskbar cell with presentation modes and transition handoff.
 Rectangle {
@@ -25,7 +26,8 @@ Rectangle {
     y: 4
     radius: 3
     visible: handle.isWindow
-    color: presentation.inFlight ? "#19191c" : handle.active ? "#466eaa" : handle.minimized ? "#19191c" : "#34343a"
+    color: presentation.inFlight ? Theme.surfaceSunken : handle.active ? Theme.accent
+           : handle.minimized ? Theme.surfaceSunken : Theme.surfaceRaised
 
     PreviewCapture {
         id: capture
@@ -72,8 +74,8 @@ Rectangle {
         visible: cell.capture.content === "none" && !presentation.inFlight
         text: !cell.capture.eligible ? "hidden" : cell.capture.state === "failed" ? "failed"
               : cell.capture.mode === "suspended" ? "off" : "..."
-        color: "#dddddd"
-        font.pixelSize: 13
+        color: cell.handle.active ? Theme.accentText : Theme.text
+        font: Theme.text13
     }
 
     Rectangle {
@@ -83,14 +85,14 @@ Rectangle {
         width: label.implicitWidth + 6
         height: label.implicitHeight + 2
         radius: 2
-        color: "#c0000000"
+        color: Theme.overlay
         visible: label.text !== "" && cell.width > 50 && !presentation.inFlight
         Text {
             id: label
             anchors.centerIn: parent
             text: ({ intermittent: "periodic", cached: "cached", stale: "stale" })[cell.capture.content] || ""
-            color: "#f0d080"
-            font.pixelSize: 10
+            color: Theme.warning
+            font: Theme.text10
         }
     }
 
@@ -103,19 +105,19 @@ Rectangle {
             width: badge.implicitWidth + 6
             height: badge.implicitHeight + 2
             radius: 2
-            color: "#c0000000"
+            color: Theme.overlay
             Text {
                 id: badge
                 anchors.centerIn: parent
                 text: presentation.fallback ? "fallback: " + presentation.reason
                       : presentation.mode + (presentation.reflowed ? " *" : "")
-                color: presentation.fallback ? "#ff9a7a" : presentation.mode === "reflow" ? "#8ee0a0" : "#c8d4e8"
-                font.pixelSize: 10
+                color: presentation.fallback ? Theme.failure : presentation.mode === "reflow" ? Theme.success : Theme.overlayText
+                font: Theme.text10
             }
         }
     }
 
-    Kirigami.Icon {
+    ThemeIcon {
         x: 4
         y: 4
         width: 20
@@ -128,7 +130,7 @@ Rectangle {
         anchors.bottom: parent.bottom
         width: parent.width
         height: 3
-        color: "#5aa0ff"
+        color: Theme.secondary
         visible: !cell.handle.onAllWorkspaces && cell.handle.workspace !== cell.bar.adapter.currentDesktop
     }
 
@@ -176,6 +178,12 @@ Rectangle {
             focus: true
             closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
             title: "Presentation"
+            // The KDE style settles the menu height after opening.
+            property real anchorY: 0
+            onHeightChanged: if (visible) y = anchorY - height
+            onOpened: y = anchorY - height
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorGroup: Kirigami.Theme.Active
             onAboutToShow: cell.bar.menuOpen = true
             onClosed: cell.bar.menuOpen = false
             Choice { text: "Default"; choice: "default"; target: presentation }
@@ -217,7 +225,8 @@ Rectangle {
         cell.bar.menuOpen = true
         var host = cell.bar.menuHost || cell
         var at = cell.mapToItem(host, x === undefined ? width / 2 : x, 0)
-        m.popup(host, at.x, at.y - m.implicitHeight - 4)
+        m.anchorY = at.y - 4
+        m.popup(host, at.x, m.anchorY - m.implicitHeight)
     }
     function closeMenu() { if (menu) menu.close() }
 
