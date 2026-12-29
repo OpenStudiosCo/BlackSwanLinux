@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(blackswan_workloads LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+find_package(Qt6 REQUIRED COMPONENTS Gui OpenGL)
+qt_add_executable(glwork glwork.cpp)
+file(GLOB shaders CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/shaders/*)
+qt_add_resources(glwork shaders PREFIX / FILES ${shaders})
+target_link_libraries(glwork PRIVATE Qt6::Gui Qt6::OpenGL)

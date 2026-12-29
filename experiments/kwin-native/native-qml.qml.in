@@ -1,0 +1,58 @@
+import QtQuick
+import org.kde.kwin as KWinCore
+import "@BLACKSWAN@" as BlackSwan
+import "@NATIVE@"
+
+// M3.1 probe: the shared taskbar hosted by a declarative KWin script.
+// m31.py substitutes the @...@ placeholders into a copy of this file.
+Window {
+    id: host
+
+    property string testHarness: "@HARNESS@"
+    property string duplicateId: ""
+    readonly property var duplicate: {
+        var cell = duplicateId !== "" ? bar.find(duplicateId) : null
+        return cell ? cell.handle : null
+    }
+
+    readonly property rect screenRect: KWinCore.Workspace.virtualScreenGeometry
+
+    visible: true
+    flags: Qt.BypassWindowManagerHint | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus
+    color: "transparent"
+    width: screenRect.width - 24
+    height: 136
+    x: screenRect.x + 12
+    y: screenRect.y + screenRect.height - height
+    title: "BlackSwan Native QML"
+
+    Rectangle {
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: Math.min(host.width, bar.implicitWidth + 8)
+        height: 124
+        radius: 6
+        color: "#121214"
+        visible: bar.cells.some(function(c) { return c.handle.isWindow })
+    }
+
+    BlackSwan.TaskBar {
+        id: bar
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: 4
+        width: parent.width - 8
+        adapter: NativeAdapter {}
+        testHarness: host.testHarness
+    }
+
+    // Test hook: a second representation of one window in the same scene.
+    NativePreview {
+        id: twin
+        objectName: "nativeTwin"
+        x: 0
+        y: 8
+        width: 96
+        height: 64
+        handle: host.duplicate
+        visible: !!host.duplicate
+    }
+}

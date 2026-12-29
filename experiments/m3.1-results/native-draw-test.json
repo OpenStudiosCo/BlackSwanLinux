@@ -1,0 +1,344 @@
+{
+  "candidate": "native-draw",
+  "mode": "test",
+  "preview_kind": "live compositor redraw",
+  "session": "nested Wayland output 1280x720",
+  "processes": [
+    "bwrap",
+    "dbus-daemon",
+    "kwin_wayland",
+    "pipewire",
+    "pipewire-pulse",
+    "python3",
+    "sleep",
+    "wireplumber"
+  ],
+  "native": {
+    "capture_streams": [],
+    "twin": {
+      "ready": true,
+      "primary_updates_per_s": 60.1,
+      "twin_updates_per_s": 60.1,
+      "twin_distinct_images": 8
+    },
+    "twin_minimized": {
+      "ready": true,
+      "primary_updates_per_s": 59.9,
+      "twin_updates_per_s": 59.9,
+      "twin_distinct_images": 8
+    },
+    "suspended_minimized_client_fps": 0.0,
+    "unloaded_minimized_client_fps": 0.0
+  },
+  "checks": {
+    "no_stray_windows": {
+      "ok": true,
+      "windows": []
+    },
+    "discovery": {
+      "ok": true,
+      "windows": [
+        "BlackSwanProbe 0",
+        "BlackSwanProbe 0b",
+        "BlackSwanProbe 1"
+      ]
+    },
+    "aspect_ratio": {
+      "ok": true,
+      "source": [
+        480,
+        356
+      ],
+      "drawn": [
+        134,
+        99
+      ]
+    },
+    "live_visible": {
+      "ok": true
+    },
+    "static_available": {
+      "ok": true
+    },
+    "minimize": {
+      "ok": true
+    },
+    "fully_obscured_setup": {
+      "ok": true
+    },
+    "resize_reflected": {
+      "ok": true,
+      "source": [
+        300,
+        420
+      ],
+      "drawn": [
+        70,
+        99
+      ]
+    },
+    "dynamic_destruction": {
+      "ok": true
+    },
+    "other_workspace_listed": {
+      "ok": true
+    },
+    "close": {
+      "ok": true
+    },
+    "termination": {
+      "ok": true
+    },
+    "video_live": {
+      "ok": true
+    },
+    "simultaneous_previews": {
+      "ok": true,
+      "preview_updates_per_s": 54.1,
+      "ready_previews": 5
+    },
+    "suspend_releases": {
+      "ok": true,
+      "minimized_client_fps": 0.0
+    },
+    "resume": {
+      "ok": true
+    },
+    "live_minimized": {
+      "ok": true
+    },
+    "live_obscured": {
+      "ok": true
+    },
+    "live_other_workspace": {
+      "ok": true
+    },
+    "no_pipewire_capture": {
+      "ok": true,
+      "streams": []
+    },
+    "two_representations": {
+      "ok": true,
+      "ready": true,
+      "primary_updates_per_s": 60.1,
+      "twin_updates_per_s": 60.1,
+      "twin_distinct_images": 8
+    },
+    "two_representations_minimized": {
+      "ok": true,
+      "ready": true,
+      "primary_updates_per_s": 59.9,
+      "twin_updates_per_s": 59.9,
+      "twin_distinct_images": 8
+    },
+    "suspension_idles_clients": {
+      "ok": true,
+      "client_fps": 0.0
+    },
+    "unload_releases": {
+      "ok": true,
+      "client_fps": 0.0
+    },
+    "reload": {
+      "ok": true
+    },
+    "capture_exclusion": {
+      "ok": true
+    },
+    "capture_reenabled": {
+      "ok": true
+    },
+    "twin_destruction": {
+      "ok": true
+    },
+    "suspension_return_to_zero": {
+      "ok": true
+    }
+  },
+  "observations": {
+    "animated_visible": {
+      "path": "kwin-drawwindow",
+      "ready": true,
+      "updates_per_s": 59.9,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        46,
+        83,
+        230
+      ],
+      "last_rgb": [
+        46,
+        101,
+        230
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 60.0,
+      "classification": "live compositor redraw"
+    },
+    "static_visible": {
+      "path": "kwin-drawwindow",
+      "ready": true,
+      "updates_per_s": 0.0,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 1,
+      "first_rgb": [
+        230,
+        189,
+        46
+      ],
+      "last_rgb": [
+        230,
+        189,
+        46
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 0.0,
+      "classification": "static source, no updates expected"
+    },
+    "animated_minimized": {
+      "path": "kwin-drawwindow",
+      "ready": true,
+      "updates_per_s": 60.1,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        231,
+        59,
+        179
+      ],
+      "last_rgb": [
+        231,
+        59,
+        213
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 60,
+      "classification": "live compositor redraw"
+    },
+    "animated_obscured": {
+      "path": "kwin-drawwindow",
+      "ready": true,
+      "updates_per_s": 59.8,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        230,
+        46,
+        101
+      ],
+      "last_rgb": [
+        230,
+        46,
+        165
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 60.1,
+      "classification": "live compositor redraw"
+    },
+    "animated_other_workspace": {
+      "path": "kwin-drawwindow",
+      "ready": true,
+      "updates_per_s": 58.8,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        231,
+        59,
+        110
+      ],
+      "last_rgb": [
+        230,
+        46,
+        156
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 60.0,
+      "classification": "live compositor redraw"
+    },
+    "video_visible": {
+      "path": "kwin-drawwindow",
+      "ready": true,
+      "updates_per_s": 29.7,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 12,
+      "first_rgb": [
+        117,
+        127,
+        127
+      ],
+      "last_rgb": [
+        119,
+        127,
+        125
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "classification": "live compositor redraw"
+    },
+    "resumed_while_minimized": {
+      "path": "kwin-drawwindow",
+      "ready": true,
+      "updates_per_s": 60.0,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        46,
+        103,
+        230
+      ],
+      "last_rgb": [
+        59,
+        164,
+        231
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 60.0,
+      "classification": "live compositor redraw"
+    },
+    "reloaded_minimized": {
+      "path": "kwin-drawwindow",
+      "ready": true,
+      "updates_per_s": 59.8,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        220,
+        46,
+        230
+      ],
+      "last_rgb": [
+        138,
+        46,
+        230
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 60,
+      "classification": "live compositor redraw"
+    }
+  },
+  "screenshots": [
+    "native-draw-many.png",
+    "native-draw-minimized.png",
+    "native-draw-obscured.png",
+    "native-draw-probes.png",
+    "native-draw-twin.png",
+    "native-draw-workspace.png"
+  ],
+  "compositor_warnings": []
+}

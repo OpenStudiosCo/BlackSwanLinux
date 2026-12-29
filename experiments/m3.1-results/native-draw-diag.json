@@ -1,0 +1,405 @@
+{
+  "candidate": "native-draw",
+  "mode": "diag",
+  "preview_kind": "live compositor redraw",
+  "session": "nested Wayland output 1280x720",
+  "processes": [
+    "bwrap",
+    "dbus-daemon",
+    "kwin_wayland",
+    "pipewire",
+    "pipewire-pulse",
+    "python3",
+    "sleep",
+    "wireplumber"
+  ],
+  "diagnostics": {
+    "glFinish": [
+      {
+        "windows": 1,
+        "previews": {
+          "seconds": 5.01,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 60.1,
+          "total_preview_updates_per_s": 60.5,
+          "render_cpu_pct": 5.0,
+          "streams": 0
+        },
+        "suspended": {
+          "seconds": 5.01,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 59.9,
+          "total_preview_updates_per_s": 0.0,
+          "render_cpu_pct": 3.2,
+          "streams": 0
+        }
+      },
+      {
+        "windows": 5,
+        "previews": {
+          "seconds": 5.02,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 59.9,
+          "total_preview_updates_per_s": 300.7,
+          "render_cpu_pct": 9.0,
+          "streams": 0
+        },
+        "suspended": {
+          "seconds": 5.02,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 47.6,
+          "total_preview_updates_per_s": 0.0,
+          "render_cpu_pct": 7.0,
+          "streams": 0
+        }
+      },
+      {
+        "windows": 10,
+        "previews": {
+          "seconds": 5.03,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 59.8,
+          "total_preview_updates_per_s": 602.3,
+          "render_cpu_pct": 13.2,
+          "streams": 0
+        },
+        "suspended": {
+          "seconds": 5.03,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 60.0,
+          "total_preview_updates_per_s": 0.0,
+          "render_cpu_pct": 11.6,
+          "streams": 0
+        }
+      },
+      {
+        "windows": 10,
+        "all_minimized": {
+          "seconds": 5.03,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 59.8,
+          "total_preview_updates_per_s": 602.2,
+          "render_cpu_pct": 10.6,
+          "streams": 0
+        },
+        "all_minimized_suspended": {
+          "seconds": 5.03,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 0.0,
+          "total_preview_updates_per_s": 0.0,
+          "render_cpu_pct": 0.2,
+          "streams": 0
+        }
+      }
+    ],
+    "scanout": {
+      "windowed": {
+        "activeEffects": [
+          "blackswan_nativedraw",
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": true,
+        "candidatesActual": [
+          "composited-scene"
+        ],
+        "candidatesAssumedOverlays": [
+          "composited-scene"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 40,
+        "frames": 40,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false
+      },
+      "fullscreen_previews_on": {
+        "activeEffects": [
+          "blackswan_nativedraw",
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": true,
+        "candidatesActual": [
+          "composited-scene"
+        ],
+        "candidatesAssumedOverlays": [
+          "composited-scene"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 40,
+        "frames": 40,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false,
+        "background_client_fps": 60.5,
+        "game_fps": 53.0
+      },
+      "fullscreen_suspended": {
+        "activeEffects": [
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": false,
+        "candidatesActual": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesAssumedOverlays": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 0,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false,
+        "background_client_fps": 0.0
+      },
+      "fullscreen_allow": {
+        "activeEffects": [
+          "blackswan_nativedraw",
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": false,
+        "candidatesActual": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesAssumedOverlays": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 0,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false,
+        "probe": {
+          "active": true,
+          "blocks": false,
+          "fullscreen": true,
+          "mode": "allow",
+          "ok": true
+        },
+        "host_active": true,
+        "background_client_fps": 59.6
+      },
+      "fullscreen_fullscreen-aware": {
+        "activeEffects": [
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": false,
+        "candidatesActual": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesAssumedOverlays": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 0,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false,
+        "probe": {
+          "active": false,
+          "blocks": false,
+          "fullscreen": true,
+          "mode": "fullscreen-aware",
+          "ok": true
+        },
+        "host_active": false,
+        "background_client_fps": 0.0
+      },
+      "fullscreen_block": {
+        "activeEffects": [
+          "blackswan_nativedraw",
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": true,
+        "candidatesActual": [
+          "composited-scene"
+        ],
+        "candidatesAssumedOverlays": [
+          "composited-scene"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 60,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false,
+        "probe": {
+          "active": true,
+          "blocks": true,
+          "fullscreen": true,
+          "mode": "block",
+          "ok": true
+        },
+        "host_active": true,
+        "background_client_fps": 60.0
+      },
+      "fullscreen_without_host": {
+        "activeEffects": [
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": false,
+        "candidatesActual": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesAssumedOverlays": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 0,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false
+      },
+      "restored": {
+        "activeEffects": [
+          "blackswan_nativedraw",
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": true,
+        "candidatesActual": [
+          "composited-scene"
+        ],
+        "candidatesAssumedOverlays": [
+          "composited-scene"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 60,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false
+      }
+    }
+  },
+  "checks": {},
+  "observations": {},
+  "screenshots": [
+    "native-draw-fullscreen-allow.png",
+    "native-draw-fullscreen-fullscreen-aware.png",
+    "native-draw-fullscreen-previews.png"
+  ],
+  "compositor_warnings": []
+}

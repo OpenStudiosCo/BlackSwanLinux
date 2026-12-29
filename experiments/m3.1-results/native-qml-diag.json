@@ -1,0 +1,312 @@
+{
+  "candidate": "native-qml",
+  "mode": "diag",
+  "preview_kind": "live window thumbnail",
+  "session": "nested Wayland output 1280x720",
+  "processes": [
+    "bwrap",
+    "dbus-daemon",
+    "kwin_wayland",
+    "pipewire",
+    "pipewire-pulse",
+    "python3",
+    "sleep",
+    "wireplumber"
+  ],
+  "diagnostics": {
+    "glFinish": [
+      {
+        "windows": 1,
+        "previews": {
+          "seconds": 5.01,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 59.8,
+          "total_preview_updates_per_s": 60.2,
+          "render_cpu_pct": 7.8,
+          "streams": 0
+        },
+        "suspended": {
+          "seconds": 5.01,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 60.1,
+          "total_preview_updates_per_s": 0.0,
+          "render_cpu_pct": 3.4,
+          "streams": 0
+        }
+      },
+      {
+        "windows": 5,
+        "previews": {
+          "seconds": 5.02,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 60.1,
+          "total_preview_updates_per_s": 301.6,
+          "render_cpu_pct": 13.8,
+          "streams": 0
+        },
+        "suspended": {
+          "seconds": 5.02,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 59.9,
+          "total_preview_updates_per_s": 0.0,
+          "render_cpu_pct": 8.2,
+          "streams": 0
+        }
+      },
+      {
+        "windows": 10,
+        "previews": {
+          "seconds": 5.03,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 60.0,
+          "total_preview_updates_per_s": 602.0,
+          "render_cpu_pct": 21.0,
+          "streams": 0
+        },
+        "suspended": {
+          "seconds": 5.03,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 60.0,
+          "total_preview_updates_per_s": 0.0,
+          "render_cpu_pct": 12.0,
+          "streams": 0
+        }
+      },
+      {
+        "windows": 10,
+        "all_minimized": {
+          "seconds": 5.03,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 60.0,
+          "total_preview_updates_per_s": 602.3,
+          "render_cpu_pct": 19.8,
+          "streams": 0
+        },
+        "all_minimized_suspended": {
+          "seconds": 5.03,
+          "glFinish_per_s": 0.0,
+          "glFinish_ms_per_s": 0.0,
+          "glFinish_mean_us": 0,
+          "callers": {},
+          "compositor_frames_per_s": 0.0,
+          "total_preview_updates_per_s": 0.0,
+          "render_cpu_pct": 0.4,
+          "streams": 0
+        }
+      }
+    ],
+    "scanout": {
+      "windowed": {
+        "activeEffects": [
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": false,
+        "candidatesActual": [
+          "cursor",
+          "KWin::SurfaceItemInternal(1256x136,dmabuf)",
+          "composited-scene",
+          "KWin::SurfaceItemWayland(480x320,dmabuf)"
+        ],
+        "candidatesAssumedOverlays": [
+          "cursor",
+          "KWin::SurfaceItemInternal(1256x136,dmabuf)",
+          "composited-scene",
+          "KWin::SurfaceItemWayland(480x320,dmabuf)"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 60,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false
+      },
+      "fullscreen_previews_on": {
+        "activeEffects": [
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": false,
+        "candidatesActual": [
+          "cursor",
+          "KWin::SurfaceItemInternal(1256x136,dmabuf)",
+          "composited-scene",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesAssumedOverlays": [
+          "cursor",
+          "KWin::SurfaceItemInternal(1256x136,dmabuf)",
+          "composited-scene",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 60,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false,
+        "background_client_fps": 60.0,
+        "game_fps": 60.0
+      },
+      "fullscreen_suspended": {
+        "activeEffects": [
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": false,
+        "candidatesActual": [
+          "cursor",
+          "composited-scene",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesAssumedOverlays": [
+          "cursor",
+          "composited-scene",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 0,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false,
+        "background_client_fps": 0.0
+      },
+      "fullscreen_without_host": {
+        "activeEffects": [
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": false,
+        "candidatesActual": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesAssumedOverlays": [
+          "cursor",
+          "KWin::SurfaceItemWayland(1280x720,dmabuf)"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 0,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false
+      },
+      "restored": {
+        "activeEffects": [
+          "blur"
+        ],
+        "backendLayers": 6,
+        "blocksDirectScanout": false,
+        "candidatesActual": [
+          "cursor",
+          "KWin::SurfaceItemInternal(1256x136,dmabuf)",
+          "composited-scene",
+          "KWin::SurfaceItemWayland(480x320,dmabuf)"
+        ],
+        "candidatesAssumedOverlays": [
+          "cursor",
+          "KWin::SurfaceItemInternal(1256x136,dmabuf)",
+          "composited-scene",
+          "KWin::SurfaceItemWayland(480x320,dmabuf)"
+        ],
+        "candidatesSingle": [
+          "composited-scene"
+        ],
+        "compositedFrames": 60,
+        "frames": 60,
+        "layers": [
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::OutputLayer scanoutDevice=yes",
+          "KWin::Wayland::WaylandEglCursorLayer scanoutDevice=yes"
+        ],
+        "presentedDirectScanout": false,
+        "recommendsOverlayUse": true,
+        "transformed": false
+      }
+    }
+  },
+  "checks": {},
+  "observations": {},
+  "screenshots": [
+    "native-qml-fullscreen-previews.png"
+  ],
+  "compositor_warnings": [
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x7fed84003a00) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x7fed84005080) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x562735a70080) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x562735b73f80) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x562735bf2bc0) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x5627359f8de0) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x562735d212e0) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x562735dfa230) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x562735e7bb30) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x562735e73630) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_139(0x562735e0bfd0) is not a function"
+  ]
+}

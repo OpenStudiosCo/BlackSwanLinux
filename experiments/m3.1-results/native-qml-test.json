@@ -1,0 +1,563 @@
+{
+  "candidate": "native-qml",
+  "mode": "test",
+  "preview_kind": "live window thumbnail",
+  "session": "nested Wayland output 1280x720",
+  "processes": [
+    "bwrap",
+    "dbus-daemon",
+    "kwin_wayland",
+    "pipewire",
+    "pipewire-pulse",
+    "python3",
+    "sleep",
+    "wireplumber"
+  ],
+  "native": {
+    "capture_streams": [],
+    "host": {
+      "exposed": true,
+      "geometry": [
+        12,
+        584,
+        1256,
+        136
+      ],
+      "ok": true
+    },
+    "twin": {
+      "ready": true,
+      "primary_updates_per_s": 59.9,
+      "twin_updates_per_s": 59.9,
+      "twin_distinct_images": 8
+    },
+    "twin_minimized": {
+      "ready": true,
+      "primary_updates_per_s": 57.6,
+      "twin_updates_per_s": 57.6,
+      "twin_distinct_images": 8
+    },
+    "suspended_minimized_client_fps": 0.0,
+    "unloaded_minimized_client_fps": 0.0
+  },
+  "checks": {
+    "no_stray_windows": {
+      "ok": true,
+      "windows": []
+    },
+    "discovery": {
+      "ok": true,
+      "windows": [
+        "BlackSwanProbe 0",
+        "BlackSwanProbe 0b",
+        "BlackSwanProbe 1"
+      ]
+    },
+    "multiple_windows_per_app": {
+      "ok": true,
+      "app_id": "org.qt-project.qml",
+      "pid": 48
+    },
+    "aspect_ratio": {
+      "ok": true,
+      "source": [
+        480,
+        356
+      ],
+      "drawn": [
+        134.8314606741573,
+        100
+      ]
+    },
+    "live_visible": {
+      "ok": true
+    },
+    "static_available": {
+      "ok": true
+    },
+    "activate_by_click": {
+      "ok": true,
+      "title": "BlackSwanProbe 0"
+    },
+    "switch_by_click": {
+      "ok": true,
+      "title": "BlackSwanProbe 1"
+    },
+    "minimize": {
+      "ok": true
+    },
+    "minimized_preview_available": {
+      "ok": true
+    },
+    "restore_by_click": {
+      "ok": true,
+      "minimized": false,
+      "active": true
+    },
+    "context_menu": {
+      "ok": true,
+      "items": [
+        "Activate",
+        "Minimize",
+        "Maximize",
+        "Move to next workspace",
+        "Close"
+      ]
+    },
+    "fully_obscured_setup": {
+      "ok": true,
+      "target": [
+        100,
+        60,
+        480,
+        356
+      ],
+      "cover": [
+        40,
+        20,
+        1000,
+        560
+      ]
+    },
+    "resize_reflected": {
+      "ok": true,
+      "geometry": [
+        120,
+        80,
+        300,
+        420
+      ],
+      "source": [
+        300,
+        420
+      ],
+      "drawn": [
+        71,
+        99.4
+      ]
+    },
+    "dynamic_destruction": {
+      "ok": true
+    },
+    "other_workspace_listed": {
+      "ok": true,
+      "current": 1,
+      "window": 0
+    },
+    "activate_from_other_workspace": {
+      "ok": true,
+      "current": 0
+    },
+    "close": {
+      "ok": true
+    },
+    "termination": {
+      "ok": true
+    },
+    "restart": {
+      "ok": true
+    },
+    "terminal_identity": {
+      "ok": true,
+      "app_id": "org.kde.konsole",
+      "app_name": "konsole",
+      "icon": "window"
+    },
+    "terminal_live": {
+      "ok": true
+    },
+    "video_identity": {
+      "ok": true,
+      "app_id": "org.qt-project.qml",
+      "app_name": "qml",
+      "icon": "window"
+    },
+    "video_live": {
+      "ok": true
+    },
+    "same_app_separate_processes": {
+      "ok": true,
+      "terminal": "konsole"
+    },
+    "simultaneous_previews": {
+      "ok": true,
+      "count": 8,
+      "updates_per_s": [
+        [
+          "BlackSwanProbe 0",
+          60.2
+        ],
+        [
+          "repo : sh \u2014 Konsole",
+          19.9
+        ],
+        [
+          "repo : sh \u2014 Konsole",
+          19.9
+        ],
+        [
+          "BlackSwanVideo",
+          30.3
+        ],
+        [
+          "BlackSwanProbe 3",
+          60.2
+        ],
+        [
+          "BlackSwanProbe 4",
+          60.2
+        ],
+        [
+          "BlackSwanProbe 5",
+          60.2
+        ],
+        [
+          "BlackSwanProbe 6",
+          60.2
+        ]
+      ]
+    },
+    "suspend_releases": {
+      "ok": true,
+      "minimized_client_fps": 0.0
+    },
+    "resume": {
+      "ok": true
+    },
+    "live_minimized": {
+      "ok": true
+    },
+    "live_obscured": {
+      "ok": true
+    },
+    "live_other_workspace": {
+      "ok": true
+    },
+    "no_pipewire_capture": {
+      "ok": true,
+      "streams": []
+    },
+    "host_not_listed": {
+      "ok": true,
+      "titles": [
+        "BlackSwanProbe 60",
+        "BlackSwanProbe 61"
+      ]
+    },
+    "applications_usable": {
+      "ok": true
+    },
+    "two_representations": {
+      "ok": true,
+      "ready": true,
+      "primary_updates_per_s": 59.9,
+      "twin_updates_per_s": 59.9,
+      "twin_distinct_images": 8
+    },
+    "two_representations_minimized": {
+      "ok": true,
+      "ready": true,
+      "primary_updates_per_s": 57.6,
+      "twin_updates_per_s": 57.6,
+      "twin_distinct_images": 8
+    },
+    "suspension_idles_clients": {
+      "ok": true,
+      "client_fps": 0.0
+    },
+    "unload_releases": {
+      "ok": true,
+      "client_fps": 0.0
+    },
+    "reload": {
+      "ok": true
+    },
+    "capture_exclusion": {
+      "ok": true
+    },
+    "capture_reenabled": {
+      "ok": true
+    },
+    "twin_destruction": {
+      "ok": true
+    },
+    "suspension_return_to_zero": {
+      "ok": true
+    }
+  },
+  "observations": {
+    "animated_visible": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 60.2,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        59,
+        164,
+        224
+      ],
+      "last_rgb": [
+        46,
+        122,
+        223
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 59.5,
+      "classification": "live window thumbnail"
+    },
+    "static_visible": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 0.0,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 1,
+      "first_rgb": [
+        222,
+        189,
+        47
+      ],
+      "last_rgb": [
+        222,
+        189,
+        47
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 0.0,
+      "classification": "static source, no updates expected"
+    },
+    "animated_minimized": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 59.1,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        222,
+        52,
+        47
+      ],
+      "last_rgb": [
+        222,
+        52,
+        126
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 59,
+      "classification": "live window thumbnail"
+    },
+    "animated_obscured": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 59.9,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        46,
+        228,
+        91
+      ],
+      "last_rgb": [
+        59,
+        230,
+        109
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 60.0,
+      "classification": "live window thumbnail"
+    },
+    "animated_other_workspace": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 59.3,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        78,
+        229,
+        205
+      ],
+      "last_rgb": [
+        78,
+        221,
+        227
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 59.5,
+      "classification": "live window thumbnail"
+    },
+    "animated_restarted": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 59.7,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        46,
+        228,
+        143
+      ],
+      "last_rgb": [
+        59,
+        230,
+        183
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 60.0,
+      "classification": "live window thumbnail"
+    },
+    "terminal_visible": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 19.8,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 7,
+      "first_rgb": [
+        138,
+        124,
+        128
+      ],
+      "last_rgb": [
+        109,
+        141,
+        121
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "classification": "live window thumbnail"
+    },
+    "video_visible": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 29.8,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 12,
+      "first_rgb": [
+        117,
+        127,
+        128
+      ],
+      "last_rgb": [
+        117,
+        127,
+        120
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "classification": "live window thumbnail"
+    },
+    "terminal_minimized": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 19.7,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 7,
+      "first_rgb": [
+        109,
+        141,
+        121
+      ],
+      "last_rgb": [
+        147,
+        119,
+        92
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "classification": "live window thumbnail"
+    },
+    "video_minimized": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 30.0,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 12,
+      "first_rgb": [
+        117,
+        127,
+        127
+      ],
+      "last_rgb": [
+        117,
+        127,
+        127
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "classification": "live window thumbnail"
+    },
+    "resumed_while_minimized": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 59.2,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        74,
+        60,
+        230
+      ],
+      "last_rgb": [
+        89,
+        47,
+        228
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 59.5,
+      "classification": "live window thumbnail"
+    },
+    "reloaded_minimized": {
+      "path": "kwin-windowthumbnail",
+      "ready": true,
+      "updates_per_s": 58.9,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        195,
+        60,
+        139
+      ],
+      "last_rgb": [
+        194,
+        47,
+        95
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 59,
+      "classification": "live window thumbnail"
+    }
+  },
+  "screenshots": [
+    "native-qml-many.png",
+    "native-qml-minimized.png",
+    "native-qml-mixed.png",
+    "native-qml-obscured.png",
+    "native-qml-probes.png",
+    "native-qml-twin.png",
+    "native-qml-workspace.png"
+  ],
+  "compositor_warnings": [
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_135(0x55af44b27de0) is not a function",
+    "file:///home/repo/experiments/kwin/qml/BlackSwan/TaskCell.qml:108: TypeError: Property 'canSend' of object NativeWindow_QMLTYPE_135(0x55af44a41da0) is not a function"
+  ]
+}

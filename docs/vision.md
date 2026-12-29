@@ -22,15 +22,21 @@ These are starting assumptions and can change with evidence.
 - No AI-generated visual assets.
 - Independence from Omarchy and its ecosystem.
 
+## Philosophy
+
+The principles behind these goals are set out in [philosophy.md](philosophy.md). Their architectural consequences are in [presentation.md](architecture/presentation.md), [rendering.md](architecture/rendering.md) and [object-model.md](architecture/object-model.md).
+
 ## Status
 
-The project is in a feasibility study. No desktop foundation has been selected.
+The project is in a feasibility study. No desktop foundation has been finally selected.
 
-| Candidate | Study |
-| --- | --- |
-| A. Enlightenment | [architecture/enlightenment.md](architecture/enlightenment.md) |
-| B. KDE Plasma and KWin | [architecture/kwin.md](architecture/kwin.md) |
-| C. Independent shell | [architecture/custom-shell.md](architecture/custom-shell.md) |
+| Candidate | Role | Study |
+| --- | --- | --- |
+| A. Enlightenment | Paused. Findings and the experiment are preserved | [architecture/enlightenment.md](architecture/enlightenment.md) |
+| B. KDE Plasma and KWin | Reference implementation | [architecture/kwin.md](architecture/kwin.md) |
+| C. Independent shell on KWin | Provisional lead | [architecture/custom-shell.md](architecture/custom-shell.md) |
+
+The standalone Qt Quick shell on KWin is the provisional production architecture. Results from the preview study are in [architecture/live-previews.md](architecture/live-previews.md).
 
 Workloads are covered in [architecture/workloads.md](architecture/workloads.md). The development setup is in [development/environment.md](development/environment.md).
 

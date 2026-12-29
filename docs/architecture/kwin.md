@@ -93,7 +93,7 @@ Each preview keeps its window rendering and copies full-size frames. M3 measured
 | Reduced resolution | No request in the 6.6.7 protocol. KPipeWire 6.8.4 has `setRequestedSize`, but a window stream still arrived at full size in M3. Scaling happens in the shell after capture. |
 | Suspend under fullscreen | Black Swan can destroy or hide streams. The taskbar's own visibility behind a fullscreen window may already do this. |
 
-A compositor-side `KWin.WindowThumbnail` item exists for KWin tab boxes and QML effects. It only works inside KWin and has the same offscreen-rendering behaviour.
+A compositor-side `KWin.WindowThumbnail` item exists for KWin tab boxes and QML effects. It only works inside KWin and has the same offscreen-rendering behaviour. [rendering.md](rendering.md) traces this and other compositor-native paths and records the M3.1 measurements.
 
 ### Privacy
 
@@ -112,7 +112,7 @@ A compositor-side `KWin.WindowThumbnail` item exists for KWin tab boxes and QML 
 | Whole shell | `Plasma/Shell` package loaded with `plasmashell --shell-plugin` | Supported. [Plasma Nano](https://invent.kde.org/plasma/plasma-nano) and [Plasma Mobile](https://invent.kde.org/plasma/plasma-mobile) demonstrate it. Still depends on `plasmashell` internals. |
 | Appearance | Look-and-feel packages and desktop themes | Supported. |
 | Window behaviour | JavaScript KWin scripts and scripted effects | Supported. |
-| Deeper compositing | Compiled KWin effects | [effect.h](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/effect/effect.h) gives no binary compatibility. Avoid. |
+| Deeper compositing | Compiled KWin effects | [effect.h](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/effect/effect.h) gives no binary compatibility. Avoid. Candidate upstream changes are listed in [rendering.md](rendering.md#upstream-kwin-changes). |
 
 A complete Cygnet experience appears reachable by replacing panels, the desktop containment and possibly the shell package. The risk is how much of Plasma's default behaviour leaks through: panel editing, the activities UI, notifications and settings modules. Keeping stock notification, tray and settings services is the cheapest choice.
 

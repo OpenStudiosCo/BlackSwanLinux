@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.20)
+project(blackswan_nativedraw LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_AUTOMOC ON)
+find_package(KWin REQUIRED)
+find_package(Qt6 REQUIRED COMPONENTS Quick Widgets DBus)
+
+add_library(blackswan_nativedraw MODULE nativedraw.cpp)
+target_compile_definitions(blackswan_nativedraw PRIVATE KPLUGINFACTORY_PLUGIN_CLASS_INTERNAL_NAME=blackswan_nativedraw_factory)
+target_link_libraries(blackswan_nativedraw PRIVATE KWin::kwin)
+set_target_properties(blackswan_nativedraw PROPERTIES PREFIX "" LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/plugins/kwin/effects/plugins)
+
+add_library(blackswan_observe MODULE observe.cpp)
+target_compile_definitions(blackswan_observe PRIVATE KPLUGINFACTORY_PLUGIN_CLASS_INTERNAL_NAME=blackswan_observe_factory)
+target_link_libraries(blackswan_observe PRIVATE KWin::kwin Qt6::DBus ${CMAKE_DL_LIBS})
+set_target_properties(blackswan_observe PROPERTIES PREFIX "" LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/plugins/kwin/effects/plugins)

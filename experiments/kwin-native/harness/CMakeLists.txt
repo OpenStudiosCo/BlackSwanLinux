@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.20)
+project(blackswan_native_harness LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Quick Qml Gui Widgets DBus)
+find_package(KWin REQUIRED)
+
+add_library(blackswannativeplugin MODULE nativeharness.cpp)
+target_link_libraries(blackswannativeplugin PRIVATE Qt6::Quick Qt6::Qml KWin::kwin)
+set(out ${CMAKE_BINARY_DIR}/qml/BlackSwanNativeTest)
+set_target_properties(blackswannativeplugin PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${out})
+file(WRITE ${out}/qmldir "module BlackSwanNativeTest\nplugin blackswannativeplugin\n")
+file(WRITE ${CMAKE_BINARY_DIR}/NativeHarness.qml "import \"qml/BlackSwanNativeTest\"\nNativeHarness {}\n")

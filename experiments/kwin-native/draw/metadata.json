@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Name": "Black Swan native-draw probe",
+        "Description": "M3.1 measurement probe that redraws windows as previews",
+        "License": "GPL-3.0-only",
+        "EnabledByDefault": false
+    }
+}

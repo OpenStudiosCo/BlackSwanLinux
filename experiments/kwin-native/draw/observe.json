@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Name": "Black Swan M3.1 observer",
+        "Description": "M3.1 measurement instrument for glFinish and scanout decisions",
+        "License": "GPL-3.0-only",
+        "EnabledByDefault": false
+    }
+}

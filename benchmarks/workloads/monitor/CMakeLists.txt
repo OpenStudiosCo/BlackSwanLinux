@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20)
+project(blackswan_monitor LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_AUTOMOC ON)
+find_package(KWin REQUIRED)
+find_package(Qt6 REQUIRED COMPONENTS Quick Widgets DBus)
+
+add_library(blackswan_monitor MODULE monitor.cpp)
+target_compile_definitions(blackswan_monitor PRIVATE KPLUGINFACTORY_PLUGIN_CLASS_INTERNAL_NAME=blackswan_monitor_factory)
+target_link_libraries(blackswan_monitor PRIVATE KWin::kwin Qt6::DBus)
+set_target_properties(blackswan_monitor PROPERTIES PREFIX "" LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/plugins/kwin/effects/plugins)

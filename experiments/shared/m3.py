@@ -861,7 +861,8 @@ def main():
     inner_cmd = [*cmd, "--", "python3", str(INNER), "--inside", *argv]
     run = SOURCE / ".sandbox" / name
     if args.mode == "perf":
-        with SessionGpu(name) as gpu:
+        from benchlock import exclusive
+        with exclusive(name), SessionGpu(name) as gpu:
             code = run_sandbox(inner_cmd)
         if (run / "m3.json").exists():
             data = json.loads((run / "m3.json").read_text())
