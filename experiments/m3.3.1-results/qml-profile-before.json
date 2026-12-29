@@ -1,0 +1,158 @@
+{
+ "totals": {
+  "Creating": 989,
+  "Binding": 7223,
+  "Javascript": 12023,
+  "HandlingSignal": 2613
+ },
+ "Binding": [
+  {
+   "at": "PresentationCell.qml:161",
+   "count": 666
+  },
+  {
+   "at": "PresentationCell.qml:56",
+   "count": 405
+  },
+  {
+   "at": "PresentationCell.qml:66",
+   "count": 353
+  },
+  {
+   "at": "CaptureView.qml:18",
+   "count": 312
+  },
+  {
+   "at": "PresentationCell.qml:91",
+   "count": 306
+  },
+  {
+   "at": "PresentationCell.qml:72",
+   "count": 306
+  },
+  {
+   "at": "PresentationCell.qml:73",
+   "count": 306
+  },
+  {
+   "at": "PresentationCell.qml:51",
+   "count": 306
+  },
+  {
+   "at": "PresentationCell.qml:53",
+   "count": 306
+  },
+  {
+   "at": "PresentationCell.qml:54",
+   "count": 306
+  },
+  {
+   "at": "CaptureView.qml:117",
+   "count": 302
+  },
+  {
+   "at": "CaptureStream.qml:38",
+   "count": 254
+  }
+ ],
+ "HandlingSignal": [
+  {
+   "at": "CaptureStream.qml:40",
+   "count": 790
+  },
+  {
+   "at": "ScheduledBar.qml:35",
+   "count": 699
+  },
+  {
+   "at": "CaptureView.qml:75",
+   "count": 254
+  },
+  {
+   "at": "CaptureView.qml:108",
+   "count": 181
+  },
+  {
+   "at": "CaptureStream.qml:41",
+   "count": 175
+  },
+  {
+   "at": "PresentationCell.qml:264",
+   "count": 87
+  },
+  {
+   "at": "PresentationCell.qml:252",
+   "count": 78
+  },
+  {
+   "at": "PresentationCell.qml:37",
+   "count": 73
+  },
+  {
+   "at": "CaptureView.qml:77",
+   "count": 44
+  },
+  {
+   "at": "PresentationCell.qml:253",
+   "count": 42
+  },
+  {
+   "at": "CaptureView.qml:76",
+   "count": 42
+  },
+  {
+   "at": "PresentationCell.qml:239",
+   "count": 20
+  }
+ ],
+ "Creating": [
+  {
+   "at": "CaptureView.qml:43",
+   "count": 84
+  },
+  {
+   "at": "MenuItem.qml:9",
+   "count": 36
+  },
+  {
+   "at": "MenuItem.qml:53",
+   "count": 36
+  },
+  {
+   "at": "MenuItem.qml:43",
+   "count": 36
+  },
+  {
+   "at": "MenuItem.qml:64",
+   "count": 36
+  },
+  {
+   "at": "MenuItem.qml:24",
+   "count": 36
+  },
+  {
+   "at": "CaptureStream.qml:11",
+   "count": 24
+  },
+  {
+   "at": "CaptureStream.qml:30",
+   "count": 24
+  },
+  {
+   "at": "ServicesDrawer.qml:37",
+   "count": 19
+  },
+  {
+   "at": "ServicesDrawer.qml:45",
+   "count": 18
+  },
+  {
+   "at": "ServicesDrawer.qml:53",
+   "count": 18
+  },
+  {
+   "at": "ServicesDrawer.qml:65",
+   "count": 18
+  }
+ ]
+}

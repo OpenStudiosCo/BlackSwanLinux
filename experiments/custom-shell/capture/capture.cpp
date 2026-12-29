@@ -111,6 +111,16 @@ void Capture::setEligibility(const Eligibility &e, Millis now)
     }
 }
 
+void Capture::setPolicy(const Policy &p, Millis now, bool refreshing)
+{
+    if (m_state == State::Closed)
+        return;
+    m_storeAsIs = m_refreshing && !refreshing;
+    m_refreshing = refreshing;
+    setPolicy(p, now);
+    m_storeAsIs = false;
+}
+
 void Capture::setPolicy(const Policy &p, Millis now)
 {
     if (m_state == State::Closed)
@@ -283,7 +293,8 @@ void Capture::wake(Millis now)
         openStream(now);
         return;
     }
-    if (m_rate != rate()) {
+    // Renegotiating a running stream can invalidate the frame being stored.
+    if (m_rate != rate() && !(m_storeAsIs && m_active && m_state == State::Streaming)) {
         m_rate = rate();
         m_backend.setRate(m_generation, m_rate);
     }

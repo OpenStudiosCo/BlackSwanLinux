@@ -5,12 +5,14 @@
 #include "effect/effect.h"
 #include "effect/effecthandler.h"
 #include "effect/effectwindow.h"
+#include "scene/windowitem.h"
 #include "scene/workspacescene.h"
 #include "virtualdesktops.h"
 #include "window.h"
 #include "workspace.h"
 
 #include <QDBusConnection>
+#include <QDateTime>
 #include <QElapsedTimer>
 #include <QHash>
 #include <QJsonArray>
@@ -93,6 +95,10 @@ public Q_SLOTS:
                 {QStringLiteral("active"), w->isActive()},
                 {QStringLiteral("workspace"), desktopIndex(w->desktops())},
                 {QStringLiteral("offscreen"), w->isOffscreenRendering()},
+                // WindowItem::elevate raises the scene item above its stacking order.
+                {QStringLiteral("elevated"), w->windowItem()->z() != w->stackingOrder()},
+                // Whether the scene still paints the window, including during effects.
+                {QStringLiteral("painted"), w->windowItem()->isVisible()},
                 {QStringLiteral("damage"), double(m_damage.value(e))},
             });
         }
@@ -133,7 +139,45 @@ public Q_SLOTS:
         return QString::fromUtf8(QJsonDocument(out).toJson(QJsonDocument::Compact));
     }
 
+    // Record when one window's minimize, elevation and painting state change.
+    QString trace(const QString &id)
+    {
+        if (!id.isEmpty()) {
+            disconnect(m_trace);
+            m_events = QJsonArray();
+            m_traced = id;
+            m_last = QString();
+            m_trace = connect(effects->scene(), &WorkspaceScene::frameRendered, this, &Monitor::sample);
+            sample();
+            return QStringLiteral("[]");
+        }
+        sample();
+        disconnect(m_trace);
+        return QString::fromUtf8(QJsonDocument(m_events).toJson(QJsonDocument::Compact));
+    }
+
 private:
+    void sample()
+    {
+        for (auto it = m_damage.cbegin(); it != m_damage.cend(); ++it) {
+            Window *w = it.key()->window();
+            if (w->internalId().toString() != m_traced)
+                continue;
+            const bool elevated = w->windowItem()->z() != w->stackingOrder();
+            const bool painted = w->windowItem()->isVisible();
+            const QString key = QStringLiteral("%1%2%3").arg(w->isMinimized()).arg(elevated).arg(painted);
+            if (key == m_last)
+                return;
+            m_last = key;
+            m_events.append(QJsonObject{{QStringLiteral("ms"), m_clock.nsecsElapsed() / 1e6},
+                                        {QStringLiteral("wall"), double(QDateTime::currentMSecsSinceEpoch())},
+                                        {QStringLiteral("minimized"), w->isMinimized()},
+                                        {QStringLiteral("elevated"), elevated},
+                                        {QStringLiteral("painted"), painted}});
+            return;
+        }
+    }
+
     void track(EffectWindow *e)
     {
         Window *w = e->window();
@@ -148,6 +192,10 @@ private:
     QMetaObject::Connection m_pacing;
     QList<double> m_intervals;
     qint64 m_lastFrame = -1;
+    QMetaObject::Connection m_trace;
+    QString m_traced;
+    QString m_last;
+    QJsonArray m_events;
 };
 
 KWIN_EFFECT_FACTORY_ENABLED(Monitor, "monitor.json", return false;)

@@ -1,6 +1,6 @@
 # Ubuntu 26.04 compatibility
 
-M3.2.2 built the selected shell, the capture controller, the benchmark monitor and the workloads against Ubuntu 26.04 LTS packages and ran their unit tests. Its results are in [ubuntu-build.json](../../experiments/m3.2.2-results/ubuntu-build.json). M3.2.3 ran the shell in a Plasma session and in a standalone Black Swan session inside an [Ubuntu virtual machine](#ubuntu-virtual-machine). M3.2.4 adds the Services launcher to that shell. Its notes are in [experiments/m3.2.4-results](../../experiments/m3.2.4-results).
+M3.2.2 built the selected shell, the capture controller, the benchmark monitor and the workloads against Ubuntu 26.04 LTS packages and ran their unit tests. Its results are in [ubuntu-build.json](../../experiments/m3.2.2-results/ubuntu-build.json). M3.2.3 ran the shell in a Plasma session and in a standalone Black Swan session inside an [Ubuntu virtual machine](#ubuntu-virtual-machine). M3.2.4 adds the Services launcher to that shell. Its notes are in [experiments/m3.2.4-results](../../experiments/m3.2.4-results). M3.3.1 adds a build dependency on KConfig and was built and unit tested in this environment.
 
 ## Summary
 
@@ -60,7 +60,7 @@ These pull in the Qt Quick QML modules, `libkscreenlocker6` 6.6.5, `libtaskmanag
 
 | Group | Packages |
 | --- | --- |
-| Shell build | `g++` 15.2.0, `cmake` 4.2.3, `make` 4.4.1, `python3` 3.14.3, `qt6-base-dev` 6.10.2, `qt6-declarative-dev` 6.10.2, `libkpipewire-dev` 6.6.7 |
+| Shell build | `g++` 15.2.0, `cmake` 4.2.3, `make` 4.4.1, `python3` 3.14.3, `qt6-base-dev` 6.10.2, `qt6-declarative-dev` 6.10.2, `libkpipewire-dev` 6.6.7, `libkf6config-dev` 6.24.0 |
 | Tests | `dbus-daemon` 1.16.2 |
 | Monitor | `kwin-dev` 6.6.7, `extra-cmake-modules` 6.24.0, `libwayland-dev` 1.24.0, `libdrm-dev` 2.4.134, `pkgconf` 2.5.1 |
 | Workloads | `libgl-dev` 1.7.0 |

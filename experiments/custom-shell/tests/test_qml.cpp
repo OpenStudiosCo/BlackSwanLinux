@@ -54,7 +54,7 @@ private Q_SLOTS:
         for (const char *name : {"ScheduledShell.qml", "qml/ScheduledBar.qml", "qml/ScheduledCell.qml",
                                  "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/TestChannel.qml",
                                  "qml/ServicesButton.qml", "qml/ServicesDrawer.qml", "PresentationShell.qml",
-                                 "qml/PresentationBar.qml", "qml/PresentationCell.qml", "qml/PresentationSurface.qml",
+                                 "qml/PresentationBar.qml", "qml/PresentationCell.qml",
                                  "qml/PresentationControls.qml"})
             QTest::newRow(name) << Shell + QLatin1Char('/') + QLatin1String(name);
         for (const char *name : {"KWinAdapter.qml", "KWinWindow.qml", "KWinPreview.qml"})

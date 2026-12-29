@@ -107,7 +107,8 @@ Item {
         ignoreUnknownSignals: true
         function onStreamSizeChanged() {
             var s = view.stream.source.streamSize
-            if (s.width > 0) view.sourceSize = s
+            if (s.width > 0 && (s.width !== view.sourceSize.width || s.height !== view.sourceSize.height))
+                view.sourceSize = s
         }
     }
 

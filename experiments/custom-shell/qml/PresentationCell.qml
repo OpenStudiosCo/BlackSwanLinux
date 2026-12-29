@@ -14,32 +14,34 @@ Rectangle {
 
     readonly property alias capture: capture
     readonly property alias presentation: presentation
-    readonly property alias view: surface.view
+    readonly property alias view: preview
     readonly property size source: view.sourceSize.width > 0 ? view.sourceSize
                                    : Qt.size(handle.geometry.width || 4, handle.geometry.height || 3)
     readonly property real innerHeight: Math.max(1, height - 8)
+    readonly property bool onScreen: x + width > bar.viewportX && x < bar.viewportX + bar.width
 
     width: Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
     height: bar.height - 8
     y: 4
     radius: 3
     visible: handle.isWindow
-    color: handle.active ? "#466eaa" : handle.minimized ? "#19191c" : "#34343a"
+    color: presentation.inFlight ? "#19191c" : handle.active ? "#466eaa" : handle.minimized ? "#19191c" : "#34343a"
 
     PreviewCapture {
         id: capture
         runtime: cell.bar.runtime
         excluded: !cell.handle.capturable
         windowId: cell.handle.isWindow ? (cell.identityOverride || cell.handle.id) : ""
-        // A pending resize borrows hover priority so the hidden client draws.
         hovered: (cell.bar.pointerHover && pointer.containsMouse) || cell.bar.hoverOverride === cell.handle.id
-                 || presentation.wake
+        // A pending resize refreshes capture so the hidden client draws.
+        refresh: presentation.wake
+        onRefreshFrame: function(width, height) { presentation.frame(width, height) }
         focused: cell.handle.active
         minimized: cell.handle.minimized
         otherWorkspace: !cell.handle.onAllWorkspaces && cell.handle.workspace !== cell.bar.adapter.currentDesktop
         fullscreen: !!cell.handle.model.IsFullScreen
         output: cell.bar.outputOf(cell.handle.model.ScreenGeometry)
-        previewVisible: cell.x + cell.width > cell.bar.viewportX && cell.x < cell.bar.viewportX + cell.bar.width
+        previewVisible: cell.onScreen
     }
 
     PresentationWindow {
@@ -48,18 +50,20 @@ Rectangle {
         windowId: cell.handle.isWindow ? cell.handle.id : ""
         minimized: cell.handle.minimized
         eligible: capture.eligible
-        streaming: capture.state === "streaming" && capture.streamActive
-        available: cell.bar.taskbarShown && capture.mode !== "suspended"
-                   && cell.x + cell.width > cell.bar.viewportX && cell.x < cell.bar.viewportX + cell.bar.width
+        // Only a running refresh keeps the hidden client drawing.
+        streaming: capture.refreshReady
+        hasContent: capture.content !== "none"
+        captureScale: cell.bar.scaleOf(cell.handle.model.ScreenGeometry)
+        available: cell.bar.taskbarShown && capture.mode !== "suspended" && cell.onScreen
         onRestoreReady: cell.handle.activate()
     }
 
-    PresentationSurface {
-        id: surface
+    CaptureView {
+        id: preview
         anchors.fill: parent
         anchors.margins: 4
         capture: cell.capture
-        contentOpacity: presentation.inFlight ? 0
+        opacity: presentation.inFlight ? 0
                         : cell.capture.content === "cached" || cell.capture.content === "stale" ? 0.6 : 1
     }
 
@@ -161,33 +165,44 @@ Rectangle {
         }
     }
 
-    Menu {
-        id: menu
-        parent: cell.bar.menuHost || cell
-        popupType: Popup.Item
-        margins: -1000
-        focus: true
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
-        title: "Presentation"
-        onAboutToShow: cell.bar.menuOpen = true
-        onClosed: cell.bar.menuOpen = false
-        Choice { text: "Default"; choice: "default"; target: presentation }
-        Choice { text: "Scale"; choice: "scale"; target: presentation }
-        Choice { text: "Reflow"; choice: "reflow"; target: presentation }
+    // The menu is created on first use.
+    property Menu menu: null
+    Component {
+        id: menuComponent
+        Menu {
+            parent: cell.bar.menuHost || cell
+            popupType: Popup.Item
+            margins: -1000
+            focus: true
+            closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+            title: "Presentation"
+            onAboutToShow: cell.bar.menuOpen = true
+            onClosed: cell.bar.menuOpen = false
+            Choice { text: "Default"; choice: "default"; target: presentation }
+            Choice { text: "Scale"; choice: "scale"; target: presentation }
+            Choice { text: "Reflow"; choice: "reflow"; target: presentation }
+        }
+    }
+
+    function ensureMenu() {
+        if (!menu) menu = menuComponent.createObject(cell, {})
+        return menu
     }
 
     function menuState() {
+        var m = ensureMenu()
         var items = []
-        for (var i = 0; i < menu.count; i++) {
-            var item = menu.itemAt(i)
+        for (var i = 0; i < m.count; i++) {
+            var item = m.itemAt(i)
             items.push({ text: item.text, checked: item.checked })
         }
         return items
     }
 
     function pickMenu(text) {
-        for (var i = 0; i < menu.count; i++) {
-            var item = menu.itemAt(i)
+        var m = ensureMenu()
+        for (var i = 0; i < m.count; i++) {
+            var item = m.itemAt(i)
             if (item.text === text) {
                 item.toggle()
                 item.triggered()
@@ -198,19 +213,20 @@ Rectangle {
     }
 
     function openMenu(x) {
+        var m = ensureMenu()
         cell.bar.menuOpen = true
         var host = cell.bar.menuHost || cell
         var at = cell.mapToItem(host, x === undefined ? width / 2 : x, 0)
-        menu.popup(host, at.x, at.y - menu.implicitHeight - 4)
+        m.popup(host, at.x, at.y - m.implicitHeight - 4)
     }
-    function closeMenu() { menu.close() }
+    function closeMenu() { if (menu) menu.close() }
 
     // TasksModel publishes the delegate item's own bounds, so this item
     // covers exactly the drawn preview.
     Item {
         id: landing
-        x: surface.x + cell.view.drawnRect.x
-        y: surface.y + cell.view.drawnRect.y
+        x: preview.x + preview.drawnRect.x
+        y: preview.y + preview.drawnRect.y
         width: presentation.publishesGeometry ? cell.view.drawnRect.width : 0
         height: presentation.publishesGeometry ? cell.view.drawnRect.height : 0
     }
@@ -232,40 +248,23 @@ Rectangle {
         bar.adapter.tasks.requestPublishDelegateGeometry(handle.row(), r, landing)
     }
 
-    onXChanged: publisher.restart()
-    onWidthChanged: publisher.restart()
+    onXChanged: if (bar) bar.publishLater()
+    onWidthChanged: if (bar) bar.publishLater()
     Connections {
-        target: cell.view
-        function onDrawnRectChanged() { publisher.restart() }
+        target: preview
+        function onDrawnRectChanged() { cell.bar.publishLater() }
     }
     Connections {
         target: presentation
-        function onChanged() { publisher.restart() }
-    }
-    Connections {
-        target: cell.bar
-        function onViewportXChanged() { publisher.restart() }
-        function onWidthChanged() { publisher.restart() }
-        function onCellsChanged() { publisher.restart() }
-    }
-    Connections {
-        target: cell.Window.window
-        function onXChanged() { publisher.restart() }
-        function onYChanged() { publisher.restart() }
-        function onHeightChanged() { publisher.restart() }
-    }
-    Timer {
-        id: publisher
-        interval: 16
-        onTriggered: cell.publish()
+        function onPublishesChanged() { cell.bar.publishLater() }
     }
 
     Component.onCompleted: {
         presentation.observe()
-        publisher.restart()
+        bar.publishLater()
     }
     Component.onDestruction: {
-        if (menu.visible) bar.menuOpen = false
+        if (menu && menu.visible) bar.menuOpen = false
         capture.close()
     }
 }

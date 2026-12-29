@@ -316,6 +316,36 @@ private Q_SLOTS:
         QDBusConnection::disconnectFromBus(QStringLiteral("lost"));
     }
 
+    void refreshWaitsForCurrentFormat()
+    {
+        CaptureRuntime r(m_bus, true);
+        QTRY_COMPARE(r.lock(), LockState::Unlocked);
+        PreviewCapture p;
+        p.setRuntime(&r);
+        p.setWindowId(QStringLiteral("a"));
+        QTRY_VERIFY(p.generation() != 0);
+        const int g = p.generation();
+        p.negotiated(g);
+        p.formatChanged(g);
+        p.frame(g, 800, 500);
+        QCOMPARE(p.streamFps(), 10);
+        QList<int> widths;
+        connect(&p, &PreviewCapture::refreshFrame, this, [&](int w, int) { widths << w; });
+        p.setRefresh(true);
+        QTRY_COMPARE(p.streamFps(), 15);
+        p.frame(g, 800, 500);
+        QVERIFY(!p.refreshReady());
+        p.formatChanged(g);
+        QVERIFY(!p.refreshReady());
+        p.frame(g, 800, 500);
+        QVERIFY(p.refreshReady());
+        p.frame(g, 480, 300);
+        QCOMPARE(widths, (QList<int>{800, 480}));
+        p.setRefresh(false);
+        QTRY_COMPARE(p.reason(), QStringLiteral("visible"));
+        QVERIFY(!p.refreshReady());
+    }
+
     void sandboxWithoutService()
     {
         CaptureRuntime r(m_bus, true);

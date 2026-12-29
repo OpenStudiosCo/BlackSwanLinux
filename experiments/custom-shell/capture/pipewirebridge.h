@@ -34,7 +34,11 @@ public:
 
 Q_SIGNALS:
     void itemChanged();
-    void frame();
+    // A frame with content arrived. Its size is the size of that frame,
+    // which can lag streamSize while a new format is negotiated.
+    void frame(int width, int height);
+    // The stream format was negotiated or renegotiated.
+    void formatChanged();
     void failed(const QString &error);
 
 private:

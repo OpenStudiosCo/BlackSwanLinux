@@ -34,6 +34,7 @@ struct WindowState {
     bool eligible = true;     // capture is permitted
     bool available = true;    // capture has not failed
     bool hovered = false;
+    bool refresh = false;     // a bounded refresh is in progress
     bool focused = false;
     bool minimized = false;
     bool otherWorkspace = false;
@@ -70,6 +71,7 @@ struct SchedulerConfig {
 struct Decision {
     Policy policy;
     Millis since = 0;
+    bool refresh = false; // granted for a bounded refresh and released at once
 };
 
 struct Schedule {

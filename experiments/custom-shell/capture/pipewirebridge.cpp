@@ -39,9 +39,12 @@ bool PipeWireBridge::attach()
     if (m_fps > 0)
         stream->setMaxFramerate(fraction(m_fps));
     connect(stream, &PipeWireSourceStream::frameReceived, this, [this](const PipeWireFrame &f) {
-        if (f.dmabuf || f.dataFrame)
-            Q_EMIT frame();
+        if (f.dmabuf)
+            Q_EMIT frame(f.dmabuf->width, f.dmabuf->height);
+        else if (f.dataFrame)
+            Q_EMIT frame(f.dataFrame->size.width(), f.dataFrame->size.height());
     });
+    connect(stream, &PipeWireSourceStream::streamParametersChanged, this, &PipeWireBridge::formatChanged);
     connect(stream, &PipeWireSourceStream::stateChanged, this, [this, stream](pw_stream_state state, pw_stream_state) {
         if (state == PW_STREAM_STATE_ERROR || state == PW_STREAM_STATE_UNCONNECTED)
             Q_EMIT failed(stream->error().isEmpty() ? QStringLiteral("capture stream disconnected") : stream->error());

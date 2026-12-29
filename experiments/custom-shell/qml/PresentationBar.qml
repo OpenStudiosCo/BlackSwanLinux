@@ -14,6 +14,31 @@ ScheduledBar {
         id: controller
     }
 
+    function scaleOf(geometry) {
+        var screen = Qt.application.screens[outputOf(geometry)]
+        return screen ? screen.devicePixelRatio : 1
+    }
+
+    // One coalescing timer publishes every cell's landing geometry, as the
+    // Plasma task manager does.
+    function publishLater() { publisher.restart() }
+    Timer {
+        id: publisher
+        interval: 16
+        onTriggered: {
+            for (var i = 0; i < bar.cells.length; i++) bar.cells[i].publish()
+        }
+    }
+    onViewportXChanged: publishLater()
+    onWidthChanged: publishLater()
+    onCellsChanged: publishLater()
+    Connections {
+        target: bar.Window.window
+        function onXChanged() { bar.publishLater() }
+        function onYChanged() { bar.publishLater() }
+        function onHeightChanged() { bar.publishLater() }
+    }
+
     Component {
         id: presentationCell
         PresentationCell {}

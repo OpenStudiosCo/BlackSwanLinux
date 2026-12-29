@@ -695,6 +695,71 @@ private Q_SLOTS:
         QCOMPARE(later.decisions["a"].policy.mode, Mode::Intermittent);
     }
 
+    void refreshIsReleasedAtOnce()
+    {
+        SchedulerConfig cfg;
+        WindowState w = win("a");
+        w.minimized = true;
+        auto s = schedule({w}, {}, cfg, {}, 0);
+        w.refresh = true;
+        s = schedule({w}, {}, cfg, s.decisions, 10);
+        QCOMPARE(s.decisions["a"].policy.mode, Mode::Limited);
+        QCOMPARE(s.decisions["a"].policy.reason, std::string("refresh"));
+        w.refresh = false;
+        s = schedule({w}, {}, cfg, s.decisions, 20);
+        QCOMPARE(s.decisions["a"].policy.mode, Mode::Intermittent);
+        QCOMPARE(s.nextDeadline, Millis(-1));
+
+        w.refresh = true;
+        w.eligible = false;
+        QCOMPARE(schedule({w}, {}, cfg, {}, 0).decisions["a"].policy.mode, Mode::Suspended);
+        w.eligible = true;
+        w.available = false;
+        QCOMPARE(schedule({w}, {}, cfg, {}, 0).decisions["a"].policy.mode, Mode::Suspended);
+        w.available = true;
+        WindowState full = win("b");
+        full.fullscreen = true;
+        QCOMPARE(schedule({w, full}, {}, cfg, {}, 0).decisions["a"].policy.mode, Mode::Suspended);
+        cfg.budget = 10;
+        s = schedule({w}, {}, cfg, {}, 0);
+        QVERIFY(s.allocated <= 10);
+    }
+
+    void runningRefreshKeepsItsRate()
+    {
+        SchedulerConfig cfg;
+        std::vector<WindowState> ws;
+        for (int i = 0; i < 12; ++i) {
+            ws.push_back(win(std::to_string(i)));
+            ws.back().minimized = true;
+        }
+        ws[0].refresh = true;
+        auto s = schedule(ws, {}, cfg, {}, 0);
+        const int fps = s.decisions["0"].policy.fps;
+        QCOMPARE(fps, 15);
+        for (auto &w : ws)
+            w.refresh = true;
+        s = schedule(ws, {}, cfg, s.decisions, 10);
+        QCOMPARE(s.decisions["0"].policy.fps, fps);
+        QVERIFY(s.allocated <= cfg.budget + 1e-6);
+    }
+
+    void refreshIsStoredWithoutRenegotiating()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        c.setPolicy({Mode::Limited, 15, 0, "refresh"}, 0, true);
+        stream(c, f, 0);
+        c.setPolicy(intermittent(), 50, false);
+        QCOMPARE(f.snapshots, 1);
+        QCOMPARE(f.fps, 15);
+        c.snapshotted(f.open_g, f.snap, 60);
+        QCOMPARE(c.content(), Content::Intermittent);
+        c.tick(c.deadline());
+        QCOMPARE(f.fps, 0);
+    }
+
     void fullscreenAndTaskbar()
     {
         SchedulerConfig cfg;

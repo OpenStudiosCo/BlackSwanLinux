@@ -125,6 +125,25 @@ void PreviewCapture::setHovered(bool v)
     observe(m_hovered, v);
 }
 
+void PreviewCapture::setRefresh(bool v)
+{
+    if (v == m_refresh)
+        return;
+    m_refresh = v;
+    m_refreshUntil = v ? now() + RefreshLimit : -1;
+    if (m_runtime)
+        m_runtime->invalidate();
+}
+
+void PreviewCapture::expireRefresh(Millis t)
+{
+    if (m_refreshUntil < 0 || t < m_refreshUntil)
+        return;
+    m_refreshUntil = -1;
+    if (m_runtime)
+        m_runtime->invalidate();
+}
+
 void PreviewCapture::setFocused(bool v)
 {
     if (v != m_focused)
@@ -148,6 +167,7 @@ WindowState PreviewCapture::observed() const
     w.eligible = m_capture.eligibility().allowed();
     w.available = m_capture.state() != State::Failed;
     w.hovered = m_hovered;
+    w.refresh = m_refreshUntil >= 0;
     w.focused = m_focused;
     w.minimized = m_minimized;
     w.otherWorkspace = m_otherWorkspace;
@@ -188,6 +208,7 @@ void PreviewCapture::open(Generation g, const std::string &window, int fps)
     m_streamWindow = QString::fromStdString(window);
     m_streamActive = true;
     m_streamFps = fps;
+    m_awaitingFormat = m_formatFrame = false;
     Q_EMIT streamChanged();
 }
 
@@ -208,6 +229,8 @@ void PreviewCapture::setActive(Generation, bool active)
 void PreviewCapture::setRate(Generation, int fps)
 {
     m_streamFps = fps;
+    m_awaitingFormat = true;
+    m_formatFrame = false;
     Q_EMIT streamChanged();
 }
 
@@ -229,10 +252,35 @@ void PreviewCapture::negotiated(int generation)
     settle();
 }
 
-void PreviewCapture::frame(int generation)
+void PreviewCapture::frame(int generation, int width, int height)
 {
+    const auto before = m_capture.stats().captured;
     m_capture.frame(Generation(generation), now());
+    const bool counted = m_capture.stats().captured != before;
+    if (counted && !m_awaitingFormat) {
+        m_formatFrame = true;
+        m_frameWidth = width;
+        m_frameHeight = height;
+    }
+    const bool was = m_lastReady;
     settle();
+    if (counted && was && refreshReady())
+        Q_EMIT refreshFrame(width, height);
+}
+
+void PreviewCapture::formatChanged(int generation)
+{
+    if (generation == 0 || generation != m_streamGen)
+        return;
+    m_awaitingFormat = false;
+    m_formatFrame = false;
+    settle();
+}
+
+bool PreviewCapture::refreshReady() const
+{
+    return m_refreshUntil >= 0 && m_granted && m_formatFrame && m_capture.streamActive()
+        && m_capture.state() == State::Streaming && m_capture.content() == Content::Live;
 }
 
 bool PreviewCapture::awaitsSnapshot(int generation, int snapshot) const
@@ -291,13 +339,19 @@ void PreviewCapture::close()
 void PreviewCapture::settle()
 {
     const QString r = reason();
-    if (m_capture.state() != m_lastState || m_capture.content() != m_lastContent || r != m_lastReason) {
+    const bool ready = refreshReady();
+    if (m_capture.state() != m_lastState || m_capture.content() != m_lastContent || r != m_lastReason || ready != m_lastReady) {
+        const bool became = ready && !m_lastReady;
+        m_lastReady = ready;
         if (m_capture.state() == State::Failed && m_lastState != State::Failed && m_runtime)
             m_runtime->invalidate();
         m_lastState = m_capture.state();
         m_lastContent = m_capture.content();
         m_lastReason = r;
         Q_EMIT changed();
+        // An already running stream may not send another frame.
+        if (became && refreshReady())
+            Q_EMIT refreshFrame(m_frameWidth, m_frameHeight);
     }
     if (m_runtime)
         m_runtime->arm();
@@ -327,6 +381,7 @@ QVariantMap PreviewCapture::report() const
         {QStringLiteral("generation"), qint64(m_capture.generation())},
         {QStringLiteral("stream"), m_capture.hasStream()},
         {QStringLiteral("stream_active"), m_capture.streamActive()},
+        {QStringLiteral("refreshing"), m_refreshUntil >= 0},
         {QStringLiteral("cached"), m_capture.hasCache()},
         {QStringLiteral("captured"), qint64(s.captured)},
         {QStringLiteral("shown"), qint64(m_presented)},
@@ -393,9 +448,9 @@ void CaptureRuntime::arm()
         return;
     Millis next = m_override ? -1 : m_schedule.nextDeadline;
     for (PreviewCapture *p : std::as_const(m_previews)) {
-        const Millis d = p->capture().deadline();
-        if (d >= 0 && (next < 0 || d < next))
-            next = d;
+        for (Millis d : {p->capture().deadline(), p->refreshDeadline()})
+            if (d >= 0 && (next < 0 || d < next))
+                next = d;
     }
     if (next < 0) {
         m_timer.stop();
@@ -409,6 +464,8 @@ void CaptureRuntime::arm()
 void CaptureRuntime::run()
 {
     const Millis t = now();
+    for (PreviewCapture *p : std::as_const(m_previews))
+        p->expireRefresh(t);
     if (m_dirty || (!m_override && m_schedule.nextDeadline >= 0 && t >= m_schedule.nextDeadline))
         reschedule();
     const auto previews = m_previews;
@@ -424,8 +481,10 @@ void CaptureRuntime::reschedule()
     m_dirty = false;
     const Millis t = now();
     if (m_override) {
-        for (PreviewCapture *p : std::as_const(m_previews))
-            p->capture().setPolicy(*m_override, t);
+        for (PreviewCapture *p : std::as_const(m_previews)) {
+            p->setGranted(true);
+            p->capture().setPolicy(*m_override, t, false);
+        }
         return;
     }
     std::vector<WindowState> windows;
@@ -440,8 +499,10 @@ void CaptureRuntime::reschedule()
     m_schedule = schedule(windows, session, m_config, m_schedule.decisions, t);
     for (PreviewCapture *p : std::as_const(m_previews)) {
         auto it = m_schedule.decisions.find(p->capture().window());
-        if (it != m_schedule.decisions.end())
-            p->capture().setPolicy(it->second.policy, t);
+        if (it != m_schedule.decisions.end()) {
+            p->setGranted(it->second.refresh);
+            p->capture().setPolicy(it->second.policy, t, it->second.refresh);
+        }
     }
 }
 

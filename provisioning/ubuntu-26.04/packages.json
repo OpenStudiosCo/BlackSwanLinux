@@ -45,7 +45,8 @@
         "python3",
         "qt6-base-dev",
         "qt6-declarative-dev",
-        "libkpipewire-dev"
+        "libkpipewire-dev",
+        "libkf6config-dev"
       ]
     },
     "tests": {

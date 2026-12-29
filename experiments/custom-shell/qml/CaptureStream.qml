@@ -37,7 +37,8 @@ Item {
         item: source
         fps: stream.capture.streamFps
         active: stream.capture.streamActive
-        onFrame: stream.capture.frame(stream.generation)
+        onFrame: function(width, height) { stream.capture.frame(stream.generation, width, height) }
+        onFormatChanged: stream.capture.formatChanged(stream.generation)
         onFailed: function(error) { stream.capture.failed(stream.generation, error) }
     }
 

@@ -43,6 +43,7 @@ namespace {
 // Rates are rounded down to these steps so that small budget changes do not
 // renegotiate streams.
 constexpr int Steps[] = {60, 30, 20, 15, 10, 5, 2, 1};
+constexpr int RefreshFps = 15;
 
 int step(double fps)
 {
@@ -135,6 +136,21 @@ Schedule schedule(const std::vector<WindowState> &windows, const SessionState &s
             c = {&w, with(config.fullscreen, "fullscreen window"), 8, true};
         } else if (!w.previewVisible) {
             c = {&w, with(config.offscreen, "preview off screen"), 7, false};
+        } else if (w.refresh) {
+            // A refresh needs only a few frames, so it is capped to let
+            // several windows refresh together.
+            Policy refresh = with(config.priority, "refresh");
+            if (refresh.cost(config.displayFps) > RefreshFps)
+                refresh = {Mode::Limited, RefreshFps, 0, refresh.reason};
+            c = {&w, refresh, 0, true};
+            // A running refresh keeps its rate, since changing it would
+            // renegotiate the stream in the middle of the refresh.
+            auto old = previous.find(w.id);
+            if (old != previous.end() && old->second.refresh
+                && (old->second.policy.mode == Mode::Live || old->second.policy.mode == Mode::Limited)) {
+                c.policy = with(old->second.policy, "refresh");
+                c.rank = -1;
+            }
         } else if (w.hovered) {
             c = {&w, with(config.priority, "hovered"), 0, true};
         } else if (w.focused && !w.minimized) {
@@ -186,13 +202,13 @@ Schedule schedule(const std::vector<WindowState> &windows, const SessionState &s
     remaining = budget;
     for (Candidate &c : candidates) {
         Policy policy = fit(c.policy, remaining, config);
-        Decision d{policy, now};
+        Decision d{policy, now, c.window->refresh && c.rank <= 0};
         auto old = previous.find(c.window->id);
         if (old != previous.end()) {
             const Policy &before = old->second.policy;
             if (before.sameAction(policy)) {
                 d.since = old->second.since;
-            } else if (!c.immediate && before.mode != Mode::Suspended && now - old->second.since < config.holdFor
+            } else if (!c.immediate && !old->second.refresh && before.mode != Mode::Suspended && now - old->second.since < config.holdFor
                        && before.cost(config.displayFps) <= remaining + 1e-9) {
                 // Keep the previous action briefly, but only while it still fits the budget.
                 d = old->second;

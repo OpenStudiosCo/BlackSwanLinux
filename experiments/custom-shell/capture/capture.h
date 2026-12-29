@@ -112,6 +112,9 @@ public:
     bool streamActive() const { return m_stream && m_active; }
     int attempts() const { return m_attempt; }
     void setRetainStream(bool retain) { m_config.retainStream = retain; }
+    // Apply a policy. When a bounded refresh ends, the frame it leaves is
+    // stored without renegotiating the stream rate first.
+    void setPolicy(const Policy &p, Millis now, bool refreshing);
 
 private:
     enum class Refresh { None, Waiting, Saving };
@@ -156,6 +159,8 @@ private:
     Millis m_nextRefresh = -1;
 
     Refresh m_refresh = Refresh::None;
+    bool m_refreshing = false;
+    bool m_storeAsIs = false;
     int m_refreshFrames = 0;
     Millis m_refreshStart = 0;
     bool m_savingFresh = false;

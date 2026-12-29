@@ -86,17 +86,23 @@ function emit(e) {
 function settle(w, want, tolerance, done) {
     const start = Date.now();
     const key = id(w);
-    function check() {
-        if (!find(key)) return;
-        const now = rect(w.frameGeometry);
-        const elapsed = Date.now() - start;
-        if (near(now, want, tolerance) || elapsed >= SETTLE_MS) {
-            done(now, elapsed);
+    let finished = false;
+    function check(final) {
+        if (finished) return;
+        if (!find(key)) {
+            finished = true;
             return;
         }
-        later(20, check);
+        const now = rect(w.frameGeometry);
+        if (!final && !near(now, want, tolerance)) return;
+        finished = true;
+        w.frameGeometryChanged.disconnect(changed);
+        done(now, Date.now() - start);
     }
-    later(20, check);
+    function changed() { check(false); }
+    w.frameGeometryChanged.connect(changed);
+    later(0, changed);
+    later(SETTLE_MS, function () { check(true); });
 }
 
 function reflow(c) {

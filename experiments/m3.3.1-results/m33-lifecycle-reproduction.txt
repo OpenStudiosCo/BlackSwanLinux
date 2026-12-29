@@ -1,0 +1,9 @@
+M3.3 flight effect on KWin 6.8.4, observed through the benchmark monitor and
+org.kde.kwin.Effects.debug("blackswan-flight", "").
+
+before                minimized=false elevated=false painted=true   No window is animated
+during                minimized=true  elevated=true  painted=true   Animating window: BlackSwanProbe 0
+after-minimize        minimized=true  elevated=true  painted=false  No window is animated
+after-restore         minimized=false elevated=true  painted=true   No window is animated
+after-double-reversal minimized=true  elevated=true  painted=true   Animating window: BlackSwanProbe 0
+                      Size Duration 1000ms, Passed 1000ms, started 2145ms ago

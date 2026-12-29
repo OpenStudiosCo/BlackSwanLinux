@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BASELINES = (ROOT / "experiments/m3-results", ROOT / "experiments/m3.1-results")
+BASELINES = (ROOT / "experiments/m3-results", ROOT / "experiments/m3.1-results", ROOT / "experiments/m3.3-results")
 
 
 class ResultConflict(Exception):

@@ -26,6 +26,8 @@ class PreviewCapture : public QObject, private blackswan::Backend
     Q_PROPERTY(bool excluded READ excluded WRITE setExcluded NOTIFY changed)
     // Observed state consumed by the scheduler.
     Q_PROPERTY(bool hovered READ hoveredValue WRITE setHovered)
+    // Requests a bounded refresh. It ends by itself after RefreshLimit.
+    Q_PROPERTY(bool refresh READ refreshValue WRITE setRefresh)
     Q_PROPERTY(bool focused READ focusedValue WRITE setFocused)
     Q_PROPERTY(bool minimized READ minimizedValue WRITE setMinimized)
     Q_PROPERTY(bool otherWorkspace READ otherWorkspaceValue WRITE setOtherWorkspace)
@@ -44,9 +46,13 @@ class PreviewCapture : public QObject, private blackswan::Backend
     Q_PROPERTY(QString mode READ mode NOTIFY changed)
     Q_PROPERTY(QString reason READ reason NOTIFY changed)
     Q_PROPERTY(bool eligible READ eligible NOTIFY changed)
+    // A granted refresh is streaming and has a frame in its current format.
+    Q_PROPERTY(bool refreshReady READ refreshReady NOTIFY changed)
 
 public:
     bool hoveredValue() const { return m_hovered; }
+    bool refreshValue() const { return m_refresh; }
+    static constexpr blackswan::Millis RefreshLimit = 4000;
     bool focusedValue() const { return m_focused; }
     bool minimizedValue() const { return m_minimized; }
     bool otherWorkspaceValue() const { return m_otherWorkspace; }
@@ -63,6 +69,9 @@ public:
     bool excluded() const { return m_excluded; }
     void setExcluded(bool excluded);
     void setHovered(bool v);
+    void setRefresh(bool v);
+    blackswan::Millis refreshDeadline() const { return m_refreshUntil; }
+    void expireRefresh(blackswan::Millis t);
     void setFocused(bool v);
     void setMinimized(bool v) { observe(m_minimized, v); }
     void setOtherWorkspace(bool v) { observe(m_otherWorkspace, v); }
@@ -82,7 +91,10 @@ public:
     bool eligible() const { return m_capture.eligibility().allowed(); }
 
     Q_INVOKABLE void negotiated(int generation);
-    Q_INVOKABLE void frame(int generation);
+    Q_INVOKABLE void frame(int generation, int width = 0, int height = 0);
+    Q_INVOKABLE void formatChanged(int generation);
+    bool refreshReady() const;
+    void setGranted(bool v) { m_granted = v; }
     Q_INVOKABLE void snapshotted(int generation, int snapshot);
     Q_INVOKABLE void snapshotFailed(int generation, int snapshot, const QString &error);
     Q_INVOKABLE bool awaitsSnapshot(int generation, int snapshot) const;
@@ -102,6 +114,8 @@ Q_SIGNALS:
     void streamChanged();
     void snapshotRequested(int generation, int snapshot);
     void cacheDropped();
+    // A frame of this size was received while a refresh is in progress.
+    void refreshFrame(int width, int height);
 
 private:
     void open(blackswan::Generation g, const std::string &window, int fps) override;
@@ -116,6 +130,13 @@ private:
     CaptureRuntime *m_runtime = nullptr;
     blackswan::Capture m_capture;
     bool m_excluded = false;
+    bool m_refresh = false;
+    blackswan::Millis m_refreshUntil = -1;
+    bool m_granted = false;
+    bool m_awaitingFormat = false; // a rate change has not been negotiated yet
+    bool m_formatFrame = false;    // a frame arrived since the last format change
+    bool m_lastReady = false;
+    int m_frameWidth = 0, m_frameHeight = 0;
     bool m_hovered = false, m_focused = false, m_minimized = false, m_otherWorkspace = false;
     bool m_previewVisible = true, m_fullscreen = false;
     int m_output = 0;
