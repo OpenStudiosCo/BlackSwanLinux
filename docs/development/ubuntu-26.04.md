@@ -1,6 +1,6 @@
 # Ubuntu 26.04 compatibility
 
-M3.2.2 built the selected shell, the capture controller, the benchmark monitor and the workloads against Ubuntu 26.04 LTS packages and ran their unit tests. Its results are in [ubuntu-build.json](../../experiments/m3.2.2-results/ubuntu-build.json). M3.2.3 ran the shell in a Plasma session and in a standalone Black Swan session inside an [Ubuntu virtual machine](#ubuntu-virtual-machine). M3.2.4 adds the Services launcher to that shell. Its notes are in [experiments/m3.2.4-results](../../experiments/m3.2.4-results). M3.3.1 adds a build dependency on KConfig and was built and unit tested in this environment.
+M3.2.2 built the selected shell, the capture controller, the benchmark monitor and the workloads against Ubuntu 26.04 LTS packages and ran their unit tests. Its results are in [ubuntu-build.json](../../experiments/m3.2.2-results/ubuntu-build.json). M3.2.3 ran the shell in a Plasma session and in a standalone Black Swan session inside an [Ubuntu virtual machine](#ubuntu-virtual-machine). M3.2.4 adds the Services launcher to that shell. Its notes are in [experiments/m3.2.4-results](../../experiments/m3.2.4-results). M3.3.1 adds a build dependency on KConfig and was built and unit tested in this environment. M3.4.1 makes the presentation shell the desktop of the [Ubuntu session](#m341-session).
 
 ## Summary
 
@@ -50,18 +50,25 @@ provisioning/ubuntu-26.04/buildenv.py clean
 | `layer-shell-qt` | 6.6.4-0ubuntu1 | Layer shell Wayland integration |
 | `qml6-module-org-kde-kirigami` | 6.24.0-0ubuntu1 | Icons |
 | `kf6-breeze-icon-theme` | 6.24.0-0ubuntu1 | Icon theme |
+| `plasma-integration` | 6.6.5-0ubuntu0.1 | KDE Qt platform theme |
+| `qml6-module-org-kde-breeze` | 6.6.5-0ubuntu0.1 | Qt Quick Controls style and KDE `Kirigami.Theme` |
+| `kde-style-breeze` | 4:6.6.5-0ubuntu0.1 | Breeze colour schemes and widget style |
+| `qt6-svg-plugins` | 6.10.2-2 | SVG icons |
+| `libkf6config-bin` | 6.24.0-0ubuntu1 | `kreadconfig6` for the session script |
+| `fonts-noto-core` | 20201225-2build1 | Default interface font |
+| `fonts-hack` | 3.003-4 | Default monospace font |
 | `qt6-wayland` | 6.10.2-4 | Qt Wayland platform |
 | `pipewire` | 1.6.2-1ubuntu1.3 | Capture transport |
 | `wireplumber` | 0.5.13-1ubuntu1.1 | PipeWire session manager |
 
-These pull in the Qt Quick QML modules, `libkscreenlocker6` 6.6.5, `libtaskmanager6` 6.6.7, `libkf6windowsystem6` 6.24.0, `dbus-user-session` and Mesa 26.2.4.
+These pull in the Qt Quick QML modules, `libkscreenlocker6` 6.6.5, `libtaskmanager6` 6.6.7, `libkf6windowsystem6` 6.24.0, `dbus-user-session` and Mesa 26.2.4. The [theme dependency audit](../architecture/theming.md#runtime-dependencies) explains the appearance packages.
 
 ### Development and benchmarking
 
 | Group | Packages |
 | --- | --- |
 | Shell build | `g++` 15.2.0, `cmake` 4.2.3, `make` 4.4.1, `python3` 3.14.3, `qt6-base-dev` 6.10.2, `qt6-declarative-dev` 6.10.2, `libkpipewire-dev` 6.6.7, `libkf6config-dev` 6.24.0 |
-| Tests | `dbus-daemon` 1.16.2 |
+| Tests | `dbus-daemon` 1.16.2, `libkf6kcmutils-dev` 6.24.0 |
 | Monitor | `kwin-dev` 6.6.7, `extra-cmake-modules` 6.24.0, `libwayland-dev` 1.24.0, `libdrm-dev` 2.4.134, `pkgconf` 2.5.1 |
 | Workloads | `libgl-dev` 1.7.0 |
 
@@ -93,7 +100,7 @@ The shell, the capture controller and `PipeWireBridge` needed no changes. `PipeW
 
 ### QML component check
 
-[test_qml.cpp](../../experiments/custom-shell/tests/test_qml.cpp) loads every QML component of the scheduled shell on Qt's offscreen platform. It creates the shell and a capture stream and confirms that `TasksModel` offers the roles and methods the shell uses. On 6.6 `TasksModel` reports no roles without a window backend, so the check reads the `AbstractTasksModel` role enumeration.
+[test_qml.cpp](../../experiments/custom-shell/tests/test_qml.cpp) loads every QML component of the scheduled and presentation shells on Qt's offscreen platform. It creates the shell and a capture stream and confirms that `TasksModel` offers the roles and methods the shell uses. On 6.6 `TasksModel` reports no roles without a window backend, so the check reads the `AbstractTasksModel` role enumeration.
 
 This check has no compositor. Layer shell surfaces, window listing and capture are not exercised.
 
@@ -164,7 +171,7 @@ The provisioned images occupy about 3.5 GB in total.
 | `development` | Toolchain and the shell build |
 | `diagnostics` | Sandbox, benchmark and diagnostic tools, and the monitor and workload builds |
 | `plasma` | `plasma-desktop` and `plasma-session-wayland` |
-| `blackswan` | The installed shell, its desktop entry, the Black Swan session, and the interactive applications in the `session` package group |
+| `blackswan` | The installed shell, its KWin script and flight effect, the colour schemes, its desktop entry, the Black Swan session, and the interactive applications in the `session` package group |
 | `vm` | Autologin, `vgem`, `KWIN_COMPOSE=O2` and DRM device access |
 
 `stage=all` with `vm_host=false` applies everything except `plasma` and `vm`.
@@ -185,15 +192,26 @@ The runtime packages match the versions listed above. The full list is in [plasm
 ### Black Swan session
 
 1. SDDM offers `/usr/share/wayland-sessions/blackswan.desktop` and starts `/usr/local/bin/blackswan-session`.
-2. `blackswan-session` sets `XDG_CURRENT_DESKTOP=BlackSwan:KDE`, `XDG_MENU_PREFIX=plasma-` and `QT_WAYLAND_RECONNECT=1`, exports them to D-Bus and systemd, and runs `kwin_wayland_wrapper --xwayland --exit-with-session /usr/local/lib/blackswan/bin/session`.
+2. `blackswan-session` sets `XDG_CURRENT_DESKTOP=BlackSwan:KDE`, `XDG_MENU_PREFIX=plasma-` and `QT_WAYLAND_RECONNECT=1`, exports them to D-Bus and systemd, applies the Dark colour scheme for a user who has not chosen one, and runs `kwin_wayland_wrapper --xwayland --exit-with-session /usr/local/lib/blackswan/bin/session`. When the display manager stops the session, the script passes `SIGTERM` on to the wrapper and waits for it.
 3. `session` starts PipeWire and WirePlumber and then `/usr/local/bin/blackswan-shell`. It restarts the shell when it exits and stops restarting after five quick failures. It ends when its KWin process ends.
-4. The launcher sets `QML_IMPORT_PATH` to `/usr/local/lib/blackswan/imports` and runs the installed `blackswan-shell` with `ScheduledShell.qml`.
+4. The launcher sets `QML_IMPORT_PATH` to `/usr/local/lib/blackswan/imports` and runs the installed `blackswan-shell` with `PresentationShell.qml`.
+
+The shell's QML and `kwin/geometry.js` are installed under `/usr/local/lib/blackswan/shell`. The flight effect is in `/usr/share/kwin/effects/blackswan-flight` and the Dark and Light schemes are in `/usr/share/color-schemes`. `ScheduledShell.qml` is installed alongside as a historical reference and can be started with `/usr/local/lib/blackswan/bin/blackswan-shell /usr/local/lib/blackswan/shell/ScheduledShell.qml` and the same `QML_IMPORT_PATH`.
 
 The desktop entry `/usr/share/applications/com.openstudiosco.blackswan.shell.desktop` is installed during provisioning. Ctrl+Alt+T opens Konsole through Konsole's own global shortcut. The shell log is `~/.local/state/blackswan/shell.log`.
 
-The Services button stays at the left of the taskbar even when no windows are open. It opens a drawer of applications found from installed desktop entries: Konsole, Dolphin, System Settings, Kate and mpv, plus the built OpenGL workloads when `glwork` is present. Ubuntu 26.04 publishes Firefox only as a snap transitional package, so the drawer omits it rather than depending on snapd. The stored VM images from M3.2.3 do not include the new shell or these packages until they are provisioned again.
+The Services button stays at the left of the taskbar even when no windows are open. It opens a drawer of applications found from installed desktop entries: Konsole, Dolphin, System Settings, Kate and mpv, plus the built OpenGL workloads when `glwork` is present. Ubuntu 26.04 publishes Firefox only as a snap transitional package, so the drawer omits it rather than depending on snapd. VM images provisioned before M3.4.1 still start `ScheduledShell` and need to be provisioned again.
 
-### Test results
+### M3.4.1 session
+
+M3.4.1 reprovisioned the virtual machine with the presentation shell. Results are in [m3.4.1-results](../../experiments/m3.4.1-results/README.md). All session phases passed at 1280x720 and 1920x1080, and `m341.py test` and `m341.py persist` passed inside the guest.
+
+- The installed shell starts in Dark with Noto Sans and Hack. In the Plasma reference session it follows Plasma's scheme.
+- KWin disables animations on software renderers, so the virtual machine's session minimizes and restores windows without the flight effect. The `blackswan-flight` phase starts KWin with `KWIN_EFFECTS_FORCE_ANIMATIONS=1` to verify the effect on 6.6.7.
+- Stopping the display manager could leave `kwin_wayland_wrapper` running and holding the display. The session script now forwards the stop signal to the wrapper.
+- KWin numbers loaded scripts by how many are loaded, so a test script could receive the number of the geometry script and never run. The test helper now starts scripts with `org.kde.kwin.Scripting.start`.
+
+### M3.2.3 test results
 
 [experiments/vm/session_test.py](../../experiments/vm/session_test.py) runs in the guest. [run_tests.py](../../experiments/vm/run_tests.py) drives it from the host and supplies QMP screenshots and input. Results are in [experiments/m3.2.3-results](../../experiments/m3.2.3-results).
 

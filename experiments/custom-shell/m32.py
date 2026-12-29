@@ -484,7 +484,7 @@ def inner(args):
     if args.mode == "run":
         return interactive()
     s = Suite()
-    result = {"mode": args.mode, "session": "headless" if args.headless else "nested"}
+    result = {"mode": args.mode, "size": args.size, "session": "headless" if args.headless else "nested"}
     try:
         s.start()
         if args.mode == "test":
@@ -511,6 +511,7 @@ def build():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("mode", choices=["build", "run", "test", "suspension"])
+    parser.add_argument("--size", default="1280x720")
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--results", type=Path)
     parser.add_argument("--no-build", action="store_true")
@@ -522,11 +523,12 @@ def main():
     if args.mode == "build":
         build()
         return 0
-    out = result_files.reserve_or_exit(args.results, f"scheduled-{args.mode}.json") if args.results else None
+    suffix = "" if args.size == "1280x720" else f"-{args.size}"
+    out = result_files.reserve_or_exit(args.results, f"scheduled-{args.mode}{suffix}.json") if args.results else None
     if not args.no_build:
         build()
-    name = f"m32-{args.mode}-{time.strftime('%Y%m%d-%H%M%S')}"
-    cmd = [sys.executable, str(ROOT / "experiments/shared/sandbox.py"), "kwin", "--name", name,
+    name = f"m32-{args.mode}{suffix}-{time.strftime('%Y%m%d-%H%M%S')}"
+    cmd = [sys.executable, str(ROOT / "experiments/shared/sandbox.py"), "kwin", "--name", name, "--size", args.size,
            "--setup", "experiments/custom-shell/setup.sh",
            "--env", "QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins"]
     if args.headless:

@@ -8,12 +8,15 @@ Rectangle {
     required property var applications
     // Optional KDE theme roles. Without them the M3.2 colours are used.
     property var theme: null
+    // Optional limit on the drawer height. The list scrolls beyond it.
+    property real limit: 0
     signal chosen(string id)
 
     readonly property int rowHeight: theme ? Math.max(36, theme.size(36)) : 36
     readonly property int pad: 8
-    implicitWidth: theme ? Math.max(248, theme.size(248)) : 248
-    implicitHeight: Math.min(8 + applications.length * rowHeight, 8 + 9 * rowHeight)
+    implicitWidth: theme ? Math.min(Screen.width - 24, Math.max(248, theme.size(248))) : 248
+    readonly property real contentHeight: Math.min(8 + applications.length * rowHeight, 8 + 9 * rowHeight)
+    implicitHeight: limit > 0 ? Math.min(contentHeight, limit) : contentHeight
     width: implicitWidth
     height: implicitHeight
     radius: 6

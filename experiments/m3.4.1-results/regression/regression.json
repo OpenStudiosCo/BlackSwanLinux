@@ -1,0 +1,101 @@
+{
+  "unit": {
+    "ok": true,
+    "passed": 7,
+    "failed": []
+  },
+  "m32-test-1280x720": {
+    "ok": true,
+    "passed": 60,
+    "failed": [],
+    "error": null
+  },
+  "m33-test-1280x720": {
+    "ok": true,
+    "passed": 56,
+    "failed": [],
+    "error": null
+  },
+  "m331-test-1280x720": {
+    "ok": true,
+    "passed": 65,
+    "failed": [],
+    "error": null
+  },
+  "m340-test-1280x720": {
+    "ok": true,
+    "passed": 24,
+    "failed": [],
+    "error": null
+  },
+  "m341-capture-1280x720": {
+    "ok": true,
+    "passed": 60,
+    "failed": [],
+    "error": null
+  },
+  "m341-test-1280x720": {
+    "ok": true,
+    "passed": 63,
+    "failed": [],
+    "error": null
+  },
+  "m341-persist-1280x720": {
+    "ok": true,
+    "passed": 14,
+    "failed": [],
+    "error": null
+  },
+  "specification-1280x720": {
+    "ok": true,
+    "passed": 188,
+    "failed": []
+  },
+  "m32-test-1920x1080": {
+    "ok": true,
+    "passed": 60,
+    "failed": [],
+    "error": null
+  },
+  "m33-test-1920x1080": {
+    "ok": true,
+    "passed": 56,
+    "failed": [],
+    "error": null
+  },
+  "m331-test-1920x1080": {
+    "ok": true,
+    "passed": 65,
+    "failed": [],
+    "error": null
+  },
+  "m340-test-1920x1080": {
+    "ok": true,
+    "passed": 24,
+    "failed": [],
+    "error": null
+  },
+  "m341-capture-1920x1080": {
+    "ok": true,
+    "passed": 60,
+    "failed": [],
+    "error": null
+  },
+  "m341-test-1920x1080": {
+    "ok": true,
+    "passed": 63,
+    "failed": [],
+    "error": null
+  },
+  "m341-persist-1920x1080": {
+    "ok": true,
+    "passed": 14,
+    "failed": [],
+    "error": null
+  },
+  "specification-1920x1080": {
+    "ok": true,
+    "passed": 188,
+    "failed": []
+  }
+}

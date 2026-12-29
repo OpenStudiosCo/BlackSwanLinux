@@ -167,15 +167,16 @@ Each experiment is separate and answers one question.
 | --- | --- | --- |
 | M3.2 Resource scheduling ([results](scheduling.md)) | Can scheduling keep previews within a fixed total budget? | Overhead stays within the budget from 1 to 20 windows; intermittent mode lowers hidden-client CPU; cached previews are labelled; fullscreen suspension returns to baseline |
 | M3.3 Responsive presentation ([results](#m33-results)) | Which applications tolerate temporary logical resizing? | For each application: accepted size against `minSize`, restore accuracy, layout after restore, CPU and settle time; fallbacks for maximised, fullscreen and fixed-size windows |
+| M3.4.0 and M3.4.1 Theming and integration ([results](theming.md)) | Can the shell use KDE's appearance settings and run as the installed session? | System Settings changes propagate and persist; the [specification](../specification.md) checks pass at 1280x720 and 1920x1080 |
 | M3.4 Spatial presentation | Can Qt Quick produce the stack? | Three live windows move between tilted and flat, reverse mid-way from the current position, accept correct clicks, support springs and reduced motion; overhead recorded |
 | M3.5 Implementation language | What should the production core use? | A recorded choice covering boundaries, build and 26.04 packaging |
 | M4 Application and service integration | How do icons, grouping and one capability work together? | Defined when M4 starts |
 
-Ubuntu 26.04 parity is planned after M3.2, followed by native workload and A9 measurements.
+Ubuntu 26.04 parity is covered in [ubuntu-26.04.md](../development/ubuntu-26.04.md). Native workload and A9 measurements follow.
 
 ## M3.3 results
 
-[M3.3.1](framework-integration.md) revised the transition lifecycle, synchronisation and capture refresh described here.
+[M3.3.1](framework-integration.md) revised the transition lifecycle, synchronisation and capture refresh described here. [M3.4.0](theming.md) added KDE theming, and M3.4.1 made this shell the installed desktop. The [desktop specification](../specification.md) records its current behaviour.
 
 M3.3 prototyped Scale and Reflow and continuous transitions in a separate shell, [PresentationShell.qml](../../experiments/custom-shell/PresentationShell.qml). The M3.2 shell, scheduler and capture controller are unchanged, and the Services launcher is reused. Raw results and screenshots are in [m3.3-results](../../experiments/m3.3-results/README.md). All measurements come from headless KWin 6.8.4 sessions on the RTX 3080 workstation.
 
@@ -283,7 +284,7 @@ Scale costs about the same as M3.2. Reflow costs more while cycling, largely bec
 - If an application closes while reflowed, it may save the smaller size.
 - Restoring a reflowed window waits for the resize, typically 20–100 ms.
 - Compatibility covers one scenario per application. Terminal programs that react to `SIGWINCH` and stateful web applications were not tested.
-- The experiment has not been run on Ubuntu 26.04 or on other GPUs.
+- The experiment has run on Ubuntu 26.04 with software rendering since M3.4.1 and has not been run on other GPUs.
 
 ### Recommended architecture
 

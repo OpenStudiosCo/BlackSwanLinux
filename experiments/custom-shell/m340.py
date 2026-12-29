@@ -416,7 +416,7 @@ def main():
         m33.build(args)
     name = f"m340-{args.mode}-{args.size}-{time.strftime('%Y%m%d-%H%M%S')}"
     cmd = [sys.executable, str(ROOT / "experiments/shared/sandbox.py"), "kwin", "--name", name,
-           "--size", args.size, "--setup", "experiments/custom-shell/kwin/setup.sh",
+           "--size", args.size, "--env", "KDE_FULL_SESSION=true", "--setup", "experiments/custom-shell/kwin/setup.sh",
            "--env", f"BLACKSWAN_COLOR_SCHEME={args.scheme}"]
     if args.icons:
         cmd += ["--env", f"BLACKSWAN_ICON_THEME={args.icons}"]

@@ -226,5 +226,7 @@ M3.2 adds capture lifecycle management and preview scheduling to C1 in [Schedule
 
 M3.2.4 adds a minimal Services launcher to the same shell. Discovery, launching and presentation stay separate. The taskbar remains visible with no windows open, and a left-hand Services button opens a drawer of installed applications. Process management, search and settings panels are not included.
 
+M3.3 to M3.4.1 develop C1 as [PresentationShell.qml](../../experiments/custom-shell/PresentationShell.qml), which is now the desktop started by the [Ubuntu session](../development/ubuntu-26.04.md#black-swan-session). It combines [presentation](presentation.md), [framework integration](framework-integration.md) and [KDE theming](theming.md). Its behaviour is recorded in the [desktop specification](../specification.md). `ScheduledShell.qml` is kept as a historical reference.
+
 1. **C1 after M3:** run the same shell on Ubuntu 26.04 to confirm the 6.6 interface permission check.
 2. **Optional C2 spike:** capture one labwc 0.20 window with `ext-image-copy-capture-v1` while visible and minimized, using dux-qt-runtime or a minimal client. Record whether frames keep arriving. Hyprland 0.57.2 also exposes this protocol and can be used to debug the client, but only labwc shows labwc's behaviour.

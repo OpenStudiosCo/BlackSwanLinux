@@ -152,7 +152,7 @@ Shell RSS was 236 MiB before and after ten further Reflow cycles, compared with 
 ## Compatibility
 
 - The shell, unit tests, QML component checks and benchmark monitor build and pass on Ubuntu 26.04 with Qt 6.10.2, KPipeWire 6.6.7 and KConfig 6.24.0. `libkf6config-dev` is listed in the Ubuntu manifest.
-- The KWin APIs used by the flight effect and geometry script were checked in the 6.6.7 and 6.8.4 sources. Runtime sessions were on 6.8.4.
+- The KWin APIs used by the flight effect and geometry script were checked in the 6.6.7 and 6.8.4 sources. Runtime sessions were on 6.8.4 in M3.3.1. M3.4.1 also ran the effect and script on 6.6.7 in the [Ubuntu session](../development/ubuntu-26.04.md#m341-session).
 - `PipeWireSourceItem::setRequestedSize` and `objectSerial` exist only in 6.8 and are not used.
 - `PipeWireBridge` still relies on `PipeWireSourceStream` being a child of `PipeWireSourceItem`.
 

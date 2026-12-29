@@ -10,6 +10,8 @@ ScheduledBar {
     cellDelegate: presentationCell
     property Item menuHost: null
     property bool menuOpen: false
+    property real menuHeight: 0
+    property real menuLimit: 0
 
     PresentationController {
         id: controller
@@ -47,12 +49,16 @@ ScheduledBar {
 
     describeCell: function(c, entry) {
         entry.maximized = c.handle.maximized
+        entry.elsewhere = c.elsewhere
+        entry.look = c.look()
         entry.presentation = c.presentation.report()
         entry.presentation.published = c.published
     }
 
     extendCommand: function(verb, id, arg) {
         switch (verb) {
+        case "layout":
+            return bar.servicesHost ? bar.servicesHost.layoutState() : { ok: false, error: "layout unavailable" }
         case "theme":
             var applied = true
             if (id === "scheme") applied = Theme.session.applyColorScheme(arg)
@@ -82,10 +88,11 @@ ScheduledBar {
             else if (verb === "choice") c.presentation.choice = arg
             else if (verb === "menu") {
                 var picked = true
-                if (arg === "open") c.openMenu()
+                if (arg && arg.indexOf("limit:") === 0) bar.menuLimit = parseFloat(arg.substring(6))
+                else if (arg === "open") c.openMenu()
                 else if (arg === "close") c.closeMenu()
                 else if (arg) picked = c.pickMenu(arg)
-                return { ok: picked, items: c.menuState(), height: c.menu.implicitHeight }
+                return { ok: picked, items: c.menuState(), height: c.menu.implicitHeight, layout: c.menuLayout() }
             }
             else c.show()
             return { ok: true }

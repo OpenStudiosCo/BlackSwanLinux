@@ -18,7 +18,9 @@ Window {
     flags: Qt.FramelessWindowHint
     color: "transparent"
     width: Screen.width - 24
-    height: servicesOpen ? closedHeight + drawer.height + 8 : bar.menuOpen ? closedHeight + 140 : closedHeight
+    // Room above the taskbar for the presentation menu, which grows with the font.
+    readonly property real menuRoom: Math.min(Screen.height - closedHeight, Math.max(140, Math.ceil(bar.menuHeight) + 8))
+    height: servicesOpen ? closedHeight + drawer.height + 8 : bar.menuOpen ? closedHeight + menuRoom : closedHeight
     title: "BlackSwan Taskbar"
 
     LayerShell.Window.layer: LayerShell.Window.LayerTop
@@ -73,6 +75,19 @@ Window {
         }
     }
 
+    function layoutState() {
+        return {
+            ok: true,
+            desktop: [desktop.width, desktop.height],
+            desktop_color: Theme.rgb(desktop.color),
+            taskbar: [shell.width, shell.height],
+            chrome: [chrome.x, chrome.y, chrome.width, chrome.height],
+            chrome_color: Theme.rgb(chrome.color),
+            controls: debugControls.active ? [debugControls.x + chrome.x, debugControls.y + chrome.y,
+                                              debugControls.width, debugControls.height] : []
+        }
+    }
+
     onServicesOpenChanged: bar.servicesOpen = servicesOpen
 
     // Review panel for the M3.4.0 demonstration.
@@ -84,6 +99,7 @@ Window {
     Component.onCompleted: bar.presentation.start(Qt.resolvedUrl("kwin/geometry.js").toString().replace("file://", ""))
 
     Window {
+        id: desktop
         transientParent: null
         visible: true
         flags: Qt.FramelessWindowHint
@@ -121,7 +137,8 @@ Window {
         visible: shell.servicesOpen
         applications: catalog.applications
         theme: Theme
-        x: chrome.x
+        limit: shell.Screen.height - shell.closedHeight - 8
+        x: Math.max(0, Math.min(chrome.x, shell.width - width))
         y: chrome.y - height - 8
         z: 2
         onChosen: function(id) { shell.launchApplication(id) }
@@ -160,6 +177,7 @@ Window {
             testHarness: shell.testHarness
             servicesHost: shell
             menuHost: menuLayer
+            menuLimit: shell.Screen.height - shell.closedHeight - 8
         }
 
         Loader {

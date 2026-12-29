@@ -62,3 +62,11 @@ add_executable(test_qml tests/test_qml.cpp capture/runtime.cpp capture/lockwatch
 target_include_directories(test_qml PRIVATE capture services)
 target_compile_definitions(test_qml PRIVATE BLACKSWAN_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/../..")
 target_link_libraries(test_qml PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire KF6::ConfigCore)
+
+# Drives the KDE System Settings modules for the appearance checks.
+find_package(KF6KCMUtils QUIET)
+find_package(Qt6 QUIET COMPONENTS Widgets)
+if(KF6KCMUtils_FOUND AND Qt6Widgets_FOUND)
+  add_executable(kcm_apply tests/kcm_apply.cpp)
+  target_link_libraries(kcm_apply PRIVATE KF6::KCMUtilsQuick Qt6::Widgets Qt6::Qml)
+endif()

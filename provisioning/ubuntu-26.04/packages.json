@@ -31,6 +31,13 @@
         "layer-shell-qt",
         "qml6-module-org-kde-kirigami",
         "kf6-breeze-icon-theme",
+        "plasma-integration",
+        "qml6-module-org-kde-breeze",
+        "kde-style-breeze",
+        "qt6-svg-plugins",
+        "libkf6config-bin",
+        "fonts-noto-core",
+        "fonts-hack",
         "qt6-wayland",
         "pipewire",
         "wireplumber"
@@ -52,7 +59,8 @@
     "tests": {
       "purpose": "Unit tests and component checks",
       "packages": [
-        "dbus-daemon"
+        "dbus-daemon",
+        "libkf6kcmutils-dev"
       ]
     },
     "monitor": {

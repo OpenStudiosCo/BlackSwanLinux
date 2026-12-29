@@ -1,9 +1,19 @@
 - name: Create shell directories
   ansible.builtin.file:
-    path: "{{ blackswan_prefix }}/{{ item }}"
+    path: "{{ item if item.startswith('/') else blackswan_prefix ~ '/' ~ item }}"
     state: directory
     mode: "0755"
-  loop: [bin, shell, shell/qml, imports, imports/BlackSwan]
+  loop:
+    - bin
+    - shell
+    - shell/qml
+    - shell/theme
+    - shell/kwin
+    - imports
+    - imports/BlackSwan
+    - /usr/share/color-schemes
+    - /usr/share/kwin/effects/blackswan-flight/contents/code
+    - /usr/share/kwin/effects/blackswan-flight/contents/config
 
 - name: Install the shell executable
   ansible.builtin.copy:
@@ -33,6 +43,29 @@
   loop: "{{ blackswan_qml.files }}"
   loop_control:
     label: "{{ item.path | basename }}"
+
+- name: Install the KWin geometry script
+  ansible.builtin.copy:
+    src: "{{ source_dir }}/experiments/custom-shell/kwin/geometry.js"
+    dest: "{{ blackswan_prefix }}/shell/kwin/geometry.js"
+    remote_src: true
+    mode: "0644"
+
+- name: Install the flight effect
+  ansible.builtin.copy:
+    src: "{{ source_dir }}/experiments/custom-shell/kwin/effects/blackswan-flight/{{ item }}"
+    dest: "/usr/share/kwin/effects/blackswan-flight/{{ item }}"
+    remote_src: true
+    mode: "0644"
+  loop: [metadata.json, contents/code/main.js, contents/config/main.xml]
+
+- name: Install the colour schemes
+  ansible.builtin.copy:
+    src: "{{ source_dir }}/experiments/custom-shell/theme/color-schemes/{{ item }}.colors"
+    dest: "/usr/share/color-schemes/{{ item }}.colors"
+    remote_src: true
+    mode: "0644"
+  loop: [BlackSwanDark, BlackSwanLight]
 
 - name: Install the shell desktop entry
   ansible.builtin.template:

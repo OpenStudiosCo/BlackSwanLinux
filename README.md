@@ -9,7 +9,7 @@ The design borrows responsive layout from the web, spatial rendering and budgeti
 
 ## Status
 
-This is a feasibility study. There is no installable distribution yet. The repository contains research notes and experiments that run in an isolated nested desktop.
+This is a feasibility study. There is no installable distribution yet. The repository contains research notes and experiments that run in an isolated nested desktop or in an Ubuntu 26.04 virtual machine. The behaviour established so far is recorded in the [desktop specification](docs/specification.md).
 
 The interaction design reference is the [Cygnet v0.1 prototype](<prototypes/desktop/Cygnet v0.1.html>), an HTML page that can be opened in a browser.
 
@@ -22,20 +22,50 @@ The provisional production architecture is a standalone Qt Quick shell on KWin, 
 - [Rendering](docs/architecture/rendering.md)
 - [Presentation](docs/architecture/presentation.md)
 - [Preview scheduling](docs/architecture/scheduling.md)
+- [Framework integration](docs/architecture/framework-integration.md)
+- [Theming](docs/architecture/theming.md)
 - [Object model](docs/architecture/object-model.md)
 
-## Running an experiment
+## Running the desktop
 
-Experiments need bubblewrap, KWin and Qt 6. The [development environment](docs/development/environment.md) lists the details. Nothing is installed and the host desktop is left alone.
+The desktop needs bubblewrap, KWin and Qt 6. The [development environment](docs/development/environment.md) lists the details. Nothing is installed and the host desktop is left alone.
 
 ```sh
-experiments/shared/sandbox.py kwin
-experiments/shared/m3.py run shell
-experiments/custom-shell/m32.py run
-experiments/custom-shell/m33.py run --demo
+experiments/custom-shell/m341.py run                          # empty desktop
+experiments/custom-shell/m341.py run --demo                   # representative applications
+experiments/custom-shell/m341.py run --demo --size 1920x1080
+experiments/custom-shell/m341.py run --demo --debug           # presentation badges and controls
+experiments/custom-shell/m341.py run --no-animations
 ```
 
-`m3.py run shell` opens the original preview shell. `m32.py run` opens the scheduled shell with an empty desktop. Click Services at the left of the taskbar to launch an installed application. `m33.py run` opens the presentation experiment; `--demo` starts several applications and `--debug` adds presentation controls.
+The current desktop is [PresentationShell.qml](experiments/custom-shell/PresentationShell.qml). Click Services at the left of the taskbar to launch an installed application. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. System Settings in the Services drawer changes the colours, fonts and icons.
+
+The same desktop runs in the [Ubuntu 26.04 virtual machine](docs/development/ubuntu-26.04.md#ubuntu-virtual-machine):
+
+```sh
+provisioning/ubuntu-26.04/vm.py setup
+provisioning/ubuntu-26.04/vm.py provision
+provisioning/ubuntu-26.04/vm.py start --session blackswan --gui
+provisioning/ubuntu-26.04/vm.py stop
+```
+
+Earlier experiments remain available for reference:
+
+```sh
+experiments/shared/sandbox.py kwin        # bare nested KWin
+experiments/shared/m3.py run shell        # original preview shell
+experiments/custom-shell/m32.py run       # M3.2 scheduled shell
+experiments/custom-shell/m340.py run      # M3.4.0 theme review window
+```
+
+## Testing
+
+```sh
+experiments/custom-shell/m341.py regression                   # every suite at 1280x720 and 1920x1080
+experiments/custom-shell/m341.py test --headless
+experiments/custom-shell/m341.py persist --headless
+provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-1080p,blackswan-flight,integration
+```
 
 ## Reproducing benchmarks
 
@@ -45,7 +75,7 @@ benchmarks/scripts/bench.py run representative --warmup 1.5 --duration 4 --resul
 benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results benchmarks/results/raw/m32
 ```
 
-[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results) [experiments/m3.2.4-results](experiments/m3.2.4-results) and [experiments/m3.3-results](experiments/m3.3-results).
+[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results), [experiments/m3.2.4-results](experiments/m3.2.4-results), [experiments/m3.3-results](experiments/m3.3-results), [experiments/m3.3.1-results](experiments/m3.3.1-results), [experiments/m3.4.0-results](experiments/m3.4.0-results) and [experiments/m3.4.1-results](experiments/m3.4.1-results).
 
 ## Roadmap
 
@@ -53,9 +83,10 @@ benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results b
 | --- | --- |
 | M3.2 | Preview resource scheduling (measured) |
 | M3.3 | Responsive application presentation (prototyped) |
-| M3.4.0 | [Native KDE theme integration](docs/architecture/theming.md) (in review) |
+| M3.4.0 | [Native KDE theme integration](docs/architecture/theming.md) (integrated) |
+| M3.4.1 | [Refinement and integration](docs/specification.md) (in review) |
 | M3.4 | Spatial presentation |
 | M3.5 | Implementation language |
 | M4 | Application and service integration |
 
-Ubuntu 26.04 parity and native hardware measurements follow M3.2. Details are in [presentation.md](docs/architecture/presentation.md#later-experiments).
+The desktop runs on [Ubuntu 26.04](docs/development/ubuntu-26.04.md) in a virtual machine. Native hardware measurements are still to come. Details are in [presentation.md](docs/architecture/presentation.md#later-experiments).

@@ -70,6 +70,7 @@ def parse_args(argv):
     parser.add_argument("--dbus-activation", action="store_true", help="allow system D-Bus services to be activated")
     parser.add_argument("--env", action="append", default=[], metavar="KEY=VALUE", help="extra environment variable")
     parser.add_argument("--setup", help="repository-relative script run inside the sandbox before the compositor starts")
+    parser.add_argument("--config", help="directory copied into the session's XDG_CONFIG_HOME before it starts")
     parser.add_argument("--inner", help=argparse.SUPPRESS)
     parser.epilog = "Append '-- COMMAND ...' to run a command inside the session; omit it to keep running."
     command = []
@@ -110,6 +111,8 @@ def outer(argv, args):
         sys.exit(f"{run_dir} already exists")
     for sub in ("home/.config/wireplumber/wireplumber.conf.d", "home/.local/share", "home/.local/state", "home/.cache", "logs"):
         (run_dir / sub).mkdir(parents=True)
+    if args.config:
+        shutil.copytree(args.config, run_dir / "home/.config", symlinks=True, dirs_exist_ok=True)
     (run_dir / "home/.config/wireplumber/wireplumber.conf.d/blackswan.conf").write_text(WIREPLUMBER)
 
     uid = os.getuid()

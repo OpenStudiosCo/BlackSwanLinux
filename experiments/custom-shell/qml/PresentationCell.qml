@@ -16,6 +16,7 @@ Rectangle {
     readonly property alias capture: capture
     readonly property alias presentation: presentation
     readonly property alias view: preview
+    readonly property alias elsewhere: elsewhereMark.visible
     readonly property size source: view.sourceSize.width > 0 ? view.sourceSize
                                    : Qt.size(handle.geometry.width || 4, handle.geometry.height || 3)
     readonly property real innerHeight: Math.max(1, height - 8)
@@ -70,6 +71,7 @@ Rectangle {
     }
 
     Text {
+        id: placeholder
         anchors.centerIn: parent
         visible: cell.capture.content === "none" && !presentation.inFlight
         text: !cell.capture.eligible ? "hidden" : cell.capture.state === "failed" ? "failed"
@@ -79,6 +81,7 @@ Rectangle {
     }
 
     Rectangle {
+        id: tag
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 4
@@ -97,6 +100,7 @@ Rectangle {
     }
 
     Loader {
+        id: debugBadge
         active: cell.bar.presentation.debug
         anchors.left: parent.left
         anchors.bottom: parent.bottom
@@ -118,6 +122,7 @@ Rectangle {
     }
 
     ThemeIcon {
+        id: icon
         x: 4
         y: 4
         width: 20
@@ -127,11 +132,18 @@ Rectangle {
     }
 
     Rectangle {
+        id: elsewhereMark
         anchors.bottom: parent.bottom
         width: parent.width
         height: 3
         color: Theme.secondary
         visible: !cell.handle.onAllWorkspaces && cell.handle.workspace !== cell.bar.adapter.currentDesktop
+    }
+
+    function look() {
+        return { color: Theme.rgb(color), opacity: preview.opacity,
+                 placeholder: placeholder.visible ? placeholder.text : "",
+                 label: tag.visible ? label.text : "", icon: icon.visible, badge: debugBadge.active }
     }
 
     function show() {
@@ -174,14 +186,37 @@ Rectangle {
         Menu {
             parent: cell.bar.menuHost || cell
             popupType: Popup.Item
+            // Keep the menu inside the taskbar window horizontally. The host
+            // has no height, so the vertical margins stay open.
             margins: -1000
+            leftMargin: 0
+            rightMargin: 0
             focus: true
             closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
             title: "Presentation"
+            id: popup
             // The KDE style settles the menu height after opening.
             property real anchorY: 0
+            readonly property bool scrollable: cell.bar.menuLimit > 0 && implicitHeight > cell.bar.menuLimit
+            height: scrollable ? cell.bar.menuLimit : implicitHeight
+            onImplicitHeightChanged: if (visible) cell.bar.menuHeight = implicitHeight
             onHeightChanged: if (visible) y = anchorY - height
             onOpened: y = anchorY - height
+            // The style's own ListView scrolls once the menu is shorter than its content.
+            Binding {
+                target: popup.contentItem
+                property: "interactive"
+                value: true
+                when: popup.scrollable
+                restoreMode: Binding.RestoreBindingOrValue
+            }
+            Binding {
+                target: popup.contentItem
+                property: "clip"
+                value: true
+                when: popup.scrollable
+                restoreMode: Binding.RestoreBindingOrValue
+            }
             Kirigami.Theme.inherit: false
             Kirigami.Theme.colorGroup: Kirigami.Theme.Active
             onAboutToShow: cell.bar.menuOpen = true
@@ -207,6 +242,22 @@ Rectangle {
         return items
     }
 
+    function menuLayout() {
+        var m = ensureMenu()
+        var w = cell.Window.window
+        var at = m.contentItem.mapToItem(null, -m.leftPadding, -m.topPadding)
+        var items = []
+        for (var i = 0; i < m.count; i++) {
+            var item = m.itemAt(i)
+            var p = item.mapToItem(null, 0, 0)
+            items.push([p.x, p.y, item.width, item.height])
+        }
+        return { open: m.visible, rect: [at.x, at.y, m.width, m.height], window: w ? [w.width, w.height] : [],
+                 items: items, current: m.currentIndex, offset: m.contentItem.contentY,
+                 scrollable: m.scrollable, interactive: m.contentItem.interactive, clipped: m.contentItem.clip,
+                 content: m.contentItem.contentHeight }
+    }
+
     function pickMenu(text) {
         var m = ensureMenu()
         for (var i = 0; i < m.count; i++) {
@@ -226,6 +277,7 @@ Rectangle {
         var host = cell.bar.menuHost || cell
         var at = cell.mapToItem(host, x === undefined ? width / 2 : x, 0)
         m.anchorY = at.y - 4
+        cell.bar.menuHeight = m.implicitHeight
         m.popup(host, at.x, m.anchorY - m.implicitHeight)
     }
     function closeMenu() { if (menu) menu.close() }

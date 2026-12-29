@@ -1,6 +1,6 @@
 # Theming
 
-M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. Layout, presentation, animation and capture are unchanged from [M3.3.1](framework-integration.md). The visual direction comes from [Cygnet v0.1](../../prototypes/desktop/Cygnet%20v0.1.html). Results and screenshots are in [m3.4.0-results](../../experiments/m3.4.0-results/README.md).
+M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. Layout, presentation, animation and capture are unchanged from [M3.3.1](framework-integration.md). The visual direction comes from [Cygnet v0.1](../../prototypes/desktop/Cygnet%20v0.1.html). Results and screenshots are in [m3.4.0-results](../../experiments/m3.4.0-results/README.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration).
 
 ```sh
 experiments/custom-shell/m340.py run                         # interactive review
@@ -10,7 +10,7 @@ experiments/custom-shell/m340.py shots --headless            # screenshots
 experiments/custom-shell/m340.py candidates                  # optional extra icon themes and fonts
 ```
 
-`run` opens a Theme review window beside Konsole, Dolphin, Kate and Firefox. The window switches the colour scheme, icon theme and interface font for the whole session. Ordinary `m33.py run` launches use the same theme without that window.
+`run` opens a Theme review window beside Konsole, Dolphin, Kate and Firefox. The window switches the colour scheme, icon theme and interface font for the whole session. Ordinary `m341.py run` and `m33.py run` launches use the same theme without that window.
 
 ## Upstream components
 
@@ -113,7 +113,7 @@ Noto Sans 10 pt and Hack 10 pt, the KDE defaults, remain selected. The shell sca
 | Hack | `fonts-hack` | MIT and Bitstream Vera | KDE default monospace |
 | JetBrains Mono | `fonts-jetbrains-mono` | Apache-2.0 in the Ubuntu package | Monospace alternative |
 
-DM Sans, used by Cygnet v0.1, is not packaged in Ubuntu 26.04. The current Ubuntu build environment installs only DejaVu, so Noto Sans and Hack would need adding to the manifest before a VM session shows them.
+DM Sans, used by Cygnet v0.1, is not packaged in Ubuntu 26.04. `fonts-noto-core` and `fonts-hack` are installed by the Ubuntu provisioning.
 
 ## Icons
 
@@ -131,11 +131,63 @@ Breeze remains the default. Its icons are recoloured from the active scheme, so 
 
 Papirus is the strongest alternative. Oxygen is the most detailed but its controls are not symbolic. `m340.py candidates` unpacks the themes and fonts missing from the host into `build/theme-candidates` for comparison and installs nothing.
 
+## M3.4.1 integration
+
+```sh
+experiments/custom-shell/m341.py test --headless       # menu layout and System Settings
+experiments/custom-shell/m341.py persist --headless    # settings across a session restart
+```
+
+Results are in [m3.4.1-results](../../experiments/m3.4.1-results/README.md).
+
+### Runtime dependencies
+
+Ubuntu provisioning installs packages without their recommendations. The dependencies of the theme integration were traced through the installed package metadata.
+
+| Package | Needed for | Status |
+| --- | --- | --- |
+| `plasma-integration` | Qt platform theme | Declared in the manifest; also a dependency of `plasma-workspace` |
+| `qml6-module-org-kde-breeze` | `org.kde.breeze` controls and the KDE `Kirigami.Theme` | Declared; also a dependency of `plasma-workspace` |
+| `qml6-module-org-kde-kirigami` | `Kirigami.Theme` and `Kirigami.Icon` | Already declared |
+| `kde-style-breeze` | Breeze colour schemes and the widget style of KDE applications | Declared; also pulled in by `breeze` |
+| `kf6-breeze-icon-theme` | Default icon theme | Already declared |
+| `qt6-svg-plugins` | SVG icons | Declared; also a dependency of `plasma-workspace` |
+| `libkf6config-bin` | `kreadconfig6` in the session script | Declared; also a dependency of `plasma-workspace` |
+| `plasma-workspace` | `plasma-apply-colorscheme` and the colour, font and icon settings modules | Already declared |
+| `fonts-noto-core`, `fonts-hack` | The KDE default fonts | Added. `plasma-integration` only recommends them |
+| `systemsettings` | The System Settings application | Already in the `session` group |
+| `libkf6colorscheme6`, `libkf6iconthemes6`, `libkf6configcore6`, `libkf6guiaddons6` | Colour, icon and configuration libraries | Dependencies of `plasma-integration` |
+| `qml6-module-qtquick-controls`, `qml6-module-qtquick-layouts` | Qt Quick Controls and Layouts | Dependencies of Kirigami and `qml6-module-org-kde-breeze` |
+| `libkf6kcmutilsquick6`, `qml6-module-org-kde-kcmutils` | Loading the settings modules | Dependencies of `plasma-workspace` |
+
+The fonts were the only runtime packages missing. The core theme packages are now listed directly so that the integration does not rely on the dependency list of `plasma-workspace`. `libkf6kcmutils-dev` was added to the `tests` group for the settings test helper. `fonts-noto-ui-core`, `fonts-noto-color-emoji` and `xdg-desktop-portal-kde` are also recommended by `plasma-integration` and remain uninstalled. `kcmshell6` is absent because `libkf6kcmutils-bin` is only recommended; the modules open through System Settings.
+
+### Installed session
+
+Provisioning copies both colour schemes to `/usr/share/color-schemes`. Before starting KWin, `blackswan-session` applies Dark when the user has neither a `ColorScheme` nor a `Colors:Window` group in `kdeglobals`. The session sets `KDE_FULL_SESSION=true`, which the fonts module requires before it notifies running applications.
+
+### System Settings
+
+[tests/kcm_apply.cpp](../../experiments/custom-shell/tests/kcm_apply.cpp) loads `kcm_colors`, `kcm_icons` and `kcm_fonts` with `KQuickConfigModuleLoader`, creates each module's page, changes the properties that page binds to and calls the module's `save`, as Apply does. The shell runs without the theme review window and picks up the colour scheme, accent colour, icon theme and the general, small and fixed fonts.
+
+The nested sessions of `m33.py`, `m331.py`, `m340.py` and `m341.py` also set `KDE_FULL_SESSION=true`, so System Settings behaves there as it does in the installed session.
+
+`m341.py persist` applies these settings, ends the session and starts a new one with the same configuration directory through `sandbox.py --config`. The scheme, accent, icons and fonts are unchanged in the new session and after the shell restarts.
+
+### Menu layout
+
+The presentation menu is a Qt Quick Controls `Menu` in the platform style. The taskbar window grows above the taskbar to hold the menu's `implicitHeight`, up to the top of the output. `Popup` margins keep the menu inside the window horizontally.
+
+When the menu is taller than the space above the taskbar, its height is limited and the style's own `ListView` becomes interactive and clipped, so the entries scroll. The Breeze style enables that only when the content exceeds the whole window, which is why the shell turns it on for this case. At 32 pt the menu is 221 px tall and fits without scrolling at 1280x720.
+
+The Services drawer is limited in the same way to the output and scrolls its rows in its `Flickable`.
+
 ## Compatibility
 
-Verified on KWin 6.8.4, Qt 6.12.1 and KDE Frameworks 6.33. The shell builds and passes its unit and QML checks in the [Ubuntu 26.04 build environment](../development/ubuntu-26.04.md) with KDE Frameworks 6.24 and Qt 6.10.2. No build dependency was added. The VM image was not changed and still starts `ScheduledShell`.
+Verified on KWin 6.8.4, Qt 6.12.1 and KDE Frameworks 6.33, and in the [Ubuntu 26.04 virtual machine](../development/ubuntu-26.04.md#m341-session) with KWin 6.6.7, Qt 6.10.2 and KDE Frameworks 6.24. The shell itself needs no new build dependency.
 
-- The presentation menu is 98 px tall at 10 pt and has 140 px of room, so very large fonts can clip it.
+- Menu and drawer layout are verified for fonts from 6 to 32 pt. System Settings allows larger sizes, which are untested.
+- The taskbar height is fixed, so labels on cells grow with the font inside a cell of constant height.
 - Konsole's terminal colours come from its own profile and stay dark in Light.
 - GTK applications follow the scheme only where the GTK integration is installed.
 - Without `qqc2-breeze-style`, Qt Quick Controls fall back to another style.

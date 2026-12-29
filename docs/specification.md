@@ -1,0 +1,139 @@
+# Desktop specification
+
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../experiments/custom-shell/PresentationShell.qml) as of M3.4.1. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended.
+
+Every behaviour names the regression checks that protect it. `experiments/custom-shell/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
+
+| Prefix | Suite |
+| --- | --- |
+| `capture` | `m341.py capture`, the M3.2 capture checks on the presentation shell |
+| `presentation` | `m33.py test` |
+| `lifecycle` | `m331.py test` |
+| `theme` | `m340.py test` |
+| `desktop` | `m341.py test` |
+| `persist` | `m341.py persist` |
+| `unit` | Unit tests run by `experiments/shared/build.py tests` |
+| `vm` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-session` |
+| `flight` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-flight`, with KWin animations forced on |
+| `monitor` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-monitor` |
+
+`m32.py test` repeats the capture checks on the historical `ScheduledShell` and is part of the regression run. `vm`, `flight` and `monitor` checks need the Ubuntu virtual machine and run separately.
+
+## Desktop and taskbar
+
+| Behaviour | Checks |
+| --- | --- |
+| The desktop surface fills the output with the theme's desktop colour. | `desktop:desktop_fills_output` `vm:desktop_surface` `vm:desktop_rendered` |
+| One taskbar sits centred at the bottom edge. Its layer surface is 136 px tall and 24 px narrower than the output. | `desktop:taskbar_centred_at_bottom` `desktop:taskbar_closed_height` `vm:taskbar_surface` `vm:taskbar_at_bottom` |
+| The taskbar stays visible on an empty desktop. | `capture:empty_taskbar_visible` `vm:empty_taskbar_visible` |
+| The taskbar grows to hold its cells, and each cell keeps the aspect ratio of its window. | `desktop:taskbar_grows_with_cells` |
+| Maximized windows end above the taskbar. | `desktop:maximized_respects_taskbar` `vm:maximized_respects_exclusion_zone` |
+| Each window has its own cell, including several windows of one process. Closed windows lose their cells. | `capture:two_windows_one_process` `capture:closed_windows_removed` |
+| The active window's cell uses the accent colour, other visible windows the raised surface and minimized windows the sunken surface. Each cell shows its application icon. | `desktop:active_cell_highlighted` `desktop:minimized_cell_marked` |
+| Windows on other workspaces remain in the taskbar and carry a mark in the secondary colour. | `desktop:current_workspace_unmarked` `desktop:other_workspace_marked` `desktop:workspace_mark_cleared` |
+
+## Interaction
+
+| Behaviour | Checks |
+| --- | --- |
+| Clicking an inactive cell activates its window. | `desktop:cell_click_activates` `vm:taskbar_click_activates` |
+| Clicking the active cell minimizes its window, and clicking a minimized cell restores it. | `desktop:active_cell_click_minimizes` `desktop:minimized_cell_click_restores` |
+| Clicking a cell on another workspace switches to that workspace and activates the window. | `desktop:other_workspace_click_switches` |
+| Middle-clicking a cell closes its window. | `desktop:cell_middle_click_closes` |
+| Right-clicking a cell opens the presentation menu with Default, Scale and Reflow. | `desktop:cell_right_click_opens_menu` `presentation:context_menu_entries` |
+| Choosing an entry with the pointer or the keyboard applies it and closes the menu. | `desktop:menu_click_selects_choice` `desktop:menu_keyboard_reaches_last_entry` `desktop:menu_keyboard_selects` `presentation:context_menu_selects_reflow` |
+| Escape or a click outside dismisses the menu, and the taskbar returns to its closed height. | `desktop:menu_escape_closes` `desktop:menu_outside_click_closes` `desktop:taskbar_returns_after_menu` |
+| From 6 to 32 pt the menu opens fully visible above its cell. | `desktop:menu_fits_at_*` `theme:menu_fits_above_taskbar` `vm:presentation_menu_fits` |
+| A menu opened near the right edge stays inside the taskbar window. | `desktop:menu_fits_at_right_edge` |
+| A menu taller than the space available scrolls, and keyboard navigation follows the current entry. | `desktop:menu_scrolls_when_constrained` `desktop:menu_scrolls_to_last_entry` |
+
+## Services
+
+| Behaviour | Checks |
+| --- | --- |
+| Services lists the curated applications that are installed and omits the others. | `capture:services_lists_available_apps` `capture:unavailable_apps_omitted` `unit:services` |
+| Clicking the Services button opens the drawer above the taskbar. | `desktop:services_click_opens` `vm:services_click_opens_drawer` |
+| Escape, a click outside the drawer or a second click on the button closes it. | `desktop:services_escape_closes` `desktop:services_outside_click_closes` `desktop:services_click_toggles_closed` |
+| Clicking a row launches the application and closes the drawer. | `desktop:services_row_click_launches` `capture:services_launch_opens_window` `capture:services_launch_closes_drawer` `vm:services_mouse_launches_konsole` |
+| The drawer follows the user's font size and stays on screen from 6 to 32 pt. Rows beyond its height scroll. | `theme:services_follow_font_scale` `desktop:services_fit_at_*` |
+
+## Previews and capture
+
+| Behaviour | Checks |
+| --- | --- |
+| Each cell shows a live preview of its window. | `capture:scheduled_startup` `capture:second_window_startup` `capture:live_pixels` `vm:previews_match_their_windows` `vm:live_preview_updates` |
+| Hovered previews get priority and visible previews are rate limited. | `capture:hover_priority` `capture:hover_released` `capture:restored_is_limited` |
+| Minimized windows and windows on other workspaces refresh periodically. | `capture:minimized_is_intermittent` `capture:intermittent_refreshes` `desktop:other_workspace_is_intermittent` |
+| Cached previews hold their last frame and stop the hidden client. An unchanged periodic preview becomes stale and resumes on the same stream. | `capture:cached_content` `capture:cached_releases_offscreen` `capture:cached_is_not_live` `capture:static_window_goes_stale` `capture:static_window_resumes` |
+| Previews outside the visible taskbar are cached. | `capture:offscreen_preview_cached` `capture:onscreen_preview_restored` |
+| A fullscreen window or a hidden taskbar suspends capture until it ends. | `capture:fullscreen_suspends` `capture:fullscreen_restores` `capture:hidden_taskbar_suspends` `capture:shown_taskbar_restores` |
+| All previews share one frame budget. | `capture:bounded_budget` `unit:capture` |
+| Periodic previews are labelled `periodic`. Cached previews are dimmed and labelled. Excluded previews show `hidden` and suspended ones `off`. | `desktop:periodic_preview_labelled` `desktop:cached_preview_dimmed` `desktop:excluded_cell_placeholder` `desktop:suspended_cell_placeholder` |
+| Capture retries transient failures, stops after repeated failure and starts over when the window identity changes. | `capture:transient_failure_recovers` `capture:retry_exhaustion` `capture:recovery_after_rebind` `capture:identity_replacement` `capture:identity_restored` |
+| Repeated suspension, pausing, closure and shell restarts leave no streams behind. | `capture:repeated_suspend_resume` `capture:repeated_pause_resume` `capture:closed_during_negotiation` `capture:no_leftover_streams` `capture:repeated_shell_restarts` |
+
+## Privacy
+
+| Behaviour | Checks |
+| --- | --- |
+| A window excluded from capture loses its stream and cached image at once, and no policy restores them. Other windows are unaffected. | `capture:exclusion_while_streaming` `capture:exclusion_releases_offscreen` `capture:exclusion_while_cached` `capture:policy_cannot_override_exclusion` `capture:sibling_unaffected` `capture:eligibility_restored` |
+| Capture runs only while the session is confirmed unlocked. | `capture:unknown_lock_state_blocks_capture` `capture:simulated_lock_releases` `capture:simulated_unlock_restores` `capture:restart_while_locked` `capture:lost_lock_service_releases` `unit:lock` `vm:lock_releases_live` `vm:lock_releases_cached` `vm:restart_while_locked_captures_nothing` |
+| Exclusion, locking and fullscreen also withdraw the landing geometry and end a pending resize. | `presentation:exclusion_withdraws_geometry` `presentation:fullscreen_withdraws_geometry` `presentation:lock_withdraws_geometry` `lifecycle:exclusion_during_refresh_releases_capture` `lifecycle:lock_during_refresh_releases_capture` `lifecycle:fullscreen_during_refresh_suspends` |
+
+## Presentation
+
+| Behaviour | Checks |
+| --- | --- |
+| Scale is the default mode. It keeps the window's geometry while minimized. | `presentation:scale_is_default` `presentation:window_defaults_to_scale` `presentation:scale_keeps_geometry` `presentation:scale_restores` |
+| Reflow resizes a minimized window once, keeping its aspect ratio, and updates the preview on the same stream. | `presentation:reflow_resizes` `presentation:reflow_updates_preview` `presentation:reflow_reuses_stream` `vm:reflow_resizes` |
+| A reflowed window has its original geometry again before it is shown. | `presentation:geometry_back_when_shown` `presentation:reflow_restores` `presentation:external_restore_keeps_geometry` `vm:reflow_restores` |
+| Changing the mode of a minimized window takes effect immediately. | `presentation:switching_to_scale_restores` `presentation:switching_to_reflow_while_minimized` |
+| Maximized and other unsuitable windows fall back to Scale and keep their state. | `presentation:maximized_falls_back` `presentation:maximized_state_kept` `presentation:exclusion_disables_reflow` `unit:presentation` |
+| Geometry saved for a reflowed window is restored after a shell crash. | `presentation:crash_while_reflowed_restores` `presentation:bridge_reconnects` `presentation:restarted_shell_restores_leftover` |
+| The capture refresh used for resizing is bounded and returns to the normal schedule. | `lifecycle:reflow_refresh_ends_on_frame` `lifecycle:refresh_returns_to_schedule` `lifecycle:refresh_releases_offscreen_rendering` `lifecycle:refresh_reuses_stream` |
+
+## Transitions
+
+| Behaviour | Checks |
+| --- | --- |
+| Minimizing and restoring fly the window between the desktop and its preview. | `presentation:flight_effect_loaded` `presentation:preview_geometry_published` `presentation:minimize_starts_flight` `lifecycle:minimize_elevates_in_compositor` `lifecycle:restore_elevates_in_compositor` `vm:flight_effect_installed` `flight:flight_effect_loaded` `flight:minimize_flies` `flight:restore_flies` |
+| The preview is hidden in flight and shown as the window lands. | `lifecycle:preview_revealed_under_landed_window` `lifecycle:no_placeholder_while_minimizing` `lifecycle:no_placeholder_while_restoring` |
+| Reversing or repeating a transition continues from the current position and ends in a consistent state. | `presentation:interrupted_animation` `presentation:rapid_toggle_scale` `presentation:rapid_toggle_reflow` `lifecycle:reversal_releases_compositor_state` `lifecycle:double_reversal_releases_compositor_state` |
+| Every flight releases its compositor state. | `lifecycle:minimize_releases_compositor_state` `lifecycle:restore_releases_compositor_state` `lifecycle:geometry_change_in_flight_releases` `lifecycle:closure_in_flight_clears_compositor` `lifecycle:shell_crash_releases_elevation` |
+| Closing a window or losing the shell during a transition leaves the desktop usable. | `presentation:closed_during_scale_transition` `presentation:closed_during_reflow_transition` `presentation:closed_while_reflowing` `presentation:window_usable_after_crash` `presentation:shell_recovers_after_crash` |
+| Transitions follow the system animation speed and can be disabled. | `lifecycle:system_speed_scales_flight` `lifecycle:system_disabled_animations_respected` `presentation:no_flight_when_disabled` `presentation:reflow_without_animation` `presentation:restore_without_animation` |
+| Without the flight effect, including when KWin disables animations on software rendering, windows minimize and restore immediately. | `lifecycle:effect_load_failure_detected` `lifecycle:no_flight_without_effect` `lifecycle:effect_recovers` `vm:flight_follows_kwin_animations` |
+
+## Appearance
+
+| Behaviour | Checks |
+| --- | --- |
+| Dark is the default colour scheme for a new user. | `theme:dark_is_default` `vm:dark_scheme_default` |
+| Dark and Light are complete KDE colour schemes with at least 4.5:1 contrast. | `theme:dark_identity` `theme:light_identity` `theme:dark_has_breeze_roles` `theme:light_has_breeze_roles` `theme:dark_contrast` `theme:light_contrast` |
+| The shell follows any KDE colour scheme while running. | `theme:runtime_switch_to_light` `theme:third_party_scheme` `theme:capture_survives_switch` |
+| A user accent colour replaces the accent and focus colours and leaves the secondary colour alone. | `theme:user_accent_colour` `theme:accent_restored` |
+| The shell follows the KDE fonts and icon theme while running. | `theme:runtime_font_change` `theme:small_font_preference` `theme:runtime_icon_theme_change` `theme:icon_theme_restored` |
+| Changes applied in KDE System Settings reach the running shell without the theme review window. | `desktop:settings_without_review_window` `desktop:settings_colour_scheme` `desktop:settings_accent_colour` `desktop:settings_icon_theme` `desktop:settings_fonts` `desktop:capture_after_settings` |
+| Appearance settings persist across session and shell restarts. | `persist:settings_written` `persist:persisted_*` |
+| Noto Sans and Hack are the default fonts of the installed session. | `vm:kde_fonts_installed` `vm:kde_default_fonts` |
+| Presentation works in either scheme. | `theme:minimize_in_light` `theme:restore_in_light` `theme:services_open_in_light` |
+
+## Diagnostics
+
+| Behaviour | Checks |
+| --- | --- |
+| Debug badges and controls appear only with `--debug`. | `presentation:debug_off_by_default` `desktop:debug_badges_and_controls` |
+| The debug controls switch the default mode, animations and slow motion. | `desktop:debug_default_mode_toggle` `desktop:debug_animations_toggle` `desktop:debug_slow_motion_toggle` |
+| The shell reports no QML warnings. | `desktop:no_qml_warnings` `desktop:no_debug_qml_warnings` `theme:no_qml_warnings` |
+| The Cygnet v0.1 prototype is unchanged. | `desktop:prototype_preserved` |
+
+## Installed session
+
+| Behaviour | Checks |
+| --- | --- |
+| The Black Swan session starts the presentation shell on KWin without plasmashell. | `vm:no_plasmashell` `vm:shell_started_by_session` `vm:session_runs_presentation_shell` `vm:geometry_bridge_connected` |
+| The historical `ScheduledShell` remains installed for reference. | `vm:scheduled_shell_retained` |
+| The session restarts the shell while applications keep running, and recovers when KWin restarts. | `vm:session_restarts_shell` `vm:application_survives_shell_restart` `vm:kwin_restarts` `vm:one_shell_after_kwin_restart` |
+| Only the declared shell executable can list and capture windows. | `vm:undeclared_executable_lists_nothing` |
+| Ctrl+Alt+T opens Konsole. | `vm:terminal_shortcut` |
+| Ending the session releases the display for the login greeter. | `monitor:sddm_greeter_visible` |

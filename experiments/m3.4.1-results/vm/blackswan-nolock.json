@@ -1,0 +1,37 @@
+{
+  "session": "blackswan",
+  "phase": "nolock",
+  "checks": {
+    "kwin_without_lockscreen": {
+      "ok": true
+    },
+    "lock_service_absent": {
+      "ok": true
+    },
+    "windows_listed_without_lock_service": {
+      "ok": true
+    },
+    "missing_lock_service_blocks_capture": {
+      "ok": true
+    },
+    "no_streams_without_lock_service": {
+      "ok": true
+    },
+    "policy_cannot_bypass_missing_lock": {
+      "ok": true
+    }
+  },
+  "compositor": {
+    "kwin": "6.6.7",
+    "compositing": "OpenGL",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "output": [
+      1280,
+      720
+    ],
+    "cursor_theme": "default"
+  },
+  "logs": {
+    "shell.log": "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\n"
+  }
+}

@@ -38,7 +38,7 @@ The project is in a feasibility study. No desktop foundation has been finally se
 
 The standalone Qt Quick shell on KWin is the provisional production architecture. Results from the preview study are in [architecture/live-previews.md](architecture/live-previews.md), and preview scheduling is covered in [architecture/scheduling.md](architecture/scheduling.md).
 
-Workloads are covered in [architecture/workloads.md](architecture/workloads.md). The development setup is in [development/environment.md](development/environment.md).
+The behaviour established so far is in the [desktop specification](specification.md). Workloads are covered in [architecture/workloads.md](architecture/workloads.md). The development setup is in [development/environment.md](development/environment.md).
 
 ## Origins
 

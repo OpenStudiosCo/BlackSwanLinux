@@ -17,7 +17,7 @@ experiments/shared/sandbox.py kwin --headless -- sh -c 'wayland-info'
 | `enlightenment-x11` | Enlightenment X11 inside rootful XWayland. |
 | `hyprland`, `niri` | Nested sessions used for protocol inventories. |
 
-`--setup PATH` runs a repository script with `sh` inside the sandbox before the compositor starts, so files that must exist at startup can be installed there.
+`--setup PATH` runs a repository script with `sh` inside the sandbox before the compositor starts, so files that must exist at startup can be installed there. `--config DIR` copies a directory into the session's `XDG_CONFIG_HOME` first, which lets a later session start with the settings of an earlier one.
 
 Commands run with the repository mounted read-only at `/home/repo`. Results and logs are written to `.sandbox/<run>/` on the host, which appears as `/run/blackswan` inside. Stop an interactive session with Ctrl+C.
 

@@ -2,7 +2,11 @@
 
 #include <QDateTime>
 #include <QDir>
+#include <QCoreApplication>
 #include <QImage>
+#include <QKeyEvent>
+#include <QMouseEvent>
+#include <QPointingDevice>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QQuickWindow>
@@ -116,6 +120,33 @@ void ScheduledHarness::poll()
     }
     if (verb == QLatin1String("screenshot"))
         return reply(seq, {{QStringLiteral("ok"), window->grabWindow().save(id)}});
+    if (verb == QLatin1String("click")) {
+        // click x,y left|middle|right delivers a pointer click to the taskbar window.
+        const QPointF at(id.section(QLatin1Char(','), 0, 0).toDouble(), id.section(QLatin1Char(','), 1, 1).toDouble());
+        const Qt::MouseButton button = rest == QLatin1String("right") ? Qt::RightButton
+            : rest == QLatin1String("middle") ? Qt::MiddleButton : Qt::LeftButton;
+        const QPointF global = window->mapToGlobal(at);
+        const auto send = [&](QEvent::Type type, Qt::MouseButton b, Qt::MouseButtons held) {
+            QMouseEvent e(type, at, at, global, b, held, Qt::NoModifier, QPointingDevice::primaryPointingDevice());
+            e.setTimestamp(QDateTime::currentMSecsSinceEpoch());
+            QCoreApplication::sendEvent(window, &e);
+        };
+        send(QEvent::MouseMove, Qt::NoButton, Qt::NoButton);
+        send(QEvent::MouseButtonPress, button, button);
+        send(QEvent::MouseButtonRelease, button, Qt::NoButton);
+        return reply(seq, {{QStringLiteral("ok"), true}});
+    }
+    if (verb == QLatin1String("key")) {
+        const int key = id == QLatin1String("escape") ? Qt::Key_Escape : id == QLatin1String("down") ? Qt::Key_Down
+            : id == QLatin1String("up") ? Qt::Key_Up : id == QLatin1String("return") ? Qt::Key_Return : 0;
+        if (key) {
+            QKeyEvent press(QEvent::KeyPress, key, Qt::NoModifier);
+            QKeyEvent release(QEvent::KeyRelease, key, Qt::NoModifier);
+            QCoreApplication::sendEvent(window, &press);
+            QCoreApplication::sendEvent(window, &release);
+        }
+        return reply(seq, {{QStringLiteral("ok"), key != 0}});
+    }
     reply(seq, command(verb, id, rest));
 }
 

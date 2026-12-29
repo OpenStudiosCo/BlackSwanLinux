@@ -16,12 +16,14 @@ PHASES = {
     "plasma-session": ("plasma", "1280x720", "session"),
     "blackswan-session": ("blackswan", "1280x720", "session"),
     "blackswan-1080p": ("blackswan", "1920x1080", "session --brief"),
+    "blackswan-flight": ("blackswan", "1280x720", "flight"),
     "blackswan-nolock": ("blackswan", "1280x720", "nolock"),
     "blackswan-monitor": ("blackswan", "1280x720", "monitor"),
     "integration": ("blackswan", "1280x720", None),
 }
 KEEP = ("blackswan-1280x720-previews", "blackswan-1920x1080-previews", "blackswan-1280x720-locked",
-        "plasma-1280x720-previews", "plasma-1280x720-locked", "blackswan-1280x720-cube", "blackswan-1280x720-video", "blackswan-1280x720-greeter")
+        "plasma-1280x720-previews", "plasma-1280x720-locked", "blackswan-1280x720-cube", "blackswan-1280x720-video", "blackswan-1280x720-greeter",
+        "blackswan-1280x720-menu")
 
 
 def pixels(path, points):
@@ -76,6 +78,7 @@ def drive(vm, session, phase, shots):
 def prepare(vm, phase):
     """Change the session launcher of this disposable overlay and reboot into it."""
     setting = {"nolock": "BLACKSWAN_KWIN_ARGS=--no-lockscreen",
+               "flight": "KWIN_EFFECTS_FORCE_ANIMATIONS=1",
                "monitor": f"QT_PLUGIN_PATH={vm.REPO}/build/workloads/monitor/plugins"}.get(phase)
     if not setting:
         return
@@ -98,6 +101,8 @@ def integration(vm):
         "benchmark-tests": "python3 -m unittest discover benchmarks/tests",
         "scenario-minimize": "experiments/shared/scenario.py kwin minimize --headless --name vm-minimize",
         "m32-test": "experiments/custom-shell/m32.py test --headless --no-build --results /tmp/vm-results",
+        "m341-test": "experiments/custom-shell/m341.py test --headless --no-build --results /tmp/vm-results",
+        "m341-persist": "experiments/custom-shell/m341.py persist --headless --no-build --results /tmp/vm-results",
     }
     for name, command in steps.items():
         log = vm.STATE / f"test-{name}.log"
@@ -106,7 +111,9 @@ def integration(vm):
         out[name] = {"ok": r.returncode == 0, "output": log.read_text(errors="replace")[-1500:]}
         print(f"{'PASS' if r.returncode == 0 else 'FAIL'} {name}", flush=True)
     for name, path in (("scenario-minimize", f"{vm.REPO}/.sandbox/vm-minimize/scenario.json"),
-                       ("m32-test", "/tmp/vm-results/scheduled-test.json")):
+                       ("m32-test", "/tmp/vm-results/scheduled-test.json"),
+                       ("m341-test", "/tmp/vm-results/m341-test-1280x720.json"),
+                       ("m341-persist", "/tmp/vm-results/m341-persist-1280x720.json")):
         r = vm.ssh(f"cat {path}", check=False, capture=True)
         if r.returncode == 0:
             out[name]["result"] = json.loads(r.stdout)

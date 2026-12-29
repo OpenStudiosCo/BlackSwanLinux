@@ -75,7 +75,11 @@ def kwin_script(source):
 
     import json
     sid = json.loads(call("/Scripting", "org.kde.kwin.Scripting", "loadScript", "ss", str(path), name).stdout)["data"][0]
-    call(f"/Scripting/Script{sid}", "org.kde.kwin.Script", "run")
+    if sid < 0:
+        raise RuntimeError(f"KWin did not load {name}")
+    # KWin numbers scripts by how many are loaded, so an id can repeat one still in
+    # use. start runs every loaded script that is not yet running.
+    call("/Scripting", "org.kde.kwin.Scripting", "start")
     time.sleep(0.2)
     call("/Scripting", "org.kde.kwin.Scripting", "unloadScript", "s", name)
     path.unlink()

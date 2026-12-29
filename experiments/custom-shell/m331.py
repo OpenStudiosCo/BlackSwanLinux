@@ -641,9 +641,9 @@ def main():
     if args.baseline:
         prepare_baseline()
         setup = f"{BASELINE}/setup.sh"
-    name = f"m331-{args.mode}-{time.strftime('%Y%m%d-%H%M%S')}"
+    name = f"m331-{args.mode}-{args.size}-{time.strftime('%Y%m%d-%H%M%S')}"
     cmd = [sys.executable, str(ROOT / "experiments/shared/sandbox.py"), "kwin", "--name", name,
-           "--size", args.size, "--setup", setup]
+           "--size", args.size, "--env", "KDE_FULL_SESSION=true", "--setup", setup]
     if args.headless:
         cmd.append("--headless")
     cmd += ["--env", "QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins", "--timeout", "900",

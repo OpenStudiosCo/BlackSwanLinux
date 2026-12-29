@@ -11,8 +11,23 @@ export QT_WAYLAND_RECONNECT=1
 dbus-update-activation-environment --systemd XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE \
   XDG_MENU_PREFIX KDE_FULL_SESSION KDE_SESSION_VERSION QT_WAYLAND_RECONNECT
 
+# Select Dark for a user who has not chosen a colour scheme.
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+if [ -z "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)" ] \
+   && ! grep -qs '^\[Colors:Window\]' "$config/kdeglobals"; then
+  QT_QPA_PLATFORM=offscreen plasma-apply-colorscheme BlackSwanDark >/dev/null 2>&1 || true
+fi
+
 # shellcheck disable=SC2086
-kwin_wayland_wrapper --xwayland ${BLACKSWAN_KWIN_ARGS:-} --exit-with-session /usr/local/lib/blackswan/bin/session
+kwin_wayland_wrapper --xwayland ${BLACKSWAN_KWIN_ARGS:-} --exit-with-session /usr/local/lib/blackswan/bin/session &
+wrapper=$!
+# The display manager ends the session by signalling this script.
+trap 'kill -TERM "$wrapper" 2>/dev/null' TERM HUP INT
+wait "$wrapper"
 status=$?
+while kill -0 "$wrapper" 2>/dev/null; do
+  wait "$wrapper"
+  status=$?
+done
 systemctl --user stop graphical-session.target 2>/dev/null
 exit $status

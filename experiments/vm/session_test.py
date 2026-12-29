@@ -28,6 +28,8 @@ sys.path[:0] = [str(ROOT / p) for p in ("experiments/shared", "experiments/kwin-
                                         "benchmarks/scripts")]
 import m31  # noqa: E402
 import m32  # noqa: E402
+import m33  # noqa: E402
+import m340  # noqa: E402
 import measure  # noqa: E402
 import workloads  # noqa: E402
 from m3_control import Control  # noqa: E402
@@ -41,7 +43,12 @@ ENTRY = Path("/usr/share/applications/com.openstudiosco.blackswan.shell.desktop"
 CHANNEL = (ROOT / "experiments/custom-shell/qml/TestChannel.qml").as_uri()
 LOCK = "org.freedesktop.ScreenSaver"
 STANDARD_LOCKER = Path("/usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreen.qml")
-DESKTOP_RGB = (0x26, 0x30, 0x3a)
+DARK = m340.scheme(ROOT / m340.SCHEMES / "BlackSwanDark.colors")
+SURFACE_RGB = tuple(m340.rgb(DARK, "Colors:Window", "BackgroundNormal"))
+# Theme.desktop is the surface mixed with a tenth of the text colour.
+DESKTOP_RGB = tuple(round(a + (b - a) * 0.1) for a, b in zip(SURFACE_RGB, m340.rgb(DARK, "Colors:Window",
+                                                                                   "ForegroundNormal")))
+SHELL = PREFIX / "shell/PresentationShell.qml"
 BAR = 136
 
 
@@ -202,7 +209,7 @@ class Shell:
             env["BLACKSWAN_TEST_HARNESS"] = CHANNEL
         if self.binary:
             env.update(QML_IMPORT_PATH=str(PREFIX / "imports"), QML2_IMPORT_PATH=str(PREFIX / "imports"))
-            cmd = [str(self.binary), str(PREFIX / "shell/ScheduledShell.qml")]
+            cmd = [str(self.binary), str(SHELL)]
         else:
             cmd = [LAUNCHER]
         self.proc = spawn("shell", cmd, env)
@@ -288,6 +295,13 @@ def session_checks(t):
     lock_owner = owner(LOCK)
     t.check("lock_service_owned_by_kwin", comm(lock_owner) == "kwin_wayland", owner=comm(lock_owner))
     t.check("desktop_entry_installed", ENTRY.exists() and f"Exec={PREFIX}/bin/blackswan-shell" in ENTRY.read_text())
+    t.check("presentation_shell_launched", "shell/PresentationShell.qml" in Path(LAUNCHER).read_text()
+            and SHELL.exists() and (PREFIX / "shell/kwin/geometry.js").exists())
+    t.check("scheduled_shell_retained", (PREFIX / "shell/ScheduledShell.qml").exists())
+    t.check("colour_schemes_installed", all(Path(f"/usr/share/color-schemes/BlackSwan{n}.colors").exists()
+                                            for n in ("Dark", "Light")))
+    fonts = [f for f in ("Noto Sans", "Hack") if run("fc-list", f, "family").stdout.strip()]
+    t.check("kde_fonts_installed", fonts == ["Noto Sans", "Hack"], fonts=fonts)
     if t.session == "plasma":
         t.check("plasmashell_running", bool(wait(lambda: pids("plasmashell"), 30)))
         time.sleep(5)
@@ -311,6 +325,8 @@ def normal_session(t):
                 and env.get("QT_QPA_PLATFORM") == "wayland" and env.get("XDG_MENU_PREFIX") == "plasma-"
                 and "BLACKSWAN_TEST_HARNESS" not in env and "BLACKSWAN_SANDBOX_LOCK" not in env,
                 desktop=env.get("XDG_CURRENT_DESKTOP"), kwin_compose=env.get("KWIN_COMPOSE"))
+        cmdline = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+        t.check("session_runs_presentation_shell", str(SHELL).encode() in cmdline)
         t.check("desktop_entry_precedes_session", ENTRY.stat().st_mtime < time.time() - uptime())
         plain = None
     else:
@@ -328,9 +344,10 @@ def normal_session(t):
         rgb = t.shot("desktop", [(10, 10)])["pixels"][0]
         t.check("desktop_rendered", distance(rgb, DESKTOP_RGB) < 6, rgb=rgb)
         if bar:
+            # The empty taskbar is the Services button with a margin of surface around it.
             chrome = t.shot("empty-taskbar", [(int(bar["geometry"][0] + bar["geometry"][2] / 2),
-                                               int(bar["geometry"][1] + 70))])["pixels"][0]
-            t.check("empty_taskbar_visible", distance(chrome, (0x12, 0x12, 0x14)) < 18, rgb=chrome)
+                                               int(bar["geometry"][1] + 20))])["pixels"][0]
+            t.check("empty_taskbar_visible", distance(chrome, SURFACE_RGB) < 6, rgb=chrome)
     else:
         plasma = pids("plasmashell")[0]
         others = [{k: w[k] for k in ("title", "geometry", "desktop", "dock", "layer")} for w in t.windows.of(plasma)]
@@ -444,6 +461,102 @@ def services_pointer_checks(t):
     t.close_apps()
 
 
+def presentation_checks(t):
+    c = t.control
+    state = wait(lambda: (p := c("presentation", "list")["presentation"])["connected"] and p, 10)
+    t.check("geometry_bridge_connected", bool(state))
+    t.check("flight_effect_installed", m33.EFFECT in m33.effects("listOfEffects"))
+    # KWin turns animations off on software renderers.
+    t.animations = m31.effect("isEffectSupported", m33.EFFECT)[0]
+    t.info["kwin_animations"] = t.animations
+    if t.animations:
+        wait(lambda: c("presentation", "list")["presentation"]["effect"], 10)
+    state = c("presentation", "list")["presentation"]
+    loaded = m33.EFFECT in m33.effects()
+    t.check("flight_follows_kwin_animations", loaded == t.animations and state["effect"] == t.animations
+            and (state["flight"] > 0) == t.animations, animations=t.animations, loaded=loaded)
+    theme = m340.theme(t)
+    t.info["theme"] = theme
+    t.check("kde_default_fonts", theme["font"] == "Noto Sans" and theme["fixed_font"] == "Hack",
+            font=theme["font"], fixed=theme["fixed_font"])
+    if t.session == "blackswan":
+        t.check("dark_scheme_default", theme["scheme"] == "BlackSwanDark" and m340.matches(theme, DARK),
+                scheme=theme["scheme"])
+
+
+def presentation_window_checks(t, wid):
+    c = t.control
+
+    def win():
+        return next((w for w in c.windows() if w["id"] == wid), {})
+
+    def pres():
+        return win().get("presentation", {})
+    if t.animations:
+        p = wait(lambda: (q := pres()).get("known") and q.get("published", "0,0,0,0") != "0,0,0,0" and q, 10) or pres()
+        t.check("preview_geometry_published", p.get("publishes") and p.get("published", "0,0,0,0") != "0,0,0,0",
+                published=p.get("published"))
+    else:
+        p = wait(lambda: (q := pres()).get("known") and q, 10) or pres()
+        t.check("window_known_to_presentation", p.get("known") and not p.get("publishes"))
+    m33.place(wid, 80, 40, 900, 500)
+    time.sleep(1)
+    before = t.windows.find(win()["title"])["geometry"]
+    c("menu", wid, "open")
+    time.sleep(0.8)
+    layout = c("menu", wid)["layout"]
+    x, y, w, h = layout["rect"]
+    ww, wh = layout["window"]
+    t.check("presentation_menu_fits", layout["open"] and x >= 0 and y >= 0 and x + w <= ww + 0.5 and y + h <= wh,
+            rect=layout["rect"], window=layout["window"])
+    t.shot("menu")
+    c("menu", wid, "close")
+    wait(lambda: not c("menu", wid)["layout"]["open"], 3)
+    c("menu", wid, "Reflow")
+    c("minimize", wid)
+    p = wait(lambda: (q := pres()).get("reflowed") and not q["busy"] and not q["in_flight"] and q, 10) or pres()
+    after = t.windows.find(win()["title"])["geometry"]
+    t.check("reflow_resizes", p.get("reflowed") and after[2] < before[2], before=before, after=after,
+            reason=p.get("reason"))
+    c("restore", wid)
+    wait(lambda: not win().get("minimized"), 8)
+    wait(lambda: not pres().get("busy") and not pres().get("in_flight"), 8)
+    time.sleep(0.5)
+    back = t.windows.find(win()["title"])["geometry"]
+    t.check("reflow_restores", not win().get("minimized") and m33.same(back, before), geometry=back)
+    c("choice", wid, "default")
+
+
+def flight_checks(t):
+    """The flight effect on a KWin that was started with animations forced on."""
+    c = t.control
+    wait(lambda: pids("blackswan-shell"), 60, 0.5)
+    pause_supervisor()
+    t.host.start()
+    c("pointer", 0)
+    presentation_checks(t)
+    t.check("flight_effect_loaded", t.animations and m33.EFFECT in m33.effects(), effects=m33.effects())
+    _, wid = t.probe(2, "--static")
+    t.until(wid, m32.live, 10)
+    presentation_window_checks(t, wid)
+
+    def pres():
+        return next((w["presentation"] for w in c.windows() if w["id"] == wid), {})
+    c("presentation", "duration", 1500)
+    wait(lambda: pres().get("publishes"), 8)
+    time.sleep(0.5)
+    c("minimize", wid)
+    flying = pres().get("in_flight")
+    active = wait(lambda: m33.EFFECT in m33.effects("activeEffects"), 2, 0.05)
+    t.check("minimize_flies", flying and active, flying=flying, active=active)
+    t.check("flight_ends", wait(lambda: m33.EFFECT not in m33.effects("activeEffects") and not pres().get("in_flight"), 8))
+    c("restore", wid)
+    t.check("restore_flies", wait(lambda: m33.EFFECT in m33.effects("activeEffects"), 2, 0.05))
+    t.check("restore_ends", wait(lambda: m33.EFFECT not in m33.effects("activeEffects")
+                                 and not c.find("BlackSwanProbe 2")["minimized"], 8))
+    t.close_apps()
+
+
 def harness_checks(t):
     c = t.control
     t.host.start()
@@ -452,6 +565,7 @@ def harness_checks(t):
     policy = c("policy", "scheduled")["policy"]
     t.check("lock_state_unlocked", policy["lock_state"] == "unlocked", lock_state=policy["lock_state"])
     c("pointer", 0)
+    presentation_checks(t)
     services_pointer_checks(t)
 
     a, wa = t.probe(2, "--static")
@@ -476,6 +590,7 @@ def harness_checks(t):
     x, y, w, h = target["cell"]
     host("click", x=int(bar[0] + x + w / 2), y=int(bar[1] + y + h / 2), size=[t.W, t.H])
     t.check("taskbar_click_activates", c.wait("BlackSwanProbe 5", lambda w: w and w["active"], 5)["active"])
+    presentation_window_checks(t, wa)
     t.close_apps()
 
     p, wp = t.probe(0, "--second-animated")
@@ -823,12 +938,14 @@ def greeter(t):
         t.info["greeter_log"] = run("sudo", "-n", "sh", "-c", "journalctl -b --no-pager -n 60 -u sddm; "
                                     "journalctl -b --no-pager -n 60 _UID=$(id -u sddm)").stdout
         t.info["greeter_processes"] = run("ps", "-u", "sddm", "-o", "pid,args").stdout
+        t.info["session_processes"] = run("ps", "-u", str(os.getuid()), "-o", "pid,ppid,stat,args").stdout
+        t.info["drm_users"] = run("sudo", "-n", "sh", "-c", "fuser -v /dev/dri/* 2>&1").stdout
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("session", choices=["plasma", "blackswan"])
-    parser.add_argument("phase", choices=["session", "footprint", "nolock", "monitor"])
+    parser.add_argument("phase", choices=["session", "footprint", "nolock", "monitor", "flight"])
     parser.add_argument("--brief", action="store_true")
     args = parser.parse_args()
     result = {"session": args.session, "phase": args.phase}
@@ -837,6 +954,8 @@ def main():
         t = Test(args.session)
         if args.phase == "footprint":
             footprint(t)
+        elif args.phase == "flight":
+            flight_checks(t)
         elif args.phase == "nolock":
             no_lock(t)
         elif args.phase == "monitor":

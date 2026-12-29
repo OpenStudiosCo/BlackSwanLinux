@@ -900,9 +900,9 @@ def main():
         build(args)
     if not (ROOT / "build/custom-shell/blackswan-shell").exists():
         sys.exit("the shell is not built; run m33.py build")
-    name = f"m33-{args.mode}-{time.strftime('%Y%m%d-%H%M%S')}"
+    name = f"m33-{args.mode}-{args.size}-{time.strftime('%Y%m%d-%H%M%S')}"
     cmd = [sys.executable, str(ROOT / "experiments/shared/sandbox.py"), "kwin", "--name", name,
-           "--size", args.size, "--setup", "experiments/custom-shell/kwin/setup.sh"]
+           "--size", args.size, "--env", "KDE_FULL_SESSION=true", "--setup", "experiments/custom-shell/kwin/setup.sh"]
     if args.headless:
         cmd.append("--headless")
     if args.mode != "run":
