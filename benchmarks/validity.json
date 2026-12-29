@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "file": "experiments/m3.2-results/methodology-check.json",
+      "sha256": "8e5b4c4168fe59084f379c1602d6e25dc276f8842b489224260f6210cd8af83e",
+      "invalid": [
+        {
+          "metric": "preview_age_ms",
+          "candidate": "shell",
+          "modes": [
+            "suspended"
+          ],
+          "reason": "preview_age_ms was recorded while the preview showed no content"
+        }
+      ]
+    },
+    {
+      "file": "experiments/m3.2-results/capture-modes.json",
+      "sha256": "d0f7a37ba39a98b2f6ca40d1d1033fa8f0a6429046a45f868a506338710f952a",
+      "invalid": [
+        {
+          "metric": "wakeup_ms",
+          "candidate": "scheduled",
+          "except_capture_modes": [
+            "intermittent"
+          ],
+          "reason": "wakeup_ms was carried over from an earlier capture policy"
+        }
+      ]
+    },
+    {
+      "file": "experiments/m3.2-results/scheduled-workloads.json",
+      "sha256": "0135f599127e166199b3c61d9c89aa2d3b1ffae0ab43f122ccd2b57e265ca60f",
+      "invalid": [
+        {
+          "metric": "wakeup_ms",
+          "candidate": "scheduled",
+          "except_capture_modes": [
+            "intermittent"
+          ],
+          "reason": "wakeup_ms was carried over from an earlier capture policy"
+        }
+      ]
+    },
+    {
+      "file": "experiments/m3.2-results/headless-check.json",
+      "sha256": "ad118e0cb49ee0f0fa87ade913439bb4dfb7fa55c95974eb03342217292c879e",
+      "invalid": [
+        {
+          "metric": "wakeup_ms",
+          "candidate": "scheduled",
+          "except_capture_modes": [
+            "intermittent"
+          ],
+          "reason": "wakeup_ms was carried over from an earlier capture policy"
+        }
+      ]
+    },
+    {
+      "file": "experiments/m3.2-results/scheduling-greedy.json",
+      "sha256": "fcb994c472eb7b66b3572188887142dff88498de8690d96a671b166d2d8876ed",
+      "invalid": [
+        {
+          "metric": "wakeup_ms",
+          "candidate": "scheduled",
+          "except_capture_modes": [
+            "intermittent"
+          ],
+          "reason": "wakeup_ms was carried over from an earlier capture policy"
+        }
+      ]
+    }
+  ]
+}

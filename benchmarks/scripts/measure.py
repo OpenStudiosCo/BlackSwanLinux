@@ -100,7 +100,7 @@ def preview_table(windows, candidate):
             captured, shown = None, frames
         entry = {"ready": bool(p.get("ready")), "captured": captured, "shown": shown, "age_ms": p.get("age_ms")}
         for key in ("state", "mode", "reason", "content", "fps", "period_ms", "streams", "negotiation_ms", "wakeup_ms",
-                    "refreshes", "stale_refreshes", "failures"):
+                    "refreshes", "stale_refreshes", "failures", "age_kind"):
             if key in p:
                 entry[key] = p[key]
         table[w["id"]] = entry

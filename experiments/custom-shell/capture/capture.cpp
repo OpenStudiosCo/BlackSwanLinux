@@ -10,8 +10,10 @@ const char *Eligibility::denial() const
         return "window closed";
     if (excluded)
         return "excluded from capture";
-    if (sessionLocked)
+    if (lock == LockState::Locked)
         return "session locked";
+    if (lock == LockState::Unknown)
+        return "lock state unknown";
     return "";
 }
 
@@ -22,6 +24,7 @@ const char *stateName(State state)
     case State::Requesting: return "requesting";
     case State::Negotiating: return "negotiating";
     case State::Streaming: return "streaming";
+    case State::Resuming: return "resuming";
     case State::Paused: return "paused";
     case State::Cached: return "cached";
     case State::Failed: return "failed";
@@ -54,6 +57,23 @@ bool Capture::current(Generation g)
         return true;
     m_stats.discarded++;
     return false;
+}
+
+bool Capture::currentSnapshot(Generation g, SnapshotId s)
+{
+    if (!current(g))
+        return false;
+    if (s != 0 && s == pendingSnapshot())
+        return true;
+    m_stats.discarded++;
+    return false;
+}
+
+void Capture::succeed()
+{
+    m_succeeded = true;
+    m_attempt = 0;
+    m_error.clear();
 }
 
 int Capture::rate() const
@@ -101,7 +121,6 @@ void Capture::setPolicy(const Policy &p, Millis now)
     if (!changed)
         return;
     m_stats.wakeup = -1;
-    m_resuming = false;
     if (before != p.mode) {
         m_refresh = Refresh::None;
         m_nextRefresh = -1;
@@ -134,7 +153,7 @@ void Capture::openStream(Millis now)
     m_stream = true;
     m_active = true;
     m_haveFrame = false;
-    m_resuming = false;
+    m_succeeded = false;
     m_rate = rate();
     m_attempt++;
     m_opened = now;
@@ -209,12 +228,9 @@ void Capture::apply(Millis now)
             m_backend.setRate(m_generation, m_rate);
         }
         if (!m_active) {
-            m_active = true;
-            m_refreshStart = now;
-            m_resuming = true;
-            m_state = State::Streaming;
-            m_backend.setActive(m_generation, true);
-        } else if (m_haveFrame && m_content != Content::Live) {
+            resume(now);
+        } else if (m_state == State::Streaming && m_content != Content::Live) {
+            succeed();
             m_content = Content::Live;
             if (m_cache) {
                 m_cache = false;
@@ -241,6 +257,15 @@ void Capture::apply(Millis now)
     wake(now);
 }
 
+void Capture::resume(Millis now)
+{
+    m_active = true;
+    m_refreshStart = now;
+    m_state = State::Resuming;
+    m_timeout = now + m_config.resumeTimeout;
+    m_backend.setActive(m_generation, true);
+}
+
 void Capture::wake(Millis now)
 {
     m_refresh = Refresh::Waiting;
@@ -256,31 +281,33 @@ void Capture::wake(Millis now)
         m_backend.setRate(m_generation, m_rate);
     }
     if (!m_active) {
-        m_active = true;
-        m_state = State::Streaming;
-        m_backend.setActive(m_generation, true);
-    } else if (m_haveFrame) {
+        resume(now);
+    } else if (m_state == State::Streaming) {
         // Already streaming: the frame on screen is current.
         save(now, true);
-        return;
     }
-    if (m_state == State::Streaming)
-        m_timeout = now + m_config.refreshTimeout;
+    // A stream that is still starting or resuming continues from its next frame.
 }
 
 void Capture::save(Millis now, bool fresh)
 {
     m_refresh = Refresh::Saving;
     m_savingFresh = fresh;
+    m_snapshot++;
+    m_snapshotFrameAt = m_frameAt;
     m_timeout = now + m_config.snapshotTimeout;
-    m_backend.snapshot(m_generation);
+    m_backend.snapshot(m_generation, m_snapshot);
 }
 
 void Capture::finishSave(Millis now)
 {
     m_refresh = Refresh::None;
     m_cache = true;
-    m_stats.lastShown = m_frameAt;
+    succeed();
+    // The backend may store a frame that arrived after the request, so the
+    // frame current at request time is an estimate.
+    m_stats.lastShown = m_snapshotFrameAt;
+    m_stats.lastShownEstimated = true;
     if (m_policy.mode == Mode::Intermittent) {
         if (m_savingFresh) {
             m_stats.refreshes++;
@@ -316,16 +343,17 @@ void Capture::frame(Generation g, Millis now)
     if (!m_haveFrame) {
         m_haveFrame = true;
         m_stats.negotiation = now - m_opened;
-        m_attempt = 0;
-        m_error.clear();
         m_state = State::Streaming;
         m_timeout = m_refresh == Refresh::Waiting ? now + m_config.refreshTimeout : -1;
+    } else if (m_state == State::Resuming) {
+        m_state = State::Streaming;
+        m_timeout = m_refresh == Refresh::Waiting ? now + m_config.refreshTimeout : -1;
+        if (continuous())
+            m_stats.wakeup = now - m_refreshStart;
     }
     if (continuous()) {
-        if (m_resuming) {
-            m_resuming = false;
-            m_stats.wakeup = now - m_refreshStart;
-        }
+        if (!m_succeeded)
+            succeed();
         if (m_content != Content::Live) {
             m_content = Content::Live;
             if (m_cache) {
@@ -335,6 +363,7 @@ void Capture::frame(Generation g, Millis now)
         }
         m_stats.shown++;
         m_stats.lastShown = now;
+        m_stats.lastShownEstimated = false;
         return;
     }
     if (m_refresh != Refresh::Waiting)
@@ -350,11 +379,18 @@ void Capture::frame(Generation g, Millis now)
         save(now, true);
 }
 
-void Capture::snapshotted(Generation g, Millis now)
+void Capture::snapshotted(Generation g, SnapshotId s, Millis now)
 {
-    if (!current(g) || m_refresh != Refresh::Saving)
+    if (!currentSnapshot(g, s))
         return;
     finishSave(now);
+}
+
+void Capture::snapshotFailed(Generation g, SnapshotId s, const std::string &error, Millis now)
+{
+    if (!currentSnapshot(g, s))
+        return;
+    fail(error, now);
 }
 
 void Capture::failed(Generation g, const std::string &error, Millis now)
@@ -366,12 +402,14 @@ void Capture::failed(Generation g, const std::string &error, Millis now)
 
 void Capture::fail(const std::string &error, Millis now)
 {
-    const bool wasStreaming = m_haveFrame;
+    const bool wasHealthy = m_succeeded;
     closeStream();
+    m_succeeded = false;
     m_refresh = Refresh::None;
     m_nextRefresh = -1;
     m_error = error;
-    if (wasStreaming)
+    // Failures are counted until a stream completes what its policy needs.
+    if (wasHealthy)
         m_attempt = 1;
     if (m_content == Content::Live)
         m_content = Content::None;
@@ -401,11 +439,15 @@ void Capture::tick(Millis now)
             fail("no capture stream was offered", now);
         } else if (m_state == State::Negotiating) {
             fail("capture stream delivered no frame", now);
+        } else if (m_state == State::Resuming) {
+            fail("resumed capture stream delivered no frame", now);
         } else if (m_refresh == Refresh::Waiting) {
             if (!m_cache && m_haveFrame) {
                 // Nothing is shown yet, so the resent frame is kept and labelled stale.
                 save(now, false);
             } else {
+                // The stream answered, so the source is taken to be unchanged.
+                succeed();
                 m_refresh = Refresh::None;
                 m_stats.staleRefreshes++;
                 m_content = Content::Stale;

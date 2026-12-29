@@ -5,6 +5,7 @@
 // generation of the stream that produced them.
 #pragma once
 
+#include "lockstate.h"
 #include "scheduler.h"
 
 #include <cstdint>
@@ -13,18 +14,21 @@
 namespace blackswan {
 
 using Generation = std::uint64_t;
+using SnapshotId = std::uint64_t;
 
 // Whether capture is permitted at all. Scheduling never changes this.
 struct Eligibility {
     bool windowExists = true;
     bool excluded = false;
-    bool sessionLocked = false;
+    LockState lock = LockState::Unlocked;
 
-    bool allowed() const { return windowExists && !excluded && !sessionLocked; }
+    bool allowed() const { return windowExists && !excluded && lock == LockState::Unlocked; }
     const char *denial() const;
 };
 
-enum class State { Idle, Requesting, Negotiating, Streaming, Paused, Cached, Failed, Closed };
+// Resuming is a retained stream that was reactivated and has not yet delivered
+// the frame KWin sends on resume.
+enum class State { Idle, Requesting, Negotiating, Streaming, Resuming, Paused, Cached, Failed, Closed };
 const char *stateName(State state);
 
 // What the preview currently displays.
@@ -40,8 +44,9 @@ public:
     virtual void close(Generation g) = 0;
     virtual void setActive(Generation g, bool active) = 0;
     virtual void setRate(Generation g, int fps) = 0;
-    // Store the stream's current frame as the cached image and answer with snapshotted().
-    virtual void snapshot(Generation g) = 0;
+    // Store the stream's current frame as the cached image and answer with
+    // snapshotted() or snapshotFailed() for the same request.
+    virtual void snapshot(Generation g, SnapshotId s) = 0;
     virtual void dropCache() = 0;
 };
 
@@ -50,6 +55,7 @@ struct CaptureConfig {
     Millis retryDelay = 250;
     Millis requestTimeout = 1000;
     Millis negotiationTimeout = 3000;
+    Millis resumeTimeout = 3000;  // longest wait for a resumed stream to confirm
     Millis refreshTimeout = 400;  // longest wait for a new frame during an intermittent refresh
     Millis snapshotTimeout = 500;
     bool retainStream = true;     // pause instead of destroying an inactive stream
@@ -66,6 +72,7 @@ struct CaptureStats {
     Millis negotiation = -1;
     Millis wakeup = -1;
     Millis lastShown = -1;
+    bool lastShownEstimated = false; // lastShown is the frame current when a snapshot was requested
 };
 
 class Capture
@@ -82,7 +89,10 @@ public:
 
     void negotiated(Generation g, Millis now);
     void frame(Generation g, Millis now);
-    void snapshotted(Generation g, Millis now);
+    void snapshotted(Generation g, SnapshotId s, Millis now);
+    void snapshotFailed(Generation g, SnapshotId s, const std::string &error, Millis now);
+    // The snapshot request still awaited, or 0.
+    SnapshotId pendingSnapshot() const { return m_refresh == Refresh::Saving ? m_snapshot : 0; }
     void failed(Generation g, const std::string &error, Millis now);
 
     // Advance time-based transitions.
@@ -107,6 +117,9 @@ private:
     enum class Refresh { None, Waiting, Saving };
 
     bool current(Generation g);
+    bool currentSnapshot(Generation g, SnapshotId s);
+    void succeed();
+    void resume(Millis now);
     void apply(Millis now);
     void openStream(Millis now);
     void closeStream();
@@ -134,6 +147,7 @@ private:
     bool m_active = false;
     bool m_cache = false;
     bool m_haveFrame = false; // the current stream has delivered a frame
+    bool m_succeeded = false; // the current stream has completed what its policy needed
     int m_rate = 0;
     int m_attempt = 0;
     Millis m_opened = 0;
@@ -144,9 +158,10 @@ private:
     Refresh m_refresh = Refresh::None;
     int m_refreshFrames = 0;
     Millis m_refreshStart = 0;
-    bool m_resuming = false;
     bool m_savingFresh = false;
     Millis m_frameAt = -1;
+    SnapshotId m_snapshot = 0;
+    Millis m_snapshotFrameAt = -1; // frame current when the snapshot was requested
 };
 
 } // namespace blackswan

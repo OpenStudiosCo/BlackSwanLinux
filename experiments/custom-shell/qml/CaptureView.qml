@@ -14,7 +14,6 @@ Item {
     property Item stream: null
     property Item cache: null
     property size sourceSize: Qt.size(0, 0)
-    property int pendingSnapshot: 0
 
     readonly property bool live: capture.content === "live" && !!stream
     readonly property rect drawnRect: {
@@ -63,7 +62,6 @@ Item {
     }
 
     function dropCache() {
-        pendingSnapshot = 0
         if (cache) {
             cache.visible = false
             cache.destroy()
@@ -76,22 +74,31 @@ Item {
         target: view.capture
         function onStreamChanged() { view.syncStream() }
         function onCacheDropped() { view.dropCache() }
-        function onSnapshotRequested(generation) {
-            if (!view.stream || view.stream.generation !== generation) return
-            view.pendingSnapshot = generation
+        function onSnapshotRequested(generation, snapshot) {
+            if (!view.stream || view.stream.generation !== generation) {
+                view.capture.snapshotFailed(generation, snapshot, "no stream to snapshot")
+                return
+            }
             var dpr = Screen.devicePixelRatio
             var size = Qt.size(Math.max(1, Math.round(view.width * dpr)), Math.max(1, Math.round(view.height * dpr)))
             var started = view.stream.source.grabToImage(function(result) {
-                if (view.pendingSnapshot !== generation || view.capture.generation !== generation) return
-                view.pendingSnapshot = 0
+                if (!view.capture.awaitsSnapshot(generation, snapshot)) return
+                if (!result || String(result.url) === "") {
+                    view.capture.snapshotFailed(generation, snapshot, "snapshot produced no image")
+                    return
+                }
                 if (!view.cache) {
                     view.cache = cacheComponent.createObject(view, {})
                     view.cache.anchors.fill = view
                 }
                 view.cache.source = result.url
-                view.capture.snapshotted(generation)
+                if (view.cache.status === Image.Error) {
+                    view.capture.snapshotFailed(generation, snapshot, "snapshot could not be stored")
+                    return
+                }
+                view.capture.snapshotted(generation, snapshot)
             }, size)
-            if (!started) view.capture.failed(generation, "snapshot could not start")
+            if (!started) view.capture.snapshotFailed(generation, snapshot, "snapshot could not start")
         }
     }
 

@@ -5,9 +5,10 @@ set(CMAKE_AUTOMOC ON)
 find_package(Qt6 REQUIRED COMPONENTS Quick Gui Qml DBus Test)
 find_package(KPipeWire REQUIRED)
 
-add_library(blackswan_capture STATIC capture/scheduler.cpp capture/capture.cpp)
+add_library(blackswan_capture STATIC capture/scheduler.cpp capture/capture.cpp capture/lockstate.cpp)
 
-add_executable(blackswan-shell main.cpp capture/runtime.cpp capture/pipewirebridge.cpp capture/harness.cpp)
+add_executable(blackswan-shell main.cpp capture/runtime.cpp capture/lockwatcher.cpp capture/pipewirebridge.cpp
+               capture/harness.cpp)
 target_link_libraries(blackswan-shell PRIVATE blackswan_capture Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire)
 
 enable_testing()
@@ -15,6 +16,11 @@ add_executable(test_capture tests/test_capture.cpp)
 target_include_directories(test_capture PRIVATE capture)
 target_link_libraries(test_capture PRIVATE blackswan_capture Qt6::Test)
 add_test(NAME capture COMMAND test_capture)
+
+add_executable(test_lock tests/test_lock.cpp capture/runtime.cpp capture/lockwatcher.cpp)
+target_include_directories(test_lock PRIVATE capture)
+target_link_libraries(test_lock PRIVATE blackswan_capture Qt6::DBus Qt6::Test)
+add_test(NAME lock COMMAND test_lock)
 
 add_executable(test_kpipewire tests/test_kpipewire.cpp capture/pipewirebridge.cpp)
 target_include_directories(test_kpipewire PRIVATE capture)

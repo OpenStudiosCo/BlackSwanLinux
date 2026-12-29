@@ -7,6 +7,7 @@
 
 #include "capture.h"
 
+#include <QDBusConnection>
 #include <QElapsedTimer>
 #include <QObject>
 #include <QTimer>
@@ -82,7 +83,9 @@ public:
 
     Q_INVOKABLE void negotiated(int generation);
     Q_INVOKABLE void frame(int generation);
-    Q_INVOKABLE void snapshotted(int generation);
+    Q_INVOKABLE void snapshotted(int generation, int snapshot);
+    Q_INVOKABLE void snapshotFailed(int generation, int snapshot, const QString &error);
+    Q_INVOKABLE bool awaitsSnapshot(int generation, int snapshot) const;
     Q_INVOKABLE void failed(int generation, const QString &error);
     Q_INVOKABLE void retry();
     Q_INVOKABLE void close();
@@ -97,7 +100,7 @@ public:
 Q_SIGNALS:
     void changed();
     void streamChanged();
-    void snapshotRequested(int generation);
+    void snapshotRequested(int generation, int snapshot);
     void cacheDropped();
 
 private:
@@ -105,7 +108,7 @@ private:
     void close(blackswan::Generation g) override;
     void setActive(blackswan::Generation g, bool active) override;
     void setRate(blackswan::Generation g, int fps) override;
-    void snapshot(blackswan::Generation g) override;
+    void snapshot(blackswan::Generation g, blackswan::SnapshotId s) override;
     void dropCache() override;
     void observe(bool &field, bool v);
     blackswan::Millis now() const;
@@ -137,7 +140,8 @@ class CaptureRuntime : public QObject
     Q_PROPERTY(int taskbarOutput READ taskbarOutputValue WRITE setTaskbarOutput)
     Q_PROPERTY(bool batterySaving READ batterySavingValue WRITE setBatterySaving)
     Q_PROPERTY(double pressure READ pressureValue WRITE setPressure)
-    Q_PROPERTY(bool locked READ locked WRITE setLocked NOTIFY sessionChanged)
+    Q_PROPERTY(bool locked READ locked NOTIFY sessionChanged)
+    Q_PROPERTY(QString lockState READ lockState NOTIFY sessionChanged)
     Q_PROPERTY(bool retainStream READ retainStream WRITE setRetainStream)
     Q_PROPERTY(double budget READ budget WRITE setBudget)
 
@@ -147,6 +151,8 @@ public:
     bool batterySavingValue() const { return m_batterySaving; }
     double pressureValue() const { return m_pressure; }
     explicit CaptureRuntime(QObject *parent = nullptr);
+    // Watch the lock service on a given bus. sandbox is for isolated test sessions.
+    CaptureRuntime(const QDBusConnection &bus, bool sandbox, QObject *parent = nullptr);
     ~CaptureRuntime() override;
 
     blackswan::Millis now() const { return m_clock.elapsed(); }
@@ -159,8 +165,9 @@ public:
     void setTaskbarOutput(int v);
     void setBatterySaving(bool v);
     void setPressure(double v);
-    bool locked() const { return m_locked; }
-    void setLocked(bool locked);
+    bool locked() const { return m_lock.state() != blackswan::LockState::Unlocked; }
+    blackswan::LockState lock() const { return m_lock.state(); }
+    QString lockState() const;
     bool retainStream() const { return m_retain; }
     void setRetainStream(bool v);
     double budget() const { return m_config.budget; }
@@ -177,13 +184,10 @@ public:
 Q_SIGNALS:
     void sessionChanged();
 
-private Q_SLOTS:
-    void lockChanged(bool active) { setLocked(active); }
-
 private:
     void run();
     void reschedule();
-    void watchLock();
+    void lockChanged();
 
     QElapsedTimer m_clock;
     QTimer m_timer;
@@ -196,6 +200,6 @@ private:
     int m_taskbarOutput = 0;
     bool m_batterySaving = false;
     double m_pressure = 0;
-    bool m_locked = false;
+    blackswan::LockTracker m_lock;
     bool m_retain = true;
 };

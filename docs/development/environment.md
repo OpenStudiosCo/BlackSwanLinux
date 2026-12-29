@@ -31,8 +31,8 @@ Not installed: podman, docker, labwc, Wayfire, Xephyr, Blender, stress-ng, tmux,
 ## Sandbox strategy
 
 1. **Nested sessions** are the default. See [experiments/shared/README.md](../../experiments/shared/README.md).
-2. **Ubuntu 26.04 QEMU VM** is planned for package parity. One cloud image is provisioned by Ansible from `provisioning/`, with copy-on-write overlays per candidate.
-3. **Rootless build container** is added only if native extensions must be built against Ubuntu 26.04 libraries.
+2. **Ubuntu 26.04 QEMU VM** is planned for package parity. One cloud image is provisioned by Ansible from `provisioning/`, with copy-on-write overlays per candidate. See the [Ubuntu 26.04 compatibility plan](ubuntu-26.04.md).
+3. **Rootless build container** is proposed as a preliminary compilation check before the VM.
 4. **Native Ubuntu installation** is reserved for candidates that pass the preview and integration stages.
 
 The host runs newer versions than Ubuntu 26.04, notably KWin 6.8.4 against 6.6.7 and Enlightenment 0.28.0 against 0.27.1. Nested results on the host must be rechecked in the VM.
@@ -65,7 +65,7 @@ The first two need no display. The integration checks run inside the sandbox.
 
 ## Session lock validation
 
-The sandbox starts KWin with `--no-lockscreen`, so M3.2 only checks the shell's response to a simulated `org.freedesktop.ScreenSaver` signal. To validate real locking later:
+The sandbox starts KWin with `--no-lockscreen`, so the scheduled shell runs there with `BLACKSWAN_SANDBOX_LOCK=absent`, and the tests use a stand-in `org.freedesktop.ScreenSaver` service. To validate real locking later:
 
 1. Use a disposable virtual machine with its own user account and a Plasma Wayland session, never the host desktop.
 2. Start the scheduled shell there with one animated and one minimized window, one of them cached.
@@ -86,5 +86,5 @@ VRR, HDR and mixed refresh rates cannot be tested on the current displays.
 ## Storage estimates
 
 - Nested runs: small logs per run under `.sandbox/`, which can be deleted at any time.
-- Ubuntu VM and overlays: estimated 25 to 40 GB.
+- Ubuntu build container, VM and overlays: estimated at about 15 GB.
 - Native gaming install: estimated 100 GB or more with a large game, which needs a placement decision before native benchmarking.

@@ -1,9 +1,6 @@
 #include "runtime.h"
 
-#include <QDBusConnection>
-#include <QDBusMessage>
-#include <QDBusPendingCallWatcher>
-#include <QDBusPendingReply>
+#include "lockwatcher.h"
 
 #include <algorithm>
 #include <cmath>
@@ -46,6 +43,9 @@ PreviewCapture::PreviewCapture(QObject *parent)
     : QObject(parent)
     , m_capture(*this)
 {
+    Eligibility e;
+    e.lock = LockState::Unknown;
+    m_capture.setEligibility(e, 0);
 }
 
 PreviewCapture::~PreviewCapture()
@@ -101,7 +101,7 @@ void PreviewCapture::updateEligibility()
 {
     Eligibility e;
     e.excluded = m_excluded;
-    e.sessionLocked = m_runtime && m_runtime->locked();
+    e.lock = m_runtime ? m_runtime->lock() : LockState::Unknown;
     m_capture.setEligibility(e, now());
     if (m_runtime)
         m_runtime->invalidate();
@@ -211,9 +211,9 @@ void PreviewCapture::setRate(Generation, int fps)
     Q_EMIT streamChanged();
 }
 
-void PreviewCapture::snapshot(Generation g)
+void PreviewCapture::snapshot(Generation g, SnapshotId s)
 {
-    Q_EMIT snapshotRequested(int(g));
+    Q_EMIT snapshotRequested(int(g), int(s));
 }
 
 void PreviewCapture::dropCache()
@@ -235,16 +235,30 @@ void PreviewCapture::frame(int generation)
     settle();
 }
 
-void PreviewCapture::snapshotted(int generation)
+bool PreviewCapture::awaitsSnapshot(int generation, int snapshot) const
 {
-    if (generation == m_streamGen && generation != 0) {
+    return generation != 0 && generation == m_streamGen && snapshot != 0
+        && m_capture.pendingSnapshot() == SnapshotId(snapshot);
+}
+
+void PreviewCapture::snapshotted(int generation, int snapshot)
+{
+    if (awaitsSnapshot(generation, snapshot)) {
         m_cached = true;
         Q_EMIT streamChanged();
     }
-    m_capture.snapshotted(Generation(generation), now());
+    m_capture.snapshotted(Generation(generation), SnapshotId(snapshot), now());
     if (m_cached && !m_capture.hasCache())
         dropCache();
     settle();
+}
+
+void PreviewCapture::snapshotFailed(int generation, int snapshot, const QString &error)
+{
+    QMetaObject::invokeMethod(this, [this, generation, snapshot, error] {
+        m_capture.snapshotFailed(Generation(generation), SnapshotId(snapshot), error.toStdString(), now());
+        settle();
+    }, Qt::QueuedConnection);
 }
 
 void PreviewCapture::failed(int generation, const QString &error)
@@ -324,20 +338,28 @@ QVariantMap PreviewCapture::report() const
         {QStringLiteral("negotiation_ms"), qint64(s.negotiation)},
         {QStringLiteral("wakeup_ms"), qint64(s.wakeup)},
     };
-    if (s.lastShown >= 0 && m_capture.content() != Content::None)
+    if (s.lastShown >= 0 && m_capture.content() != Content::None) {
         m[QStringLiteral("age_ms")] = qint64(now() - s.lastShown);
+        m[QStringLiteral("age_kind")] = s.lastShownEstimated ? QStringLiteral("estimated") : QStringLiteral("measured");
+    }
     if (!m_capture.error().empty())
         m[QStringLiteral("error")] = QString::fromStdString(m_capture.error());
     return m;
 }
 
 CaptureRuntime::CaptureRuntime(QObject *parent)
+    : CaptureRuntime(QDBusConnection::sessionBus(), LockWatcher::sandboxRequested(), parent)
+{
+}
+
+CaptureRuntime::CaptureRuntime(const QDBusConnection &bus, bool sandbox, QObject *parent)
     : QObject(parent)
+    , m_lock(sandbox)
 {
     m_clock.start();
     m_timer.setSingleShot(true);
     connect(&m_timer, &QTimer::timeout, this, &CaptureRuntime::run);
-    watchLock();
+    new LockWatcher(bus, m_lock, [this] { lockChanged(); }, this);
 }
 
 CaptureRuntime::~CaptureRuntime()
@@ -345,25 +367,6 @@ CaptureRuntime::~CaptureRuntime()
     const auto previews = m_previews;
     for (PreviewCapture *p : previews)
         p->setRuntime(nullptr);
-}
-
-void CaptureRuntime::watchLock()
-{
-    QDBusConnection bus = QDBusConnection::sessionBus();
-    if (!bus.isConnected())
-        return;
-    const QString service = QStringLiteral("org.freedesktop.ScreenSaver");
-    const QString path = QStringLiteral("/ScreenSaver");
-    bus.connect(service, path, service, QStringLiteral("ActiveChanged"), this, SLOT(lockChanged(bool)));
-    QDBusMessage call = QDBusMessage::createMethodCall(service, path, service, QStringLiteral("GetActive"));
-    call.setAutoStartService(false);
-    auto *watcher = new QDBusPendingCallWatcher(bus.asyncCall(call), this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *w) {
-        QDBusPendingReply<bool> reply = *w;
-        if (reply.isValid())
-            setLocked(reply.value());
-        w->deleteLater();
-    });
 }
 
 void CaptureRuntime::add(PreviewCapture *p)
@@ -469,11 +472,13 @@ void CaptureRuntime::setPressure(double v)
     invalidate();
 }
 
-void CaptureRuntime::setLocked(bool locked)
+QString CaptureRuntime::lockState() const
 {
-    if (locked == m_locked)
-        return;
-    m_locked = locked;
+    return QString::fromLatin1(lockStateName(m_lock.state()));
+}
+
+void CaptureRuntime::lockChanged()
+{
     for (PreviewCapture *p : std::as_const(m_previews))
         p->updateEligibility();
     invalidate();
@@ -549,7 +554,7 @@ void CaptureRuntime::swapped()
 
 QVariantMap CaptureRuntime::describe() const
 {
-    QVariantMap m{{QStringLiteral("retain_stream"), m_retain}};
+    QVariantMap m{{QStringLiteral("retain_stream"), m_retain}, {QStringLiteral("lock_state"), lockState()}};
     if (m_override) {
         m[QStringLiteral("override")] = describePolicy(*m_override);
         return m;

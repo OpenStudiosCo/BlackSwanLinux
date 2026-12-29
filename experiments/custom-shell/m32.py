@@ -11,6 +11,7 @@ import argparse
 import json
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -28,14 +29,65 @@ CHANNEL = "file:///home/repo/experiments/custom-shell/qml/TestChannel.qml"
 
 
 class ScheduledHost(Host):
-    def __init__(self, test=True):
+    def __init__(self, test=True, lock_fallback=True):
         super().__init__("scheduled", test=test)
+        self.lock_fallback = lock_fallback
 
     def start(self):
         env = qml_env(False)
+        # The sandbox runs KWin without a lock screen.
+        if self.lock_fallback:
+            env["BLACKSWAN_SANDBOX_LOCK"] = "absent"
         if self.test:
             env["BLACKSWAN_TEST_HARNESS"] = CHANNEL
         self.proc = spawn("shell", [str(REPO / "build/custom-shell/blackswan-shell"), str(REPO / SHELL)], env)
+
+
+class FakeLock:
+    """A stand-in org.freedesktop.ScreenSaver on the sandbox session bus."""
+
+    XML = """<node><interface name="org.freedesktop.ScreenSaver">
+      <method name="GetActive"><arg type="b" direction="out"/></method>
+      <signal name="ActiveChanged"><arg type="b"/></signal></interface></node>"""
+    NAME = "org.freedesktop.ScreenSaver"
+
+    @staticmethod
+    def available():
+        try:
+            from gi.repository import Gio  # noqa: F401
+        except ImportError:
+            return False
+        return True
+
+    def __init__(self):
+        from gi.repository import Gio, GLib
+        self.Gio, self.GLib = Gio, GLib
+        self.active = False
+        self.bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        info = Gio.DBusNodeInfo.new_for_xml(self.XML).interfaces[0]
+        self.bus.register_object("/ScreenSaver", info, self._call, None, None)
+        loop = GLib.MainLoop()
+        threading.Thread(target=loop.run, daemon=True).start()
+
+    def _call(self, _bus, _sender, _path, _iface, _method, _args, invocation):
+        invocation.return_value(self.GLib.Variant("(b)", (self.active,)))
+
+    def _dbus(self, method, args):
+        return self.bus.call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", method,
+                                  args, None, self.Gio.DBusCallFlags.NONE, -1, None).unpack()[0]
+
+    def start(self, active):
+        self.active = active
+        if self._dbus("RequestName", self.GLib.Variant("(su)", (self.NAME, 4))) != 1:
+            raise RuntimeError("could not own org.freedesktop.ScreenSaver")
+
+    def set(self, active):
+        self.active = active
+        self.bus.emit_signal(None, "/ScreenSaver", self.NAME, "ActiveChanged", self.GLib.Variant("(b)", (active,)))
+        self.bus.flush_sync(None)
+
+    def stop(self):
+        self._dbus("ReleaseName", self.GLib.Variant("(s)", (self.NAME,)))
 
 
 def monitor():
@@ -207,24 +259,18 @@ def integration(s):
     c("rebind", wa, "-")
     s.expect("recovery_after_rebind", wa, live)
 
-    # Simulated lock signal. This is not a real session lock.
-    try:
-        from gi.repository import Gio, GLib
-    except ImportError:
+    # Simulated lock service. This is not a real session lock.
+    locker = FakeLock() if FakeLock.available() else None
+    if locker is None:
         s.checks["simulated_lock"] = {"ok": True, "skipped": "PyGObject is unavailable"}
     else:
-        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-        bus.call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
-                      GLib.Variant("(su)", ("org.freedesktop.ScreenSaver", 4)), None, Gio.DBusCallFlags.NONE, -1, None)
-
-        def lock(active):
-            bus.emit_signal(None, "/ScreenSaver", "org.freedesktop.ScreenSaver", "ActiveChanged",
-                            GLib.Variant("(b)", (active,)))
-            bus.flush_sync(None)
-        lock(True)
+        locker.start(False)
+        locker.set(True)
         s.expect("simulated_lock_releases", wa, lambda p: gone(p) and p["reason"] == "session locked")
-        lock(False)
+        locker.set(False)
         s.expect("simulated_unlock_restores", wa, live)
+        locker.stop()
+        s.expect("sandbox_fallback_without_lock_service", wa, live)
 
     # Intermittent capture.
     c("minimize", wa)
@@ -236,6 +282,10 @@ def integration(s):
     s.check("intermittent_refreshes", p1["refreshes"] - p0["refreshes"] >= 2, refreshes=p1["refreshes"] - p0["refreshes"])
     st, ws = s.probe(1, "--static")
     s.expect("static_window_goes_stale", ws, lambda p: p["content"] == "stale", timeout=6)
+    s.until(ws, lambda p: p["state"] == "paused")
+    streams = s.preview(ws)["streams"]
+    s.policy("live")
+    s.expect("static_window_resumes", ws, lambda p: live(p) and p["streams"] == streams)
     s.drop(st)
 
     # Scheduler behaviour.
@@ -313,6 +363,26 @@ def integration(s):
         c.wait_ready(20)
         ok &= live(s.until(wr, live))
     s.check("repeated_shell_restarts", ok)
+
+    # Production lock handling, without the sandbox fallback.
+    s.host.stop()
+    s.host.lock_fallback = False
+    s.host.start()
+    c.wait_ready(20)
+    time.sleep(1.0)
+    s.expect("unknown_lock_state_blocks_capture", wr, lambda p: gone(p) and p["reason"] == "lock state unknown")
+    if locker is not None:
+        locker.start(True)
+        s.expect("lock_service_reports_locked", wr, lambda p: gone(p) and p["reason"] == "session locked")
+        s.host.stop()
+        s.host.start()
+        c.wait_ready(20)
+        time.sleep(1.0)
+        s.expect("restart_while_locked", wr, lambda p: gone(p) and p["reason"] == "session locked")
+        locker.set(False)
+        s.expect("unlock_after_restart", wr, live)
+        locker.stop()
+        s.expect("lost_lock_service_releases", wr, lambda p: gone(p) and p["reason"] == "lock state unknown")
     s.drop(r)
 
 

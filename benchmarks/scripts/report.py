@@ -6,6 +6,7 @@ files from M3.1 can be read through load().
 """
 
 import copy
+import hashlib
 import json
 import statistics
 import time
@@ -34,7 +35,8 @@ METRICS = {
     "estimated_output_fps": {"unit": "frames/s", "kind": "estimated",
                              "source": "estimated_decoder_fps minus video output drops"},
     "preview_age_ms": {"unit": "ms", "kind": "measured",
-                       "source": "time since the last frame shown by the preview was received, at the end of the sample"},
+                       "source": "time since the last frame shown by the preview was received, at the end of the sample; "
+                                 "estimated for snapshots, where capture.age_kind is estimated"},
     "negotiation_ms": {"unit": "ms", "kind": "measured",
                        "source": "time from requesting a capture stream to its first frame"},
     "wakeup_ms": {"unit": "ms", "kind": "measured",
@@ -363,11 +365,64 @@ def upgrade_sample(s, candidate):
     return s
 
 
-def load(path):
-    """Read a combined benchmark result of either schema in schema 2 form."""
-    data = json.loads(Path(path).read_text())
+VALIDITY = Path(__file__).resolve().parents[1] / "validity.json"
+
+
+def known_invalid(raw, manifest=VALIDITY):
+    """Validity rules recorded for a result file, matched by its SHA-256."""
+    if not Path(manifest).exists():
+        return []
+    digest = hashlib.sha256(raw).hexdigest()
+    for entry in json.loads(Path(manifest).read_text())["files"]:
+        if entry["sha256"] == digest:
+            return entry["invalid"]
+    return []
+
+
+def exclude_invalid(data, rules):
+    """Remove annotated invalid metrics from a loaded result and recompute its summaries.
+
+    A rule names a metric and may be limited to a candidate, to preview modes
+    (modes) or to windows whose capture mode is outside except_capture_modes.
+    """
+    for rule in rules:
+        metric = rule["metric"]
+        for cand, r in data.get("candidates", {}).items():
+            if rule.get("candidate", cand) != cand:
+                continue
+            for c in r.get("cases", []) + r.get("software_rendering", []) + r.get("invalid", []):
+                if "runs" not in c:
+                    continue
+                for mode, samples in c["runs"].items():
+                    if mode not in rule.get("modes", [mode]):
+                        continue
+                    for s in samples:
+                        for w in s.get("windows", {}).values():
+                            cap = w.get("capture") or {}
+                            if cap.get("mode") in rule.get("except_capture_modes", ()):
+                                continue
+                            if metric in w:
+                                w[metric] = None
+                            cap.pop(metric, None)
+                c["summary"] = {m: summarise(v) for m, v in c["runs"].items()}
+                for m in c["runs"]:
+                    if f"{m}_minus_suspended" in c:
+                        c[f"{m}_minus_suspended"] = delta(c["runs"][m], c["runs"]["suspended"])
+    if rules:
+        data["excluded_metrics"] = rules
+    return data
+
+
+def load(path, exclude=True):
+    """Read a combined benchmark result of either schema in schema 2 form.
+
+    Metrics listed as invalid in benchmarks/validity.json are removed unless
+    exclude is false. The file itself is never changed.
+    """
+    raw = Path(path).read_bytes()
+    data = json.loads(raw)
     if data.get("schema", 1) >= SCHEMA:
-        return data
+        return exclude_invalid(data, known_invalid(raw)) if exclude else data
     for cand, r in data.get("candidates", {}).items():
         for c in r.get("cases", []) + r.get("software_rendering", []):
             if "runs" not in c:
@@ -381,7 +436,7 @@ def load(path):
     data["schema"] = SCHEMA
     data["upgraded_from"] = 1
     data["against_none"] = compare(data.get("candidates", {}))
-    return data
+    return exclude_invalid(data, known_invalid(raw)) if exclude else data
 
 
 def dump(value, depth=0):

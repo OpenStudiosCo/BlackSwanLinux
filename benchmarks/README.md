@@ -111,7 +111,7 @@ Each result file repeats these definitions under `metrics`.
 | `preview_updates_per_s` | updates/s | estimated | Captured frames followed by a swap of the shell window, or native redraws |
 | `display_presentation` | frames/s | unavailable | The sandbox cannot observe physical scanout |
 | `estimated_decoder_fps` | frames/s | estimated | mpv timeline advance times the stream rate, minus decoder drops |
-| `preview_age_ms` | ms | measured | Age of the frame the preview shows at the end of the sample |
+| `preview_age_ms` | ms | measured | Age of the frame the preview shows at the end of the sample. Estimated for snapshots and marked by `capture.age_kind` |
 | `negotiation_ms` | ms | measured | From requesting a stream to its first frame |
 | `wakeup_ms` | ms | measured | From resuming capture to the accepted frame |
 | `idle_return_ms` | ms | measured | From suspending capture until hidden windows stop damaging |
@@ -161,5 +161,10 @@ runner refuses to write inside `experiments/m3-results` or
   `scheduling-greedy.json`, `wakeup_ms` carries over from earlier policies, so
   only its intermittent values are meaningful. `methodology-check.json` records
   `preview_age_ms` for suspended previews. Both were corrected afterwards.
+  [validity.json](validity.json) lists these cases, and `report.load()` removes
+  the affected values. `report.load(path, exclude=False)` returns the file as
+  recorded.
+- Snapshot ages in the M3.2 results could be taken from a frame received after
+  the snapshot was requested.
 - Per-process GPU and video decoder utilisation need `nvidia-smi`.
 - The monitor effect was built against KWin 6.8.4.

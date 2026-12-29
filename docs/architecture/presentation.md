@@ -92,7 +92,7 @@ The scheduler shares a total frame budget and considers visibility, focus, recen
 
 ## Eligibility
 
-Eligibility is a privacy and security decision made before scheduling. A window excluded from capture, any window while the session is locked and a closed window are ineligible. Losing eligibility discards the capture stream and any cached image. No scheduling policy can make an ineligible window capturable.
+Eligibility is a privacy and security decision made before scheduling. A window excluded from capture, any window while the session is locked or its lock state is unknown, and a closed window are ineligible. Losing eligibility discards the capture stream and any cached image. No scheduling policy can make an ineligible window capturable.
 
 ## Declarative selection
 

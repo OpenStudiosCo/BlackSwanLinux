@@ -30,7 +30,9 @@ flowchart LR
 | --- | --- |
 | [capture/scheduler.cpp](../../experiments/custom-shell/capture/scheduler.cpp) | Chooses one policy per window. Plain C++ |
 | [capture/capture.cpp](../../experiments/custom-shell/capture/capture.cpp) | Eligibility and the lifecycle of one capture. Plain C++ |
-| [capture/runtime.cpp](../../experiments/custom-shell/capture/runtime.cpp) | QML binding, the shared timer and the lock-state listener |
+| [capture/lockstate.cpp](../../experiments/custom-shell/capture/lockstate.cpp) | Session lock state. Plain C++ |
+| [capture/runtime.cpp](../../experiments/custom-shell/capture/runtime.cpp) | QML binding and the shared timer |
+| [capture/lockwatcher.cpp](../../experiments/custom-shell/capture/lockwatcher.cpp) | Follows the lock service on D-Bus |
 | [qml/CaptureStream.qml](../../experiments/custom-shell/qml/CaptureStream.qml) | One `ScreencastingRequest` and `PipeWireSourceItem` |
 | [capture/pipewirebridge.cpp](../../experiments/custom-shell/capture/pipewirebridge.cpp) | Rate, activity and frame events of the KPipeWire stream |
 | [qml/CaptureView.qml](../../experiments/custom-shell/qml/CaptureView.qml) | Shows the stream or the cached image |
@@ -41,11 +43,13 @@ The scheduler and capture controller are candidates for production code. The tas
 
 ## Security and privacy
 
-Eligibility is checked before any policy is applied. Capture is refused when the window is closed, when it is excluded from capture or while the session is locked. Losing eligibility destroys the stream and the cached image immediately. A policy, including a fixed override, cannot restore capture for an ineligible window.
+Eligibility is checked before any policy is applied. Capture is refused when the window is closed, when it is excluded from capture and whenever the session is not confirmed unlocked. Losing eligibility destroys the stream and the cached image immediately. A policy, including a fixed override, cannot restore capture for an ineligible window.
 
 Each stream has a generation number. Frames, snapshots and failures from an earlier generation are discarded, so a late frame cannot reappear after exclusion, closure or a change of window.
 
-The runtime listens to `org.freedesktop.ScreenSaver` on the session bus. The sandbox disables the lock screen, so the tests only simulate that signal. Real locking still needs the [isolated validation](../development/environment.md#session-lock-validation).
+The lock state is `unknown`, `locked` or `unlocked`. It starts unknown, and capture waits until `org.freedesktop.ScreenSaver` on the session bus confirms an unlocked session. A missing bus, a missing service, a failed query or the loss of the service leaves the state unknown. When a service appears or restarts, the state returns to unknown until the new service answers. The runtime listens only to the current owner of the service, and an answer that arrives after a newer notification or a change of owner is ignored.
+
+The sandbox disables the lock screen. `ScheduledHost` in [m32.py](../../experiments/custom-shell/m32.py) sets `BLACKSWAN_SANDBOX_LOCK=absent`, which treats the absence of a lock service as unlocked. The shell honours this only inside the sandbox's environment, and a lock service that appears there is still followed. The tests use a stand-in service. Real locking still needs the [isolated validation](../development/environment.md#session-lock-validation).
 
 Exclusion relies on the shell honouring `IsExcludedFromCapture`. Enforcement inside KWin's window screencast remains an upstream request in [rendering.md](rendering.md#upstream-kwin-changes).
 
@@ -56,13 +60,14 @@ Exclusion relies on the shell honouring `IsExcludedFromCapture`. Enforcement ins
 | `idle` | No stream and no cached image |
 | `requesting` | Waiting for KWin to offer a stream |
 | `negotiating` | Stream offered, waiting for its first frame |
-| `streaming` | Receiving frames |
+| `streaming` | Receiving frames, or idle while the source is unchanged |
+| `resuming` | Retained stream reactivated, waiting for its first frame |
 | `paused` | Stream retained but inactive |
 | `cached` | Holding a cached image without a stream |
 | `failed` | Retries exhausted |
 | `closed` | The preview is gone |
 
-A request that is not answered within 1 second, a stream that delivers no frame within 3 seconds and a stream error are retried. After four attempts the capture reports `failed`, and the scheduler treats it as unavailable. A change of window identity discards the old stream and cache and starts again.
+A request that is not answered within 1 second, a new or resumed stream that delivers no frame within 3 seconds, a stream error and a snapshot that fails or takes longer than 500 ms are retried. Attempts are counted until a stream completes what its policy needs: a frame for continuous capture, or a stored snapshot for cached and intermittent capture. After four attempts the capture reports `failed` and stays there until `retry()` is called or the window changes. The scheduler treats a failed capture as unavailable. A change of window identity discards the old stream and cache and starts again.
 
 ### KPipeWire dependency
 
@@ -105,7 +110,17 @@ Priorities are served in the order hovered, focused, recently active, visible an
 
 An earlier version gave each preview its full rate in turn. At 20 windows this left every minimized window and two visible windows cached. That run is kept in [scheduling-greedy.json](../../experiments/m3.2-results/scheduling-greedy.json).
 
-The budget counts frames. It does not measure the cost of each frame, so a heavy 3D window and a light 2D window consume the same share.
+The scheduler is a frame allocation policy. It does not guarantee a fixed computational cost. These quantities are distinct:
+
+| Quantity | Meaning |
+| --- | --- |
+| Requested update budget | The preview updates per second the scheduler allocates. An intermittent preview counts as one update per period |
+| Captured frames | Frames KWin actually sends. A static window sends none, and an intermittent refresh receives at least two |
+| Source application frames | Frames the application renders. Under a continuous limit a hidden application keeps rendering at its own rate |
+| Snapshot operations | One readback per intermittent refresh or cached image |
+| Total computational cost | CPU, GPU and memory used by the applications, KWin and the shell together |
+
+A heavy 3D window and a light 2D window consume the same share of the budget.
 
 ### Stability
 
@@ -133,11 +148,17 @@ Both stop the hidden client. Pausing is the default because it reuses the stream
 
 ### Refresh
 
-KWin resends the current contents when a stream starts or resumes. An intermittent refresh therefore waits for the second frame before storing it. If none arrives within 400 ms, the previous image is kept and marked stale. A window that has not changed is marked stale in the same way, because the shell cannot tell an unchanged window from a stalled one.
+KWin resends the current contents when a stream starts or resumes. An intermittent refresh therefore waits for the second frame before storing it. If the stream answers but no second frame arrives within 400 ms, the previous image is kept and marked stale. A window that has not changed is marked stale in the same way, because the shell cannot tell an unchanged window from a stalled one.
+
+### Resuming a retained stream
+
+KWin sends the current contents whenever a paused window stream resumes, including for a static window. The controller therefore waits in `resuming` for that frame and keeps showing the cached image meanwhile. Once the frame arrives, capture is `streaming`. A static window then produces no further frames, and that is left alone. If the frame does not arrive within 3 seconds, the stream is treated as stalled and recreated within the retry limit.
 
 ### Cache
 
 The cached image is a copy at the preview's size, taken with `grabToImage`. `ShaderEffectSource` was tried first and lost its contents when the stream was destroyed. `grabToImage` reads the frame back to memory, and that cost is included in the intermittent measurements.
+
+Each snapshot request has its own identifier, so a late result cannot complete a newer request on the same stream. The image is timestamped with the frame that was current when the snapshot was requested. `grabToImage` may store a later frame, so this age is reported as `estimated`. The age of live content is the measured time since its frame was received.
 
 ### Appearance
 
@@ -146,13 +167,14 @@ Live content has no label. Intermittent content is labelled `periodic`. Cached a
 ## Tests
 
 - [test_capture.cpp](../../experiments/custom-shell/tests/test_capture.cpp) covers eligibility, the lifecycle and the scheduler with a fake backend and a manual clock.
+- [test_lock.cpp](../../experiments/custom-shell/tests/test_lock.cpp) covers lock-state tracking on a private D-Bus.
 - [test_kpipewire.cpp](../../experiments/custom-shell/tests/test_kpipewire.cpp) checks the stream lookup.
 - [benchmarks/tests/test_bench.py](../../benchmarks/tests/test_bench.py) covers validation, window identity, accounting, schema compatibility and result protection.
-- `m32.py test` runs 45 checks with real windows. They cover exclusion while streaming and while cached, identity replacement, closure during negotiation, failure and recovery, simulated locking, fullscreen, taskbar visibility, off-screen previews, the budget, repeated suspension and repeated shell restarts. All passed in [scheduled-test.json](../../experiments/m3.2-results/scheduled-test.json).
+- `m32.py test` runs 52 checks with real windows. They cover exclusion while streaming and while cached, identity replacement, closure during negotiation, failure and recovery, simulated locking, fullscreen, taskbar visibility, off-screen previews, the budget, repeated suspension and repeated shell restarts. [scheduled-test.json](../../experiments/m3.2-results/scheduled-test.json) records the 45 checks of M3.2. The later checks cover an unknown lock state, restarting while locked, loss of the lock service and resuming a static window.
 
 ## Measurements
 
-All measurements ran on the CachyOS workstation with an RTX 3080, KWin 6.8.4, KPipeWire 6.8.4 and Qt 6.12.1, at 1280x720 and 60 Hz. Sessions were nested unless marked headless. Each figure is the median of three repetitions, with a 1.5 second warm-up and 4 second samples. CPU is the percentage of one logical core. Metrics are defined in [benchmarks/README.md](../../benchmarks/README.md#metrics). Every case was valid.
+All measurements ran on the CachyOS workstation with an RTX 3080, KWin 6.8.4, KPipeWire 6.8.4 and Qt 6.12.1, at 1280x720 and 60 Hz. Sessions were nested unless marked headless. Each figure is the median of three repetitions, with a 1.5 second warm-up and 4 second samples. CPU is the percentage of one logical core. Metrics are defined in [benchmarks/README.md](../../benchmarks/README.md#metrics). Every case was valid. These results predate the M3.2.1 lifecycle corrections. Known invalid metrics are listed in [benchmarks/validity.json](../../benchmarks/validity.json).
 
 ### Methodology check
 

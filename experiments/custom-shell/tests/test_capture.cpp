@@ -34,8 +34,10 @@ struct Fake : Backend {
     }
     void setActive(Generation, bool a) override { active = a; }
     void setRate(Generation, int f) override { fps = f; }
-    void snapshot(Generation) override
+    SnapshotId snap = 0;
+    void snapshot(Generation, SnapshotId s) override
     {
+        snap = s;
         snapshots++;
         cache = true;
     }
@@ -50,6 +52,32 @@ void stream(Capture &c, Fake &f, Millis t)
 {
     c.negotiated(f.open_g, t);
     c.frame(f.open_g, t + 10);
+}
+
+// Deliver frames on every new stream until capture fails. Returns the final time.
+Millis failSnapshots(Capture &c, Fake &f, bool immediate, Millis t = 0)
+{
+    for (int i = 0; i < 20 && c.state() != State::Failed; ++i) {
+        if (c.state() == State::Requesting) {
+            stream(c, f, t);
+            if (c.pendingSnapshot() == 0)
+                c.frame(f.open_g, t + 20);
+            if (immediate)
+                c.snapshotFailed(f.open_g, f.snap, "no image", t + 30);
+        }
+        if (c.deadline() < 0)
+            break;
+        t = c.deadline();
+        c.tick(t);
+    }
+    return t;
+}
+
+void cache(Capture &c, Fake &f, Millis t)
+{
+    c.setPolicy(cached(), t);
+    stream(c, f, t);
+    c.snapshotted(f.open_g, f.snap, t + 20);
 }
 
 WindowState win(const std::string &id)
@@ -101,7 +129,7 @@ private Q_SLOTS:
         QVERIFY(f.open_g != 0);
         stream(c, f, 10);
         Eligibility locked;
-        locked.sessionLocked = true;
+        locked.lock = LockState::Locked;
         c.setEligibility(locked, 30);
         QCOMPARE(f.open_g, Generation(0));
         QCOMPARE(c.content(), Content::None);
@@ -132,7 +160,7 @@ private Q_SLOTS:
         c.bind("a", 0);
         c.setPolicy(cached(), 0);
         stream(c, f, 0);
-        c.snapshotted(f.open_g, 20);
+        c.snapshotted(f.open_g, f.snap, 20);
         QCOMPARE(c.content(), Content::Cached);
         QVERIFY(f.cache);
         Eligibility e;
@@ -160,7 +188,7 @@ private Q_SLOTS:
         QCOMPARE(c.state(), State::Requesting);
         stream(c, f, 30);
         c.setPolicy(cached(), 50);
-        c.snapshotted(f.open_g, 60);
+        c.snapshotted(f.open_g, f.snap, 60);
         QVERIFY(f.cache);
         c.bind("c", 70);
         QVERIFY(!f.cache);
@@ -212,6 +240,303 @@ private Q_SLOTS:
         QCOMPARE(c.state(), State::Requesting);
     }
 
+    void snapshotFailuresAreBounded_data()
+    {
+        QTest::addColumn<bool>("immediate");
+        QTest::addColumn<bool>("periodic");
+        QTest::newRow("timeout cached") << false << false;
+        QTest::newRow("immediate cached") << true << false;
+        QTest::newRow("timeout intermittent") << false << true;
+        QTest::newRow("immediate intermittent") << true << true;
+    }
+
+    void snapshotFailuresAreBounded()
+    {
+        QFETCH(bool, immediate);
+        QFETCH(bool, periodic);
+        Fake f;
+        CaptureConfig cfg;
+        Capture c(f, cfg);
+        c.bind("a", 0);
+        c.setPolicy(periodic ? intermittent() : cached(), 0);
+        const Millis t = failSnapshots(c, f, immediate);
+        QCOMPARE(c.state(), State::Failed);
+        QCOMPARE(c.stats().streams, std::uint64_t(cfg.attempts));
+        QCOMPARE(f.snapshots, cfg.attempts);
+        QCOMPARE(c.stats().failures, std::uint64_t(1));
+        QCOMPARE(c.deadline(), Millis(-1));
+        c.tick(t + 60000);
+        QCOMPARE(c.state(), State::Failed);
+        QCOMPARE(c.stats().streams, std::uint64_t(cfg.attempts));
+    }
+
+    void snapshotFailureAfterLiveFrames()
+    {
+        Fake f;
+        CaptureConfig cfg;
+        Capture c(f, cfg);
+        c.bind("a", 0);
+        c.setPolicy(live(), 0);
+        stream(c, f, 0);
+        c.frame(f.open_g, 20);
+        c.setPolicy(cached(), 30);
+        c.failed(f.open_g, "snapshot lost", 40);
+        QCOMPARE(c.attempts(), 1);
+        c.tick(c.deadline());
+        failSnapshots(c, f, true, 1000);
+        QCOMPARE(c.state(), State::Failed);
+        QCOMPARE(c.stats().streams, std::uint64_t(cfg.attempts));
+    }
+
+    void recoveryAfterSnapshotExhaustion()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        c.setPolicy(cached(), 0);
+        Millis t = failSnapshots(c, f, true);
+        QCOMPARE(c.state(), State::Failed);
+        c.retry(t);
+        stream(c, f, t);
+        c.snapshotted(f.open_g, f.snap, t + 20);
+        QCOMPARE(c.state(), State::Paused);
+        QCOMPARE(c.content(), Content::Cached);
+        QCOMPARE(c.attempts(), 0);
+    }
+
+    void successfulSnapshotResetsAttempts()
+    {
+        Fake f;
+        CaptureConfig cfg;
+        Capture c(f, cfg);
+        c.bind("a", 0);
+        c.setPolicy(intermittent(), 0);
+        Millis t = 0;
+        for (int i = 1; i < cfg.attempts; ++i) {
+            stream(c, f, t);
+            c.frame(f.open_g, t + 20);
+            QCOMPARE(c.attempts(), i);
+            c.snapshotFailed(f.open_g, f.snap, "no image", t + 30);
+            t = c.deadline();
+            c.tick(t);
+        }
+        stream(c, f, t);
+        c.frame(f.open_g, t + 20);
+        QCOMPARE(c.attempts(), cfg.attempts);
+        c.snapshotted(f.open_g, f.snap, t + 30);
+        QCOMPARE(c.attempts(), 0);
+        QVERIFY(c.error().empty());
+        t = c.deadline();
+        c.tick(t);
+        c.frame(f.open_g, t + 10);
+        c.frame(f.open_g, t + 20);
+        c.snapshotFailed(f.open_g, f.snap, "no image", t + 30);
+        QCOMPARE(c.state(), State::Cached);
+        QCOMPARE(c.attempts(), 1);
+    }
+
+    void unknownLockDeniesCapture()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        Eligibility e;
+        e.lock = LockState::Unknown;
+        c.setEligibility(e, 0);
+        c.setPolicy(live(), 0);
+        QCOMPARE(f.open_g, Generation(0));
+        QCOMPARE(QByteArray(c.eligibility().denial()), QByteArray("lock state unknown"));
+    }
+
+    void lockDuringSnapshotAndIntermittent()
+    {
+        for (bool pending : {true, false}) {
+            Fake f;
+            Capture c(f);
+            c.bind("a", 0);
+            c.setPolicy(intermittent(), 0);
+            stream(c, f, 0);
+            c.frame(f.open_g, 20);
+            c.snapshotted(f.open_g, f.snap, 30);
+            c.tick(1000);
+            c.frame(f.open_g, 1010);
+            if (pending)
+                c.frame(f.open_g, 1020);
+            const Generation g = f.open_g;
+            const SnapshotId s = f.snap;
+            Eligibility e;
+            e.lock = LockState::Locked;
+            c.setEligibility(e, 1030);
+            c.snapshotted(g, s, 1040);
+            c.frame(g, 1050);
+            QVERIFY(!f.cache);
+            QVERIFY(!c.hasCache());
+            QCOMPARE(c.content(), Content::None);
+            QCOMPARE(c.deadline(), Millis(-1));
+            QCOMPARE(f.open_g, Generation(0));
+        }
+    }
+
+    void resumeAwaitsConfirmation()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        cache(c, f, 0);
+        QCOMPARE(c.state(), State::Paused);
+        QCOMPARE(c.deadline(), Millis(-1));
+        c.setPolicy(live(), 100);
+        QCOMPARE(c.state(), State::Resuming);
+        QCOMPARE(c.content(), Content::Cached);
+        QCOMPARE(c.deadline(), Millis(100 + CaptureConfig{}.resumeTimeout));
+        c.setPolicy({Mode::Limited, 10, 0, "test"}, 200);
+        QCOMPARE(c.state(), State::Resuming);
+        QCOMPARE(c.content(), Content::Cached);
+        QCOMPARE(c.deadline(), Millis(100 + CaptureConfig{}.resumeTimeout));
+        c.frame(f.open_g, 300);
+        QCOMPARE(c.state(), State::Streaming);
+        QCOMPARE(c.content(), Content::Live);
+        QCOMPARE(c.stats().wakeup, Millis(200));
+        QVERIFY(!f.cache);
+    }
+
+    void unchangedSourceIsLeftAlone()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        cache(c, f, 0);
+        c.setPolicy(live(), 100);
+        c.frame(f.open_g, 110);
+        QCOMPARE(c.deadline(), Millis(-1));
+        c.tick(60000);
+        QCOMPARE(c.state(), State::Streaming);
+        QCOMPARE(c.content(), Content::Live);
+        QCOMPARE(c.stats().streams, std::uint64_t(1));
+    }
+
+    void stalledResumeIsRecreated()
+    {
+        Fake f;
+        CaptureConfig cfg;
+        Capture c(f, cfg);
+        c.bind("a", 0);
+        cache(c, f, 0);
+        const Generation old = f.open_g;
+        c.setPolicy(live(), 100);
+        Millis t = c.deadline();
+        c.tick(t);
+        QCOMPARE(c.state(), State::Cached);
+        QCOMPARE(c.content(), Content::Cached);
+        QCOMPARE(f.open_g, Generation(0));
+        c.frame(old, t + 1);
+        QCOMPARE(c.content(), Content::Cached);
+        t = c.deadline();
+        c.tick(t);
+        stream(c, f, t);
+        QCOMPARE(c.content(), Content::Live);
+        QCOMPARE(c.stats().streams, std::uint64_t(2));
+        QCOMPARE(c.attempts(), 0);
+    }
+
+    void stalledResumeExhaustsRetries()
+    {
+        Fake f;
+        CaptureConfig cfg;
+        Capture c(f, cfg);
+        c.bind("a", 0);
+        cache(c, f, 0);
+        c.setPolicy(live(), 100);
+        for (int i = 0; i < 20 && c.deadline() >= 0; ++i)
+            c.tick(c.deadline());
+        QCOMPARE(c.state(), State::Failed);
+        QCOMPARE(c.content(), Content::Stale);
+        QCOMPARE(c.stats().streams, std::uint64_t(cfg.attempts));
+    }
+
+    void resumeAbandonedOrRedirected()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        cache(c, f, 0);
+        c.setPolicy(live(), 100);
+        c.setPolicy(cached(), 110);
+        QCOMPARE(c.state(), State::Paused);
+        QCOMPARE(c.deadline(), Millis(-1));
+        c.setPolicy(live(), 120);
+        c.setPolicy(intermittent(), 130);
+        QCOMPARE(c.state(), State::Resuming);
+        QCOMPARE(f.snapshots, 1);
+        c.frame(f.open_g, 140);
+        QCOMPARE(c.state(), State::Streaming);
+        QCOMPARE(f.snapshots, 1);
+        c.frame(f.open_g, 150);
+        QCOMPARE(f.snapshots, 2);
+    }
+
+    void intermittentResumeWithoutAnswerFails()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        c.setPolicy(intermittent(), 0);
+        stream(c, f, 0);
+        c.frame(f.open_g, 20);
+        c.snapshotted(f.open_g, f.snap, 30);
+        c.tick(1000);
+        QCOMPARE(c.state(), State::Resuming);
+        c.tick(c.deadline());
+        QCOMPARE(c.state(), State::Cached);
+        QCOMPARE(c.attempts(), 1);
+        QCOMPARE(c.stats().staleRefreshes, std::uint64_t(0));
+    }
+
+    void snapshotKeepsRequestedFrameTime()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        c.setPolicy(cached(), 0);
+        c.negotiated(f.open_g, 5);
+        c.frame(f.open_g, 10);
+        c.frame(f.open_g, 20);
+        c.snapshotted(f.open_g, f.snap, 30);
+        QCOMPARE(c.stats().lastShown, Millis(10));
+        QVERIFY(c.stats().lastShownEstimated);
+        c.setPolicy(live(), 40);
+        c.frame(f.open_g, 50);
+        QCOMPARE(c.stats().lastShown, Millis(50));
+        QVERIFY(!c.stats().lastShownEstimated);
+    }
+
+    void lateSnapshotCannotAnswerNewerRequest()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        c.setPolicy(live(), 0);
+        stream(c, f, 0);
+        const Generation g = f.open_g;
+        c.setPolicy(cached(), 20);
+        const SnapshotId first = f.snap;
+        c.setPolicy(live(), 30);
+        c.snapshotted(g, first, 35);
+        QVERIFY(!c.hasCache());
+        c.setPolicy(cached(), 40);
+        const SnapshotId second = f.snap;
+        QCOMPARE(f.open_g, g);
+        QVERIFY(second != first);
+        c.snapshotted(g, first, 50);
+        c.snapshotFailed(g, first, "late", 55);
+        QCOMPARE(c.pendingSnapshot(), second);
+        QVERIFY(!c.hasCache());
+        QCOMPARE(f.open_g, g);
+        c.snapshotted(g, second, 60);
+        QVERIFY(c.hasCache());
+        QCOMPARE(c.pendingSnapshot(), SnapshotId(0));
+    }
+
     void intermittentWaitsForNewFrame()
     {
         Fake f;
@@ -222,7 +547,7 @@ private Q_SLOTS:
         QCOMPARE(f.snapshots, 0);
         c.frame(f.open_g, 30);
         QCOMPARE(f.snapshots, 1);
-        c.snapshotted(f.open_g, 40);
+        c.snapshotted(f.open_g, f.snap, 40);
         QCOMPARE(c.state(), State::Paused);
         QCOMPARE(c.content(), Content::Intermittent);
         QVERIFY(!f.active);
@@ -247,7 +572,7 @@ private Q_SLOTS:
         c.setPolicy(intermittent(1000), 0);
         stream(c, f, 0);
         c.tick(c.deadline());
-        c.snapshotted(f.open_g, 500);
+        c.snapshotted(f.open_g, f.snap, 500);
         QCOMPARE(c.content(), Content::Stale);
         QCOMPARE(c.stats().shown, std::uint64_t(0));
     }
@@ -261,7 +586,7 @@ private Q_SLOTS:
         c.bind("a", 0);
         c.setPolicy(cached(), 0);
         stream(c, f, 0);
-        c.snapshotted(f.open_g, 20);
+        c.snapshotted(f.open_g, f.snap, 20);
         QCOMPARE(c.state(), State::Cached);
         QCOMPARE(f.open_g, Generation(0));
     }
@@ -276,7 +601,7 @@ private Q_SLOTS:
             stream(c, f, i * 100);
             QCOMPARE(c.content(), Content::Live);
             c.setPolicy(cached(), i * 100 + 20);
-            c.snapshotted(f.open_g, i * 100 + 30);
+            c.snapshotted(f.open_g, f.snap, i * 100 + 30);
             QCOMPARE(c.state(), State::Paused);
             c.setPolicy({Mode::Suspended, 0, 0, ""}, i * 100 + 40);
             QCOMPARE(c.state(), State::Idle);

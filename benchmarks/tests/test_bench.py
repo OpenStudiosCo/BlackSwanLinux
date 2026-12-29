@@ -141,6 +141,31 @@ class Compatibility(unittest.TestCase):
         self.assertIn("source.swarm-20000-c4000.window0.captured_frames_per_s", summary)
         self.assertEqual(path.read_bytes(), before)
 
+    def test_validity_manifest_matches_results(self):
+        manifest = json.loads(report.VALIDITY.read_text())
+        for entry in manifest["files"]:
+            self.assertEqual(report.known_invalid((ROOT / entry["file"]).read_bytes()), entry["invalid"])
+
+    def test_invalid_metrics_are_excluded_selectively(self):
+        path = ROOT / "experiments/m3.2-results/capture-modes.json"
+        before = path.read_bytes()
+        raw = report.load(path, exclude=False)["candidates"]["scheduled"]["cases"][0]["summary"]
+        clean = report.load(path)
+        summary = clean["candidates"]["scheduled"]["cases"][0]["summary"]
+        key = "source.probe.window0.wakeup_ms"
+        self.assertIn(key, raw["live"])
+        self.assertNotIn(key, summary["live"])
+        self.assertEqual(summary["intermittent-1"][key], raw["intermittent-1"][key])
+        self.assertEqual(summary["live"]["session.cpu_pct"], raw["live"]["session.cpu_pct"])
+        self.assertEqual(clean["excluded_metrics"][0]["metric"], "wakeup_ms")
+        self.assertEqual(path.read_bytes(), before)
+
+        path = ROOT / "experiments/m3.2-results/methodology-check.json"
+        case = report.load(path)["candidates"]["shell"]["cases"][0]
+        age = f"source.{case['workload']}.window0.preview_age_ms"
+        self.assertNotIn(age, case["summary"]["suspended"])
+        self.assertIn(age, case["summary"]["live"])
+
     def test_dump_round_trips(self):
         value = {"a": [1, {"b": "c" * 200}], "d": None}
         self.assertEqual(json.loads(report.dump(value)), value)
