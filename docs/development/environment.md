@@ -32,7 +32,7 @@ Not installed: podman, docker, labwc, Wayfire, Xephyr, Blender, stress-ng, tmux,
 
 1. **Nested sessions** are the default. See [experiments/shared/README.md](../../experiments/shared/README.md).
 2. **Ubuntu 26.04 QEMU VM** is planned for package parity. One cloud image is provisioned by Ansible from `provisioning/`, with copy-on-write overlays per candidate. See the [Ubuntu 26.04 compatibility plan](ubuntu-26.04.md).
-3. **Rootless build container** is proposed as a preliminary compilation check before the VM.
+3. **Rootless Ubuntu 26.04 build environment** checks compilation and the unit tests. See [ubuntu-26.04.md](ubuntu-26.04.md#build-environment).
 4. **Native Ubuntu installation** is reserved for candidates that pass the preview and integration stages.
 
 The host runs newer versions than Ubuntu 26.04, notably KWin 6.8.4 against 6.6.7 and Enlightenment 0.28.0 against 0.27.1. Nested results on the host must be rechecked in the VM.
@@ -53,6 +53,18 @@ These come from single functional runs on the host and are not benchmarks.
 - With `E_COMP_ENGINE=gl`, nested Enlightenment 0.28.0 on this NVIDIA host failed to present the Qt probe with EGL errors and reported 0 fps. The sandbox therefore keeps the default engine.
 - VLC exposed MPRIS on the private bus and obeyed pause and play.
 
+## Building
+
+[experiments/shared/build.py](../../experiments/shared/build.py) builds each component on its own into `build/`. `build.py --list` names them.
+
+```sh
+experiments/shared/build.py capture
+experiments/shared/build.py shell tests
+experiments/shared/build.py monitor workloads
+```
+
+`capture` needs only a C++20 compiler. `shell` needs Qt 6 and KPipeWire. The historical experiments are built with `harness`, `native` and `enlightenment`.
+
 ## Tests
 
 ```sh
@@ -62,6 +74,8 @@ experiments/custom-shell/m32.py test --headless
 ```
 
 The first two need no display. The integration checks run inside the sandbox.
+
+`QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml` loads the shell's QML components against the installed QML modules. It does not test a Wayland session.
 
 ## Session lock validation
 

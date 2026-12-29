@@ -205,8 +205,15 @@ void Capture::dropAll()
 
 void Capture::apply(Millis now)
 {
-    if (m_state == State::Closed || m_state == State::Failed)
+    if (m_state == State::Closed)
         return;
+    if (m_state == State::Failed) {
+        // Suspension still releases content, but only retry() or a new window
+        // leaves the failed state.
+        if (m_policy.mode == Mode::Suspended)
+            dropAll();
+        return;
+    }
     if (m_window.empty() || !m_eligibility.allowed())
         return;
     if (m_policy.mode == Mode::Suspended) {

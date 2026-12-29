@@ -67,7 +67,7 @@ Exclusion relies on the shell honouring `IsExcludedFromCapture`. Enforcement ins
 | `failed` | Retries exhausted |
 | `closed` | The preview is gone |
 
-A request that is not answered within 1 second, a new or resumed stream that delivers no frame within 3 seconds, a stream error and a snapshot that fails or takes longer than 500 ms are retried. Attempts are counted until a stream completes what its policy needs: a frame for continuous capture, or a stored snapshot for cached and intermittent capture. After four attempts the capture reports `failed` and stays there until `retry()` is called or the window changes. The scheduler treats a failed capture as unavailable. A change of window identity discards the old stream and cache and starts again.
+A request that is not answered within 1 second, a new or resumed stream that delivers no frame within 3 seconds, a stream error and a snapshot that fails or takes longer than 500 ms are retried. Attempts are counted until a stream completes what its policy needs: a frame for continuous capture, or a stored snapshot for cached and intermittent capture. After four attempts the capture reports `failed` and stays there until `retry()` is called or the window changes. The scheduler treats a failed capture as unavailable and suspends it. Suspension releases any cached image of a failed capture, which then shows `failed`, and later policy changes do not restart it. A change of window identity discards the old stream and cache and starts again.
 
 ### KPipeWire dependency
 

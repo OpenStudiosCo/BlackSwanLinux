@@ -191,5 +191,17 @@ class Protection(unittest.TestCase):
                 results.reserve(tmp, "other.json")
 
 
+class BuildComponents(unittest.TestCase):
+    def test_runs_build_only_what_they_use(self):
+        import bench
+        self.assertEqual(bench.components(["none"], "run"), ["workloads", "monitor"])
+        self.assertNotIn("native", bench.components(["none", "shell", "scheduled"], "run"))
+        self.assertIn("harness", bench.components(["shell"], "run"))
+        self.assertNotIn("harness", bench.components(["scheduled"], "run"))
+        self.assertIn("native", bench.components(["native-draw"], "run"))
+        self.assertIn("native", bench.components(["shell"], "glfinish"))
+        self.assertIn("native", bench.components())
+
+
 if __name__ == "__main__":
     unittest.main()

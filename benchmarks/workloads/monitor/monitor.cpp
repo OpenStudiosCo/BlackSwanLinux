@@ -26,6 +26,16 @@ int desktopIndex(const QList<VirtualDesktop *> &desktops)
     return desktops.isEmpty() ? 0 : int(VirtualDesktopManager::self()->desktops().indexOf(desktops.first()));
 }
 
+// KWin 6.6 has one current desktop; later versions have one per output.
+template<typename Manager>
+VirtualDesktop *currentDesktop(Manager *manager, LogicalOutput *output)
+{
+    if constexpr (requires { manager->currentDesktop(output); })
+        return manager->currentDesktop(output);
+    else
+        return manager->currentDesktop();
+}
+
 QJsonArray rect(const QRectF &r)
 {
     return {r.x(), r.y(), r.width(), r.height()};
@@ -94,7 +104,7 @@ public Q_SLOTS:
             {QStringLiteral("scale"), out ? out->scale() : 0.0},
             {QStringLiteral("compositing"), effects->compositingType() == OpenGLCompositing ? QStringLiteral("opengl")
                                                                                            : QStringLiteral("other")},
-            {QStringLiteral("workspace"), desktopIndex({VirtualDesktopManager::self()->currentDesktop(out)})},
+            {QStringLiteral("workspace"), desktopIndex({currentDesktop(VirtualDesktopManager::self(), out)})},
             {QStringLiteral("windows"), list},
         };
         return QString::fromUtf8(QJsonDocument(o).toJson(QJsonDocument::Compact));

@@ -34,6 +34,8 @@ benchmarks/scripts/bench.py glfinish --headless --workloads field-heavy --visibi
 benchmarks/scripts/bench.py inspect cube swarm-500 video-h264-1080p60
 ```
 
+`bench.py build` builds every component. A run builds only the components its candidates use, through [experiments/shared/build.py](../experiments/shared/build.py).
+
 `glfinish` measures KWin's screencast `glFinish` wait while a workload is previewed and compares it with a `glFlush` substitution. `--mpv-context` selects mpv's rendering backend. `bench.py --help` lists every option.
 
 ### Workloads
@@ -167,4 +169,4 @@ runner refuses to write inside `experiments/m3-results` or
 - Snapshot ages in the M3.2 results could be taken from a frame received after
   the snapshot was requested.
 - Per-process GPU and video decoder utilisation need `nvidia-smi`.
-- The monitor effect was built against KWin 6.8.4.
+- The monitor effect builds against KWin 6.6.7 and 6.8.4. It has only been run on 6.8.4.

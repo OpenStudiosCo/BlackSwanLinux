@@ -1,0 +1,58 @@
+{
+  "release": "resolute",
+  "image": {
+    "url": "https://cdimage.ubuntu.com/ubuntu-base/releases/26.04/release/ubuntu-base-26.04.1-base-amd64.tar.gz",
+    "sha256": "a496a960472ce474a59590b8987d3a1135d3cbef1991f3b1abe8cacfea8bf85a"
+  },
+  "groups": {
+    "desktop": {
+      "purpose": "Packages the shell needs at run time",
+      "packages": [
+        "kwin-wayland",
+        "plasma-workspace",
+        "qml6-module-org-kde-pipewire",
+        "qml6-module-org-kde-layershell",
+        "layer-shell-qt",
+        "qml6-module-org-kde-kirigami",
+        "kf6-breeze-icon-theme",
+        "qt6-wayland",
+        "pipewire",
+        "wireplumber"
+      ]
+    },
+    "shell-build": {
+      "purpose": "Toolchain and headers for the shell",
+      "packages": [
+        "g++",
+        "cmake",
+        "make",
+        "python3",
+        "qt6-base-dev",
+        "qt6-declarative-dev",
+        "libkpipewire-dev"
+      ]
+    },
+    "tests": {
+      "purpose": "Unit tests and component checks",
+      "packages": [
+        "dbus-daemon"
+      ]
+    },
+    "monitor": {
+      "purpose": "KWin benchmark monitor",
+      "packages": [
+        "kwin-dev",
+        "extra-cmake-modules",
+        "libwayland-dev",
+        "libdrm-dev",
+        "pkgconf"
+      ]
+    },
+    "workloads": {
+      "purpose": "OpenGL benchmark workloads",
+      "packages": [
+        "libgl-dev"
+      ]
+    }
+  }
+}

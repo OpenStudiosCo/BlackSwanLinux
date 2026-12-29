@@ -38,6 +38,7 @@ import workloads as wl  # noqa: E402
 import measure  # noqa: E402
 import provenance  # noqa: E402
 import report  # noqa: E402
+import build as builder  # noqa: E402
 import results as result_files  # noqa: E402
 from benchlock import exclusive  # noqa: E402
 import m31  # noqa: E402
@@ -141,13 +142,22 @@ def dependencies():
     return report
 
 
-def build():
-    out = ROOT / "build/workloads"
-    for src, dst in (("benchmarks/workloads", out), ("benchmarks/workloads/monitor", out / "monitor")):
-        subprocess.check_call(["cmake", "-S", str(ROOT / src), "-B", str(dst), "-DCMAKE_BUILD_TYPE=Release"],
-                              stdout=subprocess.DEVNULL)
-        subprocess.check_call(["cmake", "--build", str(dst), "--parallel"], stdout=subprocess.DEVNULL)
-    m31.build()
+def components(candidates=None, mode="build"):
+    """Build components a run needs. Without candidates, everything is built."""
+    if candidates is None:
+        return ["workloads", "monitor", "harness", "shell", "native"]
+    needed = ["workloads", "monitor"]
+    if "shell" in candidates:
+        needed += ["harness", "shell"]
+    if "scheduled" in candidates:
+        needed.append("shell")
+    if mode == "glfinish" or any(c.startswith("native-") for c in candidates):
+        needed.append("native")
+    return needed
+
+
+def build(candidates=None, mode="build"):
+    builder.build(*components(candidates, mode))
 
 
 # ---------------------------------------------------------------- in session
@@ -875,7 +885,7 @@ def main():
 
     with exclusive(f"bench {' '.join(argv)}"):
         if not a.no_build:
-            build()
+            build(candidates, a.mode)
         inner_argv = list(argv)
         if a.video:
             src = a.video.resolve()

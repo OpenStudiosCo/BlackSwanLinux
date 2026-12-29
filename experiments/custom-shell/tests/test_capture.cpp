@@ -304,6 +304,48 @@ private Q_SLOTS:
         QCOMPARE(c.attempts(), 0);
     }
 
+    void suspendingFailedCaptureReleasesContent()
+    {
+        Fake f;
+        CaptureConfig cfg;
+        Capture c(f, cfg);
+        c.bind("a", 0);
+        cache(c, f, 0);
+        QCOMPARE(c.content(), Content::Cached);
+
+        c.setPolicy(intermittent(), 100);
+        c.frame(f.open_g, 110);
+        c.frame(f.open_g, 120);
+        c.snapshotFailed(f.open_g, f.snap, "no image", 130);
+        Millis t = failSnapshots(c, f, true, 130);
+        QCOMPARE(c.state(), State::Failed);
+        QVERIFY(c.hasCache());
+        QCOMPARE(c.content(), Content::Stale);
+        const auto streams = c.stats().streams;
+        const auto error = c.error();
+
+        c.setPolicy({Mode::Suspended, 0, 0, "test"}, t);
+        QVERIFY(!c.hasStream());
+        QVERIFY(!c.hasCache());
+        QVERIFY(!f.cache);
+        QCOMPARE(c.content(), Content::None);
+        QCOMPARE(c.state(), State::Failed);
+        QCOMPARE(c.attempts(), cfg.attempts);
+        QCOMPARE(c.error(), error);
+
+        c.setPolicy(live(), t + 10);
+        c.tick(t + 60000);
+        QCOMPARE(c.state(), State::Failed);
+        QCOMPARE(c.stats().streams, streams);
+        QCOMPARE(c.deadline(), Millis(-1));
+
+        c.retry(t + 60000);
+        stream(c, f, t + 60000);
+        QCOMPARE(c.state(), State::Streaming);
+        QCOMPARE(c.content(), Content::Live);
+        QCOMPARE(c.attempts(), 0);
+    }
+
     void successfulSnapshotResetsAttempts()
     {
         Fake f;

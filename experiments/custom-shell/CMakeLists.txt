@@ -1,16 +1,29 @@
 cmake_minimum_required(VERSION 3.20)
 project(blackswan_shell LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_AUTOMOC ON)
-find_package(Qt6 REQUIRED COMPONENTS Quick Gui Qml DBus Test)
-find_package(KPipeWire REQUIRED)
+
+option(BLACKSWAN_SHELL "Build the Qt Quick shell" ON)
+option(BLACKSWAN_TESTS "Build the unit tests" ON)
 
 add_library(blackswan_capture STATIC capture/scheduler.cpp capture/capture.cpp capture/lockstate.cpp)
+
+if(NOT BLACKSWAN_SHELL)
+  return()
+endif()
+
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Quick Gui Qml DBus)
+find_package(KPipeWire REQUIRED)
 
 add_executable(blackswan-shell main.cpp capture/runtime.cpp capture/lockwatcher.cpp capture/pipewirebridge.cpp
                capture/harness.cpp)
 target_link_libraries(blackswan-shell PRIVATE blackswan_capture Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire)
 
+if(NOT BLACKSWAN_TESTS)
+  return()
+endif()
+
+find_package(Qt6 REQUIRED COMPONENTS Test)
 enable_testing()
 add_executable(test_capture tests/test_capture.cpp)
 target_include_directories(test_capture PRIVATE capture)
@@ -27,3 +40,10 @@ target_include_directories(test_kpipewire PRIVATE capture)
 target_link_libraries(test_kpipewire PRIVATE Qt6::Quick Qt6::Test K::KPipeWire)
 add_test(NAME kpipewire COMMAND test_kpipewire)
 set_tests_properties(kpipewire PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# Needs the installed QML modules, so it is run on request.
+add_executable(test_qml tests/test_qml.cpp capture/runtime.cpp capture/lockwatcher.cpp capture/pipewirebridge.cpp
+               capture/harness.cpp)
+target_include_directories(test_qml PRIVATE capture)
+target_compile_definitions(test_qml PRIVATE BLACKSWAN_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/../..")
+target_link_libraries(test_qml PRIVATE blackswan_capture Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire)

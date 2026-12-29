@@ -1,0 +1,143 @@
+// Loads the scheduled shell's QML components on the offscreen platform.
+// This checks imports, properties and roles. It is not a Wayland session test.
+#include "qmltypes.h"
+
+#include <QGuiApplication>
+#include <QQmlComponent>
+#include <QQmlEngine>
+#include <QTemporaryDir>
+#include <QTest>
+
+#include <memory>
+
+namespace {
+const QString Shell = QStringLiteral(BLACKSWAN_SOURCE "/experiments/custom-shell");
+const QString Adapter = QStringLiteral(BLACKSWAN_SOURCE "/experiments/kwin/qml");
+
+QUrl file(const QString &path)
+{
+    return QUrl::fromLocalFile(path);
+}
+} // namespace
+
+class TestQml : public QObject
+{
+    Q_OBJECT
+
+    QQmlEngine m_engine;
+
+    std::unique_ptr<QObject> create(const QString &path, const QVariantMap &properties = {})
+    {
+        QQmlComponent component(&m_engine, file(path));
+        if (!component.isReady()) {
+            qWarning().noquote() << component.errorString();
+            return nullptr;
+        }
+        std::unique_ptr<QObject> object(component.createWithInitialProperties(properties));
+        if (!object)
+            qWarning().noquote() << component.errorString();
+        return object;
+    }
+
+private Q_SLOTS:
+    void initTestCase()
+    {
+        registerCaptureTypes();
+        m_engine.addImportPath(Adapter);
+    }
+
+    void loadsComponents_data()
+    {
+        QTest::addColumn<QString>("path");
+        for (const char *name : {"ScheduledShell.qml", "qml/ScheduledBar.qml", "qml/ScheduledCell.qml",
+                                 "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/TestChannel.qml"})
+            QTest::newRow(name) << Shell + QLatin1Char('/') + QLatin1String(name);
+        for (const char *name : {"KWinAdapter.qml", "KWinWindow.qml", "KWinPreview.qml"})
+            QTest::newRow(name) << Adapter + QStringLiteral("/BlackSwan/") + QLatin1String(name);
+    }
+
+    void loadsComponents()
+    {
+        QFETCH(QString, path);
+        QQmlComponent component(&m_engine, file(path));
+        QVERIFY2(component.isReady(), qPrintable(component.errorString()));
+    }
+
+    void createsShell()
+    {
+        auto shell = create(Shell + QStringLiteral("/ScheduledShell.qml"));
+        QVERIFY(shell);
+        auto *runtime = shell->findChild<CaptureRuntime *>();
+        QVERIFY(runtime);
+        // Without a lock service capture stays refused.
+        QCOMPARE(runtime->lockState(), QStringLiteral("unknown"));
+    }
+
+    void createsCaptureStream()
+    {
+        PreviewCapture capture;
+        auto stream = create(Shell + QStringLiteral("/qml/CaptureStream.qml"),
+                             {{QStringLiteral("capture"), QVariant::fromValue(&capture)},
+                              {QStringLiteral("generation"), 1},
+                              {QStringLiteral("windowId"), QString()}});
+        QVERIFY(stream);
+        auto *source = stream->property("source").value<QQuickItem *>();
+        QVERIFY(source);
+        QVERIFY(source->metaObject()->indexOfProperty("ready") >= 0);
+        QVERIFY(source->metaObject()->indexOfProperty("usingDmaBuf") >= 0);
+    }
+
+    void taskModelProvidesUsedMembers()
+    {
+        auto adapter = create(Adapter + QStringLiteral("/BlackSwan/KWinAdapter.qml"));
+        QVERIFY(adapter);
+        auto *tasks = adapter->property("tasks").value<QObject *>();
+        QVERIFY(tasks);
+        // TasksModel lists its roles only with a window backend, so the
+        // enumeration they come from is inspected instead.
+        QQmlComponent probe(&m_engine);
+        probe.setData("import QtQml\nimport org.kde.taskmanager as TaskManager\n"
+                      "QtObject { function has(role) { return TaskManager.AbstractTasksModel[role] !== undefined } }",
+                      QUrl());
+        std::unique_ptr<QObject> roles(probe.create());
+        QVERIFY2(roles, qPrintable(probe.errorString()));
+        for (const char *role : {"WinIdList", "AppId", "AppName", "AppPid", "IsActive", "IsMinimized",
+                                 "IsMaximized", "IsWindow", "IsExcludedFromCapture", "Geometry", "VirtualDesktops",
+                                 "IsOnAllVirtualDesktops", "IsVirtualDesktopsChangeable", "IsFullScreen",
+                                 "ScreenGeometry"}) {
+            QVariant found;
+            QMetaObject::invokeMethod(roles.get(), "has", Q_RETURN_ARG(QVariant, found),
+                                      Q_ARG(QVariant, QString::fromLatin1(role)));
+            QVERIFY2(found.toBool(), role);
+        }
+        QStringList methods;
+        for (int i = 0; i < tasks->metaObject()->methodCount(); ++i)
+            methods << QString::fromLatin1(tasks->metaObject()->method(i).name());
+        for (const char *method : {"makeModelIndex", "requestActivate", "requestToggleMinimized",
+                                   "requestToggleMaximized", "requestClose", "requestVirtualDesktops",
+                                   "requestNewVirtualDesktop", "requestToggleExcludeFromCapture"})
+            QVERIFY2(methods.contains(QLatin1String(method)), method);
+        auto *desktops = adapter->property("desktops").value<QObject *>();
+        QVERIFY(desktops);
+        QVERIFY(desktops->metaObject()->indexOfProperty("desktopIds") >= 0);
+        QVERIFY(desktops->metaObject()->indexOfProperty("currentDesktop") >= 0);
+    }
+};
+
+int main(int argc, char **argv)
+{
+    // Keep the check away from the user's session and configuration.
+    QTemporaryDir home;
+    qputenv("HOME", home.path().toLocal8Bit());
+    qputenv("XDG_CONFIG_HOME", home.filePath(QStringLiteral("config")).toLocal8Bit());
+    qputenv("XDG_DATA_HOME", home.filePath(QStringLiteral("data")).toLocal8Bit());
+    qputenv("XDG_CACHE_HOME", home.filePath(QStringLiteral("cache")).toLocal8Bit());
+    qputenv("XDG_STATE_HOME", home.filePath(QStringLiteral("state")).toLocal8Bit());
+    qputenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
+    qunsetenv("BLACKSWAN_SANDBOX_LOCK");
+    QGuiApplication app(argc, argv);
+    TestQml test;
+    return QTest::qExec(&test, argc, argv);
+}
+
+#include "test_qml.moc"

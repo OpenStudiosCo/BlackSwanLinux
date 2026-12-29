@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "experiments/shared"), str(ROOT / "experiments/kwin-native")]
+import build as builder  # noqa: E402
 import m31  # noqa: E402
 import results as result_files  # noqa: E402
 from m3_control import Control  # noqa: E402
@@ -464,12 +465,7 @@ def inner(args):
 
 
 def build():
-    out = ROOT / "build/custom-shell"
-    for src, dst in (("experiments/custom-shell", out), ("benchmarks/workloads/monitor", ROOT / "build/workloads/monitor")):
-        subprocess.check_call(["cmake", "-S", str(ROOT / src), "-B", str(dst), "-DCMAKE_BUILD_TYPE=Release"],
-                              stdout=subprocess.DEVNULL)
-        subprocess.check_call(["cmake", "--build", str(dst), "--parallel"], stdout=subprocess.DEVNULL)
-    subprocess.check_call(["ctest", "--test-dir", str(out), "--output-on-failure"])
+    builder.build("shell", "tests", "monitor")
 
 
 def main():

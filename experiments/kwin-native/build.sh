@@ -5,12 +5,7 @@ here=$(dirname "$(readlink -f "$0")")
 repo=$(dirname "$(dirname "$here")")
 out="$repo/build/kwin-native"
 inside=/home/repo
-build() {
-  cmake -S "$1" -B "$2" -DCMAKE_BUILD_TYPE=Release >/dev/null
-  cmake --build "$2" --parallel >/dev/null
-}
-build "$here/harness" "$out/harness"
-build "$here/draw" "$out/draw"
+"$repo/experiments/shared/build.py" native-harness native-draw
 for variant in native-qml native-qml-test; do
   harness=""
   [ "$variant" = native-qml-test ] && harness="file://$inside/build/kwin-native/harness/NativeHarness.qml"

@@ -4,9 +4,7 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 
-#include "capture/harness.h"
-#include "capture/pipewirebridge.h"
-#include "capture/runtime.h"
+#include "capture/qmltypes.h"
 
 int main(int argc, char **argv)
 {
@@ -16,10 +14,7 @@ int main(int argc, char **argv)
     if (QIcon::themeName().isEmpty() || QIcon::themeName() == QLatin1String("hicolor"))
         QIcon::setThemeName(QStringLiteral("breeze"));
 
-    qmlRegisterType<CaptureRuntime>("BlackSwan.Capture", 1, 0, "CaptureRuntime");
-    qmlRegisterType<PreviewCapture>("BlackSwan.Capture", 1, 0, "PreviewCapture");
-    qmlRegisterType<PipeWireBridge>("BlackSwan.Capture", 1, 0, "PipeWireBridge");
-    qmlRegisterType<ScheduledHarness>("BlackSwan.Capture", 1, 0, "ScheduledHarness");
+    registerCaptureTypes();
 
     QQmlApplicationEngine engine;
     if (argc < 2) {
