@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Moves windows between the desktop and their Black Swan previews",
+        "EnabledByDefault": false,
+        "Id": "blackswan-flight",
+        "License": "GPL-2.0-or-later",
+        "Name": "Black Swan flight"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "minimize",
+    "X-Plasma-API": "javascript"
+}

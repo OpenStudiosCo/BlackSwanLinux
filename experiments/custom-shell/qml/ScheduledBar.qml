@@ -16,6 +16,12 @@ Item {
     property var servicesHost: null
     property bool servicesOpen: false
     property bool taskbarShown: true
+    // Optional replacement for the preview cell and the width available to cells.
+    property Component cellDelegate: null
+    property real availableWidth: 0
+    // Optional hooks for shells that extend this bar.
+    property var describeCell: null
+    property var extendCommand: null
     readonly property alias runtime: runtime
 
     CaptureRuntime {
@@ -37,7 +43,8 @@ Item {
 
     readonly property real cellMax: {
         var n = Math.max(1, cells.length)
-        return Math.max(40, Math.min((height - 16) * 2, (width - 8) / n - 12))
+        var room = availableWidth > 0 ? availableWidth : width
+        return Math.max(40, Math.min((height - 16) * 2, (room - 8) / n - 12))
     }
 
     implicitWidth: row.width + 8
@@ -62,7 +69,7 @@ Item {
         delegate: bar.adapter.windowHandle
         onObjectAdded: function(index, handle) {
             handle.adapter = bar.adapter
-            bar.cells.push(cellComponent.createObject(row, { handle: handle, bar: bar }))
+            bar.cells.push((bar.cellDelegate || cellComponent).createObject(row, { handle: handle, bar: bar }))
             bar.cellsChanged()
         }
         onObjectRemoved: function(index, handle) {
@@ -110,6 +117,7 @@ Item {
                 geometry: [h.geometry.x, h.geometry.y, h.geometry.width, h.geometry.height],
                 cell: [o.x, o.y, c.width, c.height], preview: p
             })
+            if (describeCell) describeCell(c, list[list.length - 1])
         }
         return list
     }
@@ -127,6 +135,10 @@ Item {
 
     // Entry point for instrumentation. Every verb maps onto a runtime or window action.
     function command(verb, id, arg) {
+        if (extendCommand) {
+            var extended = extendCommand(verb, id, arg)
+            if (extended) return JSON.stringify(extended)
+        }
         var ok = { ok: true }
         switch (verb) {
         case "list":

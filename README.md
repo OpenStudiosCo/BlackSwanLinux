@@ -32,9 +32,10 @@ Experiments need bubblewrap, KWin and Qt 6. The [development environment](docs/d
 experiments/shared/sandbox.py kwin
 experiments/shared/m3.py run shell
 experiments/custom-shell/m32.py run
+experiments/custom-shell/m33.py run --demo
 ```
 
-`m3.py run shell` opens the original preview shell. `m32.py run` opens the scheduled shell with an empty desktop. Click Services at the left of the taskbar to launch an installed application.
+`m3.py run shell` opens the original preview shell. `m32.py run` opens the scheduled shell with an empty desktop. Click Services at the left of the taskbar to launch an installed application. `m33.py run` opens the presentation experiment; `--demo` starts several applications and `--debug` adds presentation controls.
 
 ## Reproducing benchmarks
 
@@ -44,14 +45,14 @@ benchmarks/scripts/bench.py run representative --warmup 1.5 --duration 4 --resul
 benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results benchmarks/results/raw/m32
 ```
 
-[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results) and [experiments/m3.2.4-results](experiments/m3.2.4-results).
+[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results) [experiments/m3.2.4-results](experiments/m3.2.4-results) and [experiments/m3.3-results](experiments/m3.3-results).
 
 ## Roadmap
 
 | Milestone | Topic |
 | --- | --- |
 | M3.2 | Preview resource scheduling (measured) |
-| M3.3 | Responsive application presentation |
+| M3.3 | Responsive application presentation (prototyped) |
 | M3.4 | Spatial presentation |
 | M3.5 | Implementation language |
 | M4 | Application and service integration |

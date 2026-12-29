@@ -5,6 +5,7 @@
 #include "effect/effect.h"
 #include "effect/effecthandler.h"
 #include "effect/effectwindow.h"
+#include "scene/workspacescene.h"
 #include "virtualdesktops.h"
 #include "window.h"
 #include "workspace.h"
@@ -86,6 +87,7 @@ public Q_SLOTS:
                 {QStringLiteral("title"), w->caption()},
                 {QStringLiteral("geometry"), rect(QRectF(w->frameGeometry()))},
                 {QStringLiteral("client"), rect(QRectF(w->clientGeometry()))},
+                {QStringLiteral("icon"), rect(QRectF(w->iconGeometry()))},
                 {QStringLiteral("minimized"), w->isMinimized()},
                 {QStringLiteral("fullscreen"), w->isFullScreen()},
                 {QStringLiteral("active"), w->isActive()},
@@ -110,6 +112,27 @@ public Q_SLOTS:
         return QString::fromUtf8(QJsonDocument(o).toJson(QJsonDocument::Compact));
     }
 
+    // Record intervals between composited frames while enabled.
+    QString pacing(bool on)
+    {
+        QJsonArray out;
+        if (on) {
+            m_intervals.clear();
+            m_lastFrame = -1;
+            m_pacing = connect(effects->scene(), &WorkspaceScene::frameRendered, this, [this] {
+                const qint64 now = m_clock.nsecsElapsed();
+                if (m_lastFrame >= 0)
+                    m_intervals.append((now - m_lastFrame) / 1e6);
+                m_lastFrame = now;
+            });
+        } else {
+            disconnect(m_pacing);
+            for (double v : std::as_const(m_intervals))
+                out.append(v);
+        }
+        return QString::fromUtf8(QJsonDocument(out).toJson(QJsonDocument::Compact));
+    }
+
 private:
     void track(EffectWindow *e)
     {
@@ -122,6 +145,9 @@ private:
 
     QElapsedTimer m_clock;
     QHash<EffectWindow *, quint64> m_damage;
+    QMetaObject::Connection m_pacing;
+    QList<double> m_intervals;
+    qint64 m_lastFrame = -1;
 };
 
 KWIN_EFFECT_FACTORY_ENABLED(Monitor, "monitor.json", return false;)

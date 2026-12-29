@@ -72,9 +72,11 @@ python3 -m unittest discover benchmarks/tests
 experiments/custom-shell/m32.py build
 experiments/custom-shell/m32.py test --headless
 experiments/custom-shell/m32.py run
+experiments/custom-shell/m33.py test --headless
+experiments/custom-shell/m33.py run --demo --debug
 ```
 
-The unit tests need no display. The integration checks run inside the sandbox. `m32.py run` opens a visible nested session.
+The unit tests need no display. The integration checks run inside the sandbox. `m32.py run` and `m33.py run` open visible nested sessions. `m33.py run` rebuilds only the shell binary when needed, and `--no-build` skips that.
 
 `QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml` loads the shell's QML components against the installed QML modules. It does not test a Wayland session.
 

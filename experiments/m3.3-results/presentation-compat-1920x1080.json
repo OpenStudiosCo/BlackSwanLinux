@@ -1,0 +1,762 @@
+{
+  "mode": "compat",
+  "size": "1920x1080",
+  "session": "headless",
+  "compat": {
+    "konsole": {
+      "app_id": "org.kde.konsole",
+      "min": [
+        176,
+        150
+      ],
+      "max": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        480,
+        277
+      ],
+      "during": [
+        40,
+        30,
+        480,
+        277
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": true,
+      "reason": "override",
+      "reason_after": "override",
+      "settle_ms": 21,
+      "restore_ms": 21,
+      "restore_error": 0,
+      "resize_cpu_ms": 20,
+      "resize_span_ms": 365,
+      "preview_source": [
+        480,
+        277
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "displayed": "073 terminal scrollback line that is long enough to wrap when the window becomes narrow\n074 terminal scrollback line that is long enough to wrap when the window becomes narrow\n075 terminal scrollback line that is long enough to wrap when the window becomes narrow\n076 terminal scrollback line that is long enough to wrap when the window becomes narrow\n077 terminal scrollback line that is long enough to wrap when the window becomes narrow\n078 terminal scrollback line that is long enough to wrap when the window becomes narrow\n079 terminal scrollback line that is long enough to wrap when the window becomes narrow\n080 terminal scrollback line that is long enough to wrap when the window becomes narrow\n081 terminal scrollback line that is long enough to wrap when the window becomes narrow\n082 terminal scrollback line that is long enough to wrap when the window becomes narrow\n083 terminal scrollback line that is long enough to wrap when the window becomes narrow\n084 terminal scrollback line that is long enough to wrap when the window becomes narrow\n085 terminal scrollback line that is long enough to wrap when the window becomes narrow\n086 terminal scrollback line that is long enough to wrap when the window becomes narrow\n087 terminal scrollback line that is long enough to wrap when the window becomes narrow\n088 terminal scrollback line that is long enough to wrap when the window becomes narrow\n089 terminal scrollback line that is long enough to wrap when the window becomes narrow\n090 terminal scrollback line that is long enough to wrap when the window becomes narrow\n091 terminal scrollback line that is long enough to wrap when the window becomes narrow\n092 terminal scrollback line that is long enough to wrap when the window becomes narrow\n093 terminal scrollback line that is long enough to wrap when the window becomes narrow\n094 terminal scrollback line that is long enough to wrap when the window becomes narrow\n095 terminal scrollback line that is long enough to wrap when the window becomes narrow\n096 terminal scrollback line that is long enough to wrap when the window becomes narrow\n097 terminal scrollback line that is long enough to wrap when the window becomes narrow\n098 terminal scrollback line that is long enough to wrap when the window becomes narrow\n099 terminal scrollback line that is long enough to wrap when the window becomes narrow\n100 terminal scrollback line that is long enough to wrap when the window becomes narrow\n101 terminal scrollback line that is long enough to wrap when the window becomes narrow\n102 terminal scrollback line that is long enough to wrap when the window becomes narrow\n103 terminal scrollback line that is long enough to wrap when the window becomes narrow\n104 terminal scrollback line that is long enough to wrap when the window becomes narrow\n105 terminal scrollback line that is long enough to wrap when the window becomes narrow\n106 terminal scrollback line that is long enough to wrap when the window becomes narrow\n107 terminal scrollback line that is long enough to wrap when the window becomes narrow\n108 terminal scrollback line that is long enough to wrap when the window becomes narrow\n109 terminal scrollback line that is long enough to wrap when the window becomes narrow\n110 terminal scrollback line that is long enough to wrap when the window becomes narrow\n111 terminal scrollback line that is long enough to wrap when the window becomes narrow\n112 terminal scrollback line that is long enough to wrap when the window becomes narrow\n113 terminal scrollback line that is long enough to wrap when the window becomes narrow\n114 terminal scrollback line that is long enough to wrap when the window becomes narrow\n115 terminal scrollback line that is long enough to wrap when the window becomes narrow\n116 terminal scrollback line that is long enough to wrap when the window becomes narrow\n117 terminal scrollback line that is long enough to wrap when the window becomes narrow\n118 terminal scrollback line that is long enough to wrap when the window becomes narrow\n119 terminal scrollback line that is long enough to wrap when the window becomes narrow\n120 terminal scrollback line that is long enough to wrap when the window becomes narrow",
+        "first_line": "073 terminal scrollback line that is long enough to wrap when the window becomes narrow"
+      },
+      "state_during": {
+        "displayed": " when the window becomes narrow\n116 terminal scrollback line that is long enough to wrap\n when the window becomes narrow\n117 terminal scrollback line that is long enough to wrap\n when the window becomes narrow\n118 terminal scrollback line that is long enough to wrap\n when the window becomes narrow\n119 terminal scrollback line that is long enough to wrap\n when the window becomes narrow\n120 terminal scrollback line that is long enough to wrap\n when the window becomes narrow",
+        "first_line": " when the window becomes narrow"
+      },
+      "state_after": {
+        "displayed": "073 terminal scrollback line that is long enough to wrap when the window becomes narrow\n074 terminal scrollback line that is long enough to wrap when the window becomes narrow\n075 terminal scrollback line that is long enough to wrap when the window becomes narrow\n076 terminal scrollback line that is long enough to wrap when the window becomes narrow\n077 terminal scrollback line that is long enough to wrap when the window becomes narrow\n078 terminal scrollback line that is long enough to wrap when the window becomes narrow\n079 terminal scrollback line that is long enough to wrap when the window becomes narrow\n080 terminal scrollback line that is long enough to wrap when the window becomes narrow\n081 terminal scrollback line that is long enough to wrap when the window becomes narrow\n082 terminal scrollback line that is long enough to wrap when the window becomes narrow\n083 terminal scrollback line that is long enough to wrap when the window becomes narrow\n084 terminal scrollback line that is long enough to wrap when the window becomes narrow\n085 terminal scrollback line that is long enough to wrap when the window becomes narrow\n086 terminal scrollback line that is long enough to wrap when the window becomes narrow\n087 terminal scrollback line that is long enough to wrap when the window becomes narrow\n088 terminal scrollback line that is long enough to wrap when the window becomes narrow\n089 terminal scrollback line that is long enough to wrap when the window becomes narrow\n090 terminal scrollback line that is long enough to wrap when the window becomes narrow\n091 terminal scrollback line that is long enough to wrap when the window becomes narrow\n092 terminal scrollback line that is long enough to wrap when the window becomes narrow\n093 terminal scrollback line that is long enough to wrap when the window becomes narrow\n094 terminal scrollback line that is long enough to wrap when the window becomes narrow\n095 terminal scrollback line that is long enough to wrap when the window becomes narrow\n096 terminal scrollback line that is long enough to wrap when the window becomes narrow\n097 terminal scrollback line that is long enough to wrap when the window becomes narrow\n098 terminal scrollback line that is long enough to wrap when the window becomes narrow\n099 terminal scrollback line that is long enough to wrap when the window becomes narrow\n100 terminal scrollback line that is long enough to wrap when the window becomes narrow\n101 terminal scrollback line that is long enough to wrap when the window becomes narrow\n102 terminal scrollback line that is long enough to wrap when the window becomes narrow\n103 terminal scrollback line that is long enough to wrap when the window becomes narrow\n104 terminal scrollback line that is long enough to wrap when the window becomes narrow\n105 terminal scrollback line that is long enough to wrap when the window becomes narrow\n106 terminal scrollback line that is long enough to wrap when the window becomes narrow\n107 terminal scrollback line that is long enough to wrap when the window becomes narrow\n108 terminal scrollback line that is long enough to wrap when the window becomes narrow\n109 terminal scrollback line that is long enough to wrap when the window becomes narrow\n110 terminal scrollback line that is long enough to wrap when the window becomes narrow\n111 terminal scrollback line that is long enough to wrap when the window becomes narrow\n112 terminal scrollback line that is long enough to wrap when the window becomes narrow\n113 terminal scrollback line that is long enough to wrap when the window becomes narrow\n114 terminal scrollback line that is long enough to wrap when the window becomes narrow\n115 terminal scrollback line that is long enough to wrap when the window becomes narrow\n116 terminal scrollback line that is long enough to wrap when the window becomes narrow\n117 terminal scrollback line that is long enough to wrap when the window becomes narrow\n118 terminal scrollback line that is long enough to wrap when the window becomes narrow\n119 terminal scrollback line that is long enough to wrap when the window becomes narrow\n120 terminal scrollback line that is long enough to wrap when the window becomes narrow",
+        "first_line": "073 terminal scrollback line that is long enough to wrap when the window becomes narrow"
+      },
+      "pixel_change": 0.0,
+      "screenshots": [
+        "konsole-before.jpg",
+        "konsole-reflowed.jpg",
+        "konsole-after.jpg"
+      ]
+    },
+    "dolphin": {
+      "app_id": "org.kde.dolphin",
+      "min": [
+        173,
+        150
+      ],
+      "max": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        480,
+        277
+      ],
+      "during": [
+        40,
+        30,
+        480,
+        277
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": true,
+      "reason": "override",
+      "reason_after": "override",
+      "settle_ms": 21,
+      "restore_ms": 20,
+      "restore_error": 0,
+      "resize_cpu_ms": 10,
+      "resize_span_ms": 365,
+      "preview_source": [
+        480,
+        277
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "title": "files \u2014 Dolphin"
+      },
+      "state_during": {
+        "title": "files \u2014 Dolphin"
+      },
+      "state_after": {
+        "title": "files \u2014 Dolphin"
+      },
+      "pixel_change": 0.0,
+      "screenshots": [
+        "dolphin-before.jpg",
+        "dolphin-reflowed.jpg",
+        "dolphin-after.jpg"
+      ]
+    },
+    "firefox": {
+      "app_id": "firefox",
+      "min": [
+        500,
+        120
+      ],
+      "max": [
+        16332,
+        16332
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        500,
+        288
+      ],
+      "during": [
+        40,
+        30,
+        500,
+        288
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": true,
+      "reason": "override",
+      "reason_after": "override",
+      "settle_ms": 41,
+      "restore_ms": 42,
+      "restore_error": 0,
+      "resize_cpu_ms": 160,
+      "resize_span_ms": 416,
+      "preview_source": [
+        500,
+        288
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "scroll": 892,
+        "card": 19,
+        "width": 1440
+      },
+      "state_during": {
+        "scroll": 892,
+        "card": 8,
+        "width": 500
+      },
+      "state_after": {
+        "scroll": 892,
+        "card": 19,
+        "width": 1440
+      },
+      "pixel_change": 0.0,
+      "screenshots": [
+        "firefox-before.jpg",
+        "firefox-reflowed.jpg",
+        "firefox-after.jpg"
+      ]
+    },
+    "mpv": {
+      "app_id": "mpv",
+      "min": [
+        20,
+        20
+      ],
+      "max": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        480,
+        277
+      ],
+      "during": [
+        40,
+        30,
+        480,
+        277
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": true,
+      "reason": "override",
+      "reason_after": "override",
+      "settle_ms": 123,
+      "restore_ms": 102,
+      "restore_error": 0,
+      "resize_cpu_ms": 70,
+      "resize_span_ms": 486,
+      "preview_source": [
+        480,
+        277
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "vo": "gpu-next",
+        "configured": true,
+        "pos": 3.267,
+        "drops": 0,
+        "size": {
+          "w": 1440,
+          "h": 830,
+          "par": 1.0,
+          "aspect": 1.73494,
+          "mt": 10,
+          "mb": 10,
+          "ml": 0,
+          "mr": 0
+        }
+      },
+      "state_during": {
+        "vo": "gpu-next",
+        "configured": true,
+        "pos": 5.767,
+        "drops": 0,
+        "size": {
+          "w": 480,
+          "h": 277,
+          "par": 1.0,
+          "aspect": 1.732852,
+          "mt": 3,
+          "mb": 4,
+          "ml": 0,
+          "mr": 0
+        }
+      },
+      "state_after": {
+        "vo": "gpu-next",
+        "configured": true,
+        "pos": 8.2,
+        "drops": 0,
+        "size": {
+          "w": 1440,
+          "h": 830,
+          "par": 1.0,
+          "aspect": 1.73494,
+          "mt": 10,
+          "mb": 10,
+          "ml": 0,
+          "mr": 0
+        }
+      },
+      "pixel_change": 0.5631,
+      "screenshots": [
+        "mpv-before.jpg",
+        "mpv-reflowed.jpg",
+        "mpv-after.jpg"
+      ]
+    },
+    "kate": {
+      "app_id": "org.kde.kate",
+      "min": [
+        296,
+        287
+      ],
+      "max": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        498,
+        287
+      ],
+      "during": [
+        40,
+        30,
+        498,
+        287
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": true,
+      "reason": "override",
+      "reason_after": "override",
+      "settle_ms": 21,
+      "restore_ms": 21,
+      "restore_error": 0,
+      "resize_cpu_ms": 20,
+      "resize_span_ms": 395,
+      "preview_source": [
+        498,
+        287
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "title": "document.txt \u2014 Kate"
+      },
+      "state_during": {
+        "title": "document.txt \u2014 Kate"
+      },
+      "state_after": {
+        "title": "document.txt \u2014 Kate"
+      },
+      "pixel_change": 0.0,
+      "screenshots": [
+        "kate-before.jpg",
+        "kate-reflowed.jpg",
+        "kate-after.jpg"
+      ]
+    },
+    "gtk": {
+      "app_id": "org.gnome.TextEditor",
+      "min": [
+        360,
+        200
+      ],
+      "max": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        480,
+        277
+      ],
+      "during": [
+        40,
+        30,
+        480,
+        277
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": true,
+      "reason": "override",
+      "reason_after": "override",
+      "settle_ms": 21,
+      "restore_ms": 20,
+      "restore_error": 0,
+      "resize_cpu_ms": 70,
+      "resize_span_ms": 405,
+      "preview_source": [
+        480,
+        277
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "title": "document.txt (~/m33) - Text Editor"
+      },
+      "state_during": {
+        "title": "document.txt (~/m33) - Text Editor"
+      },
+      "state_after": {
+        "title": "document.txt (~/m33) - Text Editor"
+      },
+      "pixel_change": 0.0,
+      "screenshots": [
+        "gtk-before.jpg",
+        "gtk-reflowed.jpg",
+        "gtk-after.jpg"
+      ]
+    },
+    "cube": {
+      "app_id": "glwork",
+      "min": [
+        20,
+        20
+      ],
+      "max": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        480,
+        277
+      ],
+      "during": [
+        40,
+        30,
+        480,
+        277
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": true,
+      "reason": "override",
+      "reason_after": "override",
+      "settle_ms": 41,
+      "restore_ms": 62,
+      "restore_error": 0,
+      "resize_cpu_ms": 10,
+      "resize_span_ms": 405,
+      "preview_source": [
+        480,
+        277
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "fps": 60.0,
+        "size": [
+          1440,
+          830
+        ],
+        "alive": true
+      },
+      "state_during": {
+        "fps": 59.6,
+        "size": [
+          480,
+          277
+        ],
+        "alive": true
+      },
+      "state_after": {
+        "fps": 60.0,
+        "size": [
+          1440,
+          830
+        ],
+        "alive": true
+      },
+      "pixel_change": 0.2115,
+      "screenshots": [
+        "cube-before.jpg",
+        "cube-reflowed.jpg",
+        "cube-after.jpg"
+      ]
+    },
+    "swarm": {
+      "app_id": "glwork",
+      "min": [
+        20,
+        20
+      ],
+      "max": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        480,
+        277
+      ],
+      "during": [
+        40,
+        30,
+        480,
+        277
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": true,
+      "reason": "override",
+      "reason_after": "override",
+      "settle_ms": 82,
+      "restore_ms": 83,
+      "restore_error": 0,
+      "resize_cpu_ms": 10,
+      "resize_span_ms": 466,
+      "preview_source": [
+        480,
+        277
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "fps": 60.0,
+        "size": [
+          1440,
+          830
+        ],
+        "alive": true
+      },
+      "state_during": {
+        "fps": 60.0,
+        "size": [
+          480,
+          277
+        ],
+        "alive": true
+      },
+      "state_after": {
+        "fps": 60.0,
+        "size": [
+          1440,
+          830
+        ],
+        "alive": true
+      },
+      "pixel_change": 0.2638,
+      "screenshots": [
+        "swarm-before.jpg",
+        "swarm-reflowed.jpg",
+        "swarm-after.jpg"
+      ]
+    },
+    "field": {
+      "app_id": "glwork",
+      "min": [
+        20,
+        20
+      ],
+      "max": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        480,
+        277
+      ],
+      "during": [
+        40,
+        30,
+        480,
+        277
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": true,
+      "reason": "override",
+      "reason_after": "override",
+      "settle_ms": 42,
+      "restore_ms": 21,
+      "restore_error": 0,
+      "resize_cpu_ms": 20,
+      "resize_span_ms": 425,
+      "preview_source": [
+        480,
+        277
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "fps": 60.0,
+        "size": [
+          1440,
+          830
+        ],
+        "alive": true
+      },
+      "state_during": {
+        "fps": 60.0,
+        "size": [
+          480,
+          277
+        ],
+        "alive": true
+      },
+      "state_after": {
+        "fps": 60.0,
+        "size": [
+          1440,
+          830
+        ],
+        "alive": true
+      },
+      "pixel_change": 0.5284,
+      "screenshots": [
+        "field-before.jpg",
+        "field-reflowed.jpg",
+        "field-after.jpg"
+      ]
+    },
+    "kcalc": {
+      "app_id": "org.kde.kcalc",
+      "min": [
+        250,
+        341
+      ],
+      "max": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "before": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "requested": [
+        592,
+        341
+      ],
+      "during": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "after": [
+        40,
+        30,
+        1440,
+        830
+      ],
+      "reflowed": false,
+      "reason": "resize refused",
+      "reason_after": "resize refused",
+      "settle_ms": 909,
+      "restore_ms": 20,
+      "restore_error": 0,
+      "resize_cpu_ms": 30,
+      "resize_span_ms": 1304,
+      "preview_source": [
+        1440,
+        830
+      ],
+      "streams_created": 0,
+      "state_before": {
+        "title": "KCalc"
+      },
+      "state_during": {
+        "title": "KCalc"
+      },
+      "state_after": {
+        "title": "KCalc"
+      },
+      "pixel_change": 0.0,
+      "screenshots": [
+        "kcalc-before.jpg",
+        "kcalc-reflowed.jpg",
+        "kcalc-after.jpg"
+      ]
+    }
+  },
+  "checks": {
+    "konsole_restores_geometry": {
+      "ok": true,
+      "error": 0
+    },
+    "dolphin_restores_geometry": {
+      "ok": true,
+      "error": 0
+    },
+    "firefox_restores_geometry": {
+      "ok": true,
+      "error": 0
+    },
+    "mpv_restores_geometry": {
+      "ok": true,
+      "error": 0
+    },
+    "kate_restores_geometry": {
+      "ok": true,
+      "error": 0
+    },
+    "gtk_restores_geometry": {
+      "ok": true,
+      "error": 0
+    },
+    "cube_restores_geometry": {
+      "ok": true,
+      "error": 0
+    },
+    "swarm_restores_geometry": {
+      "ok": true,
+      "error": 0
+    },
+    "field_restores_geometry": {
+      "ok": true,
+      "error": 0
+    },
+    "kcalc_restores_geometry": {
+      "ok": true,
+      "error": 0
+    }
+  }
+}

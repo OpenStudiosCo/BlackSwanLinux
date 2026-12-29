@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlackSwanPage</title>
+<style>
+  body { margin: 0; font-family: sans-serif; background: #f6f5ef; color: #181816; }
+  header { position: sticky; top: 0; background: #181816; color: #f6f5ef; padding: 14px 20px; display: flex; gap: 16px; }
+  header nav { margin-left: auto; display: flex; gap: 14px; }
+  main { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 20px; }
+  aside { background: #e4e2d8; padding: 12px; align-self: start; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { background: #fff; border-top: 3px solid #d93419; padding: 12px; min-height: 90px; }
+  @media (max-width: 700px) {
+    header nav, aside { display: none; }
+    main { grid-template-columns: 1fr; padding: 10px; }
+    .cards { grid-template-columns: 1fr; }
+    .card { min-height: 40px; }
+  }
+</style>
+</head>
+<body>
+<header><strong>Black Swan</strong><nav><span>Overview</span><span>Projects</span><span>Notes</span></nav></header>
+<main>
+  <aside>Sidebar<br><br>Recent<br>Shared<br>Archive</aside>
+  <section class="cards" id="cards"></section>
+</main>
+<script>
+  const cards = document.getElementById('cards');
+  for (let i = 1; i <= 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.dataset.i = i;
+    c.innerHTML = '<strong>Card ' + i + '</strong><p>A responsive layout that collapses on narrow windows.</p>';
+    cards.append(c);
+  }
+  function report() {
+    const top = [...cards.children].find(c => c.getBoundingClientRect().bottom > 60);
+    document.title = 'BlackSwanPage scroll=' + Math.round(scrollY) + ' card=' + (top ? top.dataset.i : 0)
+      + ' width=' + innerWidth;
+  }
+  addEventListener('scroll', report);
+  addEventListener('resize', () => requestAnimationFrame(report));
+  if (location.hash === '#scrolled') {
+    setTimeout(() => { cards.children[20].scrollIntoView(); report(); }, 1500);
+  }
+  report();
+</script>
+</body>
+</html>

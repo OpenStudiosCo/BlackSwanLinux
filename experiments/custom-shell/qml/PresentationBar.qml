@@ -1,0 +1,60 @@
+import QtQuick
+import BlackSwan.Presentation 1.0
+
+// Scheduled taskbar extended with presentation behaviour.
+ScheduledBar {
+    id: bar
+
+    readonly property alias presentation: controller
+    cellDelegate: presentationCell
+    property Item menuHost: null
+    property bool menuOpen: false
+
+    PresentationController {
+        id: controller
+    }
+
+    Component {
+        id: presentationCell
+        PresentationCell {}
+    }
+
+    describeCell: function(c, entry) {
+        entry.maximized = c.handle.maximized
+        entry.presentation = c.presentation.report()
+        entry.presentation.published = c.published
+    }
+
+    extendCommand: function(verb, id, arg) {
+        switch (verb) {
+        case "presentation":
+            if (id === "default") controller.defaultMode = arg
+            else if (id === "animations") controller.animations = arg === "1"
+            else if (id === "duration") controller.duration = parseInt(arg)
+            else if (id === "target") {
+                var t = arg.split("x")
+                controller.setTarget(parseFloat(t[0]), parseFloat(t[1]))
+            }
+            return { ok: true, presentation: controller.describe() }
+        case "activate":
+        case "restore":
+        case "minimize":
+        case "choice":
+        case "menu":
+            var c = bar.find(id)
+            if (!c) return { ok: false, error: "unknown window" }
+            if (verb === "minimize") c.hide()
+            else if (verb === "choice") c.presentation.choice = arg
+            else if (verb === "menu") {
+                var picked = true
+                if (arg === "open") c.openMenu()
+                else if (arg === "close") c.closeMenu()
+                else if (arg) picked = c.pickMenu(arg)
+                return { ok: picked, items: c.menuState() }
+            }
+            else c.show()
+            return { ok: true }
+        }
+        return null
+    }
+}

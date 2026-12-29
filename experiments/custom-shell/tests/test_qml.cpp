@@ -53,7 +53,9 @@ private Q_SLOTS:
         QTest::addColumn<QString>("path");
         for (const char *name : {"ScheduledShell.qml", "qml/ScheduledBar.qml", "qml/ScheduledCell.qml",
                                  "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/TestChannel.qml",
-                                 "qml/ServicesButton.qml", "qml/ServicesDrawer.qml"})
+                                 "qml/ServicesButton.qml", "qml/ServicesDrawer.qml", "PresentationShell.qml",
+                                 "qml/PresentationBar.qml", "qml/PresentationCell.qml", "qml/PresentationSurface.qml",
+                                 "qml/PresentationControls.qml"})
             QTest::newRow(name) << Shell + QLatin1Char('/') + QLatin1String(name);
         for (const char *name : {"KWinAdapter.qml", "KWinWindow.qml", "KWinPreview.qml"})
             QTest::newRow(name) << Adapter + QStringLiteral("/BlackSwan/") + QLatin1String(name);
@@ -79,6 +81,17 @@ private Q_SLOTS:
         auto *launcher = shell->findChild<ApplicationLauncher *>();
         QVERIFY(launcher);
         QCOMPARE(launcher->catalog(), catalog);
+    }
+
+    void createsPresentationShell()
+    {
+        auto shell = create(Shell + QStringLiteral("/PresentationShell.qml"));
+        QVERIFY(shell);
+        auto *controller = shell->findChild<PresentationController *>();
+        QVERIFY(controller);
+        QCOMPARE(controller->defaultMode(), QStringLiteral("scale"));
+        QVERIFY(!controller->debug());
+        QVERIFY(shell->findChild<ApplicationLauncher *>());
     }
 
     void createsCaptureStream()
@@ -123,7 +136,8 @@ private Q_SLOTS:
             methods << QString::fromLatin1(tasks->metaObject()->method(i).name());
         for (const char *method : {"makeModelIndex", "requestActivate", "requestToggleMinimized",
                                    "requestToggleMaximized", "requestClose", "requestVirtualDesktops",
-                                   "requestNewVirtualDesktop", "requestToggleExcludeFromCapture"})
+                                   "requestNewVirtualDesktop", "requestToggleExcludeFromCapture",
+                                   "requestPublishDelegateGeometry"})
             QVERIFY2(methods.contains(QLatin1String(method)), method);
         auto *desktops = adapter->property("desktops").value<QObject *>();
         QVERIFY(desktops);

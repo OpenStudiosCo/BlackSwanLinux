@@ -1,0 +1,1143 @@
+{
+  "mode": "perf",
+  "size": "1280x720",
+  "session": "headless",
+  "perf": {
+    "transitions": {
+      "scale": {
+        "minimize": {
+          "samples": 90,
+          "mean_ms": 16.656,
+          "p50_ms": 16.653,
+          "p95_ms": 17.065,
+          "p99_ms": 17.641,
+          "max_ms": 17.641
+        },
+        "restore": {
+          "samples": 96,
+          "mean_ms": 16.488,
+          "p50_ms": 16.673,
+          "p95_ms": 17.135,
+          "p99_ms": 17.402,
+          "max_ms": 17.402
+        }
+      },
+      "reflow": {
+        "minimize": {
+          "samples": 92,
+          "mean_ms": 16.678,
+          "p50_ms": 16.679,
+          "p95_ms": 17.306,
+          "p99_ms": 17.72,
+          "max_ms": 17.72
+        },
+        "restore": {
+          "samples": 106,
+          "mean_ms": 16.682,
+          "p50_ms": 16.661,
+          "p95_ms": 17.124,
+          "p99_ms": 17.569,
+          "max_ms": 18.203,
+          "low_1pct_fps": 54.9
+        }
+      }
+    },
+    "steady": {
+      "scale": {
+        "seconds": 6.0,
+        "infrastructure": {
+          "compositor": {
+            "cpu_pct": 0.5,
+            "pss_mib": 183.7,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 22.0
+            }
+          },
+          "shell": {
+            "cpu_pct": 0.7,
+            "pss_mib": 76.9,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 34.0
+            }
+          },
+          "capture": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.2,
+            "gpu": null
+          }
+        },
+        "sources": {
+          "cube": {
+            "cpu_pct": 0.2,
+            "pss_mib": 83.2,
+            "gpu": {
+              "sm_pct": 0.2,
+              "dec_pct": 0.0,
+              "mem_mib": 8.0
+            }
+          },
+          "mpv": {
+            "cpu_pct": 2.8,
+            "pss_mib": 403.3,
+            "gpu": {
+              "sm_pct": 0.2,
+              "dec_pct": 0.7,
+              "mem_mib": 413.0
+            }
+          },
+          "konsole": {
+            "cpu_pct": 0.5,
+            "pss_mib": 21.1,
+            "gpu": null
+          }
+        },
+        "session": {
+          "cpu_pct": 4.7,
+          "pss_mib": 787.6,
+          "gpu": {
+            "sm_pct": 0.3,
+            "dec_pct": 0.7,
+            "mem_mib": 477.0
+          }
+        },
+        "previews": {
+          "ready": 0,
+          "listed": 3,
+          "captured_frames_per_s": 3.0,
+          "preview_updates_per_s": 1.5
+        },
+        "streams_created": 0,
+        "windows": {
+          "{624e7498-cca2-4b0b-930f-946656a7c3ab}": {
+            "source": "mpv",
+            "pid": 85,
+            "title": "BlackSwanVideo mpv",
+            "geometry": [
+              100,
+              40,
+              800,
+              450
+            ],
+            "minimized": true,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": false,
+            "damage_per_s": 1.0,
+            "preview_listed": true,
+            "preview_ready": false,
+            "preview_ready_at_start": false,
+            "captured_frames_per_s": 1.0,
+            "preview_updates_per_s": 0.5,
+            "preview_age_ms": 1569,
+            "capture": {
+              "state": "paused",
+              "mode": "intermittent",
+              "reason": "minimized",
+              "content": "intermittent",
+              "fps": 0,
+              "period_ms": 2000,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 68,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "estimated"
+            }
+          },
+          "{085ebda4-fb65-4d26-bcb5-e0b8ed6a11c0}": {
+            "source": "konsole",
+            "pid": 149,
+            "title": "BlackSwanTerminal \u2014 Konsole",
+            "geometry": [
+              160,
+              60,
+              800,
+              450
+            ],
+            "minimized": true,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": false,
+            "damage_per_s": 1.0,
+            "preview_listed": true,
+            "preview_ready": false,
+            "preview_ready_at_start": false,
+            "captured_frames_per_s": 1.0,
+            "preview_updates_per_s": 0.5,
+            "preview_age_ms": 1553,
+            "capture": {
+              "state": "paused",
+              "mode": "intermittent",
+              "reason": "minimized",
+              "content": "intermittent",
+              "fps": 0,
+              "period_ms": 2000,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 97,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "estimated"
+            }
+          },
+          "{32a2e08b-e4af-4487-b657-43bfbab3ff7a}": {
+            "source": "cube",
+            "pid": 70,
+            "title": "BlackSwanGL cube",
+            "geometry": [
+              40,
+              20,
+              800,
+              450
+            ],
+            "minimized": true,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": false,
+            "damage_per_s": 1.5,
+            "preview_listed": true,
+            "preview_ready": false,
+            "preview_ready_at_start": false,
+            "captured_frames_per_s": 1.0,
+            "preview_updates_per_s": 0.5,
+            "preview_age_ms": 1553,
+            "capture": {
+              "state": "paused",
+              "mode": "intermittent",
+              "reason": "minimized",
+              "content": "intermittent",
+              "fps": 0,
+              "period_ms": 2000,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 98,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "estimated"
+            }
+          }
+        }
+      },
+      "reflow": {
+        "seconds": 6.0,
+        "infrastructure": {
+          "compositor": {
+            "cpu_pct": 0.3,
+            "pss_mib": 183.2,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 21.2
+            }
+          },
+          "shell": {
+            "cpu_pct": 1.0,
+            "pss_mib": 84.1,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 34.1
+            }
+          },
+          "capture": {
+            "cpu_pct": 0.2,
+            "pss_mib": 8.2,
+            "gpu": null
+          }
+        },
+        "sources": {
+          "cube": {
+            "cpu_pct": 0.3,
+            "pss_mib": 83.2,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 6.1
+            }
+          },
+          "mpv": {
+            "cpu_pct": 2.8,
+            "pss_mib": 403.9,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.9,
+              "mem_mib": 405.8
+            }
+          },
+          "konsole": {
+            "cpu_pct": 0.5,
+            "pss_mib": 20.2,
+            "gpu": null
+          }
+        },
+        "session": {
+          "cpu_pct": 5.3,
+          "pss_mib": 794.0,
+          "gpu": {
+            "sm_pct": 0.0,
+            "dec_pct": 0.9,
+            "mem_mib": 467.3
+          }
+        },
+        "previews": {
+          "ready": 0,
+          "listed": 3,
+          "captured_frames_per_s": 3.0,
+          "preview_updates_per_s": 1.5
+        },
+        "streams_created": 0,
+        "windows": {
+          "{32a2e08b-e4af-4487-b657-43bfbab3ff7a}": {
+            "source": "cube",
+            "pid": 70,
+            "title": "BlackSwanGL cube",
+            "geometry": [
+              40,
+              20,
+              480,
+              270
+            ],
+            "minimized": true,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": false,
+            "damage_per_s": 2.0,
+            "preview_listed": true,
+            "preview_ready": false,
+            "preview_ready_at_start": false,
+            "captured_frames_per_s": 1.0,
+            "preview_updates_per_s": 0.5,
+            "preview_age_ms": 1209,
+            "capture": {
+              "state": "paused",
+              "mode": "intermittent",
+              "reason": "minimized",
+              "content": "intermittent",
+              "fps": 0,
+              "period_ms": 2000,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 70,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "estimated"
+            }
+          },
+          "{624e7498-cca2-4b0b-930f-946656a7c3ab}": {
+            "source": "mpv",
+            "pid": 85,
+            "title": "BlackSwanVideo mpv",
+            "geometry": [
+              100,
+              40,
+              480,
+              270
+            ],
+            "minimized": true,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": false,
+            "damage_per_s": 1.0,
+            "preview_listed": true,
+            "preview_ready": false,
+            "preview_ready_at_start": false,
+            "captured_frames_per_s": 1.0,
+            "preview_updates_per_s": 0.5,
+            "preview_age_ms": 1160,
+            "capture": {
+              "state": "paused",
+              "mode": "intermittent",
+              "reason": "minimized",
+              "content": "intermittent",
+              "fps": 0,
+              "period_ms": 2000,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 76,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "estimated"
+            }
+          },
+          "{085ebda4-fb65-4d26-bcb5-e0b8ed6a11c0}": {
+            "source": "konsole",
+            "pid": 149,
+            "title": "BlackSwanTerminal \u2014 Konsole",
+            "geometry": [
+              160,
+              60,
+              480,
+              270
+            ],
+            "minimized": true,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": false,
+            "damage_per_s": 0.7,
+            "preview_listed": true,
+            "preview_ready": false,
+            "preview_ready_at_start": false,
+            "captured_frames_per_s": 1.0,
+            "preview_updates_per_s": 0.5,
+            "preview_age_ms": 1209,
+            "capture": {
+              "state": "paused",
+              "mode": "intermittent",
+              "reason": "minimized",
+              "content": "intermittent",
+              "fps": 0,
+              "period_ms": 2000,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 40,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "estimated"
+            }
+          }
+        }
+      },
+      "m32": {
+        "seconds": 6.0,
+        "infrastructure": {
+          "compositor": {
+            "cpu_pct": 0.3,
+            "pss_mib": 184.4,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 22.0
+            }
+          },
+          "shell": {
+            "cpu_pct": 0.7,
+            "pss_mib": 69.8,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 34.1
+            }
+          },
+          "capture": {
+            "cpu_pct": 0.3,
+            "pss_mib": 11.4,
+            "gpu": null
+          }
+        },
+        "sources": {
+          "cube": {
+            "cpu_pct": 0.2,
+            "pss_mib": 83.3,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 8.0
+            }
+          },
+          "mpv": {
+            "cpu_pct": 2.7,
+            "pss_mib": 405.4,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.8,
+              "mem_mib": 414.0
+            }
+          },
+          "konsole": {
+            "cpu_pct": 0.5,
+            "pss_mib": 21.1,
+            "gpu": null
+          }
+        },
+        "session": {
+          "cpu_pct": 5.0,
+          "pss_mib": 786.6,
+          "gpu": {
+            "sm_pct": 0.0,
+            "dec_pct": 0.8,
+            "mem_mib": 478.1
+          }
+        },
+        "previews": {
+          "ready": 0,
+          "listed": 3,
+          "captured_frames_per_s": 3.0,
+          "preview_updates_per_s": 1.5
+        },
+        "streams_created": 0,
+        "windows": {
+          "{32a2e08b-e4af-4487-b657-43bfbab3ff7a}": {
+            "source": "cube",
+            "pid": 70,
+            "title": "BlackSwanGL cube",
+            "geometry": [
+              40,
+              20,
+              800,
+              450
+            ],
+            "minimized": true,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": false,
+            "damage_per_s": 1.5,
+            "preview_listed": true,
+            "preview_ready": false,
+            "preview_ready_at_start": false,
+            "captured_frames_per_s": 1.0,
+            "preview_updates_per_s": 0.5,
+            "preview_age_ms": 1511,
+            "capture": {
+              "state": "paused",
+              "mode": "intermittent",
+              "reason": "minimized",
+              "content": "intermittent",
+              "fps": 0,
+              "period_ms": 2000,
+              "streams": 0,
+              "negotiation_ms": 35,
+              "wakeup_ms": 64,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "estimated"
+            }
+          },
+          "{085ebda4-fb65-4d26-bcb5-e0b8ed6a11c0}": {
+            "source": "konsole",
+            "pid": 149,
+            "title": "BlackSwanTerminal \u2014 Konsole",
+            "geometry": [
+              160,
+              60,
+              800,
+              450
+            ],
+            "minimized": true,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": false,
+            "damage_per_s": 1.0,
+            "preview_listed": true,
+            "preview_ready": false,
+            "preview_ready_at_start": false,
+            "captured_frames_per_s": 1.0,
+            "preview_updates_per_s": 0.5,
+            "preview_age_ms": 1378,
+            "capture": {
+              "state": "paused",
+              "mode": "intermittent",
+              "reason": "minimized",
+              "content": "intermittent",
+              "fps": 0,
+              "period_ms": 2000,
+              "streams": 0,
+              "negotiation_ms": 35,
+              "wakeup_ms": 184,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "estimated"
+            }
+          },
+          "{624e7498-cca2-4b0b-930f-946656a7c3ab}": {
+            "source": "mpv",
+            "pid": 85,
+            "title": "BlackSwanVideo mpv",
+            "geometry": [
+              100,
+              40,
+              800,
+              450
+            ],
+            "minimized": true,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": false,
+            "damage_per_s": 1.0,
+            "preview_listed": true,
+            "preview_ready": false,
+            "preview_ready_at_start": false,
+            "captured_frames_per_s": 1.0,
+            "preview_updates_per_s": 0.5,
+            "preview_age_ms": 1511,
+            "capture": {
+              "state": "paused",
+              "mode": "intermittent",
+              "reason": "minimized",
+              "content": "intermittent",
+              "fps": 0,
+              "period_ms": 2000,
+              "streams": 0,
+              "negotiation_ms": 35,
+              "wakeup_ms": 64,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "estimated"
+            }
+          }
+        }
+      }
+    },
+    "cycling": {
+      "scale": {
+        "seconds": 10.07,
+        "infrastructure": {
+          "compositor": {
+            "cpu_pct": 5.1,
+            "pss_mib": 184.1,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 22.0
+            }
+          },
+          "shell": {
+            "cpu_pct": 3.7,
+            "pss_mib": 79.5,
+            "gpu": {
+              "sm_pct": 0.1,
+              "dec_pct": 0.0,
+              "mem_mib": 35.9
+            }
+          },
+          "capture": {
+            "cpu_pct": 0.4,
+            "pss_mib": 8.2,
+            "gpu": null
+          }
+        },
+        "sources": {
+          "cube": {
+            "cpu_pct": 1.8,
+            "pss_mib": 83.2,
+            "gpu": {
+              "sm_pct": 0.2,
+              "dec_pct": 0.0,
+              "mem_mib": 8.0
+            }
+          },
+          "mpv": {
+            "cpu_pct": 4.3,
+            "pss_mib": 403.4,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.9,
+              "mem_mib": 413.0
+            }
+          },
+          "konsole": {
+            "cpu_pct": 1.5,
+            "pss_mib": 21.1,
+            "gpu": null
+          }
+        },
+        "session": {
+          "cpu_pct": 17.0,
+          "pss_mib": 790.7,
+          "gpu": {
+            "sm_pct": 0.2,
+            "dec_pct": 0.9,
+            "mem_mib": 478.9
+          }
+        },
+        "previews": {
+          "ready": 3,
+          "listed": 3,
+          "captured_frames_per_s": 21.7,
+          "preview_updates_per_s": 22.3
+        },
+        "streams_created": 0,
+        "windows": {
+          "{32a2e08b-e4af-4487-b657-43bfbab3ff7a}": {
+            "source": "cube",
+            "pid": 70,
+            "title": "BlackSwanGL cube",
+            "geometry": [
+              40,
+              20,
+              800,
+              450
+            ],
+            "minimized": false,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": true,
+            "damage_per_s": 49.3,
+            "preview_listed": true,
+            "preview_ready": true,
+            "preview_ready_at_start": true,
+            "captured_frames_per_s": 8.24,
+            "preview_updates_per_s": 8.54,
+            "preview_age_ms": 19,
+            "capture": {
+              "state": "streaming",
+              "mode": "limited",
+              "reason": "recent activity",
+              "content": "live",
+              "fps": 15,
+              "period_ms": 0,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 49,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "measured"
+            }
+          },
+          "{624e7498-cca2-4b0b-930f-946656a7c3ab}": {
+            "source": "mpv",
+            "pid": 85,
+            "title": "BlackSwanVideo mpv",
+            "geometry": [
+              100,
+              40,
+              800,
+              450
+            ],
+            "minimized": false,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": true,
+            "damage_per_s": 25.3,
+            "preview_listed": true,
+            "preview_ready": true,
+            "preview_ready_at_start": true,
+            "captured_frames_per_s": 8.64,
+            "preview_updates_per_s": 8.64,
+            "preview_age_ms": 18,
+            "capture": {
+              "state": "streaming",
+              "mode": "limited",
+              "reason": "recent activity",
+              "content": "live",
+              "fps": 15,
+              "period_ms": 0,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 32,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "measured"
+            }
+          },
+          "{085ebda4-fb65-4d26-bcb5-e0b8ed6a11c0}": {
+            "source": "konsole",
+            "pid": 149,
+            "title": "BlackSwanTerminal \u2014 Konsole",
+            "geometry": [
+              160,
+              60,
+              800,
+              450
+            ],
+            "minimized": false,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": true,
+            "damage_per_s": 13.6,
+            "preview_listed": true,
+            "preview_ready": true,
+            "preview_ready_at_start": true,
+            "captured_frames_per_s": 4.86,
+            "preview_updates_per_s": 5.16,
+            "preview_age_ms": 86,
+            "capture": {
+              "state": "streaming",
+              "mode": "limited",
+              "reason": "focused",
+              "content": "live",
+              "fps": 30,
+              "period_ms": 0,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 21,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "measured"
+            }
+          }
+        }
+      },
+      "reflow": {
+        "seconds": 10.07,
+        "infrastructure": {
+          "compositor": {
+            "cpu_pct": 8.4,
+            "pss_mib": 184.9,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 22.0
+            }
+          },
+          "shell": {
+            "cpu_pct": 7.1,
+            "pss_mib": 84.3,
+            "gpu": {
+              "sm_pct": 0.4,
+              "dec_pct": 0.0,
+              "mem_mib": 34.2
+            }
+          },
+          "capture": {
+            "cpu_pct": 0.7,
+            "pss_mib": 8.2,
+            "gpu": null
+          }
+        },
+        "sources": {
+          "cube": {
+            "cpu_pct": 2.4,
+            "pss_mib": 83.2,
+            "gpu": {
+              "sm_pct": 0.0,
+              "dec_pct": 0.0,
+              "mem_mib": 7.4
+            }
+          },
+          "mpv": {
+            "cpu_pct": 5.2,
+            "pss_mib": 405.4,
+            "gpu": {
+              "sm_pct": 4.7,
+              "dec_pct": 0.9,
+              "mem_mib": 410.4
+            }
+          },
+          "konsole": {
+            "cpu_pct": 2.7,
+            "pss_mib": 22.4,
+            "gpu": null
+          }
+        },
+        "session": {
+          "cpu_pct": 26.5,
+          "pss_mib": 799.6,
+          "gpu": {
+            "sm_pct": 5.1,
+            "dec_pct": 0.9,
+            "mem_mib": 473.9
+          }
+        },
+        "previews": {
+          "ready": 3,
+          "listed": 3,
+          "captured_frames_per_s": 56.4,
+          "preview_updates_per_s": 56.6
+        },
+        "streams_created": 0,
+        "windows": {
+          "{32a2e08b-e4af-4487-b657-43bfbab3ff7a}": {
+            "source": "cube",
+            "pid": 70,
+            "title": "BlackSwanGL cube",
+            "geometry": [
+              40,
+              20,
+              800,
+              450
+            ],
+            "minimized": false,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": true,
+            "damage_per_s": 61.1,
+            "preview_listed": true,
+            "preview_ready": true,
+            "preview_ready_at_start": true,
+            "captured_frames_per_s": 22.84,
+            "preview_updates_per_s": 22.84,
+            "preview_age_ms": 59,
+            "capture": {
+              "state": "streaming",
+              "mode": "limited",
+              "reason": "recent activity",
+              "content": "live",
+              "fps": 15,
+              "period_ms": 0,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": -1,
+              "refreshes": 0,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "measured"
+            }
+          },
+          "{085ebda4-fb65-4d26-bcb5-e0b8ed6a11c0}": {
+            "source": "konsole",
+            "pid": 149,
+            "title": "BlackSwanTerminal \u2014 Konsole",
+            "geometry": [
+              160,
+              60,
+              800,
+              450
+            ],
+            "minimized": false,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": true,
+            "damage_per_s": 28.2,
+            "preview_listed": true,
+            "preview_ready": true,
+            "preview_ready_at_start": true,
+            "captured_frames_per_s": 8.44,
+            "preview_updates_per_s": 8.44,
+            "preview_age_ms": 126,
+            "capture": {
+              "state": "streaming",
+              "mode": "limited",
+              "reason": "recent activity",
+              "content": "live",
+              "fps": 15,
+              "period_ms": 0,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": -1,
+              "refreshes": 0,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "measured"
+            }
+          },
+          "{624e7498-cca2-4b0b-930f-946656a7c3ab}": {
+            "source": "mpv",
+            "pid": 85,
+            "title": "BlackSwanVideo mpv",
+            "geometry": [
+              100,
+              40,
+              800,
+              450
+            ],
+            "minimized": false,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": true,
+            "damage_per_s": 31.4,
+            "preview_listed": true,
+            "preview_ready": true,
+            "preview_ready_at_start": true,
+            "captured_frames_per_s": 25.12,
+            "preview_updates_per_s": 25.32,
+            "preview_age_ms": 26,
+            "capture": {
+              "state": "streaming",
+              "mode": "limited",
+              "reason": "focused",
+              "content": "live",
+              "fps": 30,
+              "period_ms": 0,
+              "streams": 0,
+              "negotiation_ms": 54,
+              "wakeup_ms": 30,
+              "refreshes": 4,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "measured"
+            }
+          }
+        }
+      },
+      "m32": {
+        "seconds": 10.07,
+        "infrastructure": {
+          "compositor": {
+            "cpu_pct": 5.0,
+            "pss_mib": 184.5,
+            "gpu": {
+              "sm_pct": 0.1,
+              "dec_pct": 0.0,
+              "mem_mib": 22.5
+            }
+          },
+          "shell": {
+            "cpu_pct": 3.3,
+            "pss_mib": 71.9,
+            "gpu": {
+              "sm_pct": 0.2,
+              "dec_pct": 0.0,
+              "mem_mib": 34.1
+            }
+          },
+          "capture": {
+            "cpu_pct": 0.2,
+            "pss_mib": 11.5,
+            "gpu": null
+          }
+        },
+        "sources": {
+          "cube": {
+            "cpu_pct": 1.7,
+            "pss_mib": 83.3,
+            "gpu": {
+              "sm_pct": 0.5,
+              "dec_pct": 0.0,
+              "mem_mib": 7.6
+            }
+          },
+          "mpv": {
+            "cpu_pct": 4.2,
+            "pss_mib": 405.6,
+            "gpu": {
+              "sm_pct": 4.8,
+              "dec_pct": 0.9,
+              "mem_mib": 406.0
+            }
+          },
+          "konsole": {
+            "cpu_pct": 1.2,
+            "pss_mib": 21.1,
+            "gpu": null
+          }
+        },
+        "session": {
+          "cpu_pct": 15.6,
+          "pss_mib": 789.1,
+          "gpu": {
+            "sm_pct": 5.5,
+            "dec_pct": 0.9,
+            "mem_mib": 470.2
+          }
+        },
+        "previews": {
+          "ready": 3,
+          "listed": 3,
+          "captured_frames_per_s": 21.1,
+          "preview_updates_per_s": 22.0
+        },
+        "streams_created": 0,
+        "windows": {
+          "{32a2e08b-e4af-4487-b657-43bfbab3ff7a}": {
+            "source": "cube",
+            "pid": 70,
+            "title": "BlackSwanGL cube",
+            "geometry": [
+              40,
+              20,
+              800,
+              450
+            ],
+            "minimized": false,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": true,
+            "damage_per_s": 46.5,
+            "preview_listed": true,
+            "preview_ready": true,
+            "preview_ready_at_start": true,
+            "captured_frames_per_s": 8.34,
+            "preview_updates_per_s": 8.64,
+            "preview_age_ms": 28,
+            "capture": {
+              "state": "streaming",
+              "mode": "limited",
+              "reason": "recent activity",
+              "content": "live",
+              "fps": 15,
+              "period_ms": 0,
+              "streams": 0,
+              "negotiation_ms": 35,
+              "wakeup_ms": 42,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "measured"
+            }
+          },
+          "{624e7498-cca2-4b0b-930f-946656a7c3ab}": {
+            "source": "mpv",
+            "pid": 85,
+            "title": "BlackSwanVideo mpv",
+            "geometry": [
+              100,
+              40,
+              800,
+              450
+            ],
+            "minimized": false,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": true,
+            "damage_per_s": 23.6,
+            "preview_listed": true,
+            "preview_ready": true,
+            "preview_ready_at_start": true,
+            "captured_frames_per_s": 8.44,
+            "preview_updates_per_s": 8.64,
+            "preview_age_ms": 28,
+            "capture": {
+              "state": "streaming",
+              "mode": "limited",
+              "reason": "recent activity",
+              "content": "live",
+              "fps": 15,
+              "period_ms": 0,
+              "streams": 0,
+              "negotiation_ms": 35,
+              "wakeup_ms": 22,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "measured"
+            }
+          },
+          "{085ebda4-fb65-4d26-bcb5-e0b8ed6a11c0}": {
+            "source": "konsole",
+            "pid": 149,
+            "title": "BlackSwanTerminal \u2014 Konsole",
+            "geometry": [
+              160,
+              60,
+              800,
+              450
+            ],
+            "minimized": false,
+            "fullscreen": false,
+            "workspace": 0,
+            "offscreen": true,
+            "damage_per_s": 12.3,
+            "preview_listed": true,
+            "preview_ready": true,
+            "preview_ready_at_start": true,
+            "captured_frames_per_s": 4.37,
+            "preview_updates_per_s": 4.67,
+            "preview_age_ms": 128,
+            "capture": {
+              "state": "streaming",
+              "mode": "limited",
+              "reason": "focused",
+              "content": "live",
+              "fps": 30,
+              "period_ms": 0,
+              "streams": 0,
+              "negotiation_ms": 35,
+              "wakeup_ms": 8,
+              "refreshes": 3,
+              "stale_refreshes": 0,
+              "failures": 0,
+              "age_kind": "measured"
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": {}
+}

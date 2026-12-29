@@ -74,7 +74,7 @@ Interactions that cross from the shell onto the desktop are coordination between
 
 ### Spatial continuity
 
-Motion between a window and its taskbar presentation belongs to the compositor, because the window itself moves there. KWin's [squash effect](https://invent.kde.org/plasma/kwin/-/tree/v6.6.7/src/plugins/squash) animates towards `Window::iconGeometry`, which a shell publishes with `TasksModel.requestPublishDelegateGeometry`. A Black Swan transition can build on that as a scripted KWin effect.
+Motion between a window and its taskbar presentation belongs to the compositor, because the window itself moves there. KWin's [squash effect](https://invent.kde.org/plasma/kwin/-/tree/v6.6.7/src/plugins/squash) animates towards `Window::iconGeometry`, which a shell publishes with `TasksModel.requestPublishDelegateGeometry`. A Black Swan transition can build on that as a scripted KWin effect. M3.3 prototyped this; see [M3.3 results](#m33-results).
 
 ## Scheduling
 
@@ -166,9 +166,127 @@ Each experiment is separate and answers one question.
 | Milestone | Question | Acceptance |
 | --- | --- | --- |
 | M3.2 Resource scheduling ([results](scheduling.md)) | Can scheduling keep previews within a fixed total budget? | Overhead stays within the budget from 1 to 20 windows; intermittent mode lowers hidden-client CPU; cached previews are labelled; fullscreen suspension returns to baseline |
-| M3.3 Responsive presentation | Which applications tolerate temporary logical resizing? | For each application: accepted size against `minSize`, restore accuracy, layout after restore, CPU and settle time; fallbacks for maximised, fullscreen and fixed-size windows |
+| M3.3 Responsive presentation ([results](#m33-results)) | Which applications tolerate temporary logical resizing? | For each application: accepted size against `minSize`, restore accuracy, layout after restore, CPU and settle time; fallbacks for maximised, fullscreen and fixed-size windows |
 | M3.4 Spatial presentation | Can Qt Quick produce the stack? | Three live windows move between tilted and flat, reverse mid-way from the current position, accept correct clicks, support springs and reduced motion; overhead recorded |
 | M3.5 Implementation language | What should the production core use? | A recorded choice covering boundaries, build and 26.04 packaging |
 | M4 Application and service integration | How do icons, grouping and one capability work together? | Defined when M4 starts |
 
 Ubuntu 26.04 parity is planned after M3.2, followed by native workload and A9 measurements.
+
+## M3.3 results
+
+M3.3 prototyped Scale and Reflow and continuous transitions in a separate shell, [PresentationShell.qml](../../experiments/custom-shell/PresentationShell.qml). The M3.2 shell, scheduler and capture controller are unchanged, and the Services launcher is reused. Raw results and screenshots are in [m3.3-results](../../experiments/m3.3-results/README.md). All measurements come from headless KWin 6.8.4 sessions on the RTX 3080 workstation.
+
+```sh
+experiments/custom-shell/m33.py run                    # empty desktop
+experiments/custom-shell/m33.py run --demo             # representative applications
+experiments/custom-shell/m33.py run --demo --debug     # badges, slow motion and controls
+experiments/custom-shell/m33.py run --no-animations
+```
+
+Right-clicking a preview opens a menu with Default, Scale and Reflow. Default is Scale.
+
+### Components
+
+| Part | Role |
+| --- | --- |
+| [policy.cpp](../../experiments/custom-shell/presentation/policy.cpp) | Plain C++ choice of mode, fallback and target size, with a reason |
+| [controller.cpp](../../experiments/custom-shell/presentation/controller.cpp) | Per-window overrides and the resize and restore sequence |
+| [geometry.cpp](../../experiments/custom-shell/presentation/geometry.cpp) | D-Bus interface to the geometry script |
+| [geometry.js](../../experiments/custom-shell/kwin/geometry.js) | KWin script that keeps and restores original geometry |
+| [blackswan-flight](../../experiments/custom-shell/kwin/effects/blackswan-flight/contents/code/main.js) | Scripted KWin effect that moves the window |
+| [PresentationSurface.qml](../../experiments/custom-shell/qml/PresentationSurface.qml) | Transform container around the capture view |
+
+### Transitions
+
+A small scripted KWin effect is the workable approach. It replaces squash in the minimize category and animates the real window's size and position into the preview rectangle at full opacity. The window is raised above the taskbar while it moves, and the shell hides that cell's preview until the window lands. Reversing mid-flight continues from the current position. Maximized windows take the same path and stay maximized.
+
+The effect animates only windows whose `iconGeometry` the shell published. The shell withdraws that geometry when a window is ineligible, suspended or off screen. `TasksModel.requestPublishDelegateGeometry` uses the bounds of the delegate item, so the cell publishes a child item that covers exactly the drawn preview. The handoff is timed from the same duration in both processes; the preview reappears about two frames early while the window still covers it.
+
+Animations can be disabled with `--no-animations`, through the harness or from the debug controls. KWin's animation speed setting is applied.
+
+The shell-only alternative was probed briefly and dropped. Moving the capture view on a full-screen shell surface works, but a cached preview is stored at preview size and becomes [blurry](../../experiments/m3.3-results/screenshots/shell-only-cached.png) when enlarged. The shell also cannot hide the real window on restore without compositor help, and the surface would have to cover the whole screen.
+
+### Reflow
+
+Reflow resizes a minimized window once to an intermediate size near 480x320 that keeps its aspect ratio and respects `minSize`. The captured result is scaled into the cell. The resize happens after the window lands, and the original geometry is restored before the window is shown again.
+
+Qt clients ignore a resize requested while they are minimized and their capture is paused, and the request is lost even after the window is shown. GTK clients accept it. The controller therefore wakes the capture before each resize and waits until the stream is running. It does this by borrowing the scheduler's hover input, which leaves the scheduler unchanged.
+
+Reflow falls back to Scale for ineligible, fullscreen, maximized, tiled and fixed-size windows, when there is too little room to shrink, and after a refused resize or an inaccurate restore.
+
+The geometry script keeps the saved geometry inside KWin. If the shell exits, the geometry is restored when the window is next shown, or by a restarted shell. A window shown from outside the shell is restored as it appears.
+
+### Compatibility
+
+Every application returned to its exact geometry at 1280x720 and 1920x1080, and no resize created a new capture stream.
+
+| Application | Minimum | Reflowed at 720p | Settle | State after restore | Recommendation |
+| --- | --- | --- | --- | --- | --- |
+| Konsole | 176x150 | 480x257 | 21 ms | Same visible text | Reflow candidate |
+| Dolphin | 173x150 | 480x257 | 20–21 ms | Unchanged pixels | Reflow candidate |
+| Firefox | 500x120 | 500x267 | 20–41 ms | Same scroll offset and card | Reflow candidate |
+| mpv | 20x20 | 480x257 | 81–123 ms | Same output, no dropped frames | Scale |
+| Kate (Qt) | 296x287 | 537x287 | 20–21 ms | Unchanged pixels, cursor at 80:12 | Scale |
+| GNOME Text Editor (GTK) | 360x200 | 480x257 | 21–81 ms | Unchanged pixels | Reflow candidate |
+| cube, swarm, field | 20x20 | 480x257 | 41–103 ms | 60 fps after restore | Scale |
+| KCalc | 250x341 | Refused | – | Unchanged | Scale |
+
+- Konsole, Dolphin, Firefox and GNOME Text Editor show larger, more legible content when reflowed. See the [comparison](../../experiments/m3.3-results/screenshots/scale-vs-reflow.png).
+- Firefox keeps the scroll offset in pixels while reflowed, so the preview shows a different part of the page. The original position returns on restore.
+- Kate's toolbars take most of the reflowed window.
+- Video and OpenGL content looks the same either way, so resizing only adds cost.
+- KCalc did not accept the requested size while minimized and fell back to Scale.
+
+These are recommendations. Scale remains the default for every application.
+
+### Performance
+
+Transition frame pacing, measured between composited frames over five minimize and restore cycles:
+
+| Output | Mode | Minimize p50 / max | Restore p50 / max |
+| --- | --- | --- | --- |
+| 1280x720 | Scale | 16.7 / 17.6 ms | 16.7 / 17.4 ms |
+| 1280x720 | Reflow | 16.7 / 17.7 ms | 16.7 / 18.2 ms |
+| 1920x1080 | Scale | 16.7 / 17.4 ms | 16.7 / 17.8 ms |
+| 1920x1080 | Reflow | 16.7 / 18.2 ms | 16.7 / 19.0 ms |
+
+Resource use with a cube, a 720p video and an updating Konsole. CPU is the percentage of one core. Cycling minimizes and restores all three windows repeatedly.
+
+| Output | Case | Session CPU | KWin | Shell | Captured frames/s | GPU memory |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1280x720 | Minimized, M3.2 | 5.0% | 0.3% | 0.7% | 3.0 | 478 MiB |
+| 1280x720 | Minimized, Scale | 4.7% | 0.5% | 0.7% | 3.0 | 477 MiB |
+| 1280x720 | Minimized, Reflow | 5.3% | 0.3% | 1.0% | 3.0 | 467 MiB |
+| 1280x720 | Cycling, M3.2 | 15.6% | 5.0% | 3.3% | 21.1 | 470 MiB |
+| 1280x720 | Cycling, Scale | 17.0% | 5.1% | 3.7% | 21.7 | 479 MiB |
+| 1280x720 | Cycling, Reflow | 26.5% | 8.4% | 7.1% | 56.4 | 474 MiB |
+| 1920x1080 | Minimized, M3.2 | 5.0% | 0.3% | 0.8% | 3.0 | 497 MiB |
+| 1920x1080 | Minimized, Scale | 4.0% | 0.3% | 0.7% | 3.0 | 497 MiB |
+| 1920x1080 | Minimized, Reflow | 4.7% | 0.3% | 0.8% | 3.0 | 485 MiB |
+| 1920x1080 | Cycling, M3.2 | 15.5% | 4.6% | 3.2% | 21.4 | 486 MiB |
+| 1920x1080 | Cycling, Scale | 16.7% | 5.2% | 3.7% | 21.8 | 498 MiB |
+| 1920x1080 | Cycling, Reflow | 24.3% | 6.9% | 6.7% | 48.2 | 494 MiB |
+
+Scale costs about the same as M3.2. Reflow costs more while cycling, largely because the borrowed hover input leaves the preview in the recent-activity policy for five seconds. No sample created a new stream. GPU utilisation samples were erratic and are not compared. The M3.2 baseline ran without a minimize animation.
+
+### Robustness
+
+[presentation-test-1280x720.json](../../experiments/m3.3-results/presentation-test-1280x720.json) covers interrupted animations, rapid minimize and restore in both modes, closure during a transition and during a resize, and shell crashes while reflowed and in flight. It also covers capture exclusion, fullscreen suspension and simulated locking. `m32.py test` still passes its 60 checks.
+
+### Limitations
+
+- The handoff between the effect and the shell is timed, so a delayed shell could show a brief gap or overlap.
+- Geometry control depends on a KWin script loaded over the session bus. A restricted compositor interface would be preferable.
+- If an application closes while reflowed, it may save the smaller size.
+- Restoring a reflowed window waits for the resize, typically 20–100 ms.
+- Compatibility covers one scenario per application. Terminal programs that react to `SIGWINCH` and stateful web applications were not tested.
+- The experiment has not been run on Ubuntu 26.04 or on other GPUs.
+
+### Recommended architecture
+
+- Keep transitions in a small scripted KWin effect driven by published preview geometry.
+- Keep Scale as the default and Reflow as an opt-in per window.
+- Keep presentation policy in plain code beside the scheduler, and keep window geometry behind a narrow interface.
+- Give the scheduler a dedicated short wake request for resizes, so that reflow does not inherit hover's recent-activity period.
+- Keep the transform container around each capture view for M3.4.

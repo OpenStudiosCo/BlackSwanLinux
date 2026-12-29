@@ -6,6 +6,7 @@
 #include "runtime.h"
 #include "../services/catalog.h"
 #include "../services/launcher.h"
+#include "../presentation/controller.h"
 
 #include <QtQml/qqml.h>
 
@@ -17,4 +18,6 @@ inline void registerCaptureTypes()
     qmlRegisterType<ScheduledHarness>("BlackSwan.Capture", 1, 0, "ScheduledHarness");
     qmlRegisterType<ApplicationCatalog>("BlackSwan.Services", 1, 0, "ApplicationCatalog");
     qmlRegisterType<ApplicationLauncher>("BlackSwan.Services", 1, 0, "ApplicationLauncher");
+    qmlRegisterType<PresentationController>("BlackSwan.Presentation", 1, 0, "PresentationController");
+    qmlRegisterType<PresentationWindow>("BlackSwan.Presentation", 1, 0, "PresentationWindow");
 }
