@@ -15,3 +15,6 @@ build/
 benchmarks/results/raw/
 *.mkv
 *.trace
+
+# Python bytecode
+__pycache__/

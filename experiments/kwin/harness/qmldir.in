@@ -1,0 +1,2 @@
+module BlackSwan.Test
+plugin blackswantestplugin

@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "OpenStudiosCo" }],
+        "Category": "Windows and Tasks",
+        "Description": "Black Swan Linux M3 live window preview experiment",
+        "Icon": "preferences-system-windows",
+        "Id": "com.openstudiosco.blackswan.previews",
+        "License": "GPL",
+        "Name": "Black Swan Previews",
+        "Version": "0.0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml",
+    "X-Plasma-Provides": ["org.kde.plasma.multitasking"]
+}

@@ -1,0 +1,324 @@
+{
+  "candidate": "enlightenment",
+  "mode": "perf",
+  "preview_kind": "live compositor texture",
+  "processes": [
+    "bwrap",
+    "dbus-daemon",
+    "eeze_scanner",
+    "efreetd",
+    "enlightenment",
+    "enlightenment_f",
+    "enlightenment_s",
+    "pipewire",
+    "pipewire-pulse",
+    "python3",
+    "wireplumber"
+  ],
+  "performance": {
+    "interval_s": 5,
+    "scaling": [
+      {
+        "windows": 1,
+        "previews": {
+          "clients": {
+            "cpu_pct": 30.8,
+            "pss_mib": 150.0
+          },
+          "compositor": {
+            "cpu_pct": 4.8,
+            "pss_mib": 79.7
+          },
+          "other": {
+            "cpu_pct": 0.0,
+            "pss_mib": 23.0
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.1
+          },
+          "total": {
+            "cpu_pct": 35.6,
+            "pss_mib": 260.8
+          },
+          "preview_updates_per_s": 60.0,
+          "ready_previews": 1,
+          "client_fps": 60
+        },
+        "suspended": {
+          "clients": {
+            "cpu_pct": 31.0,
+            "pss_mib": 149.9
+          },
+          "compositor": {
+            "cpu_pct": 4.0,
+            "pss_mib": 79.7
+          },
+          "other": {
+            "cpu_pct": 0.0,
+            "pss_mib": 23.0
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.1
+          },
+          "total": {
+            "cpu_pct": 35.0,
+            "pss_mib": 260.6
+          },
+          "preview_updates_per_s": 0.0,
+          "ready_previews": 0,
+          "client_fps": 60
+        },
+        "incremental_cpu_pct": 0.6,
+        "incremental_pss_mib": 0.2
+      },
+      {
+        "windows": 5,
+        "previews": {
+          "clients": {
+            "cpu_pct": 157.2,
+            "pss_mib": 543.2
+          },
+          "compositor": {
+            "cpu_pct": 13.6,
+            "pss_mib": 84.9
+          },
+          "other": {
+            "cpu_pct": 0.0,
+            "pss_mib": 23.0
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.1
+          },
+          "total": {
+            "cpu_pct": 170.8,
+            "pss_mib": 659.2
+          },
+          "preview_updates_per_s": 58.2,
+          "ready_previews": 5,
+          "client_fps": 59.0
+        },
+        "suspended": {
+          "clients": {
+            "cpu_pct": 161.8,
+            "pss_mib": 542.4
+          },
+          "compositor": {
+            "cpu_pct": 11.2,
+            "pss_mib": 84.8
+          },
+          "other": {
+            "cpu_pct": 0.2,
+            "pss_mib": 23.0
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.1
+          },
+          "total": {
+            "cpu_pct": 173.2,
+            "pss_mib": 658.3
+          },
+          "preview_updates_per_s": 0.0,
+          "ready_previews": 0,
+          "client_fps": 60
+        },
+        "incremental_cpu_pct": -2.4,
+        "incremental_pss_mib": 0.9
+      },
+      {
+        "windows": 10,
+        "previews": {
+          "clients": {
+            "cpu_pct": 366.5,
+            "pss_mib": 1020.9
+          },
+          "compositor": {
+            "cpu_pct": 20.4,
+            "pss_mib": 91.8
+          },
+          "other": {
+            "cpu_pct": 0.0,
+            "pss_mib": 23.1
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.1
+          },
+          "total": {
+            "cpu_pct": 386.9,
+            "pss_mib": 1143.8
+          },
+          "preview_updates_per_s": 59.8,
+          "ready_previews": 10,
+          "client_fps": 60.0
+        },
+        "suspended": {
+          "clients": {
+            "cpu_pct": 359.7,
+            "pss_mib": 1020.2
+          },
+          "compositor": {
+            "cpu_pct": 17.4,
+            "pss_mib": 91.8
+          },
+          "other": {
+            "cpu_pct": 0.2,
+            "pss_mib": 23.1
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.1
+          },
+          "total": {
+            "cpu_pct": 377.3,
+            "pss_mib": 1143.2
+          },
+          "preview_updates_per_s": 0.0,
+          "ready_previews": 0,
+          "client_fps": 60.0
+        },
+        "incremental_cpu_pct": 9.6,
+        "incremental_pss_mib": 0.6
+      },
+      {
+        "windows": 20,
+        "previews": {
+          "clients": {
+            "cpu_pct": 736.0,
+            "pss_mib": 1955.3
+          },
+          "compositor": {
+            "cpu_pct": 39.0,
+            "pss_mib": 106.1
+          },
+          "other": {
+            "cpu_pct": 0.2,
+            "pss_mib": 23.2
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.0
+          },
+          "total": {
+            "cpu_pct": 775.2,
+            "pss_mib": 2092.7
+          },
+          "preview_updates_per_s": 59.1,
+          "ready_previews": 20,
+          "client_fps": 58.8
+        },
+        "suspended": {
+          "clients": {
+            "cpu_pct": 736.8,
+            "pss_mib": 1959.1
+          },
+          "compositor": {
+            "cpu_pct": 36.0,
+            "pss_mib": 106.0
+          },
+          "other": {
+            "cpu_pct": 0.2,
+            "pss_mib": 23.2
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.0
+          },
+          "total": {
+            "cpu_pct": 772.9,
+            "pss_mib": 2096.4
+          },
+          "preview_updates_per_s": 0.0,
+          "ready_previews": 0,
+          "client_fps": 59.7
+        },
+        "incremental_cpu_pct": 2.3,
+        "incremental_pss_mib": -3.7,
+        "all_minimized": {
+          "clients": {
+            "cpu_pct": 730.9,
+            "pss_mib": 1959.5
+          },
+          "compositor": {
+            "cpu_pct": 20.2,
+            "pss_mib": 106.1
+          },
+          "other": {
+            "cpu_pct": 0.2,
+            "pss_mib": 23.2
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.0
+          },
+          "total": {
+            "cpu_pct": 751.3,
+            "pss_mib": 2096.8
+          },
+          "preview_updates_per_s": 59.7,
+          "ready_previews": 20
+        },
+        "all_minimized_suspended": {
+          "clients": {
+            "cpu_pct": 11.2,
+            "pss_mib": 1959.1
+          },
+          "compositor": {
+            "cpu_pct": 2.6,
+            "pss_mib": 106.0
+          },
+          "other": {
+            "cpu_pct": 0.0,
+            "pss_mib": 23.2
+          },
+          "pipewire": {
+            "cpu_pct": 0.0,
+            "pss_mib": 8.0
+          },
+          "total": {
+            "cpu_pct": 13.8,
+            "pss_mib": 2096.3
+          },
+          "preview_updates_per_s": 0.0,
+          "ready_previews": 0
+        }
+      }
+    ],
+    "idle": {
+      "compositor": {
+        "cpu_pct": 0.6,
+        "pss_mib": 78.7
+      },
+      "other": {
+        "cpu_pct": 0.0,
+        "pss_mib": 23.0
+      },
+      "pipewire": {
+        "cpu_pct": 0.0,
+        "pss_mib": 8.1
+      },
+      "total": {
+        "cpu_pct": 0.6,
+        "pss_mib": 109.7
+      }
+    },
+    "latency_visible": {
+      "pulses": 9,
+      "observed": 9,
+      "median_ms": 11.1,
+      "max_ms": 12.1
+    },
+    "latency_minimized": {
+      "pulses": 9,
+      "observed": 9,
+      "median_ms": 10.9,
+      "max_ms": 12.8
+    }
+  },
+  "checks": {},
+  "observations": {},
+  "screenshots": []
+}

@@ -2,7 +2,7 @@
 
 Enlightenment is a complete stacking desktop that runs window management, compositing and shell components in one process. Black Swan would be a native C module inside that process, reusing its in-compositor window mirrors.
 
-Researched on 29 December 2026. No Enlightenment-specific experiment has been built yet. Findings come from source, packaging and single nested runs of the shared [sandbox](../../experiments/shared/README.md).
+Researched on 29 December 2026. Screening findings come from source, packaging and nested runs of the shared [sandbox](../../experiments/shared/README.md). The M3 preview module in [`experiments/enlightenment`](../../experiments/enlightenment) was run on 0.28.0; results are in [live-previews.md](live-previews.md).
 
 ## Verdict legend
 
@@ -49,7 +49,7 @@ These verdicts cover the Ubuntu 26.04 release unless a later section says otherw
 | Clipboard and drag and drop | Pass | Medium | Implemented by X11 clients through ICCCM, XDND and XFIXES. |
 | Screen sharing | Pass | Medium | Browsers and sharing tools capture X11 directly and do not need a portal. |
 | Responsiveness under GPU saturation | Unknown | Low | No upstream measurements found. Needs native testing. |
-| Persistent window previews | Unknown | Medium | In-compositor mirrors exist. Behaviour for minimized and off-desktop windows must be observed in M3. |
+| Persistent window previews | Unknown | Medium | Mirrors exist, but 0.27.1 unmaps every iconified X11 client, so minimized previews are expected to freeze. On 0.28.0 minimized previews were live and fully obscured previews froze on the software path. |
 
 An X11 base gives up Wayland's per-monitor scaling, independent per-output refresh and VRR handling, and client isolation. It also reverses the provisional Wayland decision.
 
@@ -66,7 +66,7 @@ An X11 base gives up Wayland's per-monitor scaling, independent per-output refre
 | Clipboard and drag and drop | Unknown | Low | Core `wl_data_device_manager` exists. Primary selection is absent, and master later fixed XWayland clipboard exchange. |
 | Screen sharing | Fail | High | Same missing capture and portal path as OBS. |
 | Responsiveness under GPU saturation | Unknown | Low | No evidence. Upstream [TODO](https://github.com/Enlightenment/enlightenment/blob/master/TODO.md) notes excessive Wayland texture churn. |
-| Persistent window previews | Unknown | Medium | Mirrors exist. On 0.28.0 a minimized probe stopped drawing, and the fix for that is unreleased. |
+| Persistent window previews | Pass | Medium | Observed live on 0.28.0 for visible, obscured, minimized and off-desktop windows. The same mirror code is in 0.27.1, which has not been run. |
 
 ### Unreleased master
 
@@ -98,13 +98,17 @@ Previews are compositor-managed. A module calls [`e_comp_object_util_frame_mirro
 | Question | 0.27.1 | 0.28.0 | Master |
 | --- | --- | --- | --- |
 | Showing a mirror | Raises `visibility_force` | Same | Same, and mirrors can live on another canvas |
-| Minimized X11 client | [e_comp_x.c](https://github.com/Enlightenment/enlightenment/blob/v0.27.1/src/bin/e_comp_x.c) remaps some iconified clients when a mirror appears | Remap requires an `e_comp_object_iconic_preview_add` reference; `ibox` uses it | Same model |
-| Minimized Wayland client | No handling found; likely a cached last frame | Iconic reference exists but does not lift suspension | [`0e3b789fd2`](https://github.com/Enlightenment/enlightenment/commit/0e3b789fd2) clears the suspended state while a preview holds a reference |
+| Minimized X11 client | [e_comp_x.c](https://github.com/Enlightenment/enlightenment/blob/v0.27.1/src/bin/e_comp_x.c) always unmaps iconified clients; the mirror check is commented out | Remap requires an `e_comp_object_iconic_preview_add` reference; `ibox` uses it | Same model |
+| Minimized Wayland client | Same mirror path as 0.28.0 in source; not run | A visible mirror keeps frame callbacks flowing, and xdg_wm_base 1 has no suspended state | [`0e3b789fd2`](https://github.com/Enlightenment/enlightenment/commit/0e3b789fd2) clears the newer suspended state while a preview holds a reference |
 | Rate limiting | No per-preview control found | Same | Upstream TODO suggests a reduced rate for hidden-but-visible windows |
 
-In the nested 0.28.0 sandbox a minimized X11 probe kept drawing at 58 fps and a minimized Wayland probe fell to 0 fps. Neither run attached a mirror.
+M3 observed this on 0.28.0:
 
-Mirroring avoids a PipeWire round trip, so its copying cost should be lower than a captured stream. That is an architectural expectation and has not been measured. If a minimized client is kept drawing, the client still pays the cost of producing frames.
+- **Wayland:** visible, fully obscured, minimized, other-workspace, terminal and video previews updated live at the client's rate. A minimized preview still updated when the module took no iconic reference, so the visible mirror alone is what keeps these windows live.
+- **X11:** visible, other-workspace and normally minimized previews updated live. A fully obscured window's mirror received damage notifications but kept showing a cached last frame. On the non-native path [e_comp_object.c](https://github.com/Enlightenment/enlightenment/blob/v-0.28.0/src/bin/e_comp_object.c) only refreshes mirror pixels for visible clients through the main object's render, so this is an upstream limitation. The check is identical in 0.27.1.
+- **X11 resume:** a preview re-created after a window was already minimized stayed on a cached last frame. `e_comp_object_iconic_preview_add` emits `visibility_force` before counting the reference, so the X11 handler declines to remap the window.
+
+Mirrors reuse the compositor's client image without a capture stream. Measured costs are in [live-previews.md](live-previews.md#performance).
 
 **Privacy.** Previews stay inside the compositor process. Master exposes external capture only to programs listed under `wayland-privileges` with the `screen_capture` privilege. No per-window capture exclusion was found. Lock-screen behaviour of mirrors is unverified.
 
@@ -131,7 +135,7 @@ Master adds module APIs for input injection, frame listening and clipboard watch
 | Stacking windows, workspaces, multiple displays, lock screen | Provided upstream |
 | Wallpaper and no top toolbar | Configuration |
 | Single floating taskbar | Black Swan module or gadget; stock shelves are rectangular |
-| Live previews | Black Swan module using upstream mirrors; minimized Wayland previews need an upstream change relative to 0.27.1 |
+| Live previews | Black Swan module using upstream mirrors. On 0.27.1 X11, minimized and obscured previews need an upstream change |
 | Activation, minimize, close, icons | Provided upstream through `e_client` |
 | Context menu | Black Swan module over `e_menu` |
 | MPRIS | Upstream `music-control` is a single-player reference; Black Swan writes its own discovery over Eldbus |
@@ -145,6 +149,8 @@ Master adds module APIs for input injection, frame listening and clipboard watch
 ## Application and hardware compatibility
 
 On X11, mainstream applications see a conventional X server. The [2023 article](https://paulbrzeski.com/2023/11/17/creating-the-next-generation-desktop-environment/) reported a Firefox snap that did not work in Enlightenment and an environment that took considerable effort to configure.
+
+During M3, the nested 0.28.0 Wayland session with its default software compositor drew Konsole with skewed rows, rejected Alacritty's `wl_shm` buffer, showed a black mpv window and intermittently crashed inside Evas while GTK terminals were opened, minimized or closed. The same crash occurred in stock Enlightenment without the Black Swan module. After an XWayland mpv client exited, its window also remained listed.
 
 On Wayland 0.27.1 and 0.28.0, applications that rely on fractional scaling, xdg-activation, tablet input or screen capture portals lose those features. There is no HDR, colour management or tablet protocol in any examined version. Game mode is listed as a future idea in upstream's TODO.
 
@@ -166,11 +172,11 @@ Enlightenment uses a BSD-style licence ([COPYING](https://github.com/Enlightenme
 - [e_module.h](https://github.com/Enlightenment/enlightenment/blob/v0.27.1/src/bin/e_module.h) for the module contract.
 - [Master README](https://github.com/Enlightenment/enlightenment/blob/51e526993e28d14238869c3b6d5ca1359fc7fa69/README.md) for the headless testing facilities.
 
-## Open questions and next experiment
+## M3 experiment and open questions
 
-1. Do mirrors of visible, obscured, minimized and off-desktop windows keep updating on X11 and Wayland?
-2. What does the same module need when rebuilt against 0.27.1?
+The [M3 module](../../experiments/enlightenment/blackswan.c) draws its taskbar directly on the compositor canvas. It compiles against 0.27.1 headers without changes other than leaving out the 0.28.0 iconic reference.
+
+1. Does the module behave as predicted in a real 0.27.1 session?
+2. Do X11 previews of obscured windows stay live with the GL engine and texture from pixmap?
 3. Is Ubuntu's EFL build usable with NVIDIA on X11?
 4. Optionally, a time-boxed build of master `51e52699` with a matching EFL commit. Because both are unreleased and large, treat it as a separate decision.
-
-The M3 experiment is one C module that lists `E_Client` windows and shows a row of mirrors, run under `sandbox.py enlightenment` and `enlightenment-x11`. The module should also expose desktop switching, since `msgbus` is not loaded by the standard profile.

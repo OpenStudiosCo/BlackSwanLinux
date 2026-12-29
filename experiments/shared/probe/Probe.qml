@@ -17,6 +17,11 @@ Window {
     property bool animate: true
     property real minimizeAfter: 0
     property real quitAfter: 0
+    property real pulse: 0
+    property int pulsePhase: 0
+    property real resizeAfter: 0
+    property real resizeWidth: 0
+    property real resizeHeight: 0
     property bool ready: false
     property bool minimizeRequested: false
     property int frames: 0
@@ -57,6 +62,13 @@ Window {
             case "--maximize": showMaximized(); break
             case "--minimize-after": minimizeAfter = parseFloat(args[++i]); break
             case "--quit-after": quitAfter = parseFloat(args[++i]); break
+            case "--pulse": pulse = parseFloat(args[++i]); animate = false; break
+            case "--second": second.visible = true; break
+            case "--resize-after":
+                resizeAfter = parseFloat(args[++i])
+                var size = args[++i].split("x")
+                resizeWidth = parseInt(size[0]); resizeHeight = parseInt(size[1])
+                break
             }
         }
         ready = true
@@ -77,9 +89,11 @@ Window {
     Rectangle {
         id: canvas
         anchors.fill: parent
-        color: Qt.hsva(((probe.probeId * 0.13) + (probe.phase % 120) / 120) % 1.0, 0.8, 0.9, 1.0)
+        color: probe.pulse > 0 ? (probe.pulsePhase ? "#f0f0f0" : "#101010")
+             : Qt.hsva(((probe.probeId * 0.13) + (probe.phase % 120) / 120) % 1.0, 0.8, 0.9, 1.0)
 
         Rectangle {
+            visible: probe.pulse <= 0
             width: 48
             height: 48
             y: parent.height - height - 12
@@ -88,11 +102,45 @@ Window {
         }
 
         Text {
+            visible: probe.pulse <= 0
             anchors.centerIn: parent
             text: probe.probeId + ":" + probe.phase
             font.pixelSize: 56
             color: "black"
         }
+    }
+
+    // Latency source: toggles between two flat colours and logs each change.
+    Timer {
+        interval: Math.max(1, probe.pulse)
+        repeat: true
+        running: probe.pulse > 0
+        onTriggered: {
+            probe.pulsePhase = 1 - probe.pulsePhase
+            probe.emit("pulse", { level: probe.pulsePhase })
+        }
+    }
+
+    Timer {
+        interval: Math.max(1, probe.resizeAfter * 1000)
+        running: probe.resizeAfter > 0
+        onTriggered: {
+            probe.width = probe.resizeWidth
+            probe.height = probe.resizeHeight
+            probe.emit("resize", { width: probe.width, height: probe.height })
+        }
+    }
+
+    // A second top-level window owned by the same application process.
+    Window {
+        id: second
+        transientParent: null
+        width: 360
+        height: 240
+        visible: false
+        title: "BlackSwanProbe " + probe.probeId + "b"
+        color: "#3060a0"
+        Text { anchors.centerIn: parent; text: second.title; color: "white"; font.pixelSize: 24 }
     }
 
     Timer {

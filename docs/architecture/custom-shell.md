@@ -37,11 +37,11 @@ The target is a shell component first and a full shell only where reuse falls sh
 
 A standalone Qt Quick process uses [`layer-shell-qt`](https://invent.kde.org/plasma/layer-shell-qt/-/blob/v6.6.4/README.md) for its surface and the same `org.kde.taskmanager` and `org.kde.pipewire` types as [candidate B](kwin.md). KWin's [README](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/README.md) says it is not a standalone compositor and provides no shell functionality, so this is an unusual but workable arrangement. [LXQt](https://github.com/lxqt/lxqt-wayland-session) runs on `kwin_wayland` with a dedicated [KWin backend](https://github.com/lxqt/lxqt-panel/tree/master/panel/backends/wayland/kwin_wayland).
 
-In the nested sandbox a plain QML `Window` with `LayerShell.Window` attached properties was created as a `zwlr_layer_surface_v1`. Screencasting through `TasksModel`, `ScreencastingRequest` and `PipeWireSourceItem` also worked in a standalone QML process on 6.8.4.
+The M3 [standalone shell](../../experiments/custom-shell/Shell.qml) hosts the shared taskbar on a layer-shell surface and showed the same live preview behaviour as B on 6.8.4. Findings are in [live-previews.md](live-previews.md#standalone-shell-integration).
 
-On 6.6 and 6.7 the shell's executable must be referenced by an installed `.desktop` file declaring `X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,zkde_screencast_unstable_v1`. The generic `qml6` runtime is a poor identity for that. A tiny dedicated launcher binary should own the shell, which also gives a place for a rate-limited capture item.
+On 6.6 and 6.7 the shell's executable must be referenced by an installed `.desktop` file declaring `X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,zkde_screencast_unstable_v1`. The generic `qml6` runtime is a poor identity for that. The M3 shell uses a dedicated [launcher binary](../../experiments/custom-shell/main.cpp) with that [.desktop entry](../../experiments/custom-shell/com.openstudiosco.blackswan.shell.desktop). The 6.6 permission check itself has not been run.
 
-C1 still depends on `plasma-workspace` for `libtaskmanager`, kpipewire and several KDE services. The saving over B is control of the shell process and the absence of `plasmashell`. Whether that reduces resource use is unmeasured.
+C1 still depends on `plasma-workspace` for `libtaskmanager`, kpipewire and several KDE services. The saving over B is control of the shell process and the absence of `plasmashell`. M3 resource comparisons are in [live-previews.md](live-previews.md#performance).
 
 ### Screening
 
@@ -58,14 +58,14 @@ Compatibility verdicts equal those of [KWin 6.6.7](kwin.md#critical-compatibilit
 | Clipboard and drag and drop | Pass | Medium | Same as B. Clipboard history would need a replacement for Klipper. |
 | Screen sharing | Pass | Medium | Same portal as OBS capture. |
 | Responsiveness under GPU saturation | Unknown | Low | Unmeasured. |
-| Persistent window previews | Unknown | Medium | Same mechanism and cost question as B. |
+| Persistent window previews | Pass | Medium | Same result as B in M3. |
 
 ### Session services
 
 | Service | Without `plasmashell` |
 | --- | --- |
-| Lock screen and global shortcuts | Inside KWin through `kscreenlocker` and `kglobalacceld` |
-| Portals | Separate `xdg-desktop-portal-kde` |
+| Lock screen and global shortcuts | Inside KWin through `kscreenlocker` and `kglobalacceld`. `kglobalaccel` was present in M3; the sandbox disables the lock screen |
+| Portals | Separate `xdg-desktop-portal-kde`, which answered in M3 |
 | Polkit agent, power management, kded | Separate Plasma daemons that can be started independently |
 | Display configuration | `kde_output_management_v2`, usable through kscreen |
 | Notifications | Provided by `plasmashell`. Use a standalone daemon such as mako or a Black Swan server |
@@ -222,5 +222,5 @@ Unless inherited from upstream, a complete C route needs a wallpaper surface, ta
 
 ## Next experiments
 
-1. **C1 in M3:** host the shared preview QML in a standalone layer-shell window under `sandbox.py kwin`, which already runs KWin without `plasmashell`. Use a dedicated launcher so the 26.04 permission check can be reproduced in M6.
+1. **C1 after M3:** run the same shell on Ubuntu 26.04 to confirm the 6.6 interface permission check.
 2. **Optional C2 spike:** capture one labwc 0.20 window with `ext-image-copy-capture-v1` while visible and minimized, using dux-qt-runtime or a minimal client. Record whether frames keep arriving. Hyprland 0.57.2 also exposes this protocol and can be used to debug the client, but only labwc shows labwc's behaviour.

@@ -17,6 +17,8 @@ experiments/shared/sandbox.py kwin --headless -- sh -c 'wayland-info'
 | `enlightenment-x11` | Enlightenment X11 inside rootful XWayland. |
 | `hyprland`, `niri` | Nested sessions used for protocol inventories. |
 
+`--setup PATH` runs a repository script with `sh` inside the sandbox before the compositor starts, so files that must exist at startup can be installed there.
+
 Commands run with the repository mounted read-only at `/home/repo`. Results and logs are written to `.sandbox/<run>/` on the host, which appears as `/run/blackswan` inside. Stop an interactive session with Ctrl+C.
 
 Isolation:
@@ -30,7 +32,9 @@ Isolation:
 
 ## Probe
 
-`probe/probe.sh` opens a real Qt Quick window. It counts presented frames and writes JSON events for readiness, focus and visibility. Options are `--x11`, `--id N`, `--static`, `--maximize`, `--minimize-after S` and `--quit-after S`.
+`probe/probe.sh` opens a real Qt Quick window. It counts presented frames and writes JSON events for readiness, focus and visibility. Options are `--x11`, `--id N`, `--static`, `--maximize`, `--minimize-after S`, `--quit-after S`, `--pulse MS` (toggles two flat colours for latency checks), `--second` (a second top-level window in the same process) and `--resize-after S WxH`.
+
+`probe/Video.qml` loops a video file in a Qt Multimedia window.
 
 Wayland clients do not reliably observe their minimized state, so events also carry `minimizeRequested`.
 
@@ -43,10 +47,14 @@ experiments/shared/scenario.py kwin workspace
 experiments/shared/scenario.py kwin media
 ```
 
-`minimize`, `windows`, `obscured`, `workspace`, `media` and `gpu-load` write `scenario.json` into the run directory. The `workspace` scenario cannot switch Enlightenment desktops with the stock profile, because the `msgbus` module is not loaded there. The Enlightenment experiment needs to supply that control.
+`minimize`, `windows`, `obscured`, `workspace`, `media` and `gpu-load` write `scenario.json` into the run directory. The `workspace` scenario cannot switch Enlightenment desktops with the stock profile, because the `msgbus` module is not loaded there. The M3 Enlightenment module supplies that control in test mode.
 
 ## Inventory and self-test
 
 `inventory.py` records Wayland globals and installed portal backends. `upstream.py` records Ubuntu package versions and recent upstream commit activity. Captured results are in `inventory/`.
 
 `selftest.py` runs the `minimize` scenario on KWin and Enlightenment, checks for leftover processes and compares watched host configuration files.
+
+## M3 preview experiments
+
+`m3.py` builds and runs the live window preview experiments in this sandbox. See [experiments/M3.md](../M3.md).

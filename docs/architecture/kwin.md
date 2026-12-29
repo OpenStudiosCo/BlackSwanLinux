@@ -2,7 +2,7 @@
 
 KWin composites and manages windows. `plasmashell` hosts the desktop, panels and applets in a separate process. Black Swan would start as a QML Plasma applet in a floating panel and could grow into its own containments or a replacement `Plasma/Shell` package.
 
-Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md](enlightenment.md#verdict-legend). Findings come from source, packaging and single nested runs of the shared [sandbox](../../experiments/shared/README.md) on KWin 6.8.4.
+Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md](enlightenment.md#verdict-legend). Findings come from source, packaging and single nested runs of the shared [sandbox](../../experiments/shared/README.md) on KWin 6.8.4. The M3 applet in [`experiments/kwin`](../../experiments/kwin) is assessed in [live-previews.md](live-previews.md).
 
 ## Versions
 
@@ -19,7 +19,7 @@ These packages are in `universe`. KWin 6.6.7 requires Qt 6.10.0 and KDE Framewor
 Differences between 26.04 and the workstation that matter here:
 
 - Privileged Wayland interfaces need a `.desktop` file entry in 6.6 and 6.7. In 6.8 they are available to every unsandboxed client.
-- `ScreencastingRequest.objectSerial` arrived after 6.6 and is present in 6.7.5. Experiments should use `nodeId` to stay compatible with 26.04.
+- `ScreencastingRequest.objectSerial` arrived after 6.6 and is present in 6.7.5. The M3 adapter uses `nodeId` to stay compatible with 26.04.
 
 ## Project health
 
@@ -44,7 +44,7 @@ Ubuntu 26.04 / KWin 6.6.7 on Wayland.
 | Clipboard and drag and drop | Pass | Medium | Core data device, primary selection, `ext-data-control` and `xdg_toplevel_drag_v1` are implemented in 6.6.7. |
 | Screen sharing | Pass | High | The same ScreenCast portal. Real-world reliability per application is untested. |
 | Responsiveness under GPU saturation | Unknown | Low | KWin requests a high-priority EGL context in [eglcontext.cpp](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/opengl/eglcontext.cpp). Effect under load needs measurement. |
-| Persistent window previews | Unknown | Medium | The mechanism exists and works in the sandbox. Cost of many previews is unmeasured. |
+| Persistent window previews | Pass | Medium | Observed live in M3 on 6.8.4. The adapter's APIs exist in 6.6.7, which has not been run. |
 
 ## Wayland protocol coverage
 
@@ -70,7 +70,7 @@ PipeWire.PipeWireSourceItem {
 }
 ```
 
-[`ScreencastingRequest`](https://invent.kde.org/plasma/plasma-workspace/-/blob/v6.6.7/libtaskmanager/screencastingrequest.h) asks KWin for a window stream, and [`PipeWireSourceItem`](https://invent.kde.org/plasma/kpipewire/-/blob/v6.6.7/src/pipewiresourceitem.h) displays it. A throwaway QML file using these types received DMA-BUF frames from the probe inside the nested sandbox. The preview mode is **live captured frames**.
+[`ScreencastingRequest`](https://invent.kde.org/plasma/plasma-workspace/-/blob/v6.6.7/libtaskmanager/screencastingrequest.h) asks KWin for a window stream, and [`PipeWireSourceItem`](https://invent.kde.org/plasma/kpipewire/-/blob/v6.6.7/src/pipewiresourceitem.h) displays it. The M3 [`KWinPreview`](../../experiments/kwin/qml/BlackSwan/KWinPreview.qml) uses these types and received DMA-BUF frames. The preview mode is **live captured stream**. When a window has just appeared, KWin can briefly fail with "Could not find window id", so the adapter retries the request.
 
 ### How KWin produces the stream
 
@@ -80,17 +80,17 @@ PipeWire.PipeWireSourceItem {
 - Emits frames when the window is damaged, so idle windows should not generate a continuous stream.
 - Calls `refOffscreenRendering`. [`WindowItem`](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/scene/windowitem.cpp) then keeps the window unsuspended, and [`Window::maybeSendFrameCallback`](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/window.cpp) sends frame callbacks at the display refresh rate whenever it is hidden.
 
-Minimized, off-desktop and obscured windows are therefore expected to remain live while a stream is active. Without a stream, the sandbox probe ran at 60 fps when visible or covered and at 0 fps when minimized or on another desktop.
+M3 confirmed that minimized, off-desktop and obscured windows remain live while a stream is active. Without a stream, the sandbox probe ran at 60 fps when visible or covered and at 0 fps when minimized or on another desktop.
 
 ### Cost and throttling
 
-The main risk is that 10 to 20 previews each keep a window rendering at full rate and copy full-size frames. This is a hypothesis for M7.
+Each preview keeps its window rendering and copies full-size frames. M3 measured this cost up to 20 windows; see [live-previews.md](live-previews.md#performance).
 
 | Control | Availability in 6.6.7 |
 | --- | --- |
 | Pause a stream | Hiding `PipeWireSourceItem` deactivates its stream, which releases offscreen rendering. The item also drops `ready`, so a cached-frame fallback must be built separately. |
 | Limit frame rate | [KWin honours PipeWire `maxFramerate`](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/plugins/screencast/screencaststream.cpp). [kpipewire's C++ stream](https://invent.kde.org/plasma/kpipewire/-/blob/v6.6.7/src/pipewiresourcestream.h) has `setMaxFramerate`, but the QML item does not expose it. The hidden client still receives callbacks at the display rate. |
-| Reduced resolution | No request in the protocol. Scaling happens in the shell after capture. |
+| Reduced resolution | No request in the 6.6.7 protocol. KPipeWire 6.8.4 has `setRequestedSize`, but a window stream still arrived at full size in M3. Scaling happens in the shell after capture. |
 | Suspend under fullscreen | Black Swan can destroy or hide streams. The taskbar's own visibility behind a fullscreen window may already do this. |
 
 A compositor-side `KWin.WindowThumbnail` item exists for KWin tab boxes and QML effects. It only works inside KWin and has the same offscreen-rendering behaviour.
@@ -99,7 +99,7 @@ A compositor-side `KWin.WindowThumbnail` item exists for KWin tab boxes and QML 
 
 - Through 6.7, [`allowInterface`](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/wayland_server.cpp) grants `zkde_screencast_unstable_v1` and `org_kde_plasma_window_management` only when the client's executable matches a `.desktop` file with `X-KDE-Wayland-Interfaces`. Plasmashell and `plasmawindowed` already have those entries, so a Plasma applet inherits them.
 - In 6.8.4 the interfaces are open to all unsandboxed clients and refused to sandboxed ones, so any unsandboxed process can capture windows.
-- `excludeFromCapture` hides a window from output captures through [`filteredsceneview.cpp`](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/plugins/screencast/filteredsceneview.cpp). The per-window stream path in [screencastmanager.cpp](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/plugins/screencast/screencastmanager.cpp) does not check it. Black Swan should honour `IsExcludedFromCapture` from `TasksModel` itself.
+- `excludeFromCapture` hides a window from output captures through [`filteredsceneview.cpp`](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/plugins/screencast/filteredsceneview.cpp). The per-window stream path in [screencastmanager.cpp](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/plugins/screencast/screencastmanager.cpp) does not check it. The M3 adapter honours `IsExcludedFromCapture` from `TasksModel` and releases the stream.
 - While the screen is locked, windows are hidden, but an active stream keeps them unsuspended. Previews are not visible behind the lock screen. Black Swan should still stop streams on lock to save work.
 
 ## Customisation without a fork
@@ -175,11 +175,8 @@ KWin is mostly GPL-2.0-or-later with LGPL components. Plasma libraries are large
 - KWin's tab box and overview effects for in-compositor thumbnails.
 - Kauai was listed as a possible reference in the plan and was not examined.
 
-## Open questions and next experiment
+## Open questions
 
-1. Do obscured, minimized and off-desktop probes keep updating inside persistent previews?
-2. What do 5, 10 and 20 previews cost the clients, KWin and the GPU?
-3. Is pausing by hiding, or a small C++ rate-limited source item, sufficient?
-4. How far can layout templates and a custom containment go before a replacement shell package is needed?
-
-The M3 experiment is a QML `Plasma/Applet` using `TasksModel`, `ScreencastingRequest` and `PipeWireSourceItem`, with the preview logic kept in separate QML files so C1 can reuse it.
+1. Does the M3 adapter behave the same on Plasma 6.6.7 in Ubuntu 26.04?
+2. What combination of rate limiting and suspension is acceptable for hidden previews?
+3. How far can layout templates and a custom containment go before a replacement shell package is needed?

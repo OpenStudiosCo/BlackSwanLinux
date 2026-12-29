@@ -167,7 +167,7 @@ Persistent previews can add cost during these workloads in three ways:
 2. The compositor copies or redraws window contents for each preview.
 3. The shell composites the previews, and a visible taskbar overlay may prevent direct scanout.
 
-Mitigations to evaluate on a surviving candidate include damage-driven updates, a low background frame rate, a higher rate on hover, cached frames for minimized applications, suspension while a fullscreen game or render is active, a battery-saving mode, and replacing some previews with capability widgets. None has been measured.
+Mitigations to evaluate on a surviving candidate include damage-driven updates, a low background frame rate, a higher rate on hover, cached frames for minimized applications, suspension while a fullscreen game or render is active, a battery-saving mode, and replacing some previews with capability widgets. M3 measured suspension and, on KWin, stream rate limiting in a nested session; see [live-previews.md](live-previews.md#performance). Workload-level effects remain unmeasured.
 
 ## Screening summary
 

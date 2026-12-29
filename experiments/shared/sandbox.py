@@ -69,6 +69,7 @@ def parse_args(argv):
     parser.add_argument("--network", action="store_true", help="share the host network namespace")
     parser.add_argument("--dbus-activation", action="store_true", help="allow system D-Bus services to be activated")
     parser.add_argument("--env", action="append", default=[], metavar="KEY=VALUE", help="extra environment variable")
+    parser.add_argument("--setup", help="repository-relative script run inside the sandbox before the compositor starts")
     parser.add_argument("--inner", help=argparse.SUPPRESS)
     parser.epilog = "Append '-- COMMAND ...' to run a command inside the session; omit it to keep running."
     command = []
@@ -347,6 +348,10 @@ def inner(args):
         signal.signal(sig, lambda *_: stop.update(flag=True))
     try:
         session.start_services()
+        if args.setup:
+            setup = subprocess.run(["sh", str(INNER_REPO / args.setup)], env=session.env)
+            if setup.returncode:
+                raise RuntimeError(f"setup {args.setup} exited with {setup.returncode}")
         compositor = session.start_compositor()
         started = time.monotonic()
         (INNER_RUN / "environment.json").write_text(json.dumps(session.env, indent=2))

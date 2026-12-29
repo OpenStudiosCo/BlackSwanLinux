@@ -1,0 +1,451 @@
+{
+  "candidate": "enlightenment",
+  "mode": "test",
+  "preview_kind": "live compositor texture",
+  "processes": [
+    "bwrap",
+    "dbus-daemon",
+    "eeze_scanner",
+    "efreetd",
+    "enlightenment",
+    "enlightenment_f",
+    "enlightenment_s",
+    "pipewire",
+    "pipewire-pulse",
+    "python3",
+    "wireplumber"
+  ],
+  "checks": {
+    "no_stray_windows": {
+      "ok": true,
+      "windows": []
+    },
+    "discovery": {
+      "ok": true,
+      "windows": [
+        "BlackSwanProbe 0",
+        "BlackSwanProbe 0b",
+        "BlackSwanProbe 1"
+      ]
+    },
+    "multiple_windows_per_app": {
+      "ok": true,
+      "app_id": "org.qt-project.qml",
+      "pid": 44
+    },
+    "aspect_ratio": {
+      "ok": true,
+      "source": [
+        486,
+        353
+      ],
+      "drawn": [
+        138,
+        100
+      ]
+    },
+    "live_visible": {
+      "ok": true
+    },
+    "static_available": {
+      "ok": true
+    },
+    "activate_by_click": {
+      "ok": true,
+      "title": "BlackSwanProbe 0"
+    },
+    "switch_by_click": {
+      "ok": true,
+      "title": "BlackSwanProbe 1"
+    },
+    "minimize": {
+      "ok": true
+    },
+    "minimized_preview_available": {
+      "ok": true
+    },
+    "restore_by_click": {
+      "ok": true,
+      "minimized": false,
+      "active": true
+    },
+    "context_menu": {
+      "ok": true,
+      "items": [
+        "Activate",
+        "Minimize",
+        "Maximize",
+        "Move to next workspace",
+        "Close"
+      ]
+    },
+    "fully_obscured_setup": {
+      "ok": true,
+      "target": [
+        100,
+        60,
+        480,
+        356
+      ],
+      "cover": [
+        40,
+        20,
+        1000,
+        560
+      ]
+    },
+    "resize_reflected": {
+      "ok": true,
+      "geometry": [
+        120,
+        80,
+        300,
+        420
+      ],
+      "source": [
+        300,
+        420
+      ],
+      "drawn": [
+        71,
+        100
+      ]
+    },
+    "dynamic_destruction": {
+      "ok": true
+    },
+    "other_workspace_listed": {
+      "ok": true,
+      "current": 1,
+      "window": 0
+    },
+    "activate_from_other_workspace": {
+      "ok": true,
+      "current": 0
+    },
+    "close": {
+      "ok": true
+    },
+    "termination": {
+      "ok": true
+    },
+    "restart": {
+      "ok": true
+    },
+    "terminal_identity": {
+      "ok": true,
+      "app_id": "org.kde.konsole.desktop",
+      "app_name": "Konsole",
+      "icon": "desktop"
+    },
+    "terminal_live": {
+      "ok": true
+    },
+    "video_identity": {
+      "ok": true,
+      "app_id": "org.qt-project.qml",
+      "app_name": "org.qt-project.qml",
+      "icon": "window"
+    },
+    "video_live": {
+      "ok": true
+    },
+    "same_app_separate_processes": {
+      "ok": true,
+      "terminal": "konsole"
+    },
+    "simultaneous_previews": {
+      "ok": true,
+      "count": 8,
+      "updates_per_s": [
+        [
+          "BlackSwanProbe 0",
+          59.9
+        ],
+        [
+          "repo : sh \u2014 Konsole",
+          19.8
+        ],
+        [
+          "repo : sh \u2014 Konsole",
+          19.8
+        ],
+        [
+          "BlackSwanVideo",
+          29.7
+        ],
+        [
+          "BlackSwanProbe 3",
+          59.9
+        ],
+        [
+          "BlackSwanProbe 4",
+          59.9
+        ],
+        [
+          "BlackSwanProbe 5",
+          59.9
+        ],
+        [
+          "BlackSwanProbe 6",
+          59.9
+        ]
+      ]
+    },
+    "suspend_releases": {
+      "ok": true,
+      "minimized_client_fps": 0.0
+    },
+    "resume": {
+      "ok": true
+    }
+  },
+  "observations": {
+    "animated_visible": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 63.0,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        46,
+        202,
+        230
+      ],
+      "last_rgb": [
+        46,
+        147,
+        230
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 62.5,
+      "classification": "live compositor texture"
+    },
+    "static_visible": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 0.0,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 1,
+      "first_rgb": [
+        230,
+        189,
+        46
+      ],
+      "last_rgb": [
+        230,
+        189,
+        46
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 0.0,
+      "classification": "static source, no updates expected"
+    },
+    "animated_minimized": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 62.4,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        230,
+        46,
+        202
+      ],
+      "last_rgb": [
+        230,
+        46,
+        165
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 62.1,
+      "classification": "live compositor texture"
+    },
+    "animated_obscured": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 62.4,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        205,
+        59,
+        231
+      ],
+      "last_rgb": [
+        230,
+        46,
+        220
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 62.0,
+      "classification": "live compositor texture"
+    },
+    "animated_other_workspace": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 62.4,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        102,
+        59,
+        231
+      ],
+      "last_rgb": [
+        136,
+        59,
+        231
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 63.0,
+      "classification": "live compositor texture"
+    },
+    "animated_restarted": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 62.9,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        46,
+        230,
+        184
+      ],
+      "last_rgb": [
+        59,
+        222,
+        231
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 62.9,
+      "classification": "live compositor texture"
+    },
+    "terminal_visible": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 19.8,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 12,
+      "first_rgb": [
+        113,
+        135,
+        148
+      ],
+      "last_rgb": [
+        130,
+        127,
+        139
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "classification": "live compositor texture"
+    },
+    "video_visible": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 30.2,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 12,
+      "first_rgb": [
+        106,
+        111,
+        143
+      ],
+      "last_rgb": [
+        127,
+        135,
+        129
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "classification": "live compositor texture"
+    },
+    "terminal_minimized": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 19.4,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 12,
+      "first_rgb": [
+        134,
+        148,
+        152
+      ],
+      "last_rgb": [
+        130,
+        127,
+        139
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "classification": "live compositor texture"
+    },
+    "video_minimized": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 30.1,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 12,
+      "first_rgb": [
+        131,
+        111,
+        114
+      ],
+      "last_rgb": [
+        117,
+        127,
+        127
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "classification": "live compositor texture"
+    },
+    "resumed_while_minimized": {
+      "path": "shared-pixels",
+      "ready": true,
+      "updates_per_s": 62.2,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        59,
+        215,
+        231
+      ],
+      "last_rgb": [
+        46,
+        176,
+        230
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 62.0,
+      "classification": "live compositor texture"
+    }
+  },
+  "screenshots": [
+    "enlightenment-many.jpg",
+    "enlightenment-minimized.jpg",
+    "enlightenment-mixed.jpg",
+    "enlightenment-obscured.jpg",
+    "enlightenment-probes.jpg",
+    "enlightenment-workspace.jpg"
+  ]
+}

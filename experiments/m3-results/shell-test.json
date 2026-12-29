@@ -1,0 +1,586 @@
+{
+  "candidate": "shell",
+  "mode": "test",
+  "preview_kind": "live captured stream",
+  "processes": [
+    "blackswan-shell",
+    "bwrap",
+    "dbus-daemon",
+    "kwin_wayland",
+    "pipewire",
+    "pipewire-pulse",
+    "python3",
+    "sleep",
+    "wireplumber"
+  ],
+  "integration": {
+    "processes": [
+      "Xwayland",
+      "blackswan-shell",
+      "bwrap",
+      "dbus-daemon",
+      "kwin_wayland",
+      "pipewire",
+      "pipewire-pulse",
+      "python3",
+      "qml6",
+      "sleep",
+      "wireplumber"
+    ],
+    "plasmashell_present": false,
+    "services_before": {
+      "org.kde.plasmashell": false,
+      "org.freedesktop.Notifications": false,
+      "org.kde.StatusNotifierWatcher": false,
+      "org.kde.kglobalaccel": true,
+      "org.freedesktop.ScreenSaver": false,
+      "org.kde.ActivityManager": false
+    },
+    "minimized_client_fps_without_shell": 0.0,
+    "restart": {
+      "same_kwin": true,
+      "client_alive": true,
+      "window_rediscovered": true,
+      "still_minimized": true,
+      "preview": "live captured stream"
+    },
+    "kde_libraries": [
+      "libKF6Archive.so.6.33.0",
+      "libKF6Bookmarks.so.6.33.0",
+      "libKF6BookmarksWidgets.so.6.33.0",
+      "libKF6BreezeIcons.so.6.33.0",
+      "libKF6Codecs.so.6.33.0",
+      "libKF6ColorScheme.so.6.33.0",
+      "libKF6Completion.so.6.33.0",
+      "libKF6ConfigCore.so.6.33.0",
+      "libKF6ConfigGui.so.6.33.0",
+      "libKF6CoreAddons.so.6.33.0",
+      "libKF6Crash.so.6.33.0",
+      "libKF6GuiAddons.so.6.33.0",
+      "libKF6I18n.so.6.33.0",
+      "libKF6IconThemes.so.6.33.0",
+      "libKF6IconWidgets.so.6.33.0",
+      "libKF6ItemModels.so.6.33.0",
+      "libKF6ItemViews.so.6.33.0",
+      "libKF6JobWidgets.so.6.33.0",
+      "libKF6KIOCore.so.6.33.0",
+      "libKF6KIOFileWidgets.so.6.33.0",
+      "libKF6KIOGui.so.6.33.0",
+      "libKF6KIOWidgets.so.6.33.0",
+      "libKF6Notifications.so.6.33.0",
+      "libKF6Service.so.6.33.0",
+      "libKF6Solid.so.6.33.0",
+      "libKF6StatusNotifierItem.so.6.33.0",
+      "libKF6WidgetsAddons.so.6.33.0",
+      "libKF6WindowSystem.so.6.33.0",
+      "libKPipeWire.so.6.8.4",
+      "libKPipeWireplugin.so",
+      "libKirigami.so.6.33.0",
+      "libKirigamiControls.so.6.33.0",
+      "libKirigamiControlsplugin.so",
+      "libKirigamiDelegates.so.6.33.0",
+      "libKirigamiDelegatesplugin.so",
+      "libKirigamiDialogs.so.6.33.0",
+      "libKirigamiDialogsplugin.so",
+      "libKirigamiForms.so.6.33.0",
+      "libKirigamiFormsPrivateCards.so.6.33.0",
+      "libKirigamiFormsPrivateCardsplugin.so",
+      "libKirigamiFormsplugin.so",
+      "libKirigamiLayouts.so.6.33.0",
+      "libKirigamiLayoutsplugin.so",
+      "libKirigamiPlatform.so.6.33.0",
+      "libKirigamiPrimitives.so.6.33.0",
+      "libKirigamiPrimitivesplugin.so",
+      "libKirigamiplugin.so",
+      "libLayerShellQtInterface.so.6.8.4",
+      "libLayerShellQtQml.so",
+      "libPlasmaActivities.so.6.8.4",
+      "libtaskmanager.so.6.8.4",
+      "libtaskmanagerplugin.so"
+    ],
+    "portals": {
+      "ScreenCast.AvailableSourceTypes": 7,
+      "Screenshot.version": 2,
+      "FileChooser.version": 4,
+      "RemoteDesktop.version": 2,
+      "GlobalShortcuts.version": 2,
+      "Settings.ReadOne": true,
+      "ScreenCast.CreateSession": true,
+      "backend_running": true
+    },
+    "exclusion_honoured": true
+  },
+  "checks": {
+    "no_stray_windows": {
+      "ok": true,
+      "windows": []
+    },
+    "discovery": {
+      "ok": true,
+      "windows": [
+        "BlackSwanProbe 0",
+        "BlackSwanProbe 0b",
+        "BlackSwanProbe 1"
+      ]
+    },
+    "multiple_windows_per_app": {
+      "ok": true,
+      "app_id": "org.qt-project.qml",
+      "pid": 67
+    },
+    "aspect_ratio": {
+      "ok": true,
+      "source": [
+        480,
+        356
+      ],
+      "drawn": [
+        134,
+        100
+      ]
+    },
+    "live_visible": {
+      "ok": true
+    },
+    "static_available": {
+      "ok": true
+    },
+    "activate_by_click": {
+      "ok": true,
+      "title": "BlackSwanProbe 0"
+    },
+    "switch_by_click": {
+      "ok": true,
+      "title": "BlackSwanProbe 1"
+    },
+    "minimize": {
+      "ok": true
+    },
+    "minimized_preview_available": {
+      "ok": true
+    },
+    "restore_by_click": {
+      "ok": true
+    },
+    "context_menu": {
+      "ok": true,
+      "items": [
+        "Activate",
+        "Minimize",
+        "Maximize",
+        "Move to next workspace",
+        "Close"
+      ]
+    },
+    "fully_obscured_setup": {
+      "ok": true,
+      "target": [
+        100,
+        60,
+        480,
+        356
+      ],
+      "cover": [
+        40,
+        20,
+        1000,
+        560
+      ]
+    },
+    "resize_reflected": {
+      "ok": true,
+      "geometry": [
+        120,
+        80,
+        300,
+        420
+      ],
+      "source": [
+        300,
+        420
+      ],
+      "drawn": [
+        71,
+        100
+      ]
+    },
+    "dynamic_destruction": {
+      "ok": true
+    },
+    "other_workspace_listed": {
+      "ok": true,
+      "current": 1,
+      "window": 0
+    },
+    "activate_from_other_workspace": {
+      "ok": true,
+      "current": 0
+    },
+    "close": {
+      "ok": true
+    },
+    "termination": {
+      "ok": true
+    },
+    "restart": {
+      "ok": true
+    },
+    "terminal_identity": {
+      "ok": true,
+      "app_id": "org.kde.konsole",
+      "app_name": "Konsole",
+      "icon": "window"
+    },
+    "terminal_live": {
+      "ok": true
+    },
+    "video_identity": {
+      "ok": true,
+      "app_id": "org.qt-project.qml",
+      "app_name": "qml6",
+      "icon": "window"
+    },
+    "video_live": {
+      "ok": true
+    },
+    "same_app_separate_processes": {
+      "ok": true,
+      "terminal": "konsole"
+    },
+    "simultaneous_previews": {
+      "ok": true,
+      "count": 8,
+      "updates_per_s": [
+        [
+          "BlackSwanProbe 0",
+          60.4
+        ],
+        [
+          "repo : sh \u2014 Konsole",
+          19.8
+        ],
+        [
+          "repo : sh \u2014 Konsole",
+          19.8
+        ],
+        [
+          "BlackSwanVideo",
+          29.7
+        ],
+        [
+          "BlackSwanProbe 3",
+          60.4
+        ],
+        [
+          "BlackSwanProbe 4",
+          60.4
+        ],
+        [
+          "BlackSwanProbe 5",
+          59.9
+        ],
+        [
+          "BlackSwanProbe 6",
+          60.4
+        ]
+      ]
+    },
+    "suspend_releases": {
+      "ok": true,
+      "minimized_client_fps": 0.0
+    },
+    "resume": {
+      "ok": true
+    },
+    "shell_restart_independent": {
+      "ok": true
+    },
+    "plasmashell_absent": {
+      "ok": true
+    },
+    "portals": {
+      "ok": true,
+      "ScreenCast.AvailableSourceTypes": 7,
+      "Screenshot.version": 2,
+      "FileChooser.version": 4,
+      "RemoteDesktop.version": 2,
+      "GlobalShortcuts.version": 2,
+      "Settings.ReadOne": true,
+      "ScreenCast.CreateSession": true,
+      "backend_running": true
+    },
+    "capture_exclusion": {
+      "ok": true
+    }
+  },
+  "observations": {
+    "animated_visible": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 55.0,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        64,
+        46,
+        230
+      ],
+      "last_rgb": [
+        84,
+        59,
+        231
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 60,
+      "classification": "live captured stream"
+    },
+    "static_visible": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 0.0,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 1,
+      "first_rgb": [
+        230,
+        189,
+        46
+      ],
+      "last_rgb": [
+        230,
+        189,
+        46
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 0,
+      "classification": "static source, no updates expected"
+    },
+    "animated_minimized": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 58.7,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        230,
+        46,
+        64
+      ],
+      "last_rgb": [
+        230,
+        46,
+        138
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 60,
+      "classification": "live captured stream"
+    },
+    "animated_obscured": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 57.9,
+      "samples": 10,
+      "pixel_samples": 10,
+      "distinct_images": 10,
+      "first_rgb": [
+        59,
+        179,
+        231
+      ],
+      "last_rgb": [
+        46,
+        129,
+        230
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 60.0,
+      "classification": "live captured stream"
+    },
+    "animated_other_workspace": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 60.1,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        101,
+        71,
+        230
+      ],
+      "last_rgb": [
+        55,
+        92,
+        228
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 60.9,
+      "classification": "live captured stream"
+    },
+    "animated_restarted": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 40.1,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        59,
+        179,
+        231
+      ],
+      "last_rgb": [
+        59,
+        231,
+        222
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "client_fps": 40.0,
+      "classification": "live captured stream"
+    },
+    "terminal_visible": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 19.7,
+      "samples": 11,
+      "pixel_samples": 11,
+      "distinct_images": 4,
+      "first_rgb": [
+        148,
+        146,
+        157
+      ],
+      "last_rgb": [
+        109,
+        146,
+        131
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "classification": "live captured stream"
+    },
+    "video_visible": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 30.2,
+      "samples": 11,
+      "pixel_samples": 11,
+      "distinct_images": 11,
+      "first_rgb": [
+        116,
+        127,
+        127
+      ],
+      "last_rgb": [
+        130,
+        143,
+        111
+      ],
+      "minimized": false,
+      "workspace": 0,
+      "classification": "live captured stream"
+    },
+    "terminal_minimized": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 20.0,
+      "samples": 11,
+      "pixel_samples": 11,
+      "distinct_images": 8,
+      "first_rgb": [
+        109,
+        146,
+        131
+      ],
+      "last_rgb": [
+        137,
+        131,
+        128
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "classification": "live captured stream"
+    },
+    "video_minimized": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 29.6,
+      "samples": 12,
+      "pixel_samples": 12,
+      "distinct_images": 12,
+      "first_rgb": [
+        116,
+        143,
+        127
+      ],
+      "last_rgb": [
+        116,
+        127,
+        127
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "classification": "live captured stream"
+    },
+    "resumed_while_minimized": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 59.0,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        191,
+        46,
+        230
+      ],
+      "last_rgb": [
+        160,
+        59,
+        231
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 59.9,
+      "classification": "live captured stream"
+    },
+    "shell_restarted_minimized": {
+      "path": "pipewire-dmabuf",
+      "ready": true,
+      "updates_per_s": 57.0,
+      "samples": 9,
+      "pixel_samples": 9,
+      "distinct_images": 9,
+      "first_rgb": [
+        230,
+        220,
+        46
+      ],
+      "last_rgb": [
+        230,
+        230,
+        46
+      ],
+      "minimized": true,
+      "workspace": 0,
+      "client_fps": 60,
+      "classification": "live captured stream"
+    }
+  },
+  "screenshots": [
+    "shell-many.jpg",
+    "shell-minimized.jpg",
+    "shell-mixed.jpg",
+    "shell-obscured.jpg",
+    "shell-probes.jpg",
+    "shell-workspace.jpg"
+  ]
+}
