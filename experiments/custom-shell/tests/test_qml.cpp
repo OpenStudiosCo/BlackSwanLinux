@@ -1,6 +1,8 @@
 // Loads the scheduled shell's QML components on the offscreen platform.
 // This checks imports, properties and roles. It is not a Wayland session test.
 #include "qmltypes.h"
+#include "catalog.h"
+#include "launcher.h"
 
 #include <QGuiApplication>
 #include <QQmlComponent>
@@ -50,7 +52,8 @@ private Q_SLOTS:
     {
         QTest::addColumn<QString>("path");
         for (const char *name : {"ScheduledShell.qml", "qml/ScheduledBar.qml", "qml/ScheduledCell.qml",
-                                 "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/TestChannel.qml"})
+                                 "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/TestChannel.qml",
+                                 "qml/ServicesButton.qml", "qml/ServicesDrawer.qml"})
             QTest::newRow(name) << Shell + QLatin1Char('/') + QLatin1String(name);
         for (const char *name : {"KWinAdapter.qml", "KWinWindow.qml", "KWinPreview.qml"})
             QTest::newRow(name) << Adapter + QStringLiteral("/BlackSwan/") + QLatin1String(name);
@@ -71,6 +74,11 @@ private Q_SLOTS:
         QVERIFY(runtime);
         // Without a lock service capture stays refused.
         QCOMPARE(runtime->lockState(), QStringLiteral("unknown"));
+        auto *catalog = shell->findChild<ApplicationCatalog *>();
+        QVERIFY(catalog);
+        auto *launcher = shell->findChild<ApplicationLauncher *>();
+        QVERIFY(launcher);
+        QCOMPARE(launcher->catalog(), catalog);
     }
 
     void createsCaptureStream()

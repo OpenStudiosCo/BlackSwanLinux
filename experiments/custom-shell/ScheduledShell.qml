@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.layershell 1.0 as LayerShell
 import BlackSwan 1.0
+import BlackSwan.Services 1.0
 import "qml"
 
 // Standalone taskbar with runtime preview scheduling.
@@ -8,20 +9,70 @@ Window {
     id: shell
 
     property string testHarness: ""
+    readonly property int closedHeight: 136
+    readonly property int chromeHeight: 124
+    property bool servicesOpen: false
 
     visible: true
     flags: Qt.FramelessWindowHint
     color: "transparent"
     width: Screen.width - 24
-    height: 136
+    height: servicesOpen ? closedHeight + drawer.height + 8 : closedHeight
     title: "BlackSwan Taskbar"
 
     LayerShell.Window.layer: LayerShell.Window.LayerTop
     LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
-    LayerShell.Window.exclusionZone: shell.height
-    LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
+    LayerShell.Window.exclusionZone: closedHeight
+    LayerShell.Window.keyboardInteractivity: servicesOpen ? LayerShell.Window.KeyboardInteractivityOnDemand
+                                                          : LayerShell.Window.KeyboardInteractivityNone
     LayerShell.Window.scope: "dock"
     LayerShell.Window.activateOnShow: false
+
+    ApplicationCatalog {
+        id: catalog
+    }
+
+    ApplicationLauncher {
+        id: launcher
+        catalog: catalog
+    }
+
+    function setServicesOpen(open) {
+        servicesOpen = open
+        if (open) {
+            catalog.refresh()
+            shell.requestActivate()
+            keyCatcher.forceActiveFocus()
+        }
+    }
+
+    function launchApplication(id) {
+        var ok = launcher.launch(id)
+        setServicesOpen(false)
+        return ok
+    }
+
+    function servicesState() {
+        var buttonAt = servicesButton.mapToItem(null, 0, 0)
+        var rows = []
+        if (servicesOpen) {
+            for (var i = 0; i < catalog.applications.length; i++) {
+                var app = catalog.applications[i]
+                rows.push({ id: app.id, name: app.name, rect: drawer.rowRect(app.id) })
+            }
+        }
+        return {
+            ok: true,
+            open: servicesOpen,
+            applications: catalog.applications,
+            button: [buttonAt.x, buttonAt.y, servicesButton.width, servicesButton.height],
+            drawer: servicesOpen ? [drawer.x, drawer.y, drawer.width, drawer.height] : [],
+            rows: rows,
+            height: shell.height
+        }
+    }
+
+    onServicesOpenChanged: bar.servicesOpen = servicesOpen
 
     Window {
         transientParent: null
@@ -39,22 +90,62 @@ Window {
         LayerShell.Window.activateOnShow: false
     }
 
-    Rectangle {
-        anchors.horizontalCenter: parent.horizontalCenter
-        width: Math.min(shell.width, bar.implicitWidth + 8)
-        height: 124
-        radius: 6
-        color: "#121214"
-        visible: bar.visible && bar.cells.length > 0
+    MouseArea {
+        anchors.fill: parent
+        visible: shell.servicesOpen
+        onClicked: shell.setServicesOpen(false)
     }
 
-    ScheduledBar {
-        id: bar
+    Item {
+        id: keyCatcher
+        focus: shell.servicesOpen
+        Keys.onPressed: function(event) {
+            if (event.key === Qt.Key_Escape && shell.servicesOpen) {
+                shell.setServicesOpen(false)
+                event.accepted = true
+            }
+        }
+    }
+
+    ServicesDrawer {
+        id: drawer
+        visible: shell.servicesOpen
+        applications: catalog.applications
+        x: chrome.x
+        y: chrome.y - height - 8
+        z: 2
+        onChosen: function(id) { shell.launchApplication(id) }
+    }
+
+    Rectangle {
+        id: chrome
         anchors.horizontalCenter: parent.horizontalCenter
-        y: 4
-        width: parent.width - 8
-        adapter: KWinAdapter {}
-        output: outputOf(Qt.rect(shell.Screen.virtualX, shell.Screen.virtualY, 0, 0))
-        testHarness: shell.testHarness
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 6
+        width: Math.min(shell.width, Math.max(168, servicesButton.width + bar.implicitWidth + 20))
+        height: chromeHeight
+        radius: 6
+        color: "#121214"
+        visible: bar.taskbarShown
+        z: 1
+
+        ServicesButton {
+            id: servicesButton
+            x: 8
+            anchors.verticalCenter: parent.verticalCenter
+            open: shell.servicesOpen
+            onToggled: shell.setServicesOpen(!shell.servicesOpen)
+        }
+
+        ScheduledBar {
+            id: bar
+            x: servicesButton.x + servicesButton.width + 8
+            y: 4
+            width: parent.width - x - 4
+            adapter: KWinAdapter {}
+            output: outputOf(Qt.rect(shell.Screen.virtualX, shell.Screen.virtualY, 0, 0))
+            testHarness: shell.testHarness
+            servicesHost: shell
+        }
     }
 }

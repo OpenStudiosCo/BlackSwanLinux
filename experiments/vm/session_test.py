@@ -240,7 +240,9 @@ class Test(m32.Suite):
         return host("screenshot", name=f"{self.session}-{self.W}x{self.H}-{name}", points=list(points))
 
     def taskbar(self):
-        return next(w["geometry"] for w in self.windows.of(self.host.proc.pid) if w["dock"])
+        docks = [w["geometry"] for w in self.windows.of(self.host.proc.pid) if w["dock"]]
+        closed = [g for g in docks if g[3] == BAR]
+        return (closed or docks)[0]
 
     def by_pid(self, pid, timeout=15):
         return wait(lambda: next((w for w in self.control.windows() if w["pid"] == pid), None), timeout)
@@ -325,6 +327,10 @@ def normal_session(t):
         t.check("taskbar_at_bottom", bar and bar["geometry"][1] == t.H - BAR)
         rgb = t.shot("desktop", [(10, 10)])["pixels"][0]
         t.check("desktop_rendered", distance(rgb, DESKTOP_RGB) < 6, rgb=rgb)
+        if bar:
+            chrome = t.shot("empty-taskbar", [(int(bar["geometry"][0] + bar["geometry"][2] / 2),
+                                               int(bar["geometry"][1] + 70))])["pixels"][0]
+            t.check("empty_taskbar_visible", distance(chrome, (0x12, 0x12, 0x14)) < 18, rgb=chrome)
     else:
         plasma = pids("plasmashell")[0]
         others = [{k: w[k] for k in ("title", "geometry", "desktop", "dock", "layer")} for w in t.windows.of(plasma)]
@@ -391,6 +397,53 @@ def permissions(t):
     t.close_apps()
 
 
+def click_item(t, rect):
+    bar = t.taskbar()
+    host("click", x=int(bar[0] + rect[0] + rect[2] / 2), y=int(bar[1] + rect[1] + rect[3] / 2), size=[t.W, t.H])
+
+
+def services_pointer_checks(t):
+    c = t.control
+    listing = c("list")
+    t.check("services_empty_desktop", listing.get("visible") and not listing.get("windows"))
+    state = c("services", "list")
+    ids = [app.get("id") for app in state.get("applications") or []]
+    t.info["services_applications"] = ids
+    t.check("services_apps_available", "konsole" in ids, ids=ids)
+    t.check("services_omits_missing", all(app.get("name") for app in state.get("applications") or []))
+    click_item(t, state["button"])
+    opened = wait(lambda: c("services", "list") if c("services", "list").get("open") else None, 5)
+    t.check("services_click_opens_drawer", bool(opened), state=opened)
+    t.shot("services-drawer")
+    host("keys", keys=["esc"])
+    closed = wait(lambda: not c("services", "list").get("open"), 5)
+    t.check("services_escape_closes", bool(closed))
+    click_item(t, c("services", "list")["button"])
+    wait(lambda: c("services", "list").get("open"), 5)
+    opened = c("services", "list")
+    outside = [opened["drawer"][0] + opened["drawer"][2] + 40, 12, 8, 8] if opened.get("drawer") else [20, 12, 8, 8]
+    click_item(t, outside)
+    t.check("services_outside_click_closes", bool(wait(lambda: not c("services", "list").get("open"), 5)))
+    click_item(t, c("services", "list")["button"])
+    def drawer_open():
+        state = c("services", "list")
+        return state if state.get("open") else None
+    opened = wait(drawer_open, 5)
+    row = next((item["rect"] for item in (opened or {}).get("rows") or [] if item.get("id") == "konsole"), None)
+    t.check("services_konsole_row", bool(row), row=row)
+    if row:
+        click_item(t, row)
+    konsole = wait(lambda: pids("konsole"), 10)
+    t.check("services_mouse_launches_konsole", bool(konsole) and not c("services", "list").get("open"),
+            pids=konsole)
+    t.check("services_launch_preview", bool(wait(lambda: c.windows(), 10)))
+    for pid in konsole or []:
+        os.kill(pid, signal.SIGTERM)
+    wait(lambda: not pids("konsole") and not c.windows(), 8)
+    c("services", "close")
+    t.close_apps()
+
+
 def harness_checks(t):
     c = t.control
     t.host.start()
@@ -399,6 +452,7 @@ def harness_checks(t):
     policy = c("policy", "scheduled")["policy"]
     t.check("lock_state_unlocked", policy["lock_state"] == "unlocked", lock_state=policy["lock_state"])
     c("pointer", 0)
+    services_pointer_checks(t)
 
     a, wa = t.probe(2, "--static")
     b, wb = t.probe(5, "--static")

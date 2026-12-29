@@ -1,0 +1,245 @@
+{
+  "session": "blackswan",
+  "phase": "session",
+  "compositor": {
+    "kwin": "6.6.7",
+    "compositing": "OpenGL",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "output": [
+      1280,
+      720
+    ],
+    "cursor_theme": "default"
+  },
+  "services_applications": [
+    "konsole",
+    "dolphin",
+    "systemsettings",
+    "kate",
+    "mpv",
+    "gl-cube",
+    "gl-swarm",
+    "gl-field"
+  ],
+  "checks": {
+    "kwin_running": {
+      "ok": true
+    },
+    "opengl_compositing": {
+      "ok": true
+    },
+    "pipewire_running": {
+      "ok": true
+    },
+    "lock_service_owned_by_kwin": {
+      "ok": true
+    },
+    "desktop_entry_installed": {
+      "ok": true
+    },
+    "no_plasmashell": {
+      "ok": true
+    },
+    "session_selectable": {
+      "ok": true
+    },
+    "shell_started_by_session": {
+      "ok": true
+    },
+    "shell_environment": {
+      "ok": true
+    },
+    "desktop_entry_precedes_session": {
+      "ok": true
+    },
+    "desktop_surface": {
+      "ok": true
+    },
+    "taskbar_surface": {
+      "ok": true
+    },
+    "taskbar_at_bottom": {
+      "ok": true
+    },
+    "desktop_rendered": {
+      "ok": true
+    },
+    "empty_taskbar_visible": {
+      "ok": true
+    },
+    "application_launches": {
+      "ok": true
+    },
+    "capture_stream_without_harness": {
+      "ok": true
+    },
+    "preview_visible_without_harness": {
+      "ok": true
+    },
+    "session_restarts_shell": {
+      "ok": true
+    },
+    "application_survives_shell_restart": {
+      "ok": true
+    },
+    "capture_after_shell_restart": {
+      "ok": true
+    },
+    "terminal_shortcut": {
+      "ok": true
+    },
+    "undeclared_executable_lists_nothing": {
+      "ok": true
+    },
+    "lock_state_unlocked": {
+      "ok": true
+    },
+    "services_empty_desktop": {
+      "ok": true
+    },
+    "services_apps_available": {
+      "ok": true
+    },
+    "services_omits_missing": {
+      "ok": true
+    },
+    "services_click_opens_drawer": {
+      "ok": true
+    },
+    "services_escape_closes": {
+      "ok": true
+    },
+    "services_outside_click_closes": {
+      "ok": true
+    },
+    "services_konsole_row": {
+      "ok": true
+    },
+    "services_mouse_launches_konsole": {
+      "ok": true
+    },
+    "services_launch_preview": {
+      "ok": true
+    },
+    "live_preview": {
+      "ok": true
+    },
+    "second_live_preview": {
+      "ok": true
+    },
+    "previews_match_their_windows": {
+      "ok": true
+    },
+    "taskbar_click_activates": {
+      "ok": true
+    },
+    "multiple_windows_distinct": {
+      "ok": true
+    },
+    "focused_has_priority": {
+      "ok": true
+    },
+    "visible_is_limited": {
+      "ok": true
+    },
+    "live_mode": {
+      "ok": true
+    },
+    "live_preview_updates": {
+      "ok": true
+    },
+    "minimized_is_intermittent": {
+      "ok": true
+    },
+    "intermittent_refreshes": {
+      "ok": true
+    },
+    "offscreen_is_cached": {
+      "ok": true
+    },
+    "cached_content": {
+      "ok": true
+    },
+    "cached_pixels_held": {
+      "ok": true
+    },
+    "fullscreen_suspends": {
+      "ok": true
+    },
+    "fullscreen_restores": {
+      "ok": true
+    },
+    "maximized_respects_exclusion_zone": {
+      "ok": true
+    },
+    "expected_locker": {
+      "ok": true
+    },
+    "lock_session": {
+      "ok": true
+    },
+    "lock_greeter_running": {
+      "ok": true
+    },
+    "lock_releases_live": {
+      "ok": true
+    },
+    "lock_releases_cached": {
+      "ok": true
+    },
+    "lock_destroys_streams": {
+      "ok": true
+    },
+    "restart_while_locked_captures_nothing": {
+      "ok": true
+    },
+    "unlock_session": {
+      "ok": true
+    },
+    "unlock_restores": {
+      "ok": true
+    },
+    "shell_exit_releases_streams": {
+      "ok": true
+    },
+    "shell_restart_restores": {
+      "ok": true
+    },
+    "konsole_preview": {
+      "ok": true
+    },
+    "konsole_updates": {
+      "ok": true
+    },
+    "several_windows_live": {
+      "ok": true
+    },
+    "several_windows_update": {
+      "ok": true
+    },
+    "cube_preview": {
+      "ok": true
+    },
+    "cube_updates": {
+      "ok": true
+    },
+    "video_preview": {
+      "ok": true
+    },
+    "video_updates": {
+      "ok": true
+    },
+    "kwin_restarts": {
+      "ok": true
+    },
+    "lock_service_returns": {
+      "ok": true
+    },
+    "one_shell_after_kwin_restart": {
+      "ok": true
+    },
+    "capture_after_kwin_restart": {
+      "ok": true
+    }
+  }
+}

@@ -2,7 +2,7 @@
 """Run and test the M3.2 scheduled shell.
 
   m32.py build          build the shell and run the capture unit tests
-  m32.py run            interactive session with a few windows
+  m32.py run            empty interactive session; launch applications from Services
   m32.py test           integration checks with real windows
   m32.py suspension     compare pausing and destroying capture streams
 """
@@ -187,12 +187,52 @@ def colourful(p):
     return max(r, g, b) - min(r, g, b) > 40
 
 
+def services_checks(s):
+    c = s.control
+    listing = c("list")
+    s.check("empty_taskbar_visible", listing.get("visible") and not listing.get("windows"),
+            windows=len(listing.get("windows") or []))
+    state = c("services", "list")
+    apps = state.get("applications") or []
+    ids = [app.get("id") for app in apps]
+    s.check("services_lists_available_apps", bool(ids) and all(app.get("name") and app.get("icon") for app in apps),
+            ids=ids)
+    s.check("unavailable_apps_omitted", "blackswan-missing-app" not in ids
+            and all(app.get("id") for app in apps), ids=ids)
+    opened = c("services", "open")
+    s.check("services_drawer_opens", opened.get("open") is True, height=opened.get("height"))
+    closed = c("services", "close")
+    s.check("services_drawer_closes", closed.get("open") is False)
+    launch_id = "konsole" if "konsole" in ids else (ids[0] if ids else "")
+    launched = c("services", "launch", launch_id) if launch_id else {"ok": False}
+    window = None
+    deadline = time.monotonic() + 10
+    while launch_id and time.monotonic() < deadline:
+        windows = c.windows()
+        if windows:
+            window = windows[0]
+            break
+        time.sleep(0.1)
+    s.check("services_launch_opens_window", bool(launched.get("ok")) and window is not None,
+            app=launch_id, window=window and window.get("title"))
+    if window:
+        c("close", window["id"])
+        deadline = time.monotonic() + 6
+        while c.windows() and time.monotonic() < deadline:
+            time.sleep(0.1)
+    s.check("services_launch_closes_drawer", c("services", "list").get("open") is False)
+    leftover = [w for w in c.windows()]
+    s.check("services_windows_cleared", not leftover, windows=len(leftover))
+
+
 def integration(s):
     c = s.control
     compat = subprocess.run([str(REPO / "build/custom-shell/test_kpipewire")], capture_output=True, text=True,
                             env={**qml_env(False), "QT_QPA_PLATFORM": "offscreen"}, timeout=30)
     s.check("kpipewire_compatibility", compat.returncode == 0 and "SKIP" not in compat.stdout,
             **({} if compat.returncode == 0 else {"output": compat.stdout[-500:]}))
+
+    services_checks(s)
 
     c("configure", "holdFor", 0)
     c("configure", "recentFor", 0)
@@ -429,13 +469,13 @@ def suspension(s):
 def interactive():
     host = ScheduledHost(test=False)
     host.start()
-    probes = [Probe(0), Probe(1, "--static"), Probe(2, "--minimize-after", 3), Probe(3, "--second-animated")]
+    print("Session running. Click Services at the left of the taskbar to launch an application. "
+          "Left click a preview to activate or minimize, right click opens the window menu, "
+          "middle click closes. Stop with Ctrl+C.", flush=True)
     try:
         while host.proc.poll() is None:
             time.sleep(0.5)
     finally:
-        for p in probes:
-            p.stop()
         host.stop()
     return 0
 

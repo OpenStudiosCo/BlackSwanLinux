@@ -10,7 +10,7 @@ experiments/custom-shell/m32.py test --headless
 experiments/custom-shell/m32.py suspension
 ```
 
-`run` starts the shell without the harness.
+`run` starts an empty scheduled session without the harness. Click Services at the left of the taskbar to launch an installed application.
 
 ## Components
 
@@ -37,6 +37,9 @@ flowchart LR
 | [capture/pipewirebridge.cpp](../../experiments/custom-shell/capture/pipewirebridge.cpp) | Rate, activity and frame events of the KPipeWire stream |
 | [qml/CaptureView.qml](../../experiments/custom-shell/qml/CaptureView.qml) | Shows the stream or the cached image |
 | [qml/ScheduledBar.qml](../../experiments/custom-shell/qml/ScheduledBar.qml), [qml/ScheduledCell.qml](../../experiments/custom-shell/qml/ScheduledCell.qml) | Experimental taskbar geometry and behaviour |
+| [services/catalog.cpp](../../experiments/custom-shell/services/catalog.cpp) | Discovers the curated application list and omits unavailable entries |
+| [services/launcher.cpp](../../experiments/custom-shell/services/launcher.cpp) | Starts a catalogued application |
+| [qml/ServicesButton.qml](../../experiments/custom-shell/qml/ServicesButton.qml), [qml/ServicesDrawer.qml](../../experiments/custom-shell/qml/ServicesDrawer.qml) | Services button and drawer |
 | [capture/harness.cpp](../../experiments/custom-shell/capture/harness.cpp) | Test-only command channel |
 
 The scheduler and capture controller are candidates for production code. The taskbar is experimental. Geometry and behaviour stay in the taskbar, and the controller only receives the observed state it needs.

@@ -16,7 +16,8 @@ find_package(Qt6 REQUIRED COMPONENTS Quick Gui Qml DBus)
 find_package(KPipeWire REQUIRED)
 
 add_executable(blackswan-shell main.cpp capture/runtime.cpp capture/lockwatcher.cpp capture/pipewirebridge.cpp
-               capture/harness.cpp)
+               capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp)
+target_include_directories(blackswan-shell PRIVATE services)
 target_link_libraries(blackswan-shell PRIVATE blackswan_capture Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire)
 
 if(NOT BLACKSWAN_TESTS)
@@ -41,9 +42,14 @@ target_link_libraries(test_kpipewire PRIVATE Qt6::Quick Qt6::Test K::KPipeWire)
 add_test(NAME kpipewire COMMAND test_kpipewire)
 set_tests_properties(kpipewire PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+add_executable(test_services tests/test_services.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp)
+target_include_directories(test_services PRIVATE services)
+target_link_libraries(test_services PRIVATE Qt6::Gui Qt6::Test)
+add_test(NAME services COMMAND test_services)
+
 # Needs the installed QML modules, so it is run on request.
 add_executable(test_qml tests/test_qml.cpp capture/runtime.cpp capture/lockwatcher.cpp capture/pipewirebridge.cpp
-               capture/harness.cpp)
-target_include_directories(test_qml PRIVATE capture)
+               capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp)
+target_include_directories(test_qml PRIVATE capture services)
 target_compile_definitions(test_qml PRIVATE BLACKSWAN_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/../..")
 target_link_libraries(test_qml PRIVATE blackswan_capture Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire)

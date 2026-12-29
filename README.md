@@ -34,7 +34,7 @@ experiments/shared/m3.py run shell
 experiments/custom-shell/m32.py run
 ```
 
-`m3.py run shell` opens the original preview shell. `m32.py run` opens the shell with preview scheduling.
+`m3.py run shell` opens the original preview shell. `m32.py run` opens the scheduled shell with an empty desktop. Click Services at the left of the taskbar to launch an installed application.
 
 ## Reproducing benchmarks
 
@@ -44,7 +44,7 @@ benchmarks/scripts/bench.py run representative --warmup 1.5 --duration 4 --resul
 benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results benchmarks/results/raw/m32
 ```
 
-[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results) and [experiments/m3.2-results](experiments/m3.2-results).
+[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results) and [experiments/m3.2.4-results](experiments/m3.2.4-results).
 
 ## Roadmap
 

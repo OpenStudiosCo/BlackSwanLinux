@@ -71,9 +71,10 @@ experiments/shared/build.py monitor workloads
 python3 -m unittest discover benchmarks/tests
 experiments/custom-shell/m32.py build
 experiments/custom-shell/m32.py test --headless
+experiments/custom-shell/m32.py run
 ```
 
-The first two need no display. The integration checks run inside the sandbox.
+The unit tests need no display. The integration checks run inside the sandbox. `m32.py run` opens a visible nested session.
 
 `QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml` loads the shell's QML components against the installed QML modules. It does not test a Wayland session.
 

@@ -1,6 +1,6 @@
 # Ubuntu 26.04 compatibility
 
-M3.2.2 built the selected shell, the capture controller, the benchmark monitor and the workloads against Ubuntu 26.04 LTS packages and ran their unit tests. Its results are in [ubuntu-build.json](../../experiments/m3.2.2-results/ubuntu-build.json). M3.2.3 ran the shell in a Plasma session and in a standalone Black Swan session inside an [Ubuntu virtual machine](#ubuntu-virtual-machine).
+M3.2.2 built the selected shell, the capture controller, the benchmark monitor and the workloads against Ubuntu 26.04 LTS packages and ran their unit tests. Its results are in [ubuntu-build.json](../../experiments/m3.2.2-results/ubuntu-build.json). M3.2.3 ran the shell in a Plasma session and in a standalone Black Swan session inside an [Ubuntu virtual machine](#ubuntu-virtual-machine). M3.2.4 adds the Services launcher to that shell. Its notes are in [experiments/m3.2.4-results](../../experiments/m3.2.4-results).
 
 ## Summary
 
@@ -164,7 +164,7 @@ The provisioned images occupy about 3.5 GB in total.
 | `development` | Toolchain and the shell build |
 | `diagnostics` | Sandbox, benchmark and diagnostic tools, and the monitor and workload builds |
 | `plasma` | `plasma-desktop` and `plasma-session-wayland` |
-| `blackswan` | The installed shell, its desktop entry and the Black Swan session |
+| `blackswan` | The installed shell, its desktop entry, the Black Swan session, and the interactive applications in the `session` package group |
 | `vm` | Autologin, `vgem`, `KWIN_COMPOSE=O2` and DRM device access |
 
 `stage=all` with `vm_host=false` applies everything except `plasma` and `vm`.
@@ -190,6 +190,8 @@ The runtime packages match the versions listed above. The full list is in [plasm
 4. The launcher sets `QML_IMPORT_PATH` to `/usr/local/lib/blackswan/imports` and runs the installed `blackswan-shell` with `ScheduledShell.qml`.
 
 The desktop entry `/usr/share/applications/com.openstudiosco.blackswan.shell.desktop` is installed during provisioning. Ctrl+Alt+T opens Konsole through Konsole's own global shortcut. The shell log is `~/.local/state/blackswan/shell.log`.
+
+The Services button stays at the left of the taskbar even when no windows are open. It opens a drawer of applications found from installed desktop entries: Konsole, Dolphin, System Settings, Kate and mpv, plus the built OpenGL workloads when `glwork` is present. Ubuntu 26.04 publishes Firefox only as a snap transitional package, so the drawer omits it rather than depending on snapd. The stored VM images from M3.2.3 do not include the new shell or these packages until they are provisioned again.
 
 ### Test results
 

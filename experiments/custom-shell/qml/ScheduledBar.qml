@@ -13,11 +13,14 @@ Item {
     property bool pointerHover: true
     property real viewportX: 0
     property int output: 0
+    property var servicesHost: null
+    property bool servicesOpen: false
+    property bool taskbarShown: true
     readonly property alias runtime: runtime
 
     CaptureRuntime {
         id: runtime
-        taskbarVisible: bar.visible
+        taskbarVisible: bar.taskbarShown
         taskbarOutput: bar.output
     }
 
@@ -127,18 +130,30 @@ Item {
         var ok = { ok: true }
         switch (verb) {
         case "list":
-            return JSON.stringify({ ok: true, workspace: adapter.currentDesktop, visible: visible,
+            return JSON.stringify({ ok: true, workspace: adapter.currentDesktop, visible: taskbarShown,
                                     locked: runtime.locked, windows: snapshot() })
         case "policy":
             return JSON.stringify({ ok: policy(id, parseFloat(arg) || 10), policy: runtime.describe() })
         case "configure": return JSON.stringify({ ok: runtime.configure(id, arg) })
         case "retain": runtime.retainStream = id === "1"; return JSON.stringify(ok)
-        case "bar": visible = id === "1"; return JSON.stringify(ok)
+        case "bar": taskbarShown = id === "1"; visible = taskbarShown; return JSON.stringify(ok)
         case "pointer": pointerHover = id === "1"; return JSON.stringify(ok)
         case "hover": hoverOverride = id === "-" ? "" : id; return JSON.stringify(ok)
         case "scroll": viewportX = parseFloat(id); return JSON.stringify(ok)
         case "battery": runtime.batterySaving = id === "1"; return JSON.stringify(ok)
         case "pressure": runtime.pressure = parseFloat(id); return JSON.stringify(ok)
+        case "services":
+            if (!servicesHost) return JSON.stringify({ ok: false, error: "services unavailable" })
+            if (id === "list") return JSON.stringify(servicesHost.servicesState())
+            if (id === "open") { servicesHost.setServicesOpen(true); return JSON.stringify(servicesHost.servicesState()) }
+            if (id === "close") { servicesHost.setServicesOpen(false); return JSON.stringify(servicesHost.servicesState()) }
+            if (id === "launch") {
+                var launched = servicesHost.launchApplication(arg)
+                var state = servicesHost.servicesState()
+                state.ok = launched
+                return JSON.stringify(state)
+            }
+            return JSON.stringify({ ok: false, error: "unknown services command" })
         }
         var c = find(id)
         if (!c) return JSON.stringify({ ok: false, error: "unknown window" })

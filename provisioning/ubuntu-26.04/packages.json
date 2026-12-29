@@ -94,8 +94,12 @@
       ]
     },
     "session": {
-      "purpose": "Standalone Black Swan session",
-      "packages": []
+      "purpose": "Standalone Black Swan session and interactive applications",
+      "packages": [
+        "dolphin",
+        "kate",
+        "systemsettings"
+      ]
     }
   }
 }
