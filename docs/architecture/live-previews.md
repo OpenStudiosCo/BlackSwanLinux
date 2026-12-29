@@ -177,7 +177,7 @@ A shows that in-compositor previews can be very cheap. Its Wayland backend was u
 Open items carried forward:
 
 - Run the KWin adapter on Ubuntu 26.04 with Plasma 6.6.7.
-- Decide whether hidden windows keep full-rate previews, accept a lower client update rate or show an explicitly labelled cached frame.
+- Hidden windows now default to labelled intermittent previews. The comparison with rate limits and cached frames is in [scheduling.md](scheduling.md).
 - Verify pointer interaction with the hover controls and context menu.
 
 The compositor-native rendering investigation that followed is in [rendering.md](rendering.md), and presentation design is in [presentation.md](presentation.md).

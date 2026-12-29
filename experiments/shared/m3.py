@@ -25,6 +25,7 @@ sys.path.insert(0, str(HERE))
 from m3_control import Control  # noqa: E402
 from m3_hosts import CANDIDATES, REPO, RUN, Host, has_name, kwin_script, spawn, start_service  # noqa: E402
 from scenario import Probe, kwin, kwin_property  # noqa: E402
+import results as result_files  # noqa: E402
 
 SOURCE = HERE.parent.parent
 INNER = Path("/home/repo/experiments/shared/m3.py")
@@ -845,6 +846,7 @@ def main():
         return inner(args)
 
     spec = CANDIDATES[args.candidate]
+    out = result_files.reserve_or_exit(args.results, f"{args.candidate}-{args.mode}.json") if args.results else None
     if not args.no_build:
         if args.mode == "run" and args.candidate == "shell":
             subprocess.check_call([str(SOURCE / "experiments/kwin/build.sh"), "shell"])
@@ -870,12 +872,10 @@ def main():
             (run / "m3.json").write_text(json.dumps(data, indent=2) + "\n")
     else:
         code = run_sandbox(inner_cmd)
-    if args.results and (run / "m3.json").exists():
-        args.results.mkdir(parents=True, exist_ok=True)
-        shutil.copy(run / "m3.json", args.results / f"{args.candidate}-{args.mode}.json")
+    if out and (run / "m3.json").exists():
+        result_files.copy_new(run / "m3.json", out)
         for shot in (run / "shots").glob("*.png") if (run / "shots").exists() else []:
-            (args.results / "screenshots").mkdir(exist_ok=True)
-            shutil.copy(shot, args.results / "screenshots" / shot.name)
+            result_files.copy_new(shot, result_files.shots_for(out) / shot.name)
     return code
 
 

@@ -23,6 +23,8 @@ Window {
     property real resizeWidth: 0
     property real resizeHeight: 0
     property bool ready: false
+    property bool secondAnimated: false
+    property int secondFrames: 0
     property bool minimizeRequested: false
     property int frames: 0
     property int phase: 0
@@ -64,6 +66,7 @@ Window {
             case "--quit-after": quitAfter = parseFloat(args[++i]); break
             case "--pulse": pulse = parseFloat(args[++i]); animate = false; break
             case "--second": second.visible = true; break
+            case "--second-animated": second.visible = true; secondAnimated = true; break
             case "--resize-after":
                 resizeAfter = parseFloat(args[++i])
                 var size = args[++i].split("x")
@@ -139,7 +142,8 @@ Window {
         height: 240
         visible: false
         title: "BlackSwanProbe " + probe.probeId + "b"
-        color: "#3060a0"
+        color: probe.secondAnimated ? Qt.hsva(((probe.phase % 90) / 90), 0.7, 0.8, 1.0) : "#3060a0"
+        onFrameSwapped: probe.secondFrames++
         Text { anchors.centerIn: parent; text: second.title; color: "white"; font.pixelSize: 24 }
     }
 
@@ -149,7 +153,12 @@ Window {
         running: true
         onTriggered: {
             var now = Date.now()
-            probe.emit("frames", { fps: Math.round(probe.frames * 10000 / (now - probe.lastSample)) / 10, phase: probe.phase })
+            var fields = { fps: Math.round(probe.frames * 10000 / (now - probe.lastSample)) / 10, phase: probe.phase }
+            if (probe.secondAnimated) {
+                fields.second_fps = Math.round(probe.secondFrames * 10000 / (now - probe.lastSample)) / 10
+                probe.secondFrames = 0
+            }
+            probe.emit("frames", fields)
             probe.frames = 0
             probe.lastSample = now
         }

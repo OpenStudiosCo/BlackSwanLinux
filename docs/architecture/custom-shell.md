@@ -222,5 +222,7 @@ Unless inherited from upstream, a complete C route needs a wallpaper surface, ta
 
 ## Next experiments
 
+M3.2 adds capture lifecycle management and preview scheduling to C1 in [ScheduledShell.qml](../../experiments/custom-shell/ScheduledShell.qml). See [scheduling.md](scheduling.md).
+
 1. **C1 after M3:** run the same shell on Ubuntu 26.04 to confirm the 6.6 interface permission check.
 2. **Optional C2 spike:** capture one labwc 0.20 window with `ext-image-copy-capture-v1` while visible and minimized, using dux-qt-runtime or a minimal client. Record whether frames keep arriving. Hyprland 0.57.2 also exposes this protocol and can be used to debug the client, but only labwc shows labwc's behaviour.

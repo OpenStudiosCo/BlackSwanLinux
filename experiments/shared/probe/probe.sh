@@ -1,6 +1,6 @@
 #!/bin/sh
 # probe.sh [--x11] [--id N] [--static] [--maximize] [--minimize-after S] [--quit-after S]
-#          [--pulse MS] [--second] [--resize-after S WxH]
+#          [--pulse MS] [--second|--second-animated] [--resize-after S WxH]
 # Output is merged onto stdout. Event lines are JSON objects.
 dir=$(dirname "$(readlink -f "$0")")
 if [ "$1" = "--x11" ]; then

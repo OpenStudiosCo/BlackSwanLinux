@@ -17,6 +17,9 @@ SOFTWARE_RENDERERS = ("llvmpipe", "softpipe", "swrast", "software", "swiftshader
 MEDIA_PRESETS = ("h264-720p30", "h264-1080p30", "h264-1080p60", "hevc-2160p60", "vp9-1080p30", "av1-1080p30")
 
 
+PROBES = {"probe": (), "probe-static": ("--static",), "probe-pair": ("--second-animated",)}
+
+
 class Unsupported(Exception):
     pass
 
@@ -63,6 +66,8 @@ def classify(fps, frame_ms, cpu_ms, gpu_ms, target, vsync, refresh, cpu_pct):
 
 def parse(name):
     """Turn a workload name into its launch parameters."""
+    if name in PROBES:
+        return {"kind": "probe", "mode": name}
     if name == "cube":
         return {"kind": "gl", "mode": "cube"}
     m = re.fullmatch(r"swarm-(\d+)(?:-c(\d+))?", name)
@@ -79,6 +84,9 @@ def parse(name):
 
 
 class App:
+    windows = 1
+    animated = True
+
     def __init__(self, repo, run, ident, size, software=False):
         self.repo, self.run, self.id, self.size, self.software = Path(repo), Path(run), ident, size, software
         self.proc = None
@@ -182,7 +190,7 @@ class GlApp(App):
         gpu_ms = statistics.median(gpu) if gpu else None
         frame_ms = statistics.mean(times) if times else None
         return {
-            "fps": round(fps, 2) if fps is not None else None,
+            "app_fps": round(fps, 2) if fps is not None else None,
             "frame_time": frame_times(times),
             "cpu_submit_ms": round(cpu_ms, 4) if cpu_ms is not None else None,
             "gpu_render_ms": round(gpu_ms, 4) if gpu_ms is not None else None,
@@ -360,10 +368,11 @@ class MpvApp(App):
         timeline = self.acc["advance"] * nominal / span if span else 0
         return {
             "nominal_fps": round(nominal, 2),
-            "decoder_fps": round(timeline - self.acc["dec_drops"] / span, 2),
-            "filter_fps": round(statistics.median(self.vf), 2) if self.vf else None,
+            "app_fps": None,
+            "estimated_decoder_fps": round(timeline - self.acc["dec_drops"] / span, 2),
+            "estimated_filter_fps": round(statistics.median(self.vf), 2) if self.vf else None,
             "realtime_ratio": round(self.acc["advance"] / span, 3),
-            "output_fps": round(timeline - (self.acc["dec_drops"] + self.acc["vo_drops"]) / span, 2),
+            "estimated_output_fps": round(timeline - (self.acc["dec_drops"] + self.acc["vo_drops"]) / span, 2),
             "dropped_frames": self.acc["vo_drops"] + self.acc["dec_drops"],
             "decoder_dropped_frames": self.acc["dec_drops"],
             "delayed_frames": self.acc["delayed"],
@@ -412,3 +421,54 @@ class MpvApp(App):
     def stop(self):
         super().stop()
         self.sock_path.unlink(missing_ok=True)
+
+
+class ProbeApp(App):
+    """The shared Qt Quick probe as a benchmark workload."""
+    kind = "probe"
+    latency_reference = "probe colour change"
+    serial = 0
+
+    def __init__(self, repo, run, ident, size, mode):
+        super().__init__(repo, run, ident, size)
+        self.mode = mode
+        self.animated = mode != "probe-static"
+        self.windows = 2 if mode == "probe-pair" else 1
+        ProbeApp.serial += 1
+        self.number = 1000 + ProbeApp.serial
+
+    def start(self):
+        from scenario import Probe
+        self.probe = Probe(self.number, *PROBES[self.mode])
+        self.proc = self.probe.proc
+        event = self.probe.ready()
+        api = event.get("graphicsApi")
+        self.info = {"api": f"Qt Quick {api}", "platform": event.get("windowSystem"), "mode": self.mode,
+                     "acceleration": "software" if api == "Software" else "hardware"}
+        return self.info
+
+    def begin(self):
+        self.started = time.time()
+
+    def halt(self):
+        self.stopped = time.time()
+
+    def end(self, cpu_pct):
+        time.sleep(max(0.0, self.stopped + 0.6 - time.time()))
+        blocks = [e for e in list(self.probe.events)
+                  if e["event"] == "frames" and self.started <= e["wall"] - 0.5 <= self.stopped]
+        if not blocks:
+            return {"app_fps": None}
+        first = statistics.mean(e["fps"] for e in blocks)
+        out = {"app_fps": round(first, 2)}
+        if self.windows == 2:
+            second = statistics.mean(e.get("second_fps", 0) for e in blocks)
+            out["app_fps"] = round(first + second, 2)
+            title = f"BlackSwanProbe {self.number}"
+            out["window_fps"] = {title: round(first, 2), title + "b": round(second, 2)}
+        return out
+
+    def stop(self):
+        if self.proc:
+            self.probe.stop()
+            self.proc = None

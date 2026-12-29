@@ -7,7 +7,7 @@
   m31.py diag CANDIDATE     glFinish counting and direct-scanout decisions
 
 CANDIDATE is native-qml, native-draw, or shell (the C baseline).
-Results are written to experiments/m3.1-results with --results.
+--results DIR copies results into DIR. The recorded baseline in experiments/m3.1-results is read-only.
 """
 
 import argparse
@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/shared"))
 import m3  # noqa: E402
+import results as result_files  # noqa: E402
 from m3_hosts import REPO, RUN, Host, kwin_script  # noqa: E402
 from scenario import kwin  # noqa: E402
 
@@ -639,6 +640,7 @@ def main():
         args.counts = [1, 5, 10] if args.mode == "diag" else [1, 5, 10, 20]
     if args.inside:
         return inner(args)
+    out = result_files.reserve_or_exit(args.results, f"{args.candidate}-{args.mode}.json") if args.results else None
     if not args.no_build:
         build()
     name = args.name or f"m31-{args.candidate}-{args.mode}-{time.strftime('%Y%m%d-%H%M%S')}"
@@ -663,14 +665,14 @@ def main():
             (run / "m31.json").write_text(json.dumps(data, indent=2) + "\n")
     else:
         code = m3.run_sandbox(inner_cmd)
-    if args.results and (run / "m31.json").exists():
-        args.results.mkdir(parents=True, exist_ok=True)
-        shutil.copy(run / "m31.json", args.results / f"{args.candidate}-{args.mode}.json")
+    if out and (run / "m31.json").exists():
+        result_files.copy_new(run / "m31.json", out)
         if (run / "shots").exists():
-            (args.results / "screenshots").mkdir(exist_ok=True)
+            shots = result_files.shots_for(out)
+            shots.mkdir(parents=True)
             for shot in (run / "shots").glob("*.png"):
-                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(shot), "-q:v", "4",
-                                str(args.results / "screenshots" / (shot.stem + ".jpg"))], check=False)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-n", "-i", str(shot), "-q:v", "4",
+                                str(shots / (shot.stem + ".jpg"))], check=False)
     return code
 
 

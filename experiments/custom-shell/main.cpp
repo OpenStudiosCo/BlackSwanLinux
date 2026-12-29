@@ -4,6 +4,10 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 
+#include "capture/harness.h"
+#include "capture/pipewirebridge.h"
+#include "capture/runtime.h"
+
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
@@ -11,6 +15,11 @@ int main(int argc, char **argv)
     QGuiApplication::setDesktopFileName(QStringLiteral("com.openstudiosco.blackswan.shell"));
     if (QIcon::themeName().isEmpty() || QIcon::themeName() == QLatin1String("hicolor"))
         QIcon::setThemeName(QStringLiteral("breeze"));
+
+    qmlRegisterType<CaptureRuntime>("BlackSwan.Capture", 1, 0, "CaptureRuntime");
+    qmlRegisterType<PreviewCapture>("BlackSwan.Capture", 1, 0, "PreviewCapture");
+    qmlRegisterType<PipeWireBridge>("BlackSwan.Capture", 1, 0, "PipeWireBridge");
+    qmlRegisterType<ScheduledHarness>("BlackSwan.Capture", 1, 0, "ScheduledHarness");
 
     QQmlApplicationEngine engine;
     if (argc < 2) {

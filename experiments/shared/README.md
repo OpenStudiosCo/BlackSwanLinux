@@ -32,7 +32,7 @@ Isolation:
 
 ## Probe
 
-`probe/probe.sh` opens a real Qt Quick window. It counts presented frames and writes JSON events for readiness, focus and visibility. Options are `--x11`, `--id N`, `--static`, `--maximize`, `--minimize-after S`, `--quit-after S`, `--pulse MS` (toggles two flat colours for latency checks), `--second` (a second top-level window in the same process) and `--resize-after S WxH`.
+`probe/probe.sh` opens a real Qt Quick window. It counts presented frames and writes JSON events for readiness, focus and visibility. Options are `--x11`, `--id N`, `--static`, `--maximize`, `--minimize-after S`, `--quit-after S`, `--pulse MS` (toggles two flat colours for latency checks), `--second` (a second top-level window in the same process), `--second-animated` (the same with animated content) and `--resize-after S WxH`.
 
 `probe/Video.qml` loops a video file in a Qt Multimedia window.
 
@@ -58,3 +58,5 @@ experiments/shared/scenario.py kwin media
 ## M3 preview experiments
 
 `m3.py` builds and runs the live window preview experiments in this sandbox. See [experiments/M3.md](../M3.md).
+
+`results.py` keeps result copies out of the recorded baselines and refuses to replace an existing result.

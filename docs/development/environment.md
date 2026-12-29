@@ -53,6 +53,26 @@ These come from single functional runs on the host and are not benchmarks.
 - With `E_COMP_ENGINE=gl`, nested Enlightenment 0.28.0 on this NVIDIA host failed to present the Qt probe with EGL errors and reported 0 fps. The sandbox therefore keeps the default engine.
 - VLC exposed MPRIS on the private bus and obeyed pause and play.
 
+## Tests
+
+```sh
+python3 -m unittest discover benchmarks/tests
+experiments/custom-shell/m32.py build
+experiments/custom-shell/m32.py test --headless
+```
+
+The first two need no display. The integration checks run inside the sandbox.
+
+## Session lock validation
+
+The sandbox starts KWin with `--no-lockscreen`, so M3.2 only checks the shell's response to a simulated `org.freedesktop.ScreenSaver` signal. To validate real locking later:
+
+1. Use a disposable virtual machine with its own user account and a Plasma Wayland session, never the host desktop.
+2. Start the scheduled shell there with one animated and one minimized window, one of them cached.
+3. Lock the session with `loginctl lock-session` from an SSH connection to the VM.
+4. Confirm from SSH that no `kwin-screencast` PipeWire nodes remain and that the minimized window stops rendering.
+5. Unlock and confirm that previews return with fresh frames.
+
 ## Tests requiring native hardware
 
 - Gaming frame pacing, direct scanout, VRR, HDR and input latency.

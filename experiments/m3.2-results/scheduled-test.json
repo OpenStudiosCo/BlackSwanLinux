@@ -1,0 +1,149 @@
+{
+  "mode": "test",
+  "session": "headless",
+  "checks": {
+    "kpipewire_compatibility": {
+      "ok": true
+    },
+    "two_windows_one_process": {
+      "ok": true
+    },
+    "scheduled_startup": {
+      "ok": true
+    },
+    "second_window_startup": {
+      "ok": true
+    },
+    "live_pixels": {
+      "ok": true
+    },
+    "exclusion_while_streaming": {
+      "ok": true
+    },
+    "exclusion_releases_offscreen": {
+      "ok": true
+    },
+    "policy_cannot_override_exclusion": {
+      "ok": true
+    },
+    "sibling_unaffected": {
+      "ok": true
+    },
+    "eligibility_restored": {
+      "ok": true
+    },
+    "cached_content": {
+      "ok": true
+    },
+    "cached_releases_offscreen": {
+      "ok": true
+    },
+    "cached_pixels": {
+      "ok": true,
+      "rgb": [
+        67,
+        153,
+        49
+      ]
+    },
+    "cached_is_not_live": {
+      "ok": true
+    },
+    "exclusion_while_cached": {
+      "ok": true
+    },
+    "cached_after_restore": {
+      "ok": true
+    },
+    "cached_without_stream": {
+      "ok": true
+    },
+    "cached_pixels_without_stream": {
+      "ok": true
+    },
+    "identity_replacement": {
+      "ok": true
+    },
+    "identity_restored": {
+      "ok": true
+    },
+    "transient_failure_recovers": {
+      "ok": true
+    },
+    "retry_exhaustion": {
+      "ok": true
+    },
+    "recovery_after_rebind": {
+      "ok": true
+    },
+    "simulated_lock_releases": {
+      "ok": true
+    },
+    "simulated_unlock_restores": {
+      "ok": true
+    },
+    "intermittent_content": {
+      "ok": true
+    },
+    "intermittent_refreshes": {
+      "ok": true,
+      "refreshes": 3
+    },
+    "static_window_goes_stale": {
+      "ok": true
+    },
+    "minimized_is_intermittent": {
+      "ok": true
+    },
+    "hover_priority": {
+      "ok": true
+    },
+    "hover_released": {
+      "ok": true
+    },
+    "restored_is_limited": {
+      "ok": true
+    },
+    "fullscreen_suspends": {
+      "ok": true
+    },
+    "fullscreen_restores": {
+      "ok": true
+    },
+    "hidden_taskbar_suspends": {
+      "ok": true
+    },
+    "shown_taskbar_restores": {
+      "ok": true
+    },
+    "offscreen_preview_cached": {
+      "ok": true
+    },
+    "onscreen_preview_restored": {
+      "ok": true
+    },
+    "bounded_budget": {
+      "ok": true,
+      "allocated": 4
+    },
+    "repeated_suspend_resume": {
+      "ok": true
+    },
+    "repeated_pause_resume": {
+      "ok": true
+    },
+    "closed_during_negotiation": {
+      "ok": true
+    },
+    "closed_windows_removed": {
+      "ok": true
+    },
+    "no_leftover_streams": {
+      "ok": true,
+      "streams": []
+    },
+    "repeated_shell_restarts": {
+      "ok": true
+    }
+  }
+}

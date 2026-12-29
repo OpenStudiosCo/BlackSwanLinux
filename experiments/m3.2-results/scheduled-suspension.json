@@ -1,0 +1,31 @@
+{
+  "mode": "suspension",
+  "session": "nested",
+  "suspension": {
+    "pause": {
+      "state": "paused",
+      "offscreen_released": true,
+      "idle_client_fps": 0.0,
+      "cached_pixels": true,
+      "pipewire_nodes": 2,
+      "intermittent_refreshes": 6,
+      "intermittent_streams": 0,
+      "intermittent_client_fps": 1,
+      "wakeup_ms": 31,
+      "negotiation_ms": 48
+    },
+    "destroy": {
+      "state": "cached",
+      "offscreen_released": true,
+      "idle_client_fps": 0.0,
+      "cached_pixels": true,
+      "pipewire_nodes": 0,
+      "intermittent_refreshes": 6,
+      "intermittent_streams": 6,
+      "intermittent_client_fps": 1,
+      "wakeup_ms": 36,
+      "negotiation_ms": 15
+    }
+  },
+  "checks": {}
+}

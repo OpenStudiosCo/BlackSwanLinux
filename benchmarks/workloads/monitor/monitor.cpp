@@ -89,6 +89,11 @@ public Q_SLOTS:
         QJsonObject o{
             {QStringLiteral("clock"), m_clock.nsecsElapsed() / 1e9},
             {QStringLiteral("screen"), QJsonArray{screen.width(), screen.height()}},
+            {QStringLiteral("outputs"), int(effects->screens().size())},
+            {QStringLiteral("refresh_hz"), out ? out->refreshRate() / 1000.0 : 0.0},
+            {QStringLiteral("scale"), out ? out->scale() : 0.0},
+            {QStringLiteral("compositing"), effects->compositingType() == OpenGLCompositing ? QStringLiteral("opengl")
+                                                                                           : QStringLiteral("other")},
             {QStringLiteral("workspace"), desktopIndex({VirtualDesktopManager::self()->currentDesktop(out)})},
             {QStringLiteral("windows"), list},
         };

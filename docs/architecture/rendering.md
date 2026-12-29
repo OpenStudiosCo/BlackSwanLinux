@@ -416,7 +416,7 @@ The idea is that the standalone shell draws chrome and handles input while a sma
 - Destruction is clean if the effect ties state to the shell's surface and the source windows.
 - Scanout still requires the effect to deactivate during fullscreen.
 
-A static strip of previews behind a shell's chrome looks feasible. Tightly animated, transformed and interactive previews are likely to expose synchronisation and layering problems without a protocol extension. The added coupling also weakens the case for an independent shell. Reconsidering this is deferred until M3.2 shows how much capture cost remains after scheduling.
+A static strip of previews behind a shell's chrome looks feasible. Tightly animated, transformed and interactive previews are likely to expose synchronisation and layering problems without a protocol extension. The added coupling also weakens the case for an independent shell. The capture cost that remains after scheduling is recorded in [scheduling.md](scheduling.md).
 
 ## Costs of running code inside KWin
 
@@ -458,11 +458,11 @@ An external renderer would still need DMA-BUF import, explicit synchronisation a
 
 ## Performance requirements
 
-The desktop must stay suitable for development, gaming, video, OBS, GPU-intensive creative work and older low-powered laptops. Each architectural decision should be assessed for CPU, GPU, GPU memory, system memory, idle power, application rendering frequency, frame pacing, input latency, direct scanout and responsiveness under pressure. M3.1 covers CPU, memory, update rate and preview latency in nested sessions, including 3D, shader and video workloads. Idle power, input latency, game performance and pressure testing remain for native measurements. The M3 data remain the historical baseline in [m3-results](../../experiments/m3-results).
+The desktop must stay suitable for development, gaming, video, OBS, GPU-intensive creative work and older low-powered laptops. Each architectural decision should be assessed for CPU, GPU, GPU memory, system memory, idle power, application rendering frequency, frame pacing, input latency, direct scanout and responsiveness under pressure. M3.1 covers CPU, memory, update rate and preview latency in nested sessions, including 3D, shader and video workloads. M3.2 adds the cost of each capture mode and of scheduling. Idle power, input latency, game performance and pressure testing remain for native measurements. The M3 data remain the historical baseline in [m3-results](../../experiments/m3-results).
 
 ## Security and privacy
 
-- Release every preview when the session locks.
+- Release every preview when the session locks. M3.2 implements this in the capture controller; see [scheduling.md](scheduling.md#security-and-privacy).
 - Honour `excludeFromCapture` on every path. [`FilteredSceneView`](https://invent.kde.org/plasma/kwin/-/blob/v6.6.7/src/plugins/screencast/filteredsceneview.cpp) hides excluded windows from output captures, but a preview copied into another surface is no longer that window.
 - Provide a user policy for sensitive windows and for previews during screen sharing.
 - Keep privileged compositor interfaces as narrow as upstream allows and do not widen them for convenience.
@@ -475,11 +475,11 @@ C++ and QML remain the experiment default. Rust services over D-Bus are the lowe
 
 ## Decision
 
-Keep the standalone Qt Quick shell on KWin with PipeWire previews as the provisional production architecture, and continue with M3.2 on that path.
+Keep the standalone Qt Quick shell on KWin with PipeWire previews as the provisional production architecture. M3.2 continued on that path, and its scheduling results are in [scheduling.md](scheduling.md).
 
 Both native probes exceeded the 50% investigation target at 10 and 20 windows. That target was treated as a prompt for examination, and the wider trade-offs favour remaining with C for now:
 
-- The absolute saving of roughly a third to half of one core was measured with synthetic windows that repaint entirely at 60 fps. Typical desktop content updates less often, and scheduling in M3.2 is expected to cut the same costs.
+- The absolute saving of roughly a third to half of one core was measured with synthetic windows that repaint entirely at 60 fps. Typical desktop content updates less often, and scheduling in M3.2 reduced the same costs.
 - Hidden applications kept about 84% of a core busy on every path, which native rendering does not address.
 - A native path moves the shell or part of it into KWin, losing crash isolation and exposing the session to faults.
 - `native-qml` needs workarounds for layering, exclusive space, keyboard focus and fullscreen. `native-draw` needs a complete UI layer, perspective handling, accessibility and a port across KWin releases.

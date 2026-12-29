@@ -2,18 +2,19 @@
 
 A presentation is one on-screen instance of an object from the [object model](object-model.md). This document describes how presentations are configured, how they move and how they respond to size. Rendering cost and technology are in [rendering.md](rendering.md).
 
-Everything here is design for later experiments. M3 and M3.1 implemented only flat, scaled, continuously updated previews.
+Most of this is design for later experiments. M3 and M3.1 implemented flat, scaled, continuously updated previews. M3.2 added an experimental scheduler and capture eligibility, described in [scheduling.md](scheduling.md).
 
-## Four independent dimensions
+## Five independent dimensions
 
-Each presentation is configured along four dimensions that vary independently.
+Each presentation is configured along five dimensions that vary independently.
 
 | Dimension | Question | Examples |
 | --- | --- | --- |
 | Representation | What is shown? | Window surface, icon, capability controls |
 | Geometry | How large and where? | Logical size of the source, on-screen transform, layout |
 | Behaviour | How does it respond? | Hover expansion, cycling, dragging, transition motion |
-| Scheduling | How often is it refreshed? | Continuous, budgeted, intermittent, cached, suspended |
+| Scheduling | When does capture and rendering work occur? | Live, rate limited, intermittent, cached, suspended |
+| Eligibility | May the source be captured at all? | Capture exclusion, session lock, closed window |
 
 A cached frame is a scheduling choice and can apply to any representation and geometry. A capability widget can be placed in the same tilted stack as a window surface. Keeping the dimensions apart avoids enumerating every combination as a separate mode.
 
@@ -81,13 +82,17 @@ Scheduling decides when a representation is refreshed.
 
 | Schedule | Effect |
 | --- | --- |
-| Continuous | Follows every source update |
-| Budgeted | Shares a total refresh budget across visible presentations |
+| Live | Follows every source update |
+| Rate limited | Follows source updates up to a frame-rate limit |
 | Intermittent | Wakes the source briefly, then holds the frame |
 | Cached | Holds one frame and releases the source |
 | Suspended | Shows nothing from the source and releases it |
 
-The scheduler considers visibility, focus, workload and remaining budget. Hidden presentations and fullscreen games should lead to suspension. How a schedule is enforced depends on the rendering path, as described in [rendering.md](rendering.md).
+The scheduler shares a total frame budget and considers visibility, focus, recent activity and resource pressure. How a schedule is enforced depends on the rendering path, as described in [rendering.md](rendering.md) and [scheduling.md](scheduling.md).
+
+## Eligibility
+
+Eligibility is a privacy and security decision made before scheduling. A window excluded from capture, any window while the session is locked and a closed window are ineligible. Losing eligibility discards the capture stream and any cached image. No scheduling policy can make an ineligible window capturable.
 
 ## Declarative selection
 
@@ -141,13 +146,26 @@ KDE's [cover switch](https://invent.kde.org/plasma/kdeplasma-addons/-/blob/v6.6.
 
 GPU-accelerated 2D transforms are therefore expected to be sufficient for a stack of planar windows. Painter's ordering cannot resolve intersecting planes, and clipping rotated content adds cost. Qt Quick 3D stays a fallback inside Qt; the [cube effect](https://invent.kde.org/plasma/kdeplasma-addons/-/tree/v6.6.7/kwin/effects/cube) uses it with `Texture.sourceItem`, which adds an offscreen pass. M3.4 is intended to validate this.
 
+## Future architecture
+
+The following requirements are kept open and are not implemented yet.
+
+- Responsive application presentation and spatial, perspective window stacking.
+- Compositor-native rendering as an alternative to capture.
+- Systems components written in Rust.
+- A shared Services backend that provides its non-graphical functionality independently of QML, KWin and any graphical session.
+- QML, Ratatui terminal, command-line and SSH front ends over that backend.
+- Declarative configuration and user inspection of scheduling decisions.
+
+The M3.2 scheduler and capture controller are plain C++ without Qt Quick or KWin dependencies, and each decision carries a reason, so that these directions remain possible.
+
 ## Later experiments
 
 Each experiment is separate and answers one question.
 
 | Milestone | Question | Acceptance |
 | --- | --- | --- |
-| M3.2 Resource scheduling | Can scheduling keep previews within a fixed total budget? | Overhead stays within the budget from 1 to 20 windows; intermittent mode lowers hidden-client CPU; cached previews are labelled; fullscreen suspension returns to baseline |
+| M3.2 Resource scheduling ([results](scheduling.md)) | Can scheduling keep previews within a fixed total budget? | Overhead stays within the budget from 1 to 20 windows; intermittent mode lowers hidden-client CPU; cached previews are labelled; fullscreen suspension returns to baseline |
 | M3.3 Responsive presentation | Which applications tolerate temporary logical resizing? | For each application: accepted size against `minSize`, restore accuracy, layout after restore, CPU and settle time; fallbacks for maximised, fullscreen and fixed-size windows |
 | M3.4 Spatial presentation | Can Qt Quick produce the stack? | Three live windows move between tilted and flat, reverse mid-way from the current position, accept correct clicks, support springs and reduced motion; overhead recorded |
 | M3.5 Implementation language | What should the production core use? | A recorded choice covering boundaries, build and 26.04 packaging |

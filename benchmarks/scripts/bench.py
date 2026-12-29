@@ -10,8 +10,9 @@
   bench.py inspect WORKLOAD...          show workloads in the experimental desktop
 
 Workloads: cube, swarm-N[-cK], field-light|medium|heavy|N, video-PRESET,
-video-user (with --video FILE) and mixed.
-Candidates: none (no preview infrastructure), shell (PipeWire), native-qml, native-draw.
+video-user (with --video FILE), probe, probe-static, probe-pair, mixed and desktop.
+Candidates: none (no preview infrastructure), shell (PipeWire), native-qml, native-draw
+and scheduled (the M3.2 shell with runtime preview scheduling).
 
 Measurements come from a nested or headless KWin session inside the sandbox.
 """
@@ -24,23 +25,29 @@ import shutil
 import statistics
 import subprocess
 import sys
-import threading
 import time
+import traceback
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(ROOT / "experiments/shared"), str(ROOT / "experiments/kwin-native")]
+sys.path[:0] = [str(HERE), str(ROOT / "experiments/shared"), str(ROOT / "experiments/kwin-native"),
+                str(ROOT / "experiments/custom-shell")]
 
 import workloads as wl  # noqa: E402
+import measure  # noqa: E402
+import provenance  # noqa: E402
+import report  # noqa: E402
+import results as result_files  # noqa: E402
 from benchlock import exclusive  # noqa: E402
 import m31  # noqa: E402
 
 m3 = m31.m3
 CANDIDATES = ("none", "shell", "native-qml", "native-draw")
+ALL_CANDIDATES = (*CANDIDATES, "scheduled")
+COMPOSITE = ("mixed", "desktop")
 VISIBILITY = ("visible", "obscured", "minimized", "workspace", "fullscreen")
 MEDIA = ROOT / "build/media"
-INFRA = ("compositor", "shell", "capture")
 VIDEOS = [f"video-{p}" for p in wl.MEDIA_PRESETS]
 HEAVY = "swarm-20000-c4000"
 GL = ["cube", "swarm-100", "swarm-500", "swarm-1000", HEAVY, "field-light", "field-medium", "field-heavy"]
@@ -80,6 +87,10 @@ def representative():
     return cases + [dict(c) for c in MIXED]
 
 
+CAPTURE_MODES = ("suspended", "live", "rate-30", "rate-10", "rate-5", "rate-1",
+                 "intermittent-1", "intermittent-0.2", "cached")
+SCHEDULED = ("suspended", "live", "scheduled")
+
 SUITES = {
     "baseline": BASELINE,
     "conditions": CONDITIONS,
@@ -88,6 +99,25 @@ SUITES = {
     # Uncapped rendering shows what limits each GL workload.
     "uncapped": [case(w, previews=(), vsync=False) for w in GL] +
                 [case("swarm-20000", previews=(), vsync=False, instancing=False)],
+    # M3.2 suites. The original shell runs only the modes it supports.
+    "capture-modes": [case(w, "minimized", CAPTURE_MODES, count=n, transition=True)
+                      for w in ("probe", HEAVY) for n in (1, 5)],
+    "scheduling": [case("desktop", "visible", SCHEDULED, count=n, latency=n in (5, 20)) for n in (1, 5, 10, 20)],
+    "scheduled-workloads": [
+        case("probe-static", "visible", SCHEDULED),
+        case("probe", "visible", SCHEDULED),
+        case("probe-pair", "visible", SCHEDULED),
+        case("cube", "visible", SCHEDULED, latency=True),
+        case("cube", "minimized", SCHEDULED),
+        case("swarm-1000", "minimized", SCHEDULED),
+        case(HEAVY, "minimized", SCHEDULED),
+        case(HEAVY, "workspace", SCHEDULED),
+        case("field-heavy", "minimized", SCHEDULED),
+        case("video-h264-1080p60", "visible", SCHEDULED, latency=True),
+        case("video-h264-1080p60", "minimized", SCHEDULED),
+        case("mixed", "visible", SCHEDULED),
+        case(HEAVY, "fullscreen", SCHEDULED),
+    ],
 }
 
 
@@ -126,6 +156,10 @@ def monitor():
     return json.loads(m31.kwin("/BlackSwanMonitor", "org.blackswan.Monitor", "windows")[0])
 
 
+def on_window(wid, body):
+    m31.kwin_script(f'for (const w of workspace.windowList()) if (String(w.internalId) === "{wid}") {{ {body} }}')
+
+
 def on_pid(pid, body):
     m31.kwin_script(f"for (const w of workspace.windowList()) if (w.pid === {pid} && w.normalWindow) {{ {body} }}")
 
@@ -144,40 +178,22 @@ def move(pid, x, y, w=None, h=None):
     on_pid(pid, f"w.setMaximize(false, false); w.frameGeometry = {{x: {x}, y: {y}, {size}}};")
 
 
-def processes():
-    tick = os.sysconf("SC_CLK_TCK")
-    out = {}
-    for pid in os.listdir("/proc"):
-        if not pid.isdigit():
-            continue
-        try:
-            stat = Path(f"/proc/{pid}/stat").read_text()
-        except OSError:
-            continue
-        f = stat[stat.rindex(")") + 2:].split()
-        out[int(pid)] = (stat[stat.index("(") + 1:stat.rindex(")")], int(f[1]),
-                         (int(f[11]) + int(f[12])) / tick, (int(f[13]) + int(f[14])) / tick)
-    return out
+def supports(candidate, mode):
+    if candidate == "scheduled":
+        return True
+    if mode in ("suspended", "live"):
+        return True
+    return mode == "limited" and candidate == "shell"
 
 
-def pss(pid):
+def known_mode(mode):
+    if mode in ("suspended", "live", "limited", "cached", "scheduled"):
+        return True
+    kind, _, value = mode.partition("-")
     try:
-        for line in Path(f"/proc/{pid}/smaps_rollup").read_text().splitlines():
-            if line.startswith("Pss:"):
-                return int(line.split()[1]) / 1024
-    except OSError:
-        pass
-    return 0.0
-
-
-def group_of(pid, comm):
-    if comm == "kwin_wayland":
-        return "compositor"
-    if comm == "blackswan-shell":
-        return "shell"
-    if comm in ("pipewire", "wireplumber", "pipewire-pulse"):
-        return "capture"
-    return "other"
+        return kind in ("rate", "intermittent") and float(value) > 0
+    except ValueError:
+        return False
 
 
 class Session:
@@ -186,8 +202,14 @@ class Session:
         self.candidate = args.candidate
         self.previewed = self.candidate != "none"
         self.control = m3.Control() if self.previewed else None
-        self.host = m31.NativeHost(self.candidate) if self.previewed else None
+        if self.candidate == "scheduled":
+            from m32 import ScheduledHost
+            self.host = ScheduledHost()
+        else:
+            self.host = m31.NativeHost(self.candidate) if self.previewed else None
         self.apps, self.aux, self.sources = [], [], {}
+        self.expected = {}
+        self.policy = None
         self.size = tuple(int(v) for v in args.size.split("x"))
 
     def start(self):
@@ -204,6 +226,8 @@ class Session:
             self.host.start()
             if self.args.mode != "inspect":
                 self.control.wait_ready(30)
+                if self.candidate == "scheduled":
+                    self.control("pointer", 0)
         time.sleep(2)
 
     # -- launching
@@ -217,6 +241,8 @@ class Session:
             app = wl.GlApp(m31.REPO, m31.RUN, ident, size, spec, fps=opts.get("fps", a.fps),
                            vsync=opts.get("vsync", not a.uncapped), seed=a.seed,
                            instancing=opts.get("instancing", not a.no_instancing), software=software)
+        elif spec["kind"] == "probe":
+            app = wl.ProbeApp(m31.REPO, m31.RUN, ident, size, spec["mode"])
         else:
             if spec["preset"] == "user":
                 if not a.user_video:
@@ -238,17 +264,21 @@ class Session:
             raise
         self.apps.append(app)
         self.sources[app.pid] = app.id
-        self.wait_window(app.pid)
+        for w in self.wait_windows(app.pid, app.windows):
+            self.expected[w["id"]] = {"source": app.id, "animated": app.animated}
         return app
 
     def wait_window(self, pid, timeout=15):
+        return self.wait_windows(pid, 1, timeout)[0]
+
+    def wait_windows(self, pid, count, timeout=15):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
-            w = self.window(pid)
-            if w:
-                return w
+            found = [w for w in monitor()["windows"] if w["pid"] == pid]
+            if len(found) >= count:
+                return sorted(found, key=lambda w: w["title"])
             time.sleep(0.1)
-        raise RuntimeError(f"process {pid} never showed a window")
+        raise RuntimeError(f"process {pid} never showed {count} window(s)")
 
     def window(self, pid, state=None):
         for w in (state or monitor())["windows"]:
@@ -276,10 +306,26 @@ class Session:
                 raise wl.Unsupported("no supported terminal emulator is installed")
             self.aux.append(term)
             self.sources[proc.pid] = "terminal"
-            self.wait_window(proc.pid)
+            w = self.wait_window(proc.pid)
+            self.expected[w["id"]] = {"source": "terminal", "animated": True}
             place(proc.pid, 10, 250, 420, 300)
             for i in range(4):
                 place(self.static(i), 460 + i * 200, 260 + (i % 2) * 40, 190, 150)
+            return
+        if c["workload"] == "desktop":
+            self.open_desktop(c.get("count", 1))
+            return
+        if c.get("count", 1) > 1:
+            apps = [self.launch(c["workload"], ident=f"{c['workload']}-{i}", **opts) for i in range(c["count"])]
+            for i, app in enumerate(apps):
+                move(app.pid, 20 + i * 20, 10 + i * 10)
+            if c["visibility"] == "minimized":
+                m31.kwin_script("for (const w of workspace.windowList()) if (w.normalWindow) w.minimized = true;")
+            elif c["visibility"] != "visible":
+                raise ValueError("several windows support only visible and minimized")
+            time.sleep(0.8)
+            for app in apps:
+                self.check_visibility(app.pid, c["visibility"])
             return
         app = self.launch(c["workload"], **opts)
         x, y = 40, 20
@@ -302,9 +348,27 @@ class Session:
         time.sleep(0.8)
         self.check_visibility(app.pid, vis)
 
+    def open_desktop(self, count):
+        """A desktop of count windows: one focused animated window, then a repeating
+        mix of minimized animated, static and visible animated windows."""
+        pattern = ("probe", "minimized", "probe-static", "minimized", "probe")
+        for i in range(count):
+            kind = pattern[i % len(pattern)]
+            name = "cube" if i == 0 else "probe" if kind == "minimized" else kind
+            app = self.launch(name, ident=f"{kind}-{i}", size=(480, 320))
+            move(app.pid, 20 + (i % 6) * 120, 10 + (i % 4) * 40)
+            if kind == "minimized":
+                on_pid(app.pid, "w.minimized = true;")
+        on_pid(self.apps[0].pid, "workspace.activeWindow = w;")
+        time.sleep(0.8)
+        for i, app in enumerate(self.apps):
+            self.check_visibility(app.pid, "minimized" if pattern[i % len(pattern)] == "minimized" else "visible")
+
     def check_visibility(self, pid, vis):
         state = monitor()
         w = self.window(pid, state)
+        if w is None:
+            raise RuntimeError(f"process {pid} has no window")
         if vis == "minimized":
             ok = w["minimized"]
         elif vis == "fullscreen":
@@ -329,127 +393,148 @@ class Session:
         self.apps.clear()
         self.aux.clear()
         self.sources.clear()
+        self.expected.clear()
         if monitor()["workspace"] != 0:
             m3.desktop_index(None, "shell", 0)
         deadline = time.monotonic() + 8
         while monitor()["windows"] and time.monotonic() < deadline:
             time.sleep(0.2)
+        if monitor()["windows"]:
+            raise RuntimeError("windows remained after closing a case")
         time.sleep(0.5)
 
     # -- previews
 
     def set_preview(self, mode):
+        """Switch preview mode and wait until every required preview is usable."""
         if not self.previewed:
             return
-        if self.candidate == "shell":
-            self.control("maxfps", self.args.preview_fps if mode == "limited" else 0)
-        self.control("suspend", 1 if mode == "suspended" else 0)
-        if mode != "suspended":
-            deadline = time.monotonic() + 10
-            while time.monotonic() < deadline:
-                ready = {w["pid"] for w in self.control.windows() if w["preview"]["ready"]}
-                if set(self.sources) <= ready:
-                    break
-                time.sleep(0.2)
+        if self.candidate == "scheduled":
+            reply = self.control("policy", mode, self.args.preview_fps)
+            if not reply.get("ok"):
+                raise RuntimeError(f"scheduled shell rejected policy {mode}: {reply}")
+            self.policy = reply.get("policy")
+        else:
+            if self.candidate == "shell":
+                self.control("maxfps", self.args.preview_fps if mode == "limited" else 0)
+            self.control("suspend", 1 if mode == "suspended" else 0)
+        kind = report.expectation(mode)
+        if kind == "off":
+            report.wait_for_previews(self.expected, self.previews, lambda p: not p["ready"])
+        elif kind in ("cached", "intermittent"):
+            report.wait_for_previews(self.expected, self.previews, lambda p: p.get("content", "none") != "none")
+        elif kind == "scheduled":
+            report.wait_for_previews(self.expected, self.previews, lambda p: p.get("mode") == "suspended"
+                                     or p.get("content", "none") != "none")
+        else:
+            report.wait_for_previews(self.expected, self.previews)
+
+    def settle_schedule(self, timeout=10.0):
+        """Wait until recent-activity priorities have expired."""
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if not any(p.get("reason", "").startswith("recent activity") for p in self.previews().values()):
+                return
+            time.sleep(0.25)
 
     def previews(self):
         if not self.previewed:
             return {}
-        return {w["pid"]: (w["preview"].get("updates", 0), w["preview"]["ready"]) for w in self.control.windows()}
+        return measure.preview_table(self.control.windows(), self.candidate)
 
     # -- measurement
 
-    def sample(self, seconds):
+    def sample(self, seconds, mode="none"):
         mon0 = monitor()
         pv0 = self.previews()
         for app in self.apps:
             app.begin()
         start = time.time()
-        p0, t0 = processes(), time.monotonic()
+        p0, t0 = measure.processes(), time.monotonic()
         time.sleep(seconds)
-        p1, t1 = processes(), time.monotonic()
+        p1, t1 = measure.processes(), time.monotonic()
         stop = time.time()
         pv1 = self.previews()
         mon1 = monitor()
-        for app in self.apps:
+        alive = {a.pid: a for a in self.apps if a.proc.poll() is None}
+        for app in alive.values():
             app.halt()
         dt = t1 - t0
 
-        me = os.getpid()
         aux = set()
         for item in self.aux:
             for proc in getattr(item, "procs", None) or [item.proc]:
                 if proc.pid not in self.sources:
                     aux.add(proc.pid)
+        groups, owners, others = measure.account(p0, p1, dt, self.sources, aux, os.getpid())
+        windows = measure.window_records(mon0, mon1, pv0, pv1, owners, self.sources, dt, self.previewed)
 
-        def owner(pid):
-            seen = pid
-            while seen in p1 and seen != me and seen > 1:
-                if seen in self.sources:
-                    return self.sources[seen]
-                if seen in aux:
-                    return "background"
-                seen = p1[seen][1]
-            return group_of(pid, p1[pid][0])
-
-        groups, owners, others = {}, {}, {}
-        for pid, (comm, _, cpu, reaped) in p1.items():
-            if pid == me or pid not in p0:
-                continue
-            g = owner(pid)
-            owners[pid] = g
-            used = (cpu - p0[pid][2]) + max(0.0, reaped - p0[pid][3])
-            acc = groups.setdefault(g, {"cpu_pct": 0.0, "pss_mib": 0.0})
-            acc["cpu_pct"] += used / dt * 100
-            mem = pss(pid)
-            acc["pss_mib"] += mem
-            if g == "other" and mem > 20:
-                others[comm] = round(mem, 1)
-        for g in groups.values():
-            for k in g:
-                g[k] = round(g[k], 1)
-
-        damage0 = {w["id"]: w["damage"] for w in mon0["windows"]}
-        mdt = mon1["clock"] - mon0["clock"]
         sources = {}
         by_pid = {a.pid: a for a in self.apps}
         for pid, name in self.sources.items():
-            res = dict(groups.get(name, {"cpu_pct": 0.0, "pss_mib": 0.0}))
-            wins = [w for w in mon1["windows"] if w["pid"] == pid]
-            res["presented_fps"] = round(sum(w["damage"] - damage0.get(w["id"], w["damage"]) for w in wins) / mdt, 1)
-            if wins:
-                res["window"] = {k: wins[0][k] for k in ("geometry", "minimized", "fullscreen", "workspace", "offscreen")}
-            if self.previewed:
-                u1 = pv1.get(pid, (0, False))
-                res["preview_updates_per_s"] = round((u1[0] - pv0.get(pid, (0, False))[0]) / dt, 1)
-                res["preview_ready"] = u1[1]
-            if pid in by_pid:
-                res.update(by_pid[pid].end(res["cpu_pct"]))
+            res = {"pid": pid, **groups.get(name, {"cpu_pct": 0.0, "pss_mib": 0.0})}
+            res["windows"] = sorted((i for i, w in windows.items() if w["source"] == name),
+                                    key=lambda i: windows[i]["title"])
+            app = by_pid.get(pid)
+            if app is not None:
+                res["kind"] = app.kind
+                if pid in alive:
+                    res.update(app.end(res["cpu_pct"]))
+                else:
+                    res["exited"] = True
+                per_window = res.pop("window_fps", {})
+                for i in res["windows"]:
+                    if windows[i]["title"] in per_window:
+                        windows[i]["app_fps"] = per_window[windows[i]["title"]]
+            elif pid not in p1:
+                res["exited"] = True
             sources[name] = res
 
-        infra = {k: groups.get(k, {"cpu_pct": 0.0, "pss_mib": 0.0}) for k in INFRA}
+        infra = {k: groups.get(k, {"cpu_pct": 0.0, "pss_mib": 0.0}) for k in measure.INFRA}
         out = {
             "sources": sources,
+            "windows": windows,
             "infrastructure": infra,
             "background": groups.get("background", {"cpu_pct": 0.0, "pss_mib": 0.0}),
             "other": dict(groups.get("other", {"cpu_pct": 0.0, "pss_mib": 0.0}), **({"large": others} if others else {})),
             "session": {k: round(sum(g[k] for g in groups.values()), 1) for k in ("cpu_pct", "pss_mib")},
+            "display_presentation": None,
             "seconds": round(dt, 2),
             "_span": [start, stop],
             "_owners": owners,
         }
         if self.previewed:
-            out["previews"] = {"ready": sum(1 for _, r in pv1.values() if r), "listed": len(pv1),
-                               "updates_per_s": round(sum(u - pv0.get(p, (u, r))[0] for p, (u, r) in pv1.items()) / dt, 1)}
-        return out
+            out["previews"] = measure.preview_totals(pv0, pv1, dt)
+        return report.validate(out, mode if self.previewed else "none", self.expected)
+
+    def idle_return(self):
+        """Milliseconds from suspending live capture until the source windows stop damaging."""
+        self.set_preview("live")
+        time.sleep(1.0)
+        self.set_preview("suspended")
+        t0 = time.monotonic()
+        last = {w["id"]: w["damage"] for w in monitor()["windows"] if w["id"] in self.expected}
+        changed = t0
+        while time.monotonic() - t0 < 5:
+            time.sleep(0.05)
+            now = {w["id"]: w["damage"] for w in monitor()["windows"] if w["id"] in self.expected}
+            if now != last:
+                last, changed = now, time.monotonic()
+            elif time.monotonic() - changed >= 0.5:
+                return round((changed - t0) * 1000, 1)
+        return None
 
     def latency(self, app, seconds=3.0):
+        if app.kind == "probe":
+            return {"unsupported": "latency is measured with GL and video workloads"}
         if app.kind == "video" and not app.media.with_name(app.media.stem + "-latency.mkv").exists():
             return {"unsupported": "latency needs the companion clip generated with synthetic media"}
-        self.set_preview("live")
-        w = next((w for w in self.control.windows() if w["pid"] == app.pid), None)
+        mode = self.latency_mode
+        self.set_preview(mode)
+        wid = next(i for i, e in self.expected.items() if e["source"] == app.id)
+        w = next((w for w in self.control.windows() if w["id"] == wid), None)
         if w is None:
-            return {"unsupported": "preview not found"}
+            return {"status": report.FAILED, "error": "preview not found"}
         app.pulse(True)
         try:
             start = time.time()
@@ -466,9 +551,17 @@ class Session:
             hit = next((s for s in samples if t <= s["wall"] < end and s["level"] == level), None)
             if hit:
                 delays.append((hit["wall"] - t) * 1000)
-        return {"reference": app.latency_reference, "pulses": max(0, len(marks) - 1), "observed": len(delays),
+        return {"mode": mode, "reference": app.latency_reference, "pulses": max(0, len(marks) - 1), "observed": len(delays),
                 "median_ms": round(statistics.median(delays), 1) if delays else None,
                 "max_ms": round(max(delays), 1) if delays else None}
+
+    def duration(self, mode):
+        if mode.startswith("intermittent-"):
+            # Cover at least three refresh periods.
+            return max(self.args.duration, 3 / float(mode.partition("-")[2]))
+        if mode == "scheduled":
+            return max(self.args.duration, 6.0)
+        return self.args.duration
 
     def measure_case(self, c):
         modes = ["none"]
@@ -476,13 +569,16 @@ class Session:
         if self.previewed:
             modes = []
             for m in c["previews"]:
-                if m == "limited" and self.candidate != "shell":
-                    skipped.append("limited: this preview implementation has no frame-rate limit")
+                if not supports(self.candidate, m):
+                    skipped.append(f"{m}: not supported by this preview implementation")
                     continue
                 modes.append(m)
-        result = {k: v for k, v in c.items() if k not in ("previews", "latency", "only")}
+        result = {k: v for k, v in c.items() if k not in ("previews", "latency", "only", "transition")}
         if skipped:
             result["skipped"] = skipped
+        if not modes:
+            result["unsupported"] = "no requested preview mode is supported"
+            return result
         try:
             self.open_case(c)
         except wl.Unsupported as reason:
@@ -490,36 +586,57 @@ class Session:
             result["unsupported"] = str(reason)
             print(f"SKIP {c['workload']}: {reason}", flush=True)
             return result
+        runs = {m: [] for m in modes}
+        result["runs"] = runs
         try:
             time.sleep(self.args.warmup)
             result["apps"] = {a.id: a.info for a in self.apps}
             if "terminal" in self.sources.values():
                 result["terminal"] = next(i.terminal_name for i in self.aux if isinstance(i, m3.Apps))
                 result["static_windows"] = sum(1 for i in self.aux if isinstance(i, m3.Probe))
-            runs = {m: [] for m in modes}
             for rep in range(self.args.reps):
                 for mode in (modes if rep % 2 == 0 else modes[::-1]):
-                    self.set_preview(mode)
+                    try:
+                        self.set_preview(mode)
+                    except report.PreviewTimeout as error:
+                        runs[mode].append({"status": report.FAILED, "problems": [str(error)],
+                                           "observed": error.observed})
+                        print(f"FAIL {self.candidate} {c['workload']} {c['visibility']} {mode}: {error}", flush=True)
+                        continue
+                    if self.policy is not None:
+                        result.setdefault("policies", {})[mode] = self.policy
                     time.sleep(self.args.warmup)
-                    s = self.sample(self.args.duration)
+                    if mode == "scheduled":
+                        self.settle_schedule()
+                    s = self.sample(self.duration(mode), mode)
                     runs[mode].append(s)
-                    fps = " ".join(f"{k}={v.get('fps', v['presented_fps'])}" for k, v in s["sources"].items())
+                    fps = " ".join(f"{k}={v.get('app_fps')}" for k, v in list(s["sources"].items())[:4])
                     print(f"RUN {self.candidate} {c['workload']} {c['visibility']} {mode} #{rep + 1}: "
-                          f"session={s['session']['cpu_pct']}% {fps}", flush=True)
-            result["runs"] = runs
-            if c.get("latency") and self.previewed:
-                result["latency"] = [self.latency(self.apps[0]) for _ in range(self.args.reps)]
-            if self.args.screenshots and (self.args.suite == "custom" or c["workload"] in ("mixed", *CORE)) \
-                    and c["visibility"] in ("visible", "minimized"):
-                self.set_preview("live")
-                shots = m31.RUN / "shots"
-                shots.mkdir(exist_ok=True)
-                time.sleep(0.8)
-                target = shots / f"{self.candidate}-{c['workload']}-{c['visibility']}.png"
-                subprocess.run(["spectacle", "-b", "-n", "-f", "-o", str(target)], capture_output=True, timeout=20)
+                          f"session={s['session']['cpu_pct']}% {fps} {s['status']}", flush=True)
+                    for problem in s.get("problems", [])[:3]:
+                        print(f"  {problem}", flush=True)
+            try:
+                if c.get("transition") and self.previewed:
+                    result["idle_return_ms"] = [self.idle_return() for _ in range(self.args.reps)]
+                if c.get("latency") and self.previewed:
+                    self.latency_mode = "scheduled" if self.candidate == "scheduled" and "scheduled" in modes else "live"
+                    result["latency"] = [self.latency(self.apps[0]) for _ in range(self.args.reps)]
+                if self.args.screenshots and (self.args.suite == "custom" or c["workload"] in ("mixed", *CORE)) \
+                        and c["visibility"] in ("visible", "minimized"):
+                    self.set_preview("live")
+                    shots = m31.RUN / "shots"
+                    shots.mkdir(exist_ok=True)
+                    time.sleep(0.8)
+                    target = shots / f"{self.candidate}-{c['workload']}-{c['visibility']}.png"
+                    subprocess.run(["spectacle", "-b", "-n", "-f", "-o", str(target)], capture_output=True, timeout=20)
+            except report.PreviewTimeout as error:
+                result["error"] = str(error)
         finally:
             if self.previewed:
-                self.set_preview("suspended")
+                if self.candidate == "scheduled":
+                    self.control("policy", "suspended")
+                else:
+                    self.control("suspend", 1)
             self.close_case()
         return result
 
@@ -536,10 +653,10 @@ class Session:
             s = self.sample(self.args.duration)
             src = s["sources"][name]
             rows.append({"workload": name, "app": app.info, "source": src})
-            print(f"SCALE {name}: {src['fps']} fps gpu={src['gpu_render_ms']}ms cpu={src['cpu_submit_ms']}ms {src['bound']}",
+            print(f"SCALE {name}: {src['app_fps']} fps gpu={src['gpu_render_ms']}ms cpu={src['cpu_submit_ms']}ms {src['bound']}",
                   flush=True)
             self.close_case()
-            if src["fps"] is not None and src["fps"] < (app.info.get("refresh") or 60):
+            if src["app_fps"] is not None and src["app_fps"] < (app.info.get("refresh") or 60):
                 break
             value *= 4
         return rows
@@ -562,7 +679,7 @@ class Session:
                             time.sleep(self.args.warmup)
                             m31.observer("reset")
                             t0 = time.monotonic()
-                            sample = self.sample(self.args.duration)
+                            sample = self.sample(self.args.duration, "live")
                             status = m31.observe_status()
                             dt = time.monotonic() - t0
                             sample["glFinish_calls_per_s"] = round(status["glFinishCalls"] / dt, 1)
@@ -581,8 +698,8 @@ class Session:
     def inspect(self, names):
         x = y = 20
         for i, name in enumerate(names):
-            if name == "mixed":
-                self.open_case(case("mixed"))
+            if name in COMPOSITE:
+                self.open_case(case(name, count=5))
                 continue
             app = self.launch(name, ident=f"{name}-{i}" if names.count(name) > 1 else name)
             place(app.pid, x, y)
@@ -600,9 +717,18 @@ def inner(args):
     s = Session(args)
     result = {"candidate": args.candidate, "suite": args.suite,
               "session": "headless KWin virtual output" if args.headless else f"nested Wayland KWin output {args.output}",
-              "preview_kind": m31.KINDS.get(args.candidate, "none")}
+              "preview_kind": "scheduled captured stream" if args.candidate == "scheduled"
+              else m31.KINDS.get(args.candidate, "none")}
     try:
         s.start()
+        state = monitor()
+        result["display"] = {"size": state["screen"], "outputs": state["outputs"], "refresh_hz": state["refresh_hz"],
+                             "scale": state["scale"]}
+        result["rendering"] = {"compositor": state["compositing"]}
+        if s.previewed:
+            listing = s.control("list")
+            result["rendering"]["shell"] = listing.get("graphics_api") or (
+                "in compositor" if s.candidate.startswith("native") else None)
         result["processes"] = sorted(set(m3.proc_names()))
         if args.mode == "inspect":
             s.inspect(args.workload_list)
@@ -622,25 +748,25 @@ def inner(args):
                 r = s.measure_case(c)
                 result["cases"].append(r)
                 (m31.RUN / "bench.json").write_text(json.dumps(result))
-            if s.candidate == "shell":
+            if s.candidate in ("shell", "scheduled"):
                 result["preview_limit_fps"] = args.preview_fps
-    except Exception as error:
-        import traceback
+    except Exception as error:  # the run is reported as failed with what was reached
         traceback.print_exc()
         result["error"] = f"{type(error).__name__}: {error}"
     finally:
+        cleanup = []
+        for step in (s.close_case, s.host.stop if s.host else None):
+            if step is None:
+                continue
+            try:
+                step()
+            except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+                cleanup.append(f"{type(error).__name__}: {error}")
+        if cleanup:
+            result["cleanup_errors"] = cleanup
         if args.mode != "inspect":
             (m31.RUN / "bench.json").write_text(json.dumps(result))
-        try:
-            s.close_case()
-        except Exception:
-            pass
-        if s.host:
-            try:
-                s.host.stop()
-            except Exception:
-                pass
-    return 1 if "error" in result else 0
+    return 1 if "error" in result or "cleanup_errors" in result else 0
 
 
 def plan(args):
@@ -651,179 +777,17 @@ def plan(args):
         return cases
     names = args.workloads.split(",") if args.workloads else ["video-user" if args.user_video else "cube"]
     for n in names:
-        if n != "mixed":
+        if n not in COMPOSITE:
             wl.parse(n)
     previews = [p for p in args.previews.split(",") if p]
-    return [case(n, v, previews, latency=args.latency) for n in names for v in args.visibility.split(",")]
+    for m in previews:
+        if not known_mode(m):
+            raise ValueError(f"unknown preview mode {m!r}")
+    extra = {"count": args.count} if args.count != 1 else {}
+    return [case(n, v, previews, latency=args.latency, **extra) for n in names for v in args.visibility.split(",")]
 
 
 # ---------------------------------------------------------------- host side
-
-class Gpu:
-    """Per-process NVIDIA utilisation for one sandbox, keyed by the sandbox's PIDs."""
-
-    def __init__(self, name):
-        self.scope = f"blackswan-{name}.scope"
-        self.samples = []
-        self.done = threading.Event()
-        self.thread = threading.Thread(target=self.run, daemon=True) if shutil.which("nvidia-smi") else None
-
-    def inner_pid(self, pid):
-        try:
-            if not Path(f"/proc/{pid}/cgroup").read_text().strip().endswith(self.scope):
-                return None
-            for line in Path(f"/proc/{pid}/status").read_text().splitlines():
-                if line.startswith("NSpid:"):
-                    return int(line.split()[-1])
-        except OSError:
-            return None
-
-    def run(self):
-        ids = {}
-        while not self.done.is_set():
-            out = subprocess.run(["nvidia-smi", "pmon", "-c", "1", "-s", "um"], capture_output=True, text=True).stdout
-            header, rows = None, {}
-            for line in out.splitlines():
-                cols = line.lstrip("#").split()
-                if line.startswith("#"):
-                    header = header or cols
-                    continue
-                if not header or len(cols) < len(header):
-                    continue
-                row = dict(zip(header, cols))
-                pid = row.get("pid", "")
-                if not pid.isdigit():
-                    continue
-                if (pid, row["command"]) not in ids:
-                    ids[(pid, row["command"])] = self.inner_pid(pid)
-                inner_id = ids[(pid, row["command"])]
-                if inner_id is None:
-                    continue
-                rows[inner_id] = {k: float(row[k]) if row.get(k, "").isdigit() else 0.0 for k in ("sm", "dec", "fb")}
-            if rows:
-                self.samples.append((time.time(), rows))
-            self.done.wait(0.2)
-
-    def __enter__(self):
-        if self.thread:
-            self.thread.start()
-        return self
-
-    def __exit__(self, *exc):
-        self.done.set()
-        if self.thread:
-            self.thread.join(5)
-
-    def attach(self, s):
-        start, end = s.pop("_span")
-        owners = {int(k): v for k, v in s.pop("_owners").items()}
-        rows = [r for t, r in self.samples if start <= t <= end + 0.5]
-        if not rows:
-            s["session"]["gpu"] = None
-            return
-        totals = {}
-        for r in rows:
-            for pid, v in r.items():
-                g = owners.get(pid, "other")
-                for key in (g, "session"):
-                    acc = totals.setdefault(key, {"sm_pct": 0.0, "dec_pct": 0.0, "mem_mib": 0.0})
-                    acc["sm_pct"] += v["sm"] / len(rows)
-                    acc["dec_pct"] += v["dec"] / len(rows)
-                    acc["mem_mib"] += v["fb"] / len(rows)
-        totals = {g: {k: round(x, 1) for k, x in v.items()} for g, v in totals.items()}
-        s["session"]["gpu"] = totals.get("session")
-        for table in (s["sources"], s["infrastructure"]):
-            for k, v in table.items():
-                v["gpu"] = totals.get(k)
-
-
-def spread(values):
-    values = [v for v in values if v is not None]
-    if not values:
-        return None
-    return {"median": round(statistics.median(values), 2), "min": round(min(values), 2), "max": round(max(values), 2),
-            "stdev": round(statistics.stdev(values), 2) if len(values) > 1 else 0.0}
-
-
-def flatten(s):
-    flat = {"session.cpu_pct": s["session"]["cpu_pct"], "session.pss_mib": s["session"]["pss_mib"]}
-
-    def res(prefix, r):
-        flat[f"{prefix}.cpu_pct"] = r["cpu_pct"]
-        flat[f"{prefix}.pss_mib"] = r["pss_mib"]
-        for k, v in (r.get("gpu") or {}).items():
-            flat[f"{prefix}.gpu.{k}"] = v
-
-    for k, v in (s["session"].get("gpu") or {}).items():
-        flat[f"session.gpu.{k}"] = v
-    for k, r in s["infrastructure"].items():
-        res(k, r)
-    flat["infrastructure.cpu_pct"] = round(sum(r["cpu_pct"] for r in s["infrastructure"].values()), 1)
-    res("background", s["background"])
-    if "glFinish_ms_per_s" in s:
-        flat["glFinish_ms_per_s"] = s["glFinish_ms_per_s"]
-        flat["glFinish_calls_per_s"] = s["glFinish_calls_per_s"]
-    if "previews" in s:
-        flat["previews.updates_per_s"] = s["previews"]["updates_per_s"]
-    for name, r in s["sources"].items():
-        p = f"source.{name}"
-        res(p, r)
-        for k in ("fps", "presented_fps", "preview_updates_per_s", "gpu_render_ms", "cpu_submit_ms",
-                  "decoder_fps", "output_fps", "dropped_frames"):
-            if k in r:
-                flat[f"{p}.{k}"] = r[k]
-        ft = r.get("frame_time") or {}
-        for k in ("p50_ms", "p99_ms", "low_1pct_fps"):
-            if k in ft:
-                flat[f"{p}.{k}"] = ft[k]
-        if r.get("avsync_ms"):
-            flat[f"{p}.avsync_ms"] = r["avsync_ms"]["mean"]
-    return flat
-
-
-def summarise(samples):
-    flats = [flatten(s) for s in samples]
-    keys = sorted({k for f in flats for k in f})
-    out = {k: spread([f.get(k) for f in flats]) for k in keys}
-    bounds = {}
-    for s in samples:
-        for name, r in s["sources"].items():
-            if "bound" in r:
-                bounds.setdefault(name, []).append(r["bound"])
-    for name, b in bounds.items():
-        out[f"source.{name}.bound"] = statistics.mode(b)
-    return out
-
-
-def delta(a, b):
-    fa, fb = [flatten(s) for s in a], [flatten(s) for s in b]
-    keys = [k for k in fa[0] if k in fb[0] and "preview" not in k]
-    return {k: spread([x[k] - y[k] for x, y in zip(fa, fb) if x.get(k) is not None and y.get(k) is not None]) for k in keys}
-
-
-def finalise(result, gpu):
-    cases, software = [], []
-    for c in result.get("cases", []):
-        if "runs" in c:
-            for samples in c["runs"].values():
-                for s in samples:
-                    gpu.attach(s)
-            c["summary"] = {m: summarise(v) for m, v in c["runs"].items()}
-            if "suspended" in c["runs"]:
-                for m in ("live", "limited"):
-                    if m in c["runs"]:
-                        c[f"{m}_minus_suspended"] = delta(c["runs"][m], c["runs"]["suspended"])
-            if c.get("latency"):
-                c["latency_summary"] = spread([x.get("median_ms") for x in c["latency"]])
-        soft = any(a.get("acceleration") == "software" or
-                   (a.get("hardware_decoding") is False) for a in c.get("apps", {}).values())
-        (software if soft else cases).append(c)
-    if "cases" in result:
-        result["cases"] = [c for c in cases if "unsupported" not in c]
-        result["unsupported"] = [c for c in cases if "unsupported" in c]
-        result["software_rendering"] = software
-    return result
-
 
 def sandbox(args, candidate, argv, name, timeout):
     plugins = f"{m31.BUILT}/draw/plugins:/home/repo/build/workloads/monitor/plugins"
@@ -836,29 +800,6 @@ def sandbox(args, candidate, argv, name, timeout):
     return [*cmd, "--", "python3", "/home/repo/benchmarks/scripts/bench.py", "--inside", "--candidate", candidate, *argv]
 
 
-def compare(results):
-    """Deltas of live previews on each candidate against the unpreviewed session."""
-    base = {(c["workload"], c["visibility"]): c for c in results.get("none", {}).get("cases", [])}
-    out = []
-    for cand, r in results.items():
-        if cand == "none":
-            continue
-        for c in r.get("cases", []):
-            b = base.get((c["workload"], c["visibility"]))
-            if not b:
-                continue
-            row = {"candidate": cand, "workload": c["workload"], "visibility": c["visibility"]}
-            for m in c["runs"]:
-                d = {}
-                for k, v in c["summary"][m].items():
-                    ref = b["summary"]["none"].get(k)
-                    if isinstance(v, dict) and isinstance(ref, dict):
-                        d[k] = round(v["median"] - ref["median"], 2)
-                row[f"{m}_minus_none"] = d
-            out.append(row)
-    return out
-
-
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("mode", choices=["deps", "build", "run", "scale", "glfinish", "inspect"])
@@ -866,7 +807,9 @@ def main():
     p.add_argument("--candidates", help="comma-separated preview implementations")
     p.add_argument("--workloads", help="comma-separated workloads for the custom suite")
     p.add_argument("--visibility", default="visible", help=f"comma-separated: {', '.join(VISIBILITY)}")
-    p.add_argument("--previews", default="suspended,live", help="comma-separated: suspended, live, limited")
+    p.add_argument("--previews", default="suspended,live",
+                   help="comma-separated: suspended, live, limited; scheduled only: rate-FPS, intermittent-HZ, cached, scheduled")
+    p.add_argument("--count", type=int, default=1, help="number of windows in a custom case")
     p.add_argument("--latency", action="store_true", help="measure preview latency in the custom suite")
     p.add_argument("--video", type=Path, help="user-supplied video for the video-user workload")
     p.add_argument("--mpv-context", help="mpv --gpu-context, for example wayland or waylandvk")
@@ -885,6 +828,7 @@ def main():
     p.add_argument("--headless", action="store_true")
     p.add_argument("--screenshots", action="store_true")
     p.add_argument("--results", type=Path, help="directory for the combined results")
+    p.add_argument("--name", help="file name of the combined results, without .json")
     p.add_argument("--no-build", action="store_true")
     p.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--candidate", help=argparse.SUPPRESS)
@@ -909,7 +853,7 @@ def main():
         p.error("glfinish needs --workloads")
     if a.mode == "inspect":
         for n in a.workload_list:
-            if n != "mixed":
+            if n not in COMPOSITE:
                 wl.parse(n)
     for v in a.visibility.split(","):
         if v not in VISIBILITY:
@@ -917,14 +861,17 @@ def main():
     if a.inside:
         return inner(a)
 
-    default = {"run": "none" if a.suite == "uncapped" else ",".join(CANDIDATES), "scale": "none", "glfinish": "shell", "inspect": "shell"}
+    m32 = a.suite in ("capture-modes", "scheduling", "scheduled-workloads")
+    default = {"run": "none" if a.suite == "uncapped" else "none,shell,scheduled" if m32 else ",".join(CANDIDATES),
+               "scale": "none", "glfinish": "shell", "inspect": "shell"}
     candidates = (a.candidates or default[a.mode]).split(",")
-    if any(c not in CANDIDATES for c in candidates):
-        p.error(f"candidates are {', '.join(CANDIDATES)}")
+    if any(c not in ALL_CANDIDATES for c in candidates):
+        p.error(f"candidates are {', '.join(ALL_CANDIDATES)}")
     if a.mode != "run" and len(candidates) != 1:
         p.error(f"{a.mode} uses one candidate")
-    if a.results and a.results.resolve() in (ROOT / "experiments/m3-results", ROOT / "experiments/m3.1-results"):
-        p.error("the baseline result directories are read-only; choose another directory")
+    label = a.name or f"{a.suite or a.mode}{'-software' if a.software else ''}{'-headless' if a.headless else ''}"
+    out = result_files.reserve_or_exit(a.results, label + ".json") if a.results else None
+    env = provenance.environment(ROOT)
 
     with exclusive(f"bench {' '.join(argv)}"):
         if not a.no_build:
@@ -957,12 +904,14 @@ def main():
             subprocess.run([str(HERE / "make-media.sh"), str(MEDIA), *missing], check=False)
 
         stamp = time.strftime("%Y%m%d-%H%M%S")
-        results, code = {}, 0
+        results, code, written = {}, 0, False
         per = (a.duration + a.warmup + 2.5) * a.reps
         for cand in candidates:
             name = f"bench-{cand}-{a.suite or a.mode}-{stamp}"
-            nmodes = 1 if cand == "none" else 3
-            timeout = 300 + sum(per * nmodes + 30 + (8 * a.reps if c.get("latency") else 0) for c in cases)
+            timeout = 300 + sum(per * (1 if cand == "none" else len(c["previews"])) + 30 + 3 * c.get("count", 1)
+                                + (8 * a.reps if c.get("latency") or c.get("transition") else 0)
+                                + 15 * a.reps * sum(m.startswith("intermittent") or m == "scheduled" for m in c["previews"])
+                                for c in cases)
             if a.mode == "scale":
                 timeout = 900
             if a.mode == "glfinish":
@@ -970,74 +919,66 @@ def main():
             cmd = sandbox(a, cand, inner_argv, name, timeout)
             if a.mode == "inspect":
                 return m3.run_sandbox(cmd)
-            with Gpu(name) as gpu:
+            with measure.Gpu(name) as gpu:
                 rc = m3.run_sandbox(cmd)
             code = code or rc
             f = ROOT / ".sandbox" / name / "bench.json"
             if not f.exists():
-                results[cand] = {"candidate": cand, "error": f"session ended with {rc}"}
+                results[cand] = {"candidate": cand, "status": report.FAILED, "error": f"session ended with {rc}"}
+                code = code or 1
                 continue
-            results[cand] = finalise(json.loads(f.read_text()), gpu)
+            results[cand] = report.finalise(json.loads(f.read_text()), gpu)
+            if results[cand]["status"] != report.OK:
+                code = code or 1
             f.write_text(json.dumps(results[cand], indent=1))
-            if a.results:
-                a.results.mkdir(parents=True, exist_ok=True)
+            if out:
                 for shot in (f.parent / "shots").glob("*.png") if (f.parent / "shots").exists() else []:
-                    (a.results / "screenshots").mkdir(exist_ok=True)
-                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(shot), "-q:v", "4",
-                                    str(a.results / "screenshots" / (shot.stem + ".jpg"))], check=False)
-            report = combined(a, results)
-            label = f"{a.suite or a.mode}{'-software' if a.software else ''}{'-headless' if a.headless else ''}.json"
-            if a.results:
-                (a.results / label).write_text(dump(report))
+                    shots = result_files.shots_for(out)
+                    shots.mkdir(parents=True, exist_ok=True)
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-n", "-i", str(shot), "-q:v", "4",
+                                    str(shots / (shot.stem + ".jpg"))], check=False)
+            if out:
+                text = report.dump(combined(a, results, env, cases))
+                if not written:
+                    written = True
+                    result_files.write_new(out, text)
+                else:
+                    out.write_text(text)  # this run created the file
             print(f"DONE {cand}: .sandbox/{name}/bench.json", flush=True)
         return code
 
 
-def dump(value, depth=0):
-    """JSON with one line per leaf object, keeping large result files readable and compact."""
-    flat = json.dumps(value, separators=(",", ":"))
-    if len(flat) <= 160 or not isinstance(value, (dict, list)) or not value:
-        return flat + ("\n" if depth == 0 else "")
-    pad = " " * (depth + 1)
-    if isinstance(value, dict):
-        items = [f"{pad}{json.dumps(k)}:{dump(v, depth + 1)}" for k, v in value.items()]
-        body = "{\n" + ",\n".join(items) + "\n" + " " * depth + "}"
-    else:
-        items = [pad + dump(v, depth + 1) for v in value]
-        body = "[\n" + ",\n".join(items) + "\n" + " " * depth + "]"
-    return body + ("\n" if depth == 0 else "")
-
-
-def combined(a, results):
+def combined(a, results, env, cases):
     return {
+        "schema": report.SCHEMA,
         "tool": "benchmarks/scripts/bench.py",
         "environment": {
             "session": "headless" if a.headless else "nested",
             "note": "Measured inside an isolated KWin session. The figures are relative comparisons and are "
                     "not native hardware performance.",
-            "host": os.uname().release,
+            **env,
         },
+        "workloads": cases,
         "method": {
             "output": a.output, "window": a.size, "warmup_s": a.warmup, "duration_s": a.duration,
-            "repetitions": a.reps, "seed": a.seed, "gl_fps_limit": a.fps or ("uncapped" if a.uncapped else "display refresh"),
+            "repetitions": a.reps, "seed": a.seed, "preview_limit_fps": a.preview_fps,
+            "mpv_context": a.mpv_context or "default", "software": a.software,
+            "gl_fps_limit": a.fps or ("uncapped" if a.uncapped else "display refresh"),
             "cpu_unit": "percent of one logical CPU core",
             "groups": {
-                "sources": "each workload process and its children",
+                "sources": "each workload process and its children, counted once per process group",
+                "windows": "per-window measurements keyed by KWin window ID, referring to their source",
                 "infrastructure.compositor": "KWin, including capture production and the native preview probes",
                 "infrastructure.shell": "the standalone shell process",
                 "infrastructure.capture": "the session PipeWire and WirePlumber",
                 "background": "cover and static windows",
                 "session": "all processes in the sandbox except the benchmark driver",
             },
-            "presented_fps": "window content updates received by KWin per second",
-            "low_1pct_fps": "reciprocal of the mean of the slowest 1% of frame times",
-            "gpu": "nvidia-smi pmon averages for the processes of this session",
-            "decoder_fps": "playback timeline advance multiplied by the stream frame rate, minus decoder drops",
-            "avsync": "mpv avsync against the null audio output; the sandbox has no audio device",
         },
+        "metrics": report.METRICS,
         "dependencies": dependencies(),
         "candidates": results,
-        "against_none": compare(results),
+        "against_none": report.compare(results),
     }
 
 

@@ -1,0 +1,438 @@
+#!/usr/bin/env python3
+"""Run and test the M3.2 scheduled shell.
+
+  m32.py build          build the shell and run the capture unit tests
+  m32.py run            interactive session with a few windows
+  m32.py test           integration checks with real windows
+  m32.py suspension     compare pausing and destroying capture streams
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "experiments/shared"), str(ROOT / "experiments/kwin-native")]
+import m31  # noqa: E402
+import results as result_files  # noqa: E402
+from m3_control import Control  # noqa: E402
+from m3_hosts import REPO, RUN, Host, qml_env, spawn  # noqa: E402
+from scenario import Probe  # noqa: E402
+
+m3 = m31.m3
+SHELL = "experiments/custom-shell/ScheduledShell.qml"
+CHANNEL = "file:///home/repo/experiments/custom-shell/qml/TestChannel.qml"
+
+
+class ScheduledHost(Host):
+    def __init__(self, test=True):
+        super().__init__("scheduled", test=test)
+
+    def start(self):
+        env = qml_env(False)
+        if self.test:
+            env["BLACKSWAN_TEST_HARNESS"] = CHANNEL
+        self.proc = spawn("shell", [str(REPO / "build/custom-shell/blackswan-shell"), str(REPO / SHELL)], env)
+
+
+def monitor():
+    return json.loads(m31.kwin("/BlackSwanMonitor", "org.blackswan.Monitor", "windows")[0])
+
+
+def on_window(wid, body):
+    m31.script_on({"id": wid}, body)
+
+
+class Suite:
+    def __init__(self):
+        self.control = Control()
+        self.host = ScheduledHost()
+        self.probes = []
+        self.checks = {}
+
+    def check(self, name, ok, **info):
+        self.checks[name] = {"ok": bool(ok), **info}
+        print(f"{'PASS' if ok else 'FAIL'} {name} {json.dumps(info) if info else ''}", flush=True)
+
+    def start(self):
+        if not m31.effect("loadEffect", "blackswan_monitor")[0]:
+            raise RuntimeError("benchmark monitor failed to load")
+        self.host.start()
+        self.control.wait_ready(30)
+
+    def probe(self, i, *opts):
+        p = Probe(i, *opts)
+        p.ready()
+        self.probes.append(p)
+        w = self.control.wait(f"BlackSwanProbe {i}", timeout=10)
+        if w is None:
+            raise RuntimeError(f"probe {i} was not listed")
+        return p, w["id"]
+
+    def drop(self, p):
+        p.stop()
+        self.probes.remove(p)
+
+    def preview(self, wid, pixels=False):
+        listing = self.control("list", "pixels") if pixels else self.control("list")
+        for w in listing["windows"]:
+            if w["id"] == wid:
+                return w["preview"]
+        return None
+
+    def until(self, wid, predicate, timeout=6.0):
+        deadline = time.monotonic() + timeout
+        p = None
+        while time.monotonic() < deadline:
+            p = self.preview(wid)
+            if p is not None and predicate(p):
+                return p
+            time.sleep(0.1)
+        return p
+
+    def expect(self, name, wid, predicate, timeout=6.0):
+        p = self.until(wid, predicate, timeout)
+        ok = p is not None and predicate(p)
+        self.check(name, ok, **({} if ok else {"preview": p}))
+        return p
+
+    def offscreen(self, wid):
+        return next((w["offscreen"] for w in monitor()["windows"] if w["id"] == wid), None)
+
+    def wait_offscreen(self, wid, value, timeout=3.0):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if self.offscreen(wid) == value:
+                return True
+            time.sleep(0.1)
+        return False
+
+    def policy(self, name):
+        reply = self.control("policy", name)
+        if not reply.get("ok"):
+            raise RuntimeError(f"policy {name} rejected")
+
+    def cleanup(self):
+        for p in self.probes:
+            p.stop()
+        self.host.stop()
+
+
+def live(p):
+    return p["content"] == "live" and p["state"] == "streaming"
+
+
+def gone(p):
+    return p["content"] == "none" and not p["stream"] and not p["cached"]
+
+
+def colourful(p):
+    r, g, b = p["rgb"]
+    return max(r, g, b) - min(r, g, b) > 40
+
+
+def integration(s):
+    c = s.control
+    compat = subprocess.run([str(REPO / "build/custom-shell/test_kpipewire")], capture_output=True, text=True,
+                            env={**qml_env(False), "QT_QPA_PLATFORM": "offscreen"}, timeout=30)
+    s.check("kpipewire_compatibility", compat.returncode == 0 and "SKIP" not in compat.stdout,
+            **({} if compat.returncode == 0 else {"output": compat.stdout[-500:]}))
+
+    c("configure", "holdFor", 0)
+    c("configure", "recentFor", 0)
+    a, wa = s.probe(0, "--second-animated")
+    wb = c.wait("BlackSwanProbe 0b")["id"]
+    s.check("two_windows_one_process", wa != wb and len({w["pid"] for w in c.windows()}) == 1)
+    s.expect("scheduled_startup", wa, live)
+    s.expect("second_window_startup", wb, live)
+    time.sleep(0.5)
+    s.check("live_pixels", colourful(s.preview(wa, True)))
+
+    # Exclusion while streaming.
+    c("exclude", wa)
+    s.expect("exclusion_while_streaming", wa, lambda p: gone(p) and not p["eligible"])
+    s.check("exclusion_releases_offscreen", s.wait_offscreen(wa, False))
+    s.policy("live")
+    time.sleep(0.5)
+    s.check("policy_cannot_override_exclusion", gone(s.preview(wa)))
+    s.check("sibling_unaffected", live(s.preview(wb)))
+    c("exclude", wa)
+    s.expect("eligibility_restored", wa, live)
+
+    # Cached content and exclusion while cached.
+    s.policy("cached")
+    p = s.expect("cached_content", wa, lambda p: p["content"] == "cached" and p["state"] == "paused")
+    s.check("cached_releases_offscreen", s.wait_offscreen(wa, False))
+    time.sleep(0.3)
+    shot = s.preview(wa, True)
+    s.check("cached_pixels", colourful(shot), rgb=shot["rgb"])
+    time.sleep(1.0)
+    later = s.preview(wa, True)
+    s.check("cached_is_not_live", later["shown"] == shot["shown"] and later["hash"] == shot["hash"]
+            and later["age_ms"] > shot["age_ms"])
+    c("exclude", wa)
+    s.expect("exclusion_while_cached", wa, gone)
+    c("exclude", wa)
+    s.expect("cached_after_restore", wa, lambda p: p["content"] == "cached")
+
+    c("retain", 0)
+    s.policy("live")
+    s.until(wa, live)
+    s.policy("cached")
+    s.expect("cached_without_stream", wa, lambda p: p["state"] == "cached" and not p["stream"])
+    time.sleep(0.3)
+    s.check("cached_pixels_without_stream", colourful(s.preview(wa, True)))
+    c("retain", 1)
+
+    # Identity replacement.
+    s.policy("live")
+    s.until(wa, live)
+    before = s.preview(wa)
+    c("rebind", wa, wb)
+    after = s.until(wa, lambda p: live(p) and p["generation"] != before["generation"])
+    s.check("identity_replacement", after["generation"] != before["generation"] and after["streams"] == before["streams"] + 1
+            and s.wait_offscreen(wa, False))
+    c("rebind", wa, "-")
+    s.expect("identity_restored", wa, live)
+
+    # Failure and recovery.
+    s.until(wa, live)
+    c("fail", wa)
+    s.expect("transient_failure_recovers", wa, lambda p: live(p) and p["streams"] > after["streams"] + 1)
+    c("rebind", wa, "{00000000-0000-0000-0000-000000000000}")
+    s.expect("retry_exhaustion", wa, lambda p: p["state"] == "failed", timeout=15)
+    c("rebind", wa, "-")
+    s.expect("recovery_after_rebind", wa, live)
+
+    # Simulated lock signal. This is not a real session lock.
+    try:
+        from gi.repository import Gio, GLib
+    except ImportError:
+        s.checks["simulated_lock"] = {"ok": True, "skipped": "PyGObject is unavailable"}
+    else:
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        bus.call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
+                      GLib.Variant("(su)", ("org.freedesktop.ScreenSaver", 4)), None, Gio.DBusCallFlags.NONE, -1, None)
+
+        def lock(active):
+            bus.emit_signal(None, "/ScreenSaver", "org.freedesktop.ScreenSaver", "ActiveChanged",
+                            GLib.Variant("(b)", (active,)))
+            bus.flush_sync(None)
+        lock(True)
+        s.expect("simulated_lock_releases", wa, lambda p: gone(p) and p["reason"] == "session locked")
+        lock(False)
+        s.expect("simulated_unlock_restores", wa, live)
+
+    # Intermittent capture.
+    c("minimize", wa)
+    s.policy("intermittent-1")
+    s.expect("intermittent_content", wa, lambda p: p["content"] == "intermittent")
+    p0 = s.preview(wa)
+    time.sleep(3.2)
+    p1 = s.preview(wa)
+    s.check("intermittent_refreshes", p1["refreshes"] - p0["refreshes"] >= 2, refreshes=p1["refreshes"] - p0["refreshes"])
+    st, ws = s.probe(1, "--static")
+    s.expect("static_window_goes_stale", ws, lambda p: p["content"] == "stale", timeout=6)
+    s.drop(st)
+
+    # Scheduler behaviour.
+    c("restore", wa)
+    s.policy("scheduled")
+    c("minimize", wa)
+    s.expect("minimized_is_intermittent", wa, lambda p: p["mode"] == "intermittent")
+    c("hover", wa)
+    s.expect("hover_priority", wa, lambda p: live(p) and p["reason"] == "hovered")
+    c("hover", "-")
+    s.expect("hover_released", wa, lambda p: p["mode"] == "intermittent")
+    c("restore", wa)
+    s.expect("restored_is_limited", wa, lambda p: p["mode"] == "limited" and live(p))
+
+    on_window(wb, "w.fullScreen = true; workspace.activeWindow = w;")
+    s.expect("fullscreen_suspends", wa, lambda p: p["mode"] == "suspended" and gone(p))
+    on_window(wb, "w.fullScreen = false;")
+    s.expect("fullscreen_restores", wa, live)
+
+    c("bar", 0)
+    s.expect("hidden_taskbar_suspends", wa, lambda p: gone(p) and p["reason"] == "taskbar hidden")
+    c("bar", 1)
+    s.expect("shown_taskbar_restores", wa, live)
+
+    c("scroll", 5000)
+    s.expect("offscreen_preview_cached", wa, lambda p: p["mode"] == "cached")
+    c("scroll", 0)
+    s.expect("onscreen_preview_restored", wa, live)
+
+    c("configure", "budget", 4)
+    time.sleep(0.5)
+    total = sum(w["preview"]["fps"] for w in c.windows() if w["preview"]["mode"] == "limited")
+    s.check("bounded_budget", total <= 4, allocated=total)
+    c("configure", "budget", 120)
+
+    # Repeated suspend and resume.
+    ok = True
+    for _ in range(10):
+        s.policy("suspended")
+        ok &= gone(s.until(wa, gone))
+        s.policy("live")
+        ok &= live(s.until(wa, live))
+    s.check("repeated_suspend_resume", ok)
+    ok = True
+    for _ in range(10):
+        s.policy("cached")
+        ok &= s.until(wa, lambda p: p["state"] == "paused")["state"] == "paused"
+        s.policy("live")
+        ok &= live(s.until(wa, live))
+    s.check("repeated_pause_resume", ok)
+
+    # Closing while a stream is being created.
+    for i in range(3):
+        q, wq = s.probe(10 + i)
+        s.drop(q)
+    time.sleep(1.0)
+    s.check("closed_during_negotiation", len(c.windows()) == 2)
+    s.drop(a)
+    deadline = time.monotonic() + 6
+    while c.windows() and time.monotonic() < deadline:
+        time.sleep(0.1)
+    s.check("closed_windows_removed", not c.windows())
+    time.sleep(0.5)
+    streams = m31.capture_streams()
+    s.check("no_leftover_streams", not streams, streams=streams)
+
+    # Repeated shell restarts.
+    r, wr = s.probe(20)
+    s.policy("scheduled")
+    ok = True
+    for _ in range(3):
+        s.host.stop()
+        ok &= s.wait_offscreen(wr, False)
+        s.host.start()
+        c.wait_ready(20)
+        ok &= live(s.until(wr, live))
+    s.check("repeated_shell_restarts", ok)
+    s.drop(r)
+
+
+def suspension(s):
+    """Compare pausing a retained stream with destroying it."""
+    out = {}
+    p, w = s.probe(0)
+    s.control("minimize", w)
+    for label, retain in (("pause", 1), ("destroy", 0)):
+        s.control("retain", retain)
+        s.policy("suspended")
+        s.until(w, gone)
+        s.policy("live")
+        s.until(w, live)
+        time.sleep(1)
+        s.policy("cached")
+        state = s.until(w, lambda q: q["content"] == "cached")
+        released = s.wait_offscreen(w, False)
+        time.sleep(1)
+        pixels = s.preview(w, True)
+        idle = m31.client_fps(p, 2.5)
+        streams = m31.capture_streams()
+        s.policy("intermittent-1")
+        s.until(w, lambda q: q["content"] == "intermittent")
+        q0 = s.preview(w)
+        since = time.time()
+        time.sleep(6)
+        q1 = s.preview(w)
+        out[label] = {
+            "state": state["state"], "offscreen_released": released, "idle_client_fps": idle,
+            "cached_pixels": colourful(pixels),
+            "pipewire_nodes": len(streams),
+            "intermittent_refreshes": q1["refreshes"] - q0["refreshes"],
+            "intermittent_streams": q1["streams"] - q0["streams"],
+            "intermittent_client_fps": p.fps(since),
+            "wakeup_ms": q1["wakeup_ms"], "negotiation_ms": q1["negotiation_ms"],
+        }
+        print(label, json.dumps(out[label]), flush=True)
+    s.drop(p)
+    return out
+
+
+def interactive():
+    host = ScheduledHost(test=False)
+    host.start()
+    probes = [Probe(0), Probe(1, "--static"), Probe(2, "--minimize-after", 3), Probe(3, "--second-animated")]
+    try:
+        while host.proc.poll() is None:
+            time.sleep(0.5)
+    finally:
+        for p in probes:
+            p.stop()
+        host.stop()
+    return 0
+
+
+def inner(args):
+    if args.mode == "run":
+        return interactive()
+    s = Suite()
+    result = {"mode": args.mode, "session": "headless" if args.headless else "nested"}
+    try:
+        s.start()
+        if args.mode == "test":
+            integration(s)
+        else:
+            result["suspension"] = suspension(s)
+    except Exception as error:  # reported as a failed run
+        import traceback
+        traceback.print_exc()
+        result["error"] = f"{type(error).__name__}: {error}"
+    finally:
+        result["checks"] = s.checks
+        (RUN / "m32.json").write_text(json.dumps(result, indent=2) + "\n")
+        s.cleanup()
+    failed = [k for k, v in s.checks.items() if not v["ok"]]
+    print(json.dumps({"passed": len(s.checks) - len(failed), "failed": failed, "error": result.get("error")}))
+    return 1 if failed or "error" in result else 0
+
+
+def build():
+    out = ROOT / "build/custom-shell"
+    for src, dst in (("experiments/custom-shell", out), ("benchmarks/workloads/monitor", ROOT / "build/workloads/monitor")):
+        subprocess.check_call(["cmake", "-S", str(ROOT / src), "-B", str(dst), "-DCMAKE_BUILD_TYPE=Release"],
+                              stdout=subprocess.DEVNULL)
+        subprocess.check_call(["cmake", "--build", str(dst), "--parallel"], stdout=subprocess.DEVNULL)
+    subprocess.check_call(["ctest", "--test-dir", str(out), "--output-on-failure"])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("mode", choices=["build", "run", "test", "suspension"])
+    parser.add_argument("--headless", action="store_true")
+    parser.add_argument("--results", type=Path)
+    parser.add_argument("--no-build", action="store_true")
+    parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
+    argv = sys.argv[1:]
+    args = parser.parse_args(argv)
+    if args.inside:
+        return inner(args)
+    if args.mode == "build":
+        build()
+        return 0
+    out = result_files.reserve_or_exit(args.results, f"scheduled-{args.mode}.json") if args.results else None
+    if not args.no_build:
+        build()
+    name = f"m32-{args.mode}-{time.strftime('%Y%m%d-%H%M%S')}"
+    cmd = [sys.executable, str(ROOT / "experiments/shared/sandbox.py"), "kwin", "--name", name,
+           "--setup", "experiments/custom-shell/setup.sh",
+           "--env", "QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins"]
+    if args.headless:
+        cmd.append("--headless")
+    if args.mode != "run":
+        cmd += ["--timeout", "300"]
+    code = m3.run_sandbox([*cmd, "--", "python3", "/home/repo/experiments/custom-shell/m32.py", "--inside", *argv])
+    produced = ROOT / ".sandbox" / name / "m32.json"
+    if out and produced.exists():
+        result_files.copy_new(produced, out)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

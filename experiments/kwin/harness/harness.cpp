@@ -8,6 +8,7 @@
 // confined to this test plugin.
 #include <QDateTime>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QHash>
 #include <QJsonArray>
@@ -17,7 +18,9 @@
 #include <QQmlExtensionPlugin>
 #include <QQuickItem>
 #include <QQuickWindow>
+#include <QSGRendererInterface>
 #include <QSaveFile>
+#include <QSet>
 #include <QTimer>
 
 #include <pipewiresourceitem.h>
@@ -70,6 +73,7 @@ public:
     explicit Harness(QObject *parent = nullptr)
         : QObject(parent)
     {
+        m_clock.start();
         m_dir = qEnvironmentVariable("BLACKSWAN_RUN") + QStringLiteral("/m3");
         QDir().mkpath(m_dir);
         m_events.setFileName(m_dir + QStringLiteral("/events.jsonl"));
@@ -118,6 +122,8 @@ private:
                 stream->setMaxFramerate(Fraction{quint32(m_maxFps), 1});
             connect(stream, &PipeWireSourceStream::frameReceived, this, [this, id](const PipeWireFrame &) {
                 m_frames[id]++;
+                m_lastFrame[id] = m_clock.elapsed();
+                m_pending.insert(id);
             });
         }
     }
@@ -170,6 +176,10 @@ private:
                 const QString wid = w.value(QStringLiteral("id")).toString();
                 QJsonObject p = w.value(QStringLiteral("preview")).toObject();
                 p[QStringLiteral("updates")] = double(m_frames.value(wid));
+                // A preview update is a captured frame followed by a swap of the shell window.
+                p[QStringLiteral("shown")] = double(m_shown.value(wid));
+                if (m_lastFrame.contains(wid))
+                    p[QStringLiteral("age_ms")] = double(m_clock.elapsed() - m_lastFrame.value(wid));
                 if (auto *source = sourceOf(wid)) {
                     p[QStringLiteral("stream_state")] = int(source->state());
                     if (!shot.isNull() && p.value(QStringLiteral("ready")).toBool()) {
@@ -183,6 +193,10 @@ private:
             }
             state[QStringLiteral("windows")] = windows;
             state[QStringLiteral("window_frames")] = double(m_windowFrames);
+            const auto api = window()->rendererInterface()->graphicsApi();
+            state[QStringLiteral("graphics_api")] = api == QSGRendererInterface::OpenGL ? QStringLiteral("opengl")
+                : api == QSGRendererInterface::Vulkan ? QStringLiteral("vulkan")
+                : api == QSGRendererInterface::Software ? QStringLiteral("software") : QStringLiteral("other");
             hookWindow();
             return reply(seq, state);
         }
@@ -250,6 +264,11 @@ private:
             return;
         m_hooked = true;
         connect(window(), &QQuickWindow::frameSwapped, this, [this] {
+            for (const QString &id : std::as_const(m_pending))
+                m_shown[id]++;
+            m_pending.clear();
+        }, Qt::QueuedConnection);
+        connect(window(), &QQuickWindow::frameSwapped, this, [this] {
             m_windowFrames++;
             if (m_sampling && !m_grabbing) {
                 m_grabbing = true;
@@ -288,6 +307,10 @@ private:
     QTimer m_timer;
     QFile m_events;
     QHash<QString, quint64> m_frames;
+    QHash<QString, quint64> m_shown;
+    QHash<QString, qint64> m_lastFrame;
+    QSet<QString> m_pending;
+    QElapsedTimer m_clock;
     quint64 m_ticks = 0;
     quint64 m_windowFrames = 0;
     int m_maxFps = 0;
