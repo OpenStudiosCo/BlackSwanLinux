@@ -1,0 +1,38 @@
+#!/bin/sh
+# Runs inside KWin and keeps the Black Swan shell running.
+compositor=$PPID
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY
+systemctl --user start pipewire.socket wireplumber.service
+
+log="${XDG_STATE_HOME:-$HOME/.local/state}/blackswan"
+mkdir -p "$log"
+
+# kwin_wayland_wrapper starts a new session script when KWin restarts, so this one
+# ends with the compositor that started it.
+( tail --pid="$compositor" -f /dev/null; kill -TERM $$ ) &
+watcher=$!
+shell=
+trap '[ -n "$shell" ] && kill "$shell" 2>/dev/null; kill "$watcher" 2>/dev/null; exit 0' TERM INT
+
+failures=0
+while :; do
+  started=$(date +%s)
+  /usr/local/bin/blackswan-shell >> "$log/shell.log" 2>&1 &
+  shell=$!
+  wait "$shell"
+  status=$?
+  shell=
+  echo "blackswan-shell exited with $status" >> "$log/shell.log"
+  if [ $(( $(date +%s) - started )) -lt 10 ]; then
+    failures=$((failures + 1))
+  else
+    failures=0
+  fi
+  # Stop restarting a shell that keeps failing, but leave KWin running for recovery.
+  if [ "$failures" -ge 5 ]; then
+    echo "blackswan-shell failed repeatedly; not restarting" >> "$log/shell.log"
+    wait "$watcher"
+    exit 0
+  fi
+  sleep 1
+done

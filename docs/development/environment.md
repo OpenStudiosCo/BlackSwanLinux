@@ -31,7 +31,7 @@ Not installed: podman, docker, labwc, Wayfire, Xephyr, Blender, stress-ng, tmux,
 ## Sandbox strategy
 
 1. **Nested sessions** are the default. See [experiments/shared/README.md](../../experiments/shared/README.md).
-2. **Ubuntu 26.04 QEMU VM** is planned for package parity. One cloud image is provisioned by Ansible from `provisioning/`, with copy-on-write overlays per candidate. See the [Ubuntu 26.04 compatibility plan](ubuntu-26.04.md).
+2. **Ubuntu 26.04 QEMU VM** runs the Plasma reference session and the standalone Black Swan session. `provisioning/ubuntu-26.04/vm.py` provisions it with Ansible and boots copy-on-write overlays. See the [Ubuntu virtual machine](ubuntu-26.04.md#ubuntu-virtual-machine).
 3. **Rootless Ubuntu 26.04 build environment** checks compilation and the unit tests. See [ubuntu-26.04.md](ubuntu-26.04.md#build-environment).
 4. **Native Ubuntu installation** is reserved for candidates that pass the preview and integration stages.
 

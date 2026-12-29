@@ -1,12 +1,12 @@
 # Ubuntu 26.04 compatibility
 
-M3.2.2 built the selected shell, the capture controller, the benchmark monitor and the workloads against Ubuntu 26.04 LTS packages and ran their unit tests. No Ubuntu desktop session has been run. Results are in [ubuntu-build.json](../../experiments/m3.2.2-results/ubuntu-build.json).
+M3.2.2 built the selected shell, the capture controller, the benchmark monitor and the workloads against Ubuntu 26.04 LTS packages and ran their unit tests. Its results are in [ubuntu-build.json](../../experiments/m3.2.2-results/ubuntu-build.json). M3.2.3 ran the shell in a Plasma session and in a standalone Black Swan session inside an [Ubuntu virtual machine](#ubuntu-virtual-machine).
 
 ## Summary
 
 The scheduled shell compiles and passes its unit tests on Ubuntu's Qt 6.10.2 and KPipeWire 6.6.7 without changes. The only compatibility fix was in the benchmark monitor.
 
-These results cover compilation, logic and QML loading. Whether the shell works in a real Ubuntu session is left to the [VM validation plan](#vm-validation-plan).
+The shell also runs without changes in both Ubuntu sessions. All M3.2.3 checks passed with software rendering. Physical GPUs remain untested.
 
 ## Build environment
 
@@ -23,6 +23,7 @@ provisioning/ubuntu-26.04/buildenv.py clean
 - It needs `unshare`, `newuidmap`, `newgidmap`, `curl` and a subordinate ID range in `/etc/subuid` and `/etc/subgid`. No root access or container runtime is used.
 - `setup` downloads `ubuntu-base-26.04.1-base-amd64.tar.gz` from `cdimage.ubuntu.com` and checks it against the published `SHA256SUMS` and the digest pinned in [packages.json](../../provisioning/ubuntu-26.04/packages.json).
 - Packages come from the official archive configured in that image and are installed with `--no-install-recommends`. Package versions follow the archive, so a later setup may install newer updates. The installed versions are written to `build/ubuntu-26.04/installed.json`.
+- `setup` installs the groups listed in `build_environment` in `packages.json`.
 - `build` runs [experiments/shared/build.py](../../experiments/shared/build.py) inside the environment as an unprivileged user without network access. It accepts component names and defaults to `capture shell tests monitor workloads`.
 - The repository is mounted read-only at `/home/repo`. Build output goes to `build/ubuntu-26.04/out`, mounted at `/home/repo/build`, so host build products are untouched.
 - `test` runs the unit tests, the benchmark tests, the KPipeWire stream lookup against a private PipeWire and the QML component check.
@@ -66,7 +67,7 @@ These pull in the Qt Quick QML modules, `libkscreenlocker6` 6.6.5, `libtaskmanag
 
 `kwin-dev` does not declare `extra-cmake-modules`, `libwayland-dev` or `libdrm-dev`, which `KWinConfig.cmake` requires. `pkgconf` lets ECM locate the Wayland protocol files.
 
-Running the sandbox and benchmarks in a session also needs `bubblewrap`, `pipewire-bin`, `pipewire-pulse`, `qml-qt6`, `python3-gi`, `mpv`, `ffmpeg` and `konsole`.
+Running the sandbox and benchmarks in a session also needs `bubblewrap`, `pipewire-bin`, `pipewire-pulse`, `qml-qt6`, `python3-gi`, `mpv`, `ffmpeg` and `konsole`. These are in the `diagnostics` and `base` groups.
 
 ## Build results
 
@@ -122,100 +123,152 @@ This check has no compositor. Layer shell surfaces, window listing and capture a
 
 A session without `plasmashell` starts `kwin_wayland` or `kwin_wayland_wrapper` directly and launches the shell inside it.
 
-- **Lock service.** KWin enables kscreenlocker unless started with `--no-lockscreen`. Without the service the shell's lock state stays `unknown` and no previews are captured. The standard lock screen QML is in `plasma-desktop-data`. Without it `kscreenlocker_greet` falls back to a built-in locker, whose QML modules are present in the build environment. `loginctl lock-session` also needs a logind session.
-- **Capture permissions.** KWin 6.6 grants `org_kde_plasma_window_management` and `zkde_screencast_unstable_v1` only when an installed desktop entry whose `Exec` resolves to the shell executable declares them in `X-KDE-Wayland-Interfaces`. The entry is looked up through KService, so it must be installed before the shell starts. Ubuntu ships `plasma-applications.menu`, and whether the lookup works without `XDG_MENU_PREFIX=plasma-` needs checking in the VM.
+- **Lock service.** KWin enables kscreenlocker unless started with `--no-lockscreen`. Without the service the shell's lock state stays `unknown` and no previews are captured. The standard lock screen QML is in `plasma-desktop-data`. Without it `kscreenlocker_greet` falls back to a built-in locker. `loginctl lock-session` also needs a logind session.
+- **Capture permissions.** KWin 6.6 grants `org_kde_plasma_window_management` and `zkde_screencast_unstable_v1` only when an installed desktop entry whose `Exec` resolves to the shell executable declares them in `X-KDE-Wayland-Interfaces`. The entry is looked up through KService, so it must be installed before the shell starts. Ubuntu ships only `plasma-applications.menu`, so the session needs `XDG_MENU_PREFIX=plasma-`.
 - **Compositing.** Screencasting requires OpenGL compositing.
 - **Other services.** Notifications, the system tray, portals and session startup are listed in [custom-shell.md](../architecture/custom-shell.md#session-services).
 
-## Issues requiring a real desktop session
+## Ubuntu virtual machine
 
-- Layer shell placement of the taskbar and desktop surfaces.
-- Window listing and capture permission on KWin 6.6.7.
-- Live, intermittent and cached capture, and pausing and resuming streams.
-- Real locking and unlocking.
-- The monitor effect loaded into KWin 6.6.7.
-- DMA-BUF capture on physical GPUs.
+[provisioning/ubuntu-26.04/vm.py](../../provisioning/ubuntu-26.04/vm.py) manages a QEMU/KVM Ubuntu 26.04 guest. Images, credentials and logs are kept in `build/vm`.
 
-## VM validation plan
+```sh
+provisioning/ubuntu-26.04/vm.py setup
+provisioning/ubuntu-26.04/vm.py provision
+provisioning/ubuntu-26.04/vm.py start --session blackswan --size 1920x1080 --gui
+provisioning/ubuntu-26.04/vm.py connect
+provisioning/ubuntu-26.04/vm.py stop
+provisioning/ubuntu-26.04/vm.py test --results build/vm/results/run1
+provisioning/ubuntu-26.04/vm.py reset
+provisioning/ubuntu-26.04/vm.py clean
+```
 
-The workstation has KVM, QEMU 11.2, OVMF, `genisoimage` and Ansible 2.22.
+- The host needs `/dev/kvm`, QEMU, OVMF, Ansible core, `genisoimage`, `rsync`, SSH, `curl` and `openssl`. `test` also uses Pillow on the host to sample screenshots.
+- `setup` checks for 25 GB of free space, downloads the `release-20261212` cloud image and verifies it against `SHA256SUMS` and the digest in `packages.json`. It creates an SSH key and a guest password, stored in `build/vm/password`.
+- The guest has 4 vCPUs, 8 GiB of RAM, a 32 GiB disk and a `virtio-vga` display. SSH is forwarded only to `127.0.0.1:22260`.
+- `provision` builds `base.qcow2` on top of the cloud image and then the `plasma` and `blackswan` images on top of `base.qcow2`. Each stage runs Ansible twice and fails if the second run changes anything. Existing images are kept, so remove them to reprovision.
+- `start` boots a copy-on-write overlay of the chosen session. It is headless unless `--gui` is given. The guest logs in automatically.
+- `test` runs every phase on a fresh overlay and discards it afterwards. `--only` selects phases, for example `blackswan-session,integration`.
+- `reset` discards the working overlays and `clean` removes `build/vm`.
 
-- **Image:** the Ubuntu 26.04 server cloud image, pinned to a dated release and checked against `SHA256SUMS`.
-- **Resources:** 4 vCPUs, 8 GiB RAM and a 32 GiB qcow2 disk.
-- **Boot:** a cloud-init NoCloud seed creates a user and installs an SSH key. QEMU user networking forwards SSH to a localhost port.
-- **Provisioning:** an Ansible playbook in `provisioning/` installs the groups from `packages.json`, the sandbox tools and the session packages. It records the installed versions.
-- **Layout:** one provisioned base image, with a copy-on-write overlay for each test run.
+The provisioned images occupy about 3.5 GB in total.
 
-### Graphics
+### Provisioning
 
-KWin 6.6.7 only screencasts with OpenGL compositing. Its virtual backend needs a DRM device for OpenGL and otherwise falls back to QPainter, where capture fails.
+[site.yml](../../provisioning/ubuntu-26.04/site.yml) applies the roles in [provisioning/roles](../../provisioning/roles). The roles use only `ansible.builtin` modules and read their packages from `packages.json`.
 
-| Option | Assessment |
+| Role | Purpose |
 | --- | --- |
-| Software rendering | The `vgem` kernel module, which KWin's virtual backend supports, with Mesa llvmpipe and `KWIN_COMPOSE=O2`. The default for the headless sandbox. A full session on a virtual display without 3D may also need `KWIN_COMPOSE=O2` |
-| virgl | `virtio-gpu-gl-pci` with an EGL headless display. Worth trying, but virgl on an NVIDIA host is unreliable and needs to be verified |
-| GPU passthrough | Not available. The RTX 3080 is the only GPU and the host reports no IOMMU groups |
+| `base` | User D-Bus, Mesa, fonts, SDDM, Konsole and the graphical boot target |
+| `desktop` | Desktop runtime packages, PipeWire and WirePlumber, and an SDDM greeter on KWin |
+| `development` | Toolchain and the shell build |
+| `diagnostics` | Sandbox, benchmark and diagnostic tools, and the monitor and workload builds |
+| `plasma` | `plasma-desktop` and `plasma-session-wayland` |
+| `blackswan` | The installed shell, its desktop entry and the Black Swan session |
+| `vm` | Autologin, `vgem`, `KWIN_COMPOSE=O2` and DRM device access |
 
-### Sandbox inside the VM
+`stage=all` with `vm_host=false` applies everything except `plasma` and `vm`.
 
-`experiments/shared/sandbox.py` can run inside the VM with `--headless`.
-
-- Ubuntu restricts unprivileged user namespaces through AppArmor. Confirm that `bwrap` works for the test user.
-- The test user needs access to the DRM node. For `vgem` this is the primary node.
-- `m32.py` and `bench.py` need a way to pass `KWIN_COMPOSE=O2` into the sandbox.
-
-### Conventional Plasma Wayland session
-
-Install `plasma-desktop`, `plasma-session-wayland` and `sddm` and log a test user in automatically.
-
-1. Confirm that KWin uses OpenGL compositing.
-2. Start the shell without its desktop entry and confirm that no windows are listed.
-3. Install the desktop entry and confirm that windows and live previews appear.
-4. Check layer shell placement alongside the Plasma panel.
-5. Lock and unlock with `loginctl lock-session` and `loginctl unlock-session` from SSH. Previews must disappear on lock and return on unlock.
-6. Restart the shell while the session is locked and confirm that it captures nothing until unlock.
-
-### Standalone Black Swan session
-
-Use only the desktop runtime packages and a session entry that starts `kwin_wayland_wrapper` with the shell. `plasmashell` must not be running.
-
-1. Confirm that `org.freedesktop.ScreenSaver` is owned by KWin and that the shell reports `unlocked`.
-2. Confirm window listing and live, intermittent and cached capture.
-3. Check the desktop surface and taskbar placement, and that maximized windows respect the taskbar's exclusion zone.
-4. Lock and unlock, both with the built-in fallback locker and with `plasma-desktop-data` installed.
-5. Start KWin with `--no-lockscreen` and confirm that the shell captures nothing.
-6. Restart the shell and KWin and confirm recovery.
-7. Record which other KDE services start on demand.
-
-### Test matrix
-
-| Stage | Environment | Checks | Passes when |
-| --- | --- | --- | --- |
-| Compilation | Build environment | `buildenv.py build` and `test` | Done in M3.2.2 |
-| Runtime | VM, headless sandbox | `scenario.py kwin minimize --headless`, `m32.py test --headless`, `m32.py suspension --headless` | All checks pass and pausing releases offscreen rendering |
-| Runtime | VM, Plasma session | The Plasma session checks above | All checks pass |
-| Runtime | VM, standalone session | The standalone session checks above | All checks pass without `plasmashell` |
-| Graphics | VM with llvmpipe, and virgl if it works | Record the compositing mode and capture path. Check live and cached pixels | OpenGL compositing is active and previews show the source |
-| Performance | VM, headless sandbox | A reduced `capture-modes` and `scheduling` run with `--headless --software` and the `none`, `shell` and `scheduled` candidates | The runner completes and results are valid. Figures are informational only |
-| Physical hardware | AMD A9 laptop, then the workstation | The same integration checks and benchmarks on native drivers | Checks pass, DMA-BUF capture works and resource use meets the [performance requirements](../architecture/rendering.md#performance-requirements) |
-
-Software-rendered VM testing establishes functional correctness. Performance acceptance is decided on physical hardware.
-
-### Automated regression testing
-
-One script would:
-
-1. Create an overlay from the provisioned base image and boot it.
-2. Copy the current checkout into the VM.
-3. Build and run the unit tests, the sandbox scenario and `m32.py test --headless`.
-4. Copy the results and logs back and discard the overlay.
-
-### Disk space
-
-| Item | Estimate |
+| Package | Version |
 | --- | --- |
-| Build environment | 2.0 GB measured |
-| Cloud image | 0.8 GB |
-| Provisioned VM base | 6 to 8 GB |
-| Test overlay | 2 to 4 GB |
-| Total | About 15 GB |
+| `sddm` | 0.21.0+git20250502.4fe234b-2ubuntu3 |
+| `konsole` | 4:25.12.3-0ubuntu1 |
+| `plasma-desktop`, `plasma-session-wayland` | 4:6.6.7-0ubuntu0.1 |
+| `libkscreenlocker6`, `kglobalacceld` | 6.6.5-0ubuntu0.1 |
+| `libgl1-mesa-dri` | 26.2.4-1ubuntu1~26.04.1 |
+| `bubblewrap` | 0.11.1-1ubuntu0.3 |
+| `mpv` | 0.41.0-2ubuntu4 |
+| `ffmpeg` | 7:8.0.1-3ubuntu2 |
+
+The runtime packages match the versions listed above. The full list is in [plasma-footprint.json](../../experiments/m3.2.3-results/plasma-footprint.json).
+
+### Black Swan session
+
+1. SDDM offers `/usr/share/wayland-sessions/blackswan.desktop` and starts `/usr/local/bin/blackswan-session`.
+2. `blackswan-session` sets `XDG_CURRENT_DESKTOP=BlackSwan:KDE`, `XDG_MENU_PREFIX=plasma-` and `QT_WAYLAND_RECONNECT=1`, exports them to D-Bus and systemd, and runs `kwin_wayland_wrapper --xwayland --exit-with-session /usr/local/lib/blackswan/bin/session`.
+3. `session` starts PipeWire and WirePlumber and then `/usr/local/bin/blackswan-shell`. It restarts the shell when it exits and stops restarting after five quick failures. It ends when its KWin process ends.
+4. The launcher sets `QML_IMPORT_PATH` to `/usr/local/lib/blackswan/imports` and runs the installed `blackswan-shell` with `ScheduledShell.qml`.
+
+The desktop entry `/usr/share/applications/com.openstudiosco.blackswan.shell.desktop` is installed during provisioning. Ctrl+Alt+T opens Konsole through Konsole's own global shortcut. The shell log is `~/.local/state/blackswan/shell.log`.
+
+### Test results
+
+[experiments/vm/session_test.py](../../experiments/vm/session_test.py) runs in the guest. [run_tests.py](../../experiments/vm/run_tests.py) drives it from the host and supplies QMP screenshots and input. Results are in [experiments/m3.2.3-results](../../experiments/m3.2.3-results).
+
+| Phase | Checks | Result |
+| --- | --- | --- |
+| `plasma-session`, 1280x720 | 49 | Passed |
+| `blackswan-session`, 1280x720 | 63 | Passed |
+| `blackswan-1080p`, 1920x1080 | 39 | Passed |
+| `blackswan-nolock` | 6 | Passed |
+| `blackswan-monitor` | 6 | Passed |
+| Unit tests | 3 suites | Passed |
+| Benchmark tests | 17 | Passed |
+| `scenario.py kwin minimize --headless` | 1 | Passed |
+| `m32.py test --headless` | 52 | Passed |
+
+KWin 6.6.7 composited with OpenGL on Mesa llvmpipe. The shell rendered with OpenGL and previews arrived over `pipewire-dmabuf`.
+
+- **Installed shell.** Without the test harness, the shell created its desktop and taskbar surfaces, opened capture streams and showed the colour of the source window.
+- **Permissions.** A copy of the shell executable without a desktop entry listed no windows.
+- **Previews.** Each preview matched its window. Live previews updated, minimized windows refreshed intermittently, cached images were held and a fullscreen window suspended the others. Two windows of one process stayed separate. Clicking a taskbar cell activated its window.
+- **Layout.** The taskbar sat at the bottom edge and maximized windows ended at its top edge at both resolutions.
+- **Restarts.** The session restarted a terminated shell while applications kept running. After KWin was killed, `kwin_wayland_wrapper` restarted it and one shell came back.
+- **Locking.** `kwin_wayland` owned `org.freedesktop.ScreenSaver`. Locking destroyed live and cached previews and their streams, a shell started while locked captured nothing, and unlocking restored capture. Plasma showed the standard lock screen and Black Swan the built-in fallback.
+- **Missing lock service.** With `--no-lockscreen` the shell listed windows and captured nothing, even with the `live` policy.
+- **Workloads.** Konsole, four probe windows, the OpenGL cube and a 720p video all produced updating previews. The cube and video ran at about 30 fps.
+- **Monitor.** The benchmark monitor loaded into KWin 6.6.7 and reported damage and offscreen rendering.
+
+Screenshots: [Black Swan at 1280x720](../../experiments/m3.2.3-results/screenshots/blackswan-1280x720-previews.png), [Black Swan at 1920x1080](../../experiments/m3.2.3-results/screenshots/blackswan-1920x1080-previews.png), [cube](../../experiments/m3.2.3-results/screenshots/blackswan-1280x720-cube.png), [video](../../experiments/m3.2.3-results/screenshots/blackswan-1280x720-video.png), [fallback locker](../../experiments/m3.2.3-results/screenshots/blackswan-1280x720-locked.png), [SDDM greeter](../../experiments/m3.2.3-results/screenshots/blackswan-1280x720-greeter.png), [Plasma with the shell](../../experiments/m3.2.3-results/screenshots/plasma-1280x720-previews.png) and [standard locker](../../experiments/m3.2.3-results/screenshots/plasma-1280x720-locked.png).
+
+### Plasma conflicts
+
+In the Plasma session the Black Swan taskbar was placed above the Plasma panel, and both reserved space. The two desktop surfaces shared the background layer. Plasma's wallpaper was on top at first and the Black Swan desktop covered it later in the run.
+
+### Runtime footprint
+
+These are single exploratory measurements taken 20 seconds after login.
+
+| Measure | Plasma | Black Swan |
+| --- | --- | --- |
+| Installed packages | 1394 | 1379 |
+| Root filesystem used | 4.46 GB | 4.36 GB |
+| Distinct user processes | 22 | 13 |
+| User services | 17 | 6 |
+| Idle CPU, percent of one core | 0.1 | 0.05 |
+| User PSS | 651 MiB | 366 MiB |
+| System memory used | 964 MiB | 694 MiB |
+| KWin started after boot | 8.0 s | 7.4 s |
+| Desktop shell started after boot | 9.3 s | 8.1 s |
+
+- Both images include the development and diagnostic tools, so the package and disk figures describe the development machine.
+- The Plasma figures exclude the Black Swan shell, which added about 148 MiB when started there.
+- In the Black Swan session KWin used 161 MiB and the shell 157 MiB.
+- `kactivitymanagerd` was the only KDE service started on demand. Opening a window and locking the session started no further services.
+- `plasma-workspace` brings in `ksmserver`, `kded6` and other Plasma components that the Black Swan session does not run.
+
+### Compatibility changes
+
+[sandbox.py](../../experiments/shared/sandbox.py) needed four changes to run inside the guest:
+
+- It forwards `KWIN_COMPOSE` from the calling environment.
+- It makes `/sys/kernel/security/apparmor/.access` writable, which D-Bus clients need on AppArmor systems.
+- A headless sandbox uses only the `vgem` device when it is loaded, because KWin's virtual backend failed to render on `virtio-gpu`.
+- It sets `XDG_MENU_PREFIX=plasma-` so that KWin 6.6 finds the shell's desktop entry.
+
+The shell itself was not changed.
+
+### Limitations
+
+- kscreenlocker runs inside KWin, so losing the lock service could not be separated from losing the compositor. Restarting KWin also restarted the shell. Recovery of one running shell after the service returns is covered only by the simulated lock service in `m32.py`.
+- mpv's OpenGL output rendered black on llvmpipe, and its default fallback aborted. The video workload used `--vo=wlshm`.
+- The monitor effect needs `QT_PLUGIN_PATH` in KWin's environment, so it was tested in a modified overlay.
+- Software rendering figures say nothing about performance on physical hardware. `m32.py suspension` and the benchmark suites were not run in the guest.
+- No desktop portal is installed, and Qt reports that at startup.
+
+### Next steps
+
+- Run the same checks on the AMD A9 laptop and then the workstation with native drivers, and confirm DMA-BUF capture there.
+- For physical hardware, apply `site.yml` with `stage=all` and `vm_host=false`.
+- A future distribution image could build the shell separately and install only the `base`, `desktop` and `session` packages, leaving out the development and diagnostic tools.
+- Decide whether the standalone session should ship the standard lock screen, a desktop portal and a polkit agent.

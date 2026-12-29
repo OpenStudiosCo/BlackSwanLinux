@@ -141,9 +141,19 @@ def outer(argv, args):
         cmd += ["--unshare-net"]
     # Expose graphics devices only; input, sound and cameras stay with the host.
     devices = [Path("/dev/dri"), *Path("/dev").glob("nvidia*")]
+    # A virtual GPU cannot back KWin's virtual backend, so use vgem alone when it is loaded.
+    vgem = [Path("/dev/dri", n.name) for n in Path("/sys/class/drm").glob("*")
+            if (n / "device").resolve().name == "vgem"]
+    if args.headless and vgem:
+        cmd += ["--tmpfs", "/dev/dri"]
+        devices = vgem
     for device in devices:
         if device.exists():
             cmd += ["--dev-bind", str(device), str(device)]
+    # D-Bus clients on AppArmor systems query policy through this file.
+    access = "/sys/kernel/security/apparmor/.access"
+    if os.path.exists(access):
+        cmd += ["--bind", access, access]
     # Restore the read-only system data under /run that graphics stacks may consult.
     for path in ("/run/udev", "/run/opengl-driver"):
         if os.path.exists(path):
@@ -176,6 +186,9 @@ def outer(argv, args):
         "BLACKSWAN_RUN": str(INNER_RUN),
         "BLACKSWAN_BACKEND": args.backend,
     }
+    # Lets a software-rendered machine force KWin's compositing mode.
+    if os.environ.get("KWIN_COMPOSE"):
+        env["KWIN_COMPOSE"] = os.environ["KWIN_COMPOSE"]
     for item in args.env:
         key, sep, value = item.partition("=")
         if not sep:
@@ -264,6 +277,8 @@ class Session:
             info = RUNTIME / "session.env"
             cmd += [str(HERE / "lib/report-session.sh")]
             self.env["XDG_CURRENT_DESKTOP"] = comp_env["XDG_CURRENT_DESKTOP"] = "KDE"
+            # KWin 6.6 looks up desktop entries through the application menu.
+            self.env["XDG_MENU_PREFIX"] = comp_env["XDG_MENU_PREFIX"] = "plasma-"
             proc = self.spawn("compositor", cmd, comp_env)
             self.wait_for(info.exists, "KWin", proc)
             for line in info.read_text().splitlines():

@@ -1,0 +1,10 @@
+- name: Install diagnostic packages
+  ansible.builtin.apt:
+    name: "{{ manifest.groups.monitor.packages + manifest.groups.workloads.packages + manifest.groups.diagnostics.packages }}"
+    install_recommends: false
+
+- name: Build the benchmark monitor and workloads
+  ansible.builtin.command:
+    cmd: "{{ source_dir }}/experiments/shared/build.py monitor workloads"
+    creates: "{{ source_dir }}/build/workloads/glwork"
+  become: false

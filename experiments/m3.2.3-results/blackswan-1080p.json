@@ -1,0 +1,209 @@
+{
+  "session": "blackswan",
+  "phase": "session",
+  "checks": {
+    "kwin_running": {
+      "ok": true,
+      "version": "6.6.7"
+    },
+    "opengl_compositing": {
+      "ok": true,
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)"
+    },
+    "pipewire_running": {
+      "ok": true
+    },
+    "lock_service_owned_by_kwin": {
+      "ok": true,
+      "owner": "kwin_wayland"
+    },
+    "desktop_entry_installed": {
+      "ok": true
+    },
+    "no_plasmashell": {
+      "ok": true
+    },
+    "session_selectable": {
+      "ok": true
+    },
+    "shell_started_by_session": {
+      "ok": true
+    },
+    "shell_environment": {
+      "ok": true,
+      "desktop": "BlackSwan:KDE",
+      "kwin_compose": "O2"
+    },
+    "desktop_entry_precedes_session": {
+      "ok": true
+    },
+    "desktop_surface": {
+      "ok": true,
+      "geometry": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "desktop": true
+    },
+    "taskbar_surface": {
+      "ok": true,
+      "geometry": [
+        12,
+        944,
+        1896,
+        136
+      ],
+      "dock": true
+    },
+    "taskbar_at_bottom": {
+      "ok": true
+    },
+    "desktop_rendered": {
+      "ok": true,
+      "rgb": [
+        38,
+        48,
+        58
+      ]
+    },
+    "application_launches": {
+      "ok": true
+    },
+    "capture_stream_without_harness": {
+      "ok": true,
+      "streams": [
+        "blackswan-shell [Stream/Input/Video]"
+      ]
+    },
+    "preview_visible_without_harness": {
+      "ok": true,
+      "rgb": [
+        230,
+        46,
+        46
+      ],
+      "expected": [
+        230,
+        46,
+        46
+      ]
+    },
+    "session_restarts_shell": {
+      "ok": true
+    },
+    "application_survives_shell_restart": {
+      "ok": true
+    },
+    "capture_after_shell_restart": {
+      "ok": true
+    },
+    "terminal_shortcut": {
+      "ok": true
+    },
+    "lock_state_unlocked": {
+      "ok": true,
+      "lock_state": "unlocked"
+    },
+    "live_preview": {
+      "ok": true
+    },
+    "second_live_preview": {
+      "ok": true
+    },
+    "previews_match_their_windows": {
+      "ok": true,
+      "previews": [
+        [
+          127,
+          230,
+          46
+        ],
+        [
+          46,
+          64,
+          230
+        ]
+      ],
+      "expected": [
+        [
+          127,
+          230,
+          46
+        ],
+        [
+          46,
+          64,
+          230
+        ]
+      ]
+    },
+    "taskbar_click_activates": {
+      "ok": true
+    },
+    "multiple_windows_distinct": {
+      "ok": true
+    },
+    "focused_has_priority": {
+      "ok": true
+    },
+    "visible_is_limited": {
+      "ok": true
+    },
+    "live_mode": {
+      "ok": true
+    },
+    "live_preview_updates": {
+      "ok": true
+    },
+    "minimized_is_intermittent": {
+      "ok": true
+    },
+    "intermittent_refreshes": {
+      "ok": true,
+      "refreshes": 2
+    },
+    "offscreen_is_cached": {
+      "ok": true
+    },
+    "cached_content": {
+      "ok": true
+    },
+    "cached_pixels_held": {
+      "ok": true
+    },
+    "fullscreen_suspends": {
+      "ok": true
+    },
+    "fullscreen_restores": {
+      "ok": true
+    },
+    "maximized_respects_exclusion_zone": {
+      "ok": true,
+      "window": [
+        0,
+        0,
+        1920,
+        944
+      ],
+      "taskbar_top": 944
+    }
+  },
+  "compositor": {
+    "kwin": "6.6.7",
+    "compositing": "OpenGL",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "output": [
+      1920,
+      1080
+    ],
+    "cursor_theme": "default"
+  },
+  "logind_desktop": "BlackSwan:KDE",
+  "shell_graphics_api": "opengl",
+  "capture_path": "pipewire-dmabuf",
+  "logs": {
+    "shell.log": "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nerror creating screencast \"Could not find window id {8380837e-589a-4f56-98c9-bd91c5b798ab}\"\nerror creating screencast \"Could not find window id {071b9aa9-814e-4816-9234-0e923acc41a1}\"\nerror creating screencast \"Could not find window id {c5953452-485e-483f-b1df-5461bea94f4e}\"\nerror creating screencast \"Could not find window id {f65bfdf4-fe18-434b-bf73-8db8afcb365e}\"\nerror creating screencast \"Could not find window id {a325157a-7b8f-4612-8038-968dec10a215}\"\n"
+  }
+}

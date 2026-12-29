@@ -4,7 +4,23 @@
     "url": "https://cdimage.ubuntu.com/ubuntu-base/releases/26.04/release/ubuntu-base-26.04.1-base-amd64.tar.gz",
     "sha256": "a496a960472ce474a59590b8987d3a1135d3cbef1991f3b1abe8cacfea8bf85a"
   },
+  "cloud_image": {
+    "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261212/ubuntu-26.04-server-cloudimg-amd64.img",
+    "sha256": "3deac6366b7ab3a2f0c60e96292362ec707ea245c8a5d3cbdff02f5afaa6f1c0"
+  },
+  "build_environment": ["desktop", "shell-build", "tests", "monitor", "workloads"],
   "groups": {
+    "base": {
+      "purpose": "Operating system requirements for a desktop",
+      "packages": [
+        "dbus-user-session",
+        "libgl1-mesa-dri",
+        "fonts-dejavu-core",
+        "sddm",
+        "konsole",
+        "rsync"
+      ]
+    },
     "desktop": {
       "purpose": "Packages the shell needs at run time",
       "packages": [
@@ -53,6 +69,33 @@
       "packages": [
         "libgl-dev"
       ]
+    },
+    "diagnostics": {
+      "purpose": "Sandbox, benchmark and diagnostic tools",
+      "packages": [
+        "bubblewrap",
+        "pipewire-bin",
+        "pipewire-pulse",
+        "qml-qt6",
+        "python3-gi",
+        "mpv",
+        "ffmpeg",
+        "mesa-utils-bin",
+        "wayland-utils",
+        "kscreen",
+        "git"
+      ]
+    },
+    "plasma": {
+      "purpose": "Conventional Plasma reference session",
+      "packages": [
+        "plasma-desktop",
+        "plasma-session-wayland"
+      ]
+    },
+    "session": {
+      "purpose": "Standalone Black Swan session",
+      "packages": []
     }
   }
 }

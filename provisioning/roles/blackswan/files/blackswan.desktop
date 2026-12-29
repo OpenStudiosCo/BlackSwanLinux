@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Black Swan
+Comment=Black Swan shell on KWin
+Exec=/usr/local/bin/blackswan-session
+TryExec=/usr/local/bin/blackswan-session
+DesktopNames=BlackSwan;KDE

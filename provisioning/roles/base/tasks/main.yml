@@ -1,0 +1,13 @@
+- name: Install base packages
+  ansible.builtin.apt:
+    name: "{{ manifest.groups.base.packages }}"
+    install_recommends: false
+    update_cache: true
+    cache_valid_time: 86400
+
+- name: Boot into the graphical target
+  ansible.builtin.file:
+    src: /usr/lib/systemd/system/graphical.target
+    dest: /etc/systemd/system/default.target
+    state: link
+    force: true

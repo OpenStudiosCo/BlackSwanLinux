@@ -1,0 +1,47 @@
+- name: Create shell directories
+  ansible.builtin.file:
+    path: "{{ blackswan_prefix }}/{{ item }}"
+    state: directory
+    mode: "0755"
+  loop: [bin, shell, shell/qml, imports, imports/BlackSwan]
+
+- name: Install the shell executable
+  ansible.builtin.copy:
+    src: "{{ source_dir }}/build/custom-shell/blackswan-shell"
+    dest: "{{ blackswan_prefix }}/bin/blackswan-shell"
+    remote_src: true
+    mode: "0755"
+
+- name: Find shell QML files
+  ansible.builtin.find:
+    paths:
+      - "{{ source_dir }}/experiments/custom-shell"
+      - "{{ source_dir }}/experiments/kwin/qml/BlackSwan"
+    patterns: ["*.qml", qmldir]
+    recurse: true
+  register: blackswan_qml
+
+- name: Install shell QML files
+  ansible.builtin.copy:
+    src: "{{ item.path }}"
+    dest: >-
+      {{ blackswan_prefix }}/{{ item.path
+        | replace(source_dir ~ '/experiments/custom-shell/', 'shell/')
+        | replace(source_dir ~ '/experiments/kwin/qml/', 'imports/') }}
+    remote_src: true
+    mode: "0644"
+  loop: "{{ blackswan_qml.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+
+- name: Install the shell desktop entry
+  ansible.builtin.template:
+    src: shell.desktop.j2
+    dest: /usr/share/applications/com.openstudiosco.blackswan.shell.desktop
+    mode: "0644"
+
+- name: Install the shell launcher
+  ansible.builtin.template:
+    src: blackswan-shell.j2
+    dest: /usr/local/bin/blackswan-shell
+    mode: "0755"

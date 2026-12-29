@@ -147,7 +147,7 @@ def inside_setup(archive):
     resolv.unlink(missing_ok=True)
     shutil.copyfile("/etc/resolv.conf", resolv)
     mount_system()
-    packages = sorted({p for g in MANIFEST["groups"].values() for p in g["packages"]})
+    packages = sorted({p for g in MANIFEST["build_environment"] for p in MANIFEST["groups"][g]["packages"]})
     code = chroot(["/bin/sh", "-c", SETUP, "setup", *packages], {"HOME": "/root"})
     if code:
         return code

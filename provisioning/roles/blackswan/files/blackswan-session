@@ -1,0 +1,18 @@
+#!/bin/sh
+# Standalone Black Swan session: KWin without plasmashell.
+export XDG_CURRENT_DESKTOP=BlackSwan:KDE
+export XDG_SESSION_DESKTOP=BlackSwan
+export XDG_SESSION_TYPE=wayland
+export XDG_MENU_PREFIX=plasma-
+export KDE_FULL_SESSION=true
+export KDE_SESSION_VERSION=6
+export QT_WAYLAND_RECONNECT=1
+
+dbus-update-activation-environment --systemd XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE \
+  XDG_MENU_PREFIX KDE_FULL_SESSION KDE_SESSION_VERSION QT_WAYLAND_RECONNECT
+
+# shellcheck disable=SC2086
+kwin_wayland_wrapper --xwayland ${BLACKSWAN_KWIN_ARGS:-} --exit-with-session /usr/local/lib/blackswan/bin/session
+status=$?
+systemctl --user stop graphical-session.target 2>/dev/null
+exit $status

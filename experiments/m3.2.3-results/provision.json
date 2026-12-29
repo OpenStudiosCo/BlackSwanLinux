@@ -1,0 +1,13 @@
+{
+  "environment": "Ubuntu 26.04.1 LTS QEMU/KVM guest, 4 vCPUs, 8 GiB RAM, virtio-vga",
+  "cloud_image": {
+    "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261212/ubuntu-26.04-server-cloudimg-amd64.img",
+    "sha256": "3deac6366b7ab3a2f0c60e96292362ec707ea245c8a5d3cbdff02f5afaa6f1c0"
+  },
+  "ansible": {
+    "base": {"first_pass_changes": 18, "second_pass_changes": 0},
+    "plasma": {"first_pass_changes": 3, "second_pass_changes": 0},
+    "blackswan": {"first_pass_changes": 6, "second_pass_changes": 0}
+  },
+  "image_sizes": {"cloud.img": "0.85 GB", "base.qcow2": "2.5 GB", "plasma.qcow2": "198 MB", "blackswan.qcow2": "15 MB"}
+}

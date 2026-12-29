@@ -1,0 +1,35 @@
+- name: Install session packages
+  ansible.builtin.apt:
+    name: "{{ manifest.groups.session.packages }}"
+    install_recommends: false
+  when: manifest.groups.session.packages | length > 0
+
+- name: Create the default cursor theme directory
+  ansible.builtin.file:
+    path: /usr/share/icons/default
+    state: directory
+    mode: "0755"
+
+- name: Use the Breeze cursor theme by default
+  ansible.builtin.copy:
+    dest: /usr/share/icons/default/index.theme
+    mode: "0644"
+    content: |
+      [Icon Theme]
+      Inherits=breeze_cursors
+
+- name: Create the Wayland session directory
+  ansible.builtin.file:
+    path: /usr/share/wayland-sessions
+    state: directory
+    mode: "0755"
+
+- name: Install session scripts
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - {src: blackswan-session, dest: /usr/local/bin/blackswan-session, mode: "0755"}
+    - {src: session, dest: "{{ blackswan_prefix }}/bin/session", mode: "0755"}
+    - {src: blackswan.desktop, dest: /usr/share/wayland-sessions/blackswan.desktop, mode: "0644"}

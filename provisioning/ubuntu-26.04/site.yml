@@ -1,0 +1,47 @@
+# Provision an Ubuntu 26.04 machine for Black Swan.
+#
+# stage selects what is applied:
+#   base       operating system, desktop runtime, development and diagnostic tools
+#   plasma     the Plasma reference session
+#   blackswan  the standalone Black Swan session
+#   all        base followed by blackswan
+# Set vm_host to false on physical hardware.
+- name: Black Swan on Ubuntu 26.04
+  hosts: all
+  become: true
+  vars:
+    stage: all
+    vm_host: true
+    desktop_user: "{{ ansible_user | default(ansible_facts['user_id']) }}"
+    source_dir: "{{ ansible_facts['user_dir'] }}/BlackSwanLinux"
+    manifest: "{{ lookup('file', playbook_dir ~ '/packages.json') | from_json }}"
+  tasks:
+    - name: Base system
+      when: stage in ['base', 'all']
+      block:
+        - ansible.builtin.import_role:
+            name: base
+        - ansible.builtin.import_role:
+            name: desktop
+        - ansible.builtin.import_role:
+            name: development
+        - ansible.builtin.import_role:
+            name: diagnostics
+        - ansible.builtin.import_role:
+            name: blackswan
+            tasks_from: shell
+
+    - name: Plasma reference session
+      ansible.builtin.import_role:
+        name: plasma
+      when: stage == 'plasma'
+
+    - name: Black Swan session
+      ansible.builtin.import_role:
+        name: blackswan
+      when: stage in ['blackswan', 'all']
+
+    - name: Virtual machine settings
+      ansible.builtin.import_role:
+        name: vm
+      when: vm_host | bool

@@ -1,0 +1,40 @@
+# Settings specific to the QEMU development machine.
+- name: Load vgem for headless KWin
+  ansible.builtin.copy:
+    content: "vgem\n"
+    dest: /etc/modules-load.d/blackswan-vgem.conf
+    mode: "0644"
+
+- name: Grant the desktop user access to DRM devices
+  ansible.builtin.user:
+    name: "{{ desktop_user }}"
+    groups: [video, render]
+    append: true
+
+- name: Force OpenGL compositing on software rendering
+  ansible.builtin.lineinfile:
+    path: /etc/environment
+    regexp: "^KWIN_COMPOSE="
+    line: KWIN_COMPOSE=O2
+
+- name: Create the SDDM configuration directory
+  ansible.builtin.file:
+    path: /etc/sddm.conf.d
+    state: directory
+    mode: "0755"
+
+- name: Log the desktop user in automatically
+  ansible.builtin.copy:
+    dest: /etc/sddm.conf.d/blackswan-vm.conf
+    mode: "0644"
+    content: |
+      [Autologin]
+      User={{ desktop_user }}
+      Session={{ 'plasma.desktop' if stage == 'plasma' else 'blackswan.desktop' }}
+      Relogin=true
+  when: stage != 'base'
+
+- name: Keep SDDM stopped until a session is installed
+  ansible.builtin.systemd_service:
+    name: sddm.service
+    enabled: "{{ stage != 'base' }}"
