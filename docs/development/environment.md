@@ -1,0 +1,70 @@
+# Development environment
+
+## Workstation
+
+Inspected on 29 December 2026.
+
+| Area | Details |
+| --- | --- |
+| Host | CachyOS, kernel 7.4.0-6-cachyos, KDE Plasma 6.8.4 on Wayland |
+| CPU and memory | Intel Core i7-8700K, 12 threads, 31 GiB RAM, KVM available |
+| GPU | NVIDIA GeForce RTX 3080 10 GB, open kernel module 620.85.02 |
+| Displays | 3840x2160 at 60 Hz and 1920x1080 at 60 Hz. Neither reports VRR or HDR. |
+| Storage | 147 GB free on a 93%-full btrfs root. An unmounted 3.6 TB NTFS disk is not used. |
+| Scheduling | `ananicy-cpp` and a sched_ext scheduler are active |
+
+Installed and relevant:
+
+- Desktops: KWin and Plasma 6.8.4 with Plasma SDK, Enlightenment 0.28.0 with EFL 1.29.0 and headers, Hyprland 0.57.2, niri 26.04, GNOME Shell 51.2, Xfce 4.20.
+- Shell tooling: Qt 6.12.1, `quickshell-git`, `layer-shell-qt`, Waybar.
+- Virtualisation and builds: QEMU 11.2 with virgl and OVMF, libvirt (inactive), Ansible, bubblewrap, GCC, Clang, CMake, Meson and Ninja.
+- Workloads: OBS Studio, Steam, Cyberpunk 2077, MangoHud, gamescope, Krita, Godot, Kdenlive, Inkscape, Audacity, GIMP, VLC, mpv, Zed, Firefox and Chromium.
+
+Not installed: podman, docker, labwc, Wayfire, Xephyr, Blender, stress-ng, tmux, Rust and `mpv-mpris`. Nothing was installed for this pass.
+
+## Development targets
+
+- **Primary workstation:** daily development and native NVIDIA testing later.
+- **Minimum laptop:** Dell convertible with an AMD A9, integrated AMD graphics and a 1280x720 display. Used for lightweight usability and resource tests. Nested sessions default to this resolution.
+- The XCP-ng server is unavailable and is not a dependency.
+
+## Sandbox strategy
+
+1. **Nested sessions** are the default. See [experiments/shared/README.md](../../experiments/shared/README.md).
+2. **Ubuntu 26.04 QEMU VM** is planned for package parity. One cloud image is provisioned by Ansible from `provisioning/`, with copy-on-write overlays per candidate.
+3. **Rootless build container** is added only if native extensions must be built against Ubuntu 26.04 libraries.
+4. **Native Ubuntu installation** is reserved for candidates that pass the preview and integration stages.
+
+The host runs newer versions than Ubuntu 26.04, notably KWin 6.8.4 against 6.6.7 and Enlightenment 0.28.0 against 0.27.1. Nested results on the host must be rechecked in the VM.
+
+## Observations from the sandbox
+
+These come from single functional runs on the host and are not benchmarks.
+
+| Session | Visible probe | Minimized probe |
+| --- | --- | --- |
+| KWin 6.8.4, Wayland client | 60 fps | 0 fps |
+| KWin 6.8.4, XWayland client | 60 fps | 0 fps |
+| Enlightenment 0.28.0 Wayland, default engine | 60 fps | 0 fps |
+| Enlightenment 0.28.0 X11 in rootful XWayland | 60 fps | 58 fps |
+
+- On KWin the probe stopped drawing on another virtual desktop and kept drawing at full rate when covered by a maximized window.
+- KWin window screencasting worked inside the sandbox. A throwaway QML client using `TasksModel`, `ScreencastingRequest` and `PipeWireSourceItem` received a DMA-BUF stream.
+- With `E_COMP_ENGINE=gl`, nested Enlightenment 0.28.0 on this NVIDIA host failed to present the Qt probe with EGL errors and reported 0 fps. The sandbox therefore keeps the default engine.
+- VLC exposed MPRIS on the private bus and obeyed pause and play.
+
+## Tests requiring native hardware
+
+- Gaming frame pacing, direct scanout, VRR, HDR and input latency.
+- NVIDIA and AMD driver behaviour, multi-monitor gaming, suspend and resume.
+- Responsiveness under GPU saturation, OBS capture and encoding overhead.
+- Power consumption. CPU RAPL counters are readable only by root on this host.
+- Graphics tablets, controllers and low-latency audio.
+
+VRR, HDR and mixed refresh rates cannot be tested on the current displays.
+
+## Storage estimates
+
+- Nested runs: small logs per run under `.sandbox/`, which can be deleted at any time.
+- Ubuntu VM and overlays: estimated 25 to 40 GB.
+- Native gaming install: estimated 100 GB or more with a large game, which needs a placement decision before native benchmarking.

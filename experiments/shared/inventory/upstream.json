@@ -1,0 +1,755 @@
+{
+  "ubuntu": {
+    "e17": {
+      "resolute": [
+        "0.27.1-1build1 (universe, Release)"
+      ],
+      "stonking": [
+        "0.27.1-2 (universe, Release)"
+      ],
+      "tenacious": [
+        "0.28.0-2 (universe, Release)"
+      ]
+    },
+    "efl": {
+      "resolute": [
+        "1.28.1-1.1build2 (universe, Release)"
+      ],
+      "stonking": [
+        "1.28.1-2 (universe, Release)"
+      ],
+      "tenacious": [
+        "1.29.0-2build1 (universe, Release)"
+      ]
+    },
+    "kwin": {
+      "resolute": [
+        "4:6.6.4-0ubuntu1 (universe, Release)",
+        "4:6.6.7-0ubuntu0.1 (universe, Updates)"
+      ],
+      "stonking": [
+        "4:6.7.5-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "4:6.7.5-0ubuntu1 (universe, Release)"
+      ]
+    },
+    "plasma-workspace": {
+      "resolute": [
+        "4:6.6.4-0ubuntu2 (universe, Release)",
+        "4:6.6.7-0ubuntu0.1 (universe, Updates)"
+      ],
+      "stonking": [
+        "4:6.7.5-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "4:6.7.5-0ubuntu2 (universe, Release)",
+        "4:6.7.5-0ubuntu3 (universe, Proposed)"
+      ]
+    },
+    "plasma-desktop": {
+      "resolute": [
+        "4:6.6.4-0ubuntu1 (universe, Release)",
+        "4:6.6.7-0ubuntu0.1 (universe, Updates)"
+      ],
+      "stonking": [
+        "4:6.7.5-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "4:6.7.5-0ubuntu2 (universe, Release)"
+      ]
+    },
+    "kpipewire": {
+      "resolute": [
+        "6.6.4-0ubuntu1 (universe, Release)",
+        "6.6.7-0ubuntu0.1 (universe, Updates)"
+      ],
+      "stonking": [
+        "6.7.5-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "6.7.5-0ubuntu2 (universe, Release)"
+      ]
+    },
+    "layer-shell-qt": {
+      "resolute": [
+        "6.6.4-0ubuntu1 (universe, Release)"
+      ],
+      "stonking": [
+        "6.7.5-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "6.7.5-0ubuntu1 (universe, Release)"
+      ]
+    },
+    "qt6-base": {
+      "resolute": [
+        "6.10.2+dfsg-7 (universe, Release)"
+      ],
+      "stonking": [
+        "6.11.2+dfsg-4ubuntu2 (universe, Release)"
+      ],
+      "tenacious": [
+        "6.11.2+dfsg-10 (universe, Release)",
+        "6.11.2+dfsg-10build1 (universe, Proposed)"
+      ]
+    },
+    "libplasma": {
+      "resolute": [
+        "6.6.4-0ubuntu1 (universe, Release)",
+        "6.6.7-0ubuntu0.1 (universe, Updates)"
+      ],
+      "stonking": [
+        "6.7.5-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "6.7.5-0ubuntu1 (universe, Release)"
+      ]
+    },
+    "quickshell": {
+      "resolute": [],
+      "stonking": [
+        "0.3.0-1build1 (universe, Release)"
+      ],
+      "tenacious": [
+        "0.3.2-1 (universe, Release)"
+      ]
+    },
+    "labwc": {
+      "resolute": [
+        "0.9.3-1 (universe, Release)"
+      ],
+      "stonking": [
+        "0.20.1-1 (universe, Release)"
+      ],
+      "tenacious": [
+        "0.20.3-1 (universe, Release)"
+      ]
+    },
+    "wlroots": {
+      "resolute": [
+        "0.19.2-1 (universe, Release)"
+      ],
+      "stonking": [
+        "0.20.2-1 (universe, Release)"
+      ],
+      "tenacious": [
+        "0.20.2-1 (universe, Release)"
+      ]
+    },
+    "wayfire": {
+      "resolute": [
+        "0.10.0-1 (universe, Release)"
+      ],
+      "stonking": [],
+      "tenacious": []
+    },
+    "wf-shell": {
+      "resolute": [
+        "0.10.0+ds-1 (universe, Release)"
+      ],
+      "stonking": [],
+      "tenacious": []
+    },
+    "sway": {
+      "resolute": [
+        "1.11-3 (universe, Release)"
+      ],
+      "stonking": [
+        "1.12-1 (universe, Release)"
+      ],
+      "tenacious": [
+        "1.12-2 (universe, Release)"
+      ]
+    },
+    "hyprland": {
+      "resolute": [
+        "0.53.3+ds-4 (universe, Release)"
+      ],
+      "stonking": [
+        "0.56.2+ds-1 (universe, Release)"
+      ],
+      "tenacious": [
+        "0.57.0+ds-1 (universe, Release)",
+        "0.57.2+ds-1 (universe, Proposed)"
+      ]
+    },
+    "niri": {
+      "resolute": [],
+      "stonking": [],
+      "tenacious": []
+    },
+    "cosmic-comp": {
+      "resolute": [],
+      "stonking": [],
+      "tenacious": []
+    },
+    "mir": {
+      "resolute": [
+        "2.25.2-5 (main, Release)"
+      ],
+      "stonking": [
+        "2.28.0-4 (main, Release)"
+      ],
+      "tenacious": [
+        "2.28.0-4build1 (main, Release)"
+      ]
+    },
+    "mutter": {
+      "resolute": [
+        "50.1-0ubuntu2 (main, Release)",
+        "50.1-0ubuntu2.6 (main, Updates)"
+      ],
+      "stonking": [
+        "51.0-1ubuntu3 (main, Release)"
+      ],
+      "tenacious": [
+        "51.0-1ubuntu3 (main, Release)"
+      ]
+    },
+    "weston": {
+      "resolute": [
+        "14.0.2-5 (universe, Release)"
+      ],
+      "stonking": [
+        "16.0.0-1 (universe, Release)"
+      ],
+      "tenacious": [
+        "16.0.2-1 (universe, Release)"
+      ]
+    },
+    "lxqt-panel": {
+      "resolute": [
+        "2.3.2-0ubuntu1 (universe, Release)",
+        "2.3.2-0ubuntu1.1 (universe, Updates)"
+      ],
+      "stonking": [
+        "2.4.1-0ubuntu2 (universe, Release)"
+      ],
+      "tenacious": [
+        "2.5.0-0ubuntu1 (universe, Release)"
+      ]
+    },
+    "lxqt-wayland-session": {
+      "resolute": [
+        "0.3.1-0ubuntu1 (universe, Release)"
+      ],
+      "stonking": [
+        "0.4.1-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "0.5.0-0ubuntu1 (universe, Release)"
+      ]
+    },
+    "xdg-desktop-portal-wlr": {
+      "resolute": [
+        "0.8.1-1 (universe, Release)",
+        "0.8.1-1ubuntu0.1 (universe, Proposed)"
+      ],
+      "stonking": [
+        "0.8.4-1 (universe, Release)"
+      ],
+      "tenacious": [
+        "0.8.5-1 (universe, Release)",
+        "0.9.0-1 (universe, Proposed)"
+      ]
+    },
+    "xdg-desktop-portal-kde": {
+      "resolute": [
+        "6.6.4-0ubuntu1 (universe, Release)",
+        "6.6.7-0ubuntu0.1 (universe, Updates)"
+      ],
+      "stonking": [
+        "6.7.5-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "6.7.5-0ubuntu1 (universe, Release)"
+      ]
+    },
+    "xdg-desktop-portal-hyprland": {
+      "resolute": [
+        "1.3.11-1build2 (universe, Release)"
+      ],
+      "stonking": [
+        "1.4.1-1 (universe, Release)"
+      ],
+      "tenacious": [
+        "1.5.0-2 (universe, Release)"
+      ]
+    },
+    "gamescope": {
+      "resolute": [
+        "3.16.20+ds-1 (multiverse, Release)"
+      ],
+      "stonking": [
+        "3.16.24+ds-2 (multiverse, Release)"
+      ],
+      "tenacious": [
+        "3.16.24+ds-2 (multiverse, Release)"
+      ]
+    },
+    "pipewire": {
+      "resolute": [
+        "1.6.2-1ubuntu1 (main, Release)",
+        "1.6.2-1ubuntu1.1 (main, Security)",
+        "1.6.2-1ubuntu1.3 (main, Updates)",
+        "1.6.2-1ubuntu1.4 (main, Proposed)"
+      ],
+      "stonking": [
+        "1.6.8-1ubuntu4 (main, Release)",
+        "1.6.8-1ubuntu4.26.10.1 (main, Updates)",
+        "1.6.8-1ubuntu4.26.10.2 (main, Proposed)"
+      ],
+      "tenacious": [
+        "1.6.11-1ubuntu2 (main, Release)",
+        "1.6.11-1ubuntu3 (main, Proposed)"
+      ]
+    },
+    "mesa": {
+      "resolute": [
+        "26.0.3-1ubuntu1 (main, Release)",
+        "26.2.4-1ubuntu1~26.04.1 (main, Updates)"
+      ],
+      "stonking": [
+        "26.2.4-1ubuntu1 (main, Release)"
+      ],
+      "tenacious": [
+        "26.2.8-2ubuntu1 (main, Release)",
+        "26.3.2-2ubuntu1 (main, Proposed)"
+      ]
+    },
+    "obs-studio": {
+      "resolute": [
+        "32.1.0-0ubuntu3 (universe, Release)"
+      ],
+      "stonking": [
+        "32.2.2+ds-1build1 (universe, Release)"
+      ],
+      "tenacious": [
+        "33.0.3+ds-1 (universe, Release)"
+      ]
+    },
+    "blender": {
+      "resolute": [
+        "5.0.1+dfsg-1ubuntu1 (universe, Release)"
+      ],
+      "stonking": [
+        "5.0.1+dfsg-5 (universe, Release)"
+      ],
+      "tenacious": [
+        "5.2.3+dfsg-1 (universe, Release)",
+        "5.3.1+dfsg-1 (universe, Proposed)"
+      ]
+    },
+    "libksysguard": {
+      "resolute": [
+        "4:6.6.4-0ubuntu1 (universe, Release)",
+        "4:6.6.7-0ubuntu0.1 (universe, Updates)"
+      ],
+      "stonking": [
+        "4:6.7.5-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "4:6.7.5-0ubuntu1 (universe, Release)"
+      ]
+    },
+    "plasma-systemmonitor": {
+      "resolute": [
+        "6.6.4-0ubuntu1 (universe, Release)",
+        "6.6.6-0ubuntu0.1 (universe, Updates)"
+      ],
+      "stonking": [
+        "6.7.5-0ubuntu1 (universe, Release)"
+      ],
+      "tenacious": [
+        "6.7.5-0ubuntu1 (universe, Release)"
+      ]
+    }
+  },
+  "github": {
+    "Enlightenment/enlightenment": {
+      "latest_commit": "2026-12-23T03:41:36Z",
+      "sample": 300,
+      "oldest_sampled": "2026-06-21T22:53:54-06:00",
+      "authors_in_sample": 13,
+      "top_authors": [
+        [
+          "cedric bail",
+          228
+        ],
+        [
+          "carsten haitzler (rasterman)",
+          43
+        ],
+        [
+          "maxerba",
+          8
+        ],
+        [
+          "boycott",
+          5
+        ]
+      ]
+    },
+    "Enlightenment/efl": {
+      "latest_commit": "2026-12-28T18:38:27Z",
+      "sample": 300,
+      "oldest_sampled": "2026-12-17T23:49:02Z",
+      "authors_in_sample": 4,
+      "top_authors": [
+        [
+          "cedric bail",
+          291
+        ],
+        [
+          "cedric.bail@free.fr",
+          5
+        ],
+        [
+          "carsten haitzler (rasterman)",
+          3
+        ],
+        [
+          "anderson danilo",
+          1
+        ]
+      ]
+    },
+    "KDE/kwin": {
+      "latest_commit": "2026-12-28T02:31:49Z",
+      "sample": 300,
+      "oldest_sampled": "2026-11-24T15:02:39+01:00",
+      "authors_in_sample": 48,
+      "top_authors": [
+        [
+          "xaver hugl",
+          102
+        ],
+        [
+          "vlad zahorodnii",
+          63
+        ],
+        [
+          "l10n daemon script",
+          49
+        ],
+        [
+          "nicolas fella",
+          11
+        ]
+      ]
+    },
+    "KDE/plasma-workspace": {
+      "latest_commit": "2026-12-28T13:10:41-05:00",
+      "sample": 300,
+      "oldest_sampled": "2026-11-07T14:20:20-05:00",
+      "authors_in_sample": 49,
+      "top_authors": [
+        [
+          "l10n daemon script",
+          83
+        ],
+        [
+          "niccol\u00f2 venerandi",
+          40
+        ],
+        [
+          "christoph wolk",
+          28
+        ],
+        [
+          "kai uwe broulik",
+          20
+        ]
+      ]
+    },
+    "quickshell-mirror/quickshell": {
+      "latest_commit": "2026-10-21T23:48:02-07:00",
+      "sample": 300,
+      "oldest_sampled": "2025-06-15T02:52:16-07:00",
+      "authors_in_sample": 42,
+      "top_authors": [
+        [
+          "outfoxxed",
+          225
+        ],
+        [
+          "bbedward",
+          18
+        ],
+        [
+          "carson powers",
+          7
+        ],
+        [
+          "2 * r + 2 * t",
+          4
+        ]
+      ]
+    },
+    "labwc/labwc": {
+      "latest_commit": "2026-12-20T10:15:55Z",
+      "sample": 300,
+      "oldest_sampled": "2026-01-18T20:38:53Z",
+      "authors_in_sample": 50,
+      "top_authors": [
+        [
+          "johan malm",
+          84
+        ],
+        [
+          "consolatis",
+          39
+        ],
+        [
+          "john lindgren",
+          31
+        ],
+        [
+          "tokyo4j",
+          23
+        ]
+      ]
+    },
+    "WayfireWM/wayfire": {
+      "latest_commit": "2026-12-27T17:54:11Z",
+      "sample": 300,
+      "oldest_sampled": "2025-07-02T13:05:27+02:00",
+      "authors_in_sample": 43,
+      "top_authors": [
+        [
+          "ilia bozhinov",
+          168
+        ],
+        [
+          "scott moreau",
+          30
+        ],
+        [
+          "joy boy",
+          10
+        ],
+        [
+          "callmejoe",
+          8
+        ]
+      ]
+    },
+    "hyprwm/Hyprland": {
+      "latest_commit": "2026-12-26T17:21:42+01:00",
+      "sample": 300,
+      "oldest_sampled": "2026-12-04T17:06:00+01:00",
+      "authors_in_sample": 16,
+      "top_authors": [
+        [
+          "vaxry",
+          244
+        ],
+        [
+          "fazzi",
+          30
+        ],
+        [
+          "erstarr",
+          8
+        ],
+        [
+          "vaxerski",
+          3
+        ]
+      ]
+    },
+    "niri-wm/niri": {
+      "latest_commit": "2026-12-28T16:37:46Z",
+      "sample": 300,
+      "oldest_sampled": "2026-09-12T23:17:06+03:00",
+      "authors_in_sample": 47,
+      "top_authors": [
+        [
+          "ivan molodetskikh",
+          188
+        ],
+        [
+          "higherorderlogic",
+          27
+        ],
+        [
+          "justin spedding",
+          11
+        ],
+        [
+          "faetalize",
+          6
+        ]
+      ]
+    },
+    "pop-os/cosmic-comp": {
+      "latest_commit": "2026-12-23T12:04:44-07:00",
+      "sample": 300,
+      "oldest_sampled": "2026-07-01T17:56:29+02:00",
+      "authors_in_sample": 56,
+      "top_authors": [
+        [
+          "victoria brekenfeld",
+          67
+        ],
+        [
+          "hojjat",
+          43
+        ],
+        [
+          "ian douglas scott",
+          38
+        ],
+        [
+          "hosted weblate",
+          25
+        ]
+      ]
+    },
+    "Smithay/smithay": {
+      "latest_commit": "2026-12-22T13:23:41+01:00",
+      "sample": 300,
+      "oldest_sampled": "2026-04-24T13:13:49-07:00",
+      "authors_in_sample": 76,
+      "top_authors": [
+        [
+          "ian douglas scott",
+          55
+        ],
+        [
+          "brian j. tarricone",
+          46
+        ],
+        [
+          "victoria brekenfeld",
+          25
+        ],
+        [
+          "hojjat",
+          17
+        ]
+      ]
+    },
+    "swaywm/sway": {
+      "latest_commit": "2026-12-28T10:16:45+01:00",
+      "sample": 300,
+      "oldest_sampled": "2024-10-27T19:20:20-04:00",
+      "authors_in_sample": 88,
+      "top_authors": [
+        [
+          "simon ser",
+          48
+        ],
+        [
+          "tudor brindus",
+          35
+        ],
+        [
+          "kenny levinsen",
+          34
+        ],
+        [
+          "llyyr",
+          23
+        ]
+      ]
+    },
+    "lxqt/lxqt-panel": {
+      "latest_commit": "2026-12-18T16:55:11+01:00",
+      "sample": 300,
+      "oldest_sampled": "2024-08-22T23:51:34+03:30",
+      "authors_in_sample": 25,
+      "top_authors": [
+        [
+          "tsujan",
+          80
+        ],
+        [
+          "lxqtbot",
+          66
+        ],
+        [
+          "standreas",
+          49
+        ],
+        [
+          "ian farrell",
+          20
+        ]
+      ]
+    },
+    "duxlabs-dev/dux-shell": {
+      "latest_commit": "2026-12-28T10:52:37-05:00",
+      "sample": 300,
+      "oldest_sampled": "2026-12-09T09:14:51-05:00",
+      "authors_in_sample": 34,
+      "top_authors": [
+        [
+          "bbedward",
+          101
+        ],
+        [
+          "hu\u1ef3nh thi\u1ec7n l\u1ed9c",
+          54
+        ],
+        [
+          "purian23",
+          51
+        ],
+        [
+          "marlon kranz",
+          23
+        ]
+      ]
+    },
+    "noctalia-dev/noctalia": {
+      "latest_commit": "2026-12-28T13:51:49+01:00",
+      "sample": 300,
+      "oldest_sampled": "2026-11-16T20:28:17-05:00",
+      "authors_in_sample": 85,
+      "top_authors": [
+        [
+          "lemmy",
+          122
+        ],
+        [
+          "ly-sec",
+          28
+        ],
+        [
+          "lysec",
+          17
+        ],
+        [
+          "tarilka0gg",
+          9
+        ]
+      ]
+    },
+    "https://gitlab.freedesktop.org/wlroots/wlroots.git": {
+      "latest_commit": "2026-12-28T17:59:37Z",
+      "sample": 300,
+      "oldest_sampled": "2026-02-04T00:14:49+01:00",
+      "authors_in_sample": 51,
+      "top_authors": [
+        [
+          "simon ser",
+          89
+        ],
+        [
+          "tudor brindus",
+          37
+        ],
+        [
+          "f\u00e9lix poisot",
+          17
+        ],
+        [
+          "kenny levinsen",
+          16
+        ]
+      ]
+    }
+  }
+}

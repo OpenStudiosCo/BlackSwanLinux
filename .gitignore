@@ -1,0 +1,17 @@
+# Local sandbox state and run output
+.sandbox/
+
+# Build output
+build/
+*.o
+*.so
+
+# Virtual machine images
+*.img
+*.qcow2
+*.iso
+
+# Raw benchmark captures
+benchmarks/results/raw/
+*.mkv
+*.trace
