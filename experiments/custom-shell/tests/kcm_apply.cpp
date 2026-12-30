@@ -3,6 +3,7 @@
 //   kcm_apply colors <scheme> [accent]
 //   kcm_apply icons <theme>
 //   kcm_apply fonts <family> <points> [fixed family]
+//   kcm_apply animations <factor>
 //
 // Each module is loaded as System Settings loads it, changed through the
 // properties its page binds to, and saved with the call Apply makes.
@@ -72,6 +73,8 @@ int main(int argc, char **argv)
         }
     } else if (kind == QLatin1String("icons")) {
         ok = set(child(kcm.get(), "iconsSettings"), "theme", args[1]);
+    } else if (kind == QLatin1String("animations")) {
+        ok = set(child(kcm.get(), "globalsSettings"), "animationDurationFactor", args[1].toDouble());
     } else if (kind == QLatin1String("fonts") && args.size() > 2) {
         QObject *fonts = child(kcm.get(), "fontsSettings");
         const int points = args[2].toInt();

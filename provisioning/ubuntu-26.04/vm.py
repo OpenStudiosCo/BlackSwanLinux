@@ -240,7 +240,7 @@ def ansible(stage):
                                 "-o ControlMaster=auto -o ControlPersist=60s",
                ANSIBLE_SSH_CONTROL_PATH_DIR=str(STATE / "cp"), ANSIBLE_NOCOLOR="1", PYTHONWARNINGS="ignore")
     cmd = ["ansible-playbook", "-i", str(inventory), str(HERE / "site.yml"), "-e", f"stage={stage}",
-           "-e", f"desktop_user={USER}", "-e", f"source_dir={REPO}"]
+           "-e", "vm_host=true", "-e", f"desktop_user={USER}", "-e", f"source_dir={REPO}"]
     log = STATE / f"provision-{stage}.log"
     log.unlink(missing_ok=True)
     for attempt in (1, 2):

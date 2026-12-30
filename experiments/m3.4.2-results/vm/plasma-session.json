@@ -1,0 +1,730 @@
+{
+  "session": "plasma",
+  "phase": "session",
+  "checks": {
+    "kwin_running": {
+      "ok": true,
+      "version": "6.6.7"
+    },
+    "opengl_compositing": {
+      "ok": true,
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)"
+    },
+    "pipewire_running": {
+      "ok": true
+    },
+    "lock_service_owned_by_kwin": {
+      "ok": true,
+      "owner": "kwin_wayland"
+    },
+    "desktop_entry_installed": {
+      "ok": true
+    },
+    "presentation_shell_launched": {
+      "ok": true
+    },
+    "scheduled_shell_retained": {
+      "ok": true
+    },
+    "colour_schemes_installed": {
+      "ok": true
+    },
+    "kde_fonts_installed": {
+      "ok": true,
+      "fonts": [
+        "Noto Sans",
+        "Hack"
+      ]
+    },
+    "emoji_font_installed": {
+      "ok": true
+    },
+    "plasmashell_running": {
+      "ok": true
+    },
+    "desktop_surface": {
+      "ok": true,
+      "geometry": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "desktop": true
+    },
+    "taskbar_surface": {
+      "ok": true,
+      "geometry": [
+        12,
+        538,
+        1256,
+        136
+      ],
+      "dock": true
+    },
+    "application_launches": {
+      "ok": true
+    },
+    "capture_stream_without_harness": {
+      "ok": true,
+      "streams": [
+        "blackswan-shell [Stream/Input/Video]"
+      ]
+    },
+    "preview_visible_without_harness": {
+      "ok": true,
+      "rgb": [
+        230,
+        46,
+        46
+      ],
+      "expected": [
+        230,
+        46,
+        46
+      ]
+    },
+    "undeclared_executable_lists_nothing": {
+      "ok": true,
+      "windows": 0
+    },
+    "lock_state_unlocked": {
+      "ok": true,
+      "lock_state": "unlocked"
+    },
+    "geometry_bridge_connected": {
+      "ok": true
+    },
+    "flight_effect_installed": {
+      "ok": true
+    },
+    "flight_follows_kwin_animations": {
+      "ok": true,
+      "animations": false,
+      "loaded": false
+    },
+    "kde_default_fonts": {
+      "ok": true,
+      "font": "Noto Sans",
+      "fixed": "Hack"
+    },
+    "services_empty_desktop": {
+      "ok": true
+    },
+    "services_apps_available": {
+      "ok": true,
+      "ids": [
+        "konsole",
+        "mpv",
+        "gl-cube",
+        "gl-swarm",
+        "gl-field"
+      ]
+    },
+    "services_omits_missing": {
+      "ok": true
+    },
+    "services_click_opens_drawer": {
+      "ok": true,
+      "state": {
+        "applications": [
+          {
+            "desktopFile": "/usr/share/applications/org.kde.konsole.desktop",
+            "exec": "konsole",
+            "icon": "utilities-terminal",
+            "id": "konsole",
+            "kind": "desktop",
+            "name": "Konsole",
+            "workingDirectory": ""
+          },
+          {
+            "desktopFile": "/usr/share/applications/mpv.desktop",
+            "exec": "mpv --player-operation-mode=pseudo-gui -- %U",
+            "icon": "mpv",
+            "id": "mpv",
+            "kind": "desktop",
+            "name": "mpv Media Player",
+            "workingDirectory": ""
+          },
+          {
+            "command": [
+              "/home/blackswan/BlackSwanLinux/build/workloads/glwork",
+              "cube",
+              "--size",
+              "640x400"
+            ],
+            "icon": "applications-graphics",
+            "id": "gl-cube",
+            "kind": "command",
+            "name": "OpenGL Cube"
+          },
+          {
+            "command": [
+              "/home/blackswan/BlackSwanLinux/build/workloads/glwork",
+              "swarm",
+              "--size",
+              "640x400",
+              "--count",
+              "2000"
+            ],
+            "icon": "applications-graphics",
+            "id": "gl-swarm",
+            "kind": "command",
+            "name": "OpenGL Swarm"
+          },
+          {
+            "command": [
+              "/home/blackswan/BlackSwanLinux/build/workloads/glwork",
+              "field",
+              "--size",
+              "640x400",
+              "--complexity",
+              "light"
+            ],
+            "icon": "applications-graphics",
+            "id": "gl-field",
+            "kind": "command",
+            "name": "OpenGL Field"
+          }
+        ],
+        "button": [
+          598,
+          240,
+          48,
+          48
+        ],
+        "drawer": [
+          590,
+          6,
+          248,
+          188
+        ],
+        "height": 332,
+        "ok": true,
+        "open": true,
+        "rows": [
+          {
+            "id": "konsole",
+            "name": "Konsole",
+            "rect": [
+              594,
+              10,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "mpv",
+            "name": "mpv Media Player",
+            "rect": [
+              594,
+              46,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "gl-cube",
+            "name": "OpenGL Cube",
+            "rect": [
+              594,
+              82,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "gl-swarm",
+            "name": "OpenGL Swarm",
+            "rect": [
+              594,
+              118,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "gl-field",
+            "name": "OpenGL Field",
+            "rect": [
+              594,
+              154,
+              240,
+              36
+            ]
+          }
+        ]
+      }
+    },
+    "services_escape_closes": {
+      "ok": true
+    },
+    "services_outside_click_closes": {
+      "ok": true
+    },
+    "services_konsole_row": {
+      "ok": true,
+      "row": [
+        594,
+        10,
+        240,
+        36
+      ]
+    },
+    "services_mouse_launches_konsole": {
+      "ok": true,
+      "pids": [
+        2187
+      ]
+    },
+    "services_launch_preview": {
+      "ok": true
+    },
+    "live_preview": {
+      "ok": true
+    },
+    "second_live_preview": {
+      "ok": true
+    },
+    "previews_match_their_windows": {
+      "ok": true,
+      "previews": [
+        [
+          127,
+          230,
+          46
+        ],
+        [
+          46,
+          64,
+          230
+        ]
+      ],
+      "expected": [
+        [
+          127,
+          230,
+          46
+        ],
+        [
+          46,
+          64,
+          230
+        ]
+      ]
+    },
+    "taskbar_click_activates": {
+      "ok": true
+    },
+    "window_known_to_presentation": {
+      "ok": true
+    },
+    "presentation_menu_fits": {
+      "ok": true,
+      "rect": [
+        583,
+        52,
+        144,
+        98
+      ],
+      "window": [
+        1256,
+        276
+      ]
+    },
+    "reflow_resizes": {
+      "ok": true,
+      "before": [
+        80,
+        40,
+        900,
+        500
+      ],
+      "after": [
+        80,
+        40,
+        480,
+        267
+      ],
+      "reason": "override"
+    },
+    "reflow_restores": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        500
+      ]
+    },
+    "multiple_windows_distinct": {
+      "ok": true
+    },
+    "focused_has_priority": {
+      "ok": true
+    },
+    "visible_is_limited": {
+      "ok": true
+    },
+    "live_mode": {
+      "ok": true
+    },
+    "live_preview_updates": {
+      "ok": true
+    },
+    "minimized_is_intermittent": {
+      "ok": true
+    },
+    "intermittent_refreshes": {
+      "ok": true,
+      "refreshes": 2
+    },
+    "offscreen_is_cached": {
+      "ok": true
+    },
+    "cached_content": {
+      "ok": true
+    },
+    "cached_pixels_held": {
+      "ok": true
+    },
+    "fullscreen_suspends": {
+      "ok": true
+    },
+    "fullscreen_restores": {
+      "ok": true
+    },
+    "maximized_respects_exclusion_zone": {
+      "ok": true,
+      "window": [
+        0,
+        0,
+        1280,
+        538
+      ],
+      "taskbar_top": 538
+    },
+    "expected_locker": {
+      "ok": true,
+      "locker": "standard"
+    },
+    "lock_session": {
+      "ok": true
+    },
+    "lock_greeter_running": {
+      "ok": true
+    },
+    "lock_releases_live": {
+      "ok": true
+    },
+    "lock_releases_cached": {
+      "ok": true
+    },
+    "lock_destroys_streams": {
+      "ok": true
+    },
+    "restart_while_locked_captures_nothing": {
+      "ok": true,
+      "windows": 2
+    },
+    "unlock_session": {
+      "ok": true
+    },
+    "unlock_restores": {
+      "ok": true
+    },
+    "shell_exit_releases_streams": {
+      "ok": true
+    },
+    "shell_restart_restores": {
+      "ok": true
+    },
+    "konsole_preview": {
+      "ok": true
+    },
+    "konsole_updates": {
+      "ok": true,
+      "rgb": [
+        81,
+        84,
+        86
+      ]
+    },
+    "several_windows_live": {
+      "ok": true
+    },
+    "several_windows_update": {
+      "ok": true
+    },
+    "cube_preview": {
+      "ok": true
+    },
+    "cube_updates": {
+      "ok": true,
+      "rgb": [
+        22,
+        46,
+        70
+      ]
+    },
+    "video_preview": {
+      "ok": true
+    },
+    "video_updates": {
+      "ok": true,
+      "rgb": [
+        83,
+        59,
+        120
+      ]
+    }
+  },
+  "compositor": {
+    "kwin": "6.6.7",
+    "compositing": "OpenGL",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "output": [
+      1280,
+      720
+    ],
+    "cursor_theme": "breeze_cursors"
+  },
+  "plasma_surfaces": [
+    {
+      "title": "",
+      "geometry": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "desktop": true,
+      "dock": false,
+      "layer": 0
+    },
+    {
+      "title": "",
+      "geometry": [
+        0,
+        658,
+        1280,
+        62
+      ],
+      "desktop": false,
+      "dock": true,
+      "layer": 3
+    }
+  ],
+  "blackswan_surfaces": [
+    {
+      "title": "",
+      "geometry": [
+        12,
+        538,
+        1256,
+        136
+      ],
+      "layer": 3
+    },
+    {
+      "title": "",
+      "geometry": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "layer": 0
+    }
+  ],
+  "desktop_pixel": [
+    152,
+    179,
+    164
+  ],
+  "shell_graphics_api": "opengl",
+  "kwin_animations": false,
+  "theme": {
+    "applying": false,
+    "colors": {
+      "accent": [
+        61,
+        174,
+        233
+      ],
+      "accent_text": [
+        255,
+        255,
+        255
+      ],
+      "control": [
+        252,
+        252,
+        252
+      ],
+      "desktop": [
+        219,
+        220,
+        221
+      ],
+      "focus": [
+        61,
+        174,
+        233
+      ],
+      "muted": [
+        112,
+        125,
+        138
+      ],
+      "raised": [
+        227,
+        229,
+        231
+      ],
+      "secondary": [
+        39,
+        174,
+        96
+      ],
+      "sunken": [
+        255,
+        255,
+        255
+      ],
+      "surface": [
+        239,
+        240,
+        241
+      ],
+      "text": [
+        35,
+        38,
+        41
+      ]
+    },
+    "fixed_font": "Hack",
+    "font": "Noto Sans",
+    "font_points": 10,
+    "icon_revision": 1,
+    "icons": "breeze",
+    "scheme": "BreezeLight",
+    "small_points": 8
+  },
+  "services_applications": [
+    "konsole",
+    "mpv",
+    "gl-cube",
+    "gl-swarm",
+    "gl-field"
+  ],
+  "capture_path": "pipewire-dmabuf",
+  "locker": "standard",
+  "workloads": {
+    "konsole": {
+      "path": "pipewire-dmabuf"
+    },
+    "windows": {
+      "count": 4,
+      "probe": {
+        "window_system": "wayland",
+        "qt_graphics_api": "OpenGL"
+      }
+    },
+    "cube": {
+      "info": {
+        "acceleration": "software",
+        "api": "OpenGL",
+        "complexity": 0,
+        "count": 1,
+        "instanced": true,
+        "mode": "cube",
+        "platform": "wayland",
+        "refresh": 74.99800109863281,
+        "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+        "size": [
+          640,
+          400
+        ],
+        "target_fps": 30,
+        "vendor": "Mesa",
+        "version": "4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1",
+        "vsync": true
+      },
+      "stats": {
+        "app_fps": 30.1,
+        "frame_time": {
+          "samples": 118,
+          "mean_ms": 33.33,
+          "p50_ms": 33.325,
+          "p95_ms": 34.258,
+          "p99_ms": 34.604,
+          "max_ms": 34.925,
+          "low_1pct_fps": 28.6
+        },
+        "cpu_submit_ms": 0.0626,
+        "gpu_render_ms": 0.0186,
+        "bound": "frame-limited",
+        "client_size": [
+          640,
+          400
+        ]
+      },
+      "path": "pipewire-dmabuf"
+    },
+    "video": {
+      "info": {
+        "player": "mpv v0.41.0",
+        "media": "h264-720p30.mkv",
+        "codec": "h264",
+        "decoder": "h264",
+        "hwdec": "no",
+        "hwdec_interop": null,
+        "hardware_decoding": false,
+        "decoder_pixelformat": "yuv420p",
+        "video_size": [
+          1280,
+          720
+        ],
+        "container_fps": 30.0,
+        "video_output": "wlshm",
+        "gpu_context": null,
+        "renderer": null,
+        "acceleration": "software",
+        "audio_output": "null",
+        "fallback_path": "software decoding requested",
+        "log_notes": [
+          "[vd] No hardware decoding requested.",
+          "[vd] Using software decoding."
+        ]
+      },
+      "stats": {
+        "nominal_fps": 30.0,
+        "app_fps": null,
+        "estimated_decoder_fps": 29.91,
+        "estimated_filter_fps": 30.0,
+        "realtime_ratio": 0.997,
+        "estimated_output_fps": 29.91,
+        "dropped_frames": 0,
+        "decoder_dropped_frames": 0,
+        "delayed_frames": 0,
+        "avsync_ms": {
+          "mean": 0.01,
+          "max_abs": 0.02
+        }
+      },
+      "path": "pipewire-dmabuf"
+    }
+  },
+  "desktop_pixel_later": [
+    219,
+    220,
+    221
+  ],
+  "logs": {
+    "bench-video.log": "ay sync.\n[vd] Container reported FPS: 30.000000\n[vd] Codec list:\n[vd]     h264 - H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\n[vd]     h264_v4l2m2m (h264) - V4L2 mem2mem H.264 decoder wrapper\n[vd]     h264_qsv (h264) - H264 video (Intel Quick Sync Video acceleration)\n[vd]     h264_cuvid (h264) - Nvidia CUVID H264 decoder\n[vd] Opening decoder h264\n[vd] No hardware decoding requested.\n[vd] Using software decoding.\n[vd] Detected 4 logical cores.\n[vd] Requesting 5 threads for decoding.\n[vd] DR failed - disabling.\n[vd] Selected decoder: h264 - H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\n[vd] Using software decoding.\n[vd] Decoder format: 1280x720 yuv420p bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1280x720+0+0 A=none\n[vd] Using container aspect ratio.\nAO: [null] 48000Hz mono 1ch floatp\nVO: [wlshm] 1280x720 yuv420p\n[vo/wlshm] reconfig to 1280x720 yuv420p bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1280x720+0+0 A=none\n[vo/wlshm/wayland] Reconfiguring!\n[vo/wlshm] Window size: 640x360 (Borders: l=0 t=0 r=0 b=0)\n[vo/wlshm] Video source: 1280x720 (1:1)\n[vo/wlshm] Video display: (0, 0) 1280x720 -> (0, 0) 640x360\n[vo/wlshm] Video scale: 0.500000/0.500000\n[vo/wlshm] OSD borders: l=0 t=0 r=0 b=0\n[vo/wlshm] Video borders: l=0 t=0 r=0 b=0\n[vo/wlshm] using 2 threads for scaling\n[vo/wlshm] Using zimg.\n[vo/wlshm/wayland] Surface entered output Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) (0x40), scale = 1.000000, refresh rate = 74.998000 Hz\n[vo/wlshm] Window size: 640x360 (Borders: l=0 t=0 r=0 b=0)\n[vo/wlshm] Video source: 1280x720 (1:1)\n[vo/wlshm] Video display: (0, 0) 1280x720 -> (0, 0) 640x360\n[vo/wlshm] Video scale: 0.500000/0.500000\n[vo/wlshm] OSD borders: l=0 t=0 r=0 b=0\n[vo/wlshm] Video borders: l=0 t=0 r=0 b=0\n[vo/wlshm/wayland] Enabling idle inhibitor\n[vo/wlshm/wayland] Disabling the idle inhibitor\nExiting... (Quit)\n[vo/wlshm/wayland] Deregistering output Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) (0x40)\n[vo/wlshm/wayland] Deregistering seat 0xa\n",
+    "bench-cube.log": "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\n",
+    "konsole.log": "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\n",
+    "shell.log": "d by any .service files\")\nerror creating screencast \"Could not find window id {2e014ae7-404a-4d2f-8aa5-882ee8e5e1a2}\"\nerror creating screencast \"Could not find window id {9f42a0e8-636e-4b79-8e4a-373538fb415a}\"\nerror creating screencast \"Could not find window id {08abd5b6-e442-44dd-918b-b93a0b6be2cd}\"\nerror creating screencast \"Could not find window id {d514e14d-aea1-437b-9dbe-bb0821b7fd92}\"\nerror creating screencast \"Could not find window id {f00c9956-3dbf-43cf-a497-62f559ffbb64}\"\nerror creating screencast \"Could not find window id {aaf71a3b-5cd6-4d41-81ed-87fa13f98183}\"\nerror creating screencast \"Could not find window id {d14c9239-5bed-4b66-a840-3f71eb1fc29c}\"\nerror creating screencast \"Could not find window id {803a10e1-c05a-470c-99e1-7803bbbba46b}\"\nMESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nMESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nerror creating screencast \"Could not find window id {973b9c51-d2bf-4b74-a2eb-e89dde211455}\"\nerror creating screencast \"Could not find window id {c2f5350b-f390-4b12-b205-2db6bd55111f}\"\nerror creating screencast \"Could not find window id {33fa2b34-13be-47af-86b2-2afddfa1dcaa}\"\nerror creating screencast \"Could not find window id {fe45060c-f1d9-4a5a-92b5-9e3a0c8f55f3}\"\nerror creating screencast \"Could not find window id {94cec2b8-dec1-4cc4-8dc6-274f684d8587}\"\nerror creating screencast \"Could not find window id {79060e7e-419d-4a14-9500-9015d032a109}\"\nerror creating screencast \"Could not find window id {da6cb1e5-54c1-4eea-8bf8-4c888c16da97}\"\n"
+  }
+}

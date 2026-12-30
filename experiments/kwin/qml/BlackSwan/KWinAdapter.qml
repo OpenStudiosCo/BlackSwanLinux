@@ -3,12 +3,19 @@ import org.kde.taskmanager as TaskManager
 
 // Compositor adapter for KWin.
 //
-// Contract used by TaskBar:
+// Contract used by the desktop:
 //   windows         an item model; each row is one application window
 //   windowHandle    a Component producing a handle for one row, exposing the
 //                   neutral properties and methods of KWinWindow
+//   currentDesktop  the number of the current workspace
 //   preview         a Component with properties handle and suspended, exposing
-//                   ready, sourceSize and drawnRect
+//                   ready, sourceSize and drawnRect (M3 shell only)
+//
+// The handle exposes id, title, appId, appName, icon, hasIcon, pid, active,
+// minimized, maximized, fullscreen, isWindow, capturable, geometry,
+// screenGeometry, workspace and onAllWorkspaces, and the methods activate,
+// minimize, restore, toggleMaximized, close, sendTo, canSend,
+// toggleCaptureExclusion and publishPreviewGeometry.
 QtObject {
     id: adapter
 

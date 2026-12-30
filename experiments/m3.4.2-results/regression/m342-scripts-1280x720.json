@@ -1,0 +1,76 @@
+{
+  "mode": "scripts",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "geometry_script_loaded": {
+      "ok": true
+    },
+    "starts_after_other_script_unloaded": {
+      "ok": true
+    },
+    "reflow_after_other_script_unloaded": {
+      "ok": true,
+      "reason": "override"
+    },
+    "starts_unstarted_script": {
+      "ok": true
+    },
+    "reloads_unloaded_script": {
+      "ok": true
+    },
+    "reflow_after_reload": {
+      "ok": true,
+      "reason": "override"
+    },
+    "usable_after_reload_while_reflowed": {
+      "ok": true,
+      "reason": "override"
+    },
+    "repeated_restarts_reconnect": {
+      "ok": true,
+      "results": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "reflow_after_repeated_restarts": {
+      "ok": true,
+      "reason": "override"
+    },
+    "test_scripts_complete": {
+      "ok": true
+    },
+    "declarative_script_loads": {
+      "ok": true
+    },
+    "geometry_survives_other_unloads": {
+      "ok": true
+    },
+    "script_outlives_shell": {
+      "ok": true
+    },
+    "scripts_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    },
+    "session_second_connects": {
+      "ok": true,
+      "reason": "override"
+    },
+    "scripts_second_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    },
+    "session_third_connects": {
+      "ok": true,
+      "reason": "override"
+    },
+    "scripts_third_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

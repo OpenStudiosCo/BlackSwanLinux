@@ -1,0 +1,42 @@
+{
+  "session": "blackswan",
+  "phase": "monitor",
+  "checks": {
+    "monitor_effect_loads": {
+      "ok": true
+    },
+    "monitor_reports_opengl": {
+      "ok": true,
+      "screen": [
+        1280,
+        720
+      ]
+    },
+    "monitor_counts_damage": {
+      "ok": true,
+      "damage": 62
+    },
+    "monitor_sees_offscreen_rendering": {
+      "ok": true
+    },
+    "monitor_sees_offscreen_release": {
+      "ok": true
+    },
+    "sddm_greeter_visible": {
+      "ok": true
+    }
+  },
+  "compositor": {
+    "kwin": "6.6.7",
+    "compositing": "OpenGL",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "output": [
+      1280,
+      720
+    ],
+    "cursor_theme": "default"
+  },
+  "logs": {
+    "shell.log": "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nerror creating screencast \"Could not find window id {719f0139-549d-4e18-bcbe-ab366c84c3c3}\"\n"
+  }
+}

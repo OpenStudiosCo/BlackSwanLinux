@@ -37,7 +37,7 @@ provisioning/ubuntu-26.04/buildenv.py clean
 
 ## Dependencies
 
-[packages.json](../../provisioning/ubuntu-26.04/packages.json) is the dependency manifest. Versions below are those installed on 29 December 2026. Qt and KDE are in `universe`.
+[provisioning/requirements.json](../../provisioning/requirements.json) names what each group must provide, and [packages.json](../../provisioning/ubuntu-26.04/packages.json) maps those requirements to Ubuntu packages. `provisioning/requirements.py ubuntu-26.04 desktop` prints the packages for a group. Versions below are those installed on 29 December 2026. Qt and KDE are in `universe`.
 
 ### Desktop runtime
 
@@ -57,6 +57,7 @@ provisioning/ubuntu-26.04/buildenv.py clean
 | `libkf6config-bin` | 6.24.0-0ubuntu1 | `kreadconfig6` for the session script |
 | `fonts-noto-core` | 20201225-2build1 | Default interface font |
 | `fonts-hack` | 3.003-4 | Default monospace font |
+| `fonts-noto-color-emoji` | 2.051-1build1 | Colour emoji font |
 | `qt6-wayland` | 6.10.2-4 | Qt Wayland platform |
 | `pipewire` | 1.6.2-1ubuntu1.3 | Capture transport |
 | `wireplumber` | 0.5.13-1ubuntu1.1 | PipeWire session manager |
@@ -162,10 +163,11 @@ The provisioned images occupy about 3.5 GB in total.
 
 ### Provisioning
 
-[site.yml](../../provisioning/ubuntu-26.04/site.yml) applies the roles in [provisioning/roles](../../provisioning/roles). The roles use only `ansible.builtin` modules and read their packages from `packages.json`.
+[site.yml](../../provisioning/ubuntu-26.04/site.yml) applies the roles in [provisioning/roles](../../provisioning/roles). The roles use only `ansible.builtin` modules. Every package install goes through the `packages` role, which resolves requirement groups with `packages.json`.
 
 | Role | Purpose |
 | --- | --- |
+| `packages` | Resolves and installs the packages for the named requirement groups |
 | `base` | User D-Bus, Mesa, fonts, SDDM, Konsole and the graphical boot target |
 | `desktop` | Desktop runtime packages, PipeWire and WirePlumber, and an SDDM greeter on KWin |
 | `development` | Toolchain and the shell build |
@@ -174,7 +176,9 @@ The provisioned images occupy about 3.5 GB in total.
 | `blackswan` | The installed shell, its KWin script and flight effect, the colour schemes, its desktop entry, the Black Swan session, and the interactive applications in the `session` package group |
 | `vm` | Autologin, `vgem`, `KWIN_COMPOSE=O2` and DRM device access |
 
-`stage=all` with `vm_host=false` applies everything except `plasma` and `vm`.
+`stage=all` applies everything except `plasma` and `vm`. `vm_host` defaults to false and `vm.py` sets it to true. `integration=true` adds the optional portal and GTK integration packages, and `hardware=true` adds the packages for [physical hardware](hardware-validation.md). The virtual machine installs neither.
+
+The shell, monitor and workloads are rebuilt when their sources change.
 
 | Package | Version |
 | --- | --- |
@@ -211,6 +215,16 @@ M3.4.1 reprovisioned the virtual machine with the presentation shell. Results ar
 - Stopping the display manager could leave `kwin_wayland_wrapper` running and holding the display. The session script now forwards the stop signal to the wrapper.
 - KWin numbers loaded scripts by how many are loaded, so a test script could receive the number of the geometry script and never run. The test helper now starts scripts with `org.kde.kwin.Scripting.start`.
 
+### M3.4.2 session
+
+M3.4.2 reprovisioned the virtual machine again. Results are in [m3.4.2-results](../../experiments/m3.4.2-results/README.md). The M3.4.1 images were kept in `build/vm/m3.4.1`.
+
+- `fonts-noto-color-emoji` is the only package added to the default installation.
+- `blackswan-lifecycle` restarts the shell repeatedly, kills KWin while a window is reflowed, checks that settings survive a reboot and confirms that stopping the display manager leaves no session processes.
+- `desktop-suites` runs `m33.py`, `m331.py`, `m340.py`, `m341.py capture` and the `m342.py` suites in guest sandboxes. Animations are forced on only for the suites that test the flight effect.
+- `optional-integration` runs only when named. It installs the `integration` packages on a disposable overlay and measures the footprint.
+- The guest builds its test helpers after the session has started and with two parallel jobs, because the compiler was otherwise killed for lack of memory.
+
 ### M3.2.3 test results
 
 [experiments/vm/session_test.py](../../experiments/vm/session_test.py) runs in the guest. [run_tests.py](../../experiments/vm/run_tests.py) drives it from the host and supplies QMP screenshots and input. Results are in [experiments/m3.2.3-results](../../experiments/m3.2.3-results).
@@ -246,6 +260,8 @@ Screenshots: [Black Swan at 1280x720](../../experiments/m3.2.3-results/screensho
 In the Plasma session the Black Swan taskbar was placed above the Plasma panel, and both reserved space. The two desktop surfaces shared the background layer. Plasma's wallpaper was on top at first and the Black Swan desktop covered it later in the run.
 
 ### Runtime footprint
+
+M3.4.2 measurements are in [m3.4.2-results](../../experiments/m3.4.2-results/README.md#footprint).
 
 These are single exploratory measurements taken 20 seconds after login.
 
@@ -289,6 +305,6 @@ The shell itself was not changed.
 ### Next steps
 
 - Run the same checks on the AMD A9 laptop and then the workstation with native drivers, and confirm DMA-BUF capture there.
-- For physical hardware, apply `site.yml` with `stage=all` and `vm_host=false`.
+- For physical hardware, apply `site.yml` with `stage=all` and `hardware=true`, as described in [hardware validation](hardware-validation.md).
 - A future distribution image could build the shell separately and install only the `base`, `desktop` and `session` packages, leaving out the development and diagnostic tools.
-- Decide whether the standalone session should ship the standard lock screen, a desktop portal and a polkit agent.
+- Decide whether the standalone session should ship the standard lock screen, a desktop portal and a polkit agent. The portal is available through the optional `integration` group.

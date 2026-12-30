@@ -6,6 +6,7 @@
 """
 
 import argparse
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -60,10 +61,36 @@ def build(*names):
             subprocess.check_call(["ctest", "--test-dir", str(OUT / output), "--output-on-failure"])
 
 
+def source_digest(names):
+    digest = hashlib.sha256()
+    for name in names:
+        source = ROOT / CMAKE[name][1]
+        for path in sorted(source.rglob("*")):
+            if path.is_file() and (path.suffix in (".cpp", ".h", ".c", ".cmake", ".xml", ".in")
+                                   or path.name == "CMakeLists.txt"):
+                digest.update(str(path.relative_to(ROOT)).encode())
+                digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def build_if_changed(names):
+    """Build unless the same sources were already built. Returns whether it built."""
+    stamp = OUT / f"{'-'.join(names)}.sources"
+    digest = source_digest(names)
+    if stamp.exists() and stamp.read_text() == digest and all((OUT / CMAKE[n][2]).exists() for n in names):
+        return False
+    stamp.unlink(missing_ok=True)
+    build(*names)
+    stamp.write_text(digest)
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("components", nargs="*", metavar="component")
     parser.add_argument("--list", action="store_true")
+    parser.add_argument("--if-changed", action="store_true",
+                        help="skip the build when these sources were already built")
     args = parser.parse_args()
     if args.list or not args.components:
         for name, text in COMPONENTS.items():
@@ -73,6 +100,11 @@ def main():
         if name not in COMPONENTS:
             parser.error(f"unknown component {name}")
     try:
+        if args.if_changed:
+            if any(n not in CMAKE for n in args.components):
+                parser.error("--if-changed needs CMake components")
+            print("built" if build_if_changed(args.components) else "unchanged")
+            return 0
         build(*args.components)
     except subprocess.CalledProcessError as error:
         return error.returncode

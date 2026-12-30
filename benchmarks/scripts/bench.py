@@ -226,9 +226,7 @@ class Session:
         if not m31.effect("loadEffect", "blackswan_monitor")[0]:
             raise RuntimeError("benchmark monitor failed to load")
         if self.candidate == "native-qml" and self.args.mode == "inspect":
-            sid = m31.kwin("/Scripting", "org.kde.kwin.Scripting", "loadDeclarativeScript", "ss",
-                           f"{m31.BUILT}/native-qml.qml", m31.PLUGIN)[0]
-            m31.kwin(f"/Scripting/Script{sid}", "org.kde.kwin.Script", "run")
+            m31.load_kwin_script(f"{m31.BUILT}/native-qml.qml", m31.PLUGIN, declarative=True)
             self.host.loaded = True
         elif self.host:
             if self.args.mode == "inspect":

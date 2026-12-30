@@ -71,6 +71,13 @@ Desktop components cooperate through well-defined interfaces and can be develope
 - **Consequences:** compositor access goes through one adapter, and integrations run as separate adapters.
 - **Violation:** a component that reaches into another's internals.
 
+### Platform independence
+
+The desktop's behaviour and appearance are defined independently of the distribution, desktop environment and compositor that currently host them.
+
+- **Consequences:** platform-specific code lives in named adapters, portable code asks for capabilities, and a missing capability degrades to a simpler behaviour. This is an ongoing requirement for every new dependency.
+- **Violation:** compositor, distribution or desktop environment identifiers spread through presentation code, or abstractions added for a platform nobody is porting to.
+
 ### Reproducibility
 
 Configuration is human-readable, declarative, portable and version-controlled, so that the environment can eventually be reconstructed from it.

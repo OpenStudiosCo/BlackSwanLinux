@@ -15,7 +15,10 @@ Item {
     required property int generation
     required property string windowId
 
+    // Contract used by CaptureView.
     readonly property alias source: source
+    readonly property size streamSize: source.streamSize
+    readonly property string transport: source.ready ? (source.usingDmaBuf ? "pipewire-dmabuf" : "pipewire-shm") : ""
 
     TaskManager.ScreencastingRequest {
         id: request

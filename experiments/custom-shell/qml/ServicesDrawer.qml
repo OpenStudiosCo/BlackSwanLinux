@@ -8,6 +8,8 @@ Rectangle {
     required property var applications
     // Optional KDE theme roles. Without them the M3.2 colours are used.
     property var theme: null
+    // Optional icon for each row. It receives the application's icon as source.
+    property Component iconComponent: null
     // Optional limit on the drawer height. The list scrolls beyond it.
     property real limit: 0
     signal chosen(string id)
@@ -47,18 +49,13 @@ Rectangle {
                     radius: 4
                     color: !pointer.containsMouse ? "transparent" : drawer.theme ? drawer.theme.rowHover : "#ffffff14"
 
-                    Kirigami.Icon {
+                    Loader {
                         x: 8
                         anchors.verticalCenter: parent.verticalCenter
                         width: 22
                         height: 22
-                        source: row.modelData.icon
-                        readonly property int revision: drawer.theme ? drawer.theme.session.iconRevision : 0
-                        // Re-polish to pick up a new icon theme.
-                        onRevisionChanged: {
-                            smooth = false
-                            smooth = true
-                        }
+                        sourceComponent: drawer.iconComponent || plainIcon
+                        onLoaded: item.source = Qt.binding(function() { return row.modelData.icon })
                     }
 
                     Text {
@@ -82,6 +79,12 @@ Rectangle {
                 }
             }
         }
+    }
+
+    Component {
+        id: plainIcon
+        // The M3.2 shell's icon.
+        Kirigami.Icon {}
     }
 
     function rowRect(id) {

@@ -1,8 +1,8 @@
 - name: Install session packages
-  ansible.builtin.apt:
-    name: "{{ manifest.groups.session.packages }}"
-    install_recommends: false
-  when: manifest.groups.session.packages | length > 0
+  ansible.builtin.include_role:
+    name: packages
+  vars:
+    package_groups: [session]
 
 - name: Create the default cursor theme directory
   ansible.builtin.file:

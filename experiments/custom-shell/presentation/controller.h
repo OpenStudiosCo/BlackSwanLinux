@@ -1,11 +1,10 @@
 // Per-window presentation state for the M3.3 experiment.
 #pragma once
 
+#include "animation.h"
 #include "geometry.h"
 #include "policy.h"
 
-#include <KConfigWatcher>
-#include <KSharedConfig>
 #include <QElapsedTimer>
 #include <QHash>
 #include <QJsonObject>
@@ -82,6 +81,7 @@ public:
     void reevaluate();
     void handle(const QJsonObject &event);
     void settingsChanged();
+    void lostGeometry();
 
 Q_SIGNALS:
     void changed();
@@ -146,6 +146,7 @@ private:
     qint64 m_shownAt = 0;
 
     double m_captureScale = 1;
+    double m_outputScale = 0;
     bool m_frameValid = false;
     blackswan::presentation::Size m_before;
     blackswan::presentation::Size m_frame;
@@ -182,7 +183,7 @@ public:
     int flightDuration() const;
     bool debug() const { return m_debug; }
     bool connected() const { return m_bridge.connected(); }
-    bool effectLoaded() const { return m_effectLoaded; }
+    bool effectLoaded() const { return m_animation.loaded(); }
     const blackswan::presentation::Config &config() const { return m_config; }
 
     Q_INVOKABLE void start(const QString &script);
@@ -195,6 +196,7 @@ public:
     QJsonObject facts(const QString &id) const { return m_facts.value(id); }
     // Report whether the compositor is still animating any window.
     void animating(QObject *context, std::function<void(bool)> done);
+    void verifyEffect() { m_animation.verify(); }
 
 Q_SIGNALS:
     void changed();
@@ -202,22 +204,16 @@ Q_SIGNALS:
 private:
     int wanted() const;
     void applyEffect();
-    void setEffectLoaded(bool v);
-    void readFactor();
     void notifyAll();
 
     GeometryBridge m_bridge;
+    CompositorAnimation m_animation;
     QHash<QString, PresentationWindow *> m_windows;
     QHash<QString, QJsonObject> m_facts;
     blackswan::presentation::Config m_config;
     blackswan::presentation::Mode m_default = blackswan::presentation::Mode::Scale;
-    KSharedConfigPtr m_globals;
-    KConfigWatcher::Ptr m_watcher;
     bool m_animations = true;
     bool m_debug = false;
     bool m_started = false;
-    bool m_effectLoaded = false;
-    int m_effectRequest = 0;
     int m_duration = 280;
-    double m_factor = 1.0;
 };

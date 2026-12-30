@@ -19,9 +19,11 @@ QtObject {
     readonly property bool active: !!model.IsActive
     readonly property bool minimized: !!model.IsMinimized
     readonly property bool maximized: !!model.IsMaximized
+    readonly property bool fullscreen: !!model.IsFullScreen
     readonly property bool isWindow: !!model.IsWindow
     readonly property bool capturable: !model.IsExcludedFromCapture
     readonly property rect geometry: model.Geometry || Qt.rect(0, 0, 0, 0)
+    readonly property var screenGeometry: model.ScreenGeometry
     readonly property int workspace: adapter ? adapter.desktopNumber(model.VirtualDesktops) : 0
     readonly property bool onAllWorkspaces: !!model.IsOnAllVirtualDesktops
 
@@ -37,4 +39,8 @@ QtObject {
         else adapter.tasks.requestNewVirtualDesktop(row())
     }
     function canSend() { return !!model.IsVirtualDesktopsChangeable }
+    function toggleCaptureExclusion() { adapter.tasks.requestToggleExcludeFromCapture(row()) }
+    // Tell the compositor where this window's preview is drawn. item covers
+    // the preview, and an empty rect withdraws it.
+    function publishPreviewGeometry(rect, item) { adapter.tasks.requestPublishDelegateGeometry(row(), rect, item) }
 }

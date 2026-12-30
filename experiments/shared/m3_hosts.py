@@ -64,25 +64,40 @@ def start_service(name, timeout=10):
     raise RuntimeError(f"no D-Bus service file for {name}")
 
 
-def kwin_script(source):
-    path = RUN / f"kwin-test-{time.monotonic_ns()}.js"
-    path.write_text(source)
-    name = path.stem
-
-    def call(*args):
-        return subprocess.run(["busctl", "--user", "--json=short", "call", "org.kde.KWin", *args],
-                              capture_output=True, text=True, timeout=10, check=True)
-
+def scripting(method, *args):
     import json
-    sid = json.loads(call("/Scripting", "org.kde.kwin.Scripting", "loadScript", "ss", str(path), name).stdout)["data"][0]
+    out = subprocess.run(["busctl", "--user", "--json=short", "call", "org.kde.KWin", "/Scripting",
+                          "org.kde.kwin.Scripting", method, *args],
+                         capture_output=True, text=True, timeout=10, check=True).stdout
+    return json.loads(out)["data"][0] if out.strip() else None
+
+
+def load_kwin_script(path, name, declarative=False):
+    """Load a KWin script and run it."""
+    sid = scripting("loadDeclarativeScript" if declarative else "loadScript", "ss", str(path), name)
     if sid < 0:
         raise RuntimeError(f"KWin did not load {name}")
     # KWin numbers scripts by how many are loaded, so an id can repeat one still in
     # use. start runs every loaded script that is not yet running.
-    call("/Scripting", "org.kde.kwin.Scripting", "start")
-    time.sleep(0.2)
-    call("/Scripting", "org.kde.kwin.Scripting", "unloadScript", "s", name)
-    path.unlink()
+    scripting("start")
+
+
+def kwin_script(source, timeout=10):
+    path = RUN / f"kwin-test-{time.monotonic_ns()}.js"
+    name = path.stem
+    # The script unloads itself once its body has run.
+    path.write_text(f'{source}\n;callDBus("org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting", '
+                    f'"unloadScript", "{name}");\n')
+    try:
+        load_kwin_script(path, name)
+        deadline = time.monotonic() + timeout
+        while scripting("isScriptLoaded", "s", name):
+            if time.monotonic() > deadline:
+                scripting("unloadScript", "s", name)
+                raise RuntimeError(f"KWin did not run {name}")
+            time.sleep(0.02)
+    finally:
+        path.unlink(missing_ok=True)
 
 
 def plasma_script(path):

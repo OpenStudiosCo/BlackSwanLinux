@@ -1,0 +1,125 @@
+{
+  "groups": {
+    "base": {
+      "kind": "system",
+      "purpose": "Operating system requirements for a desktop",
+      "requires": {
+        "session-bus": "Per-user D-Bus session bus",
+        "opengl-drivers": "OpenGL drivers for the compositor",
+        "fallback-font": "Fallback font",
+        "display-manager": "Graphical login",
+        "terminal": "Terminal emulator",
+        "file-sync": "File synchronisation for provisioning"
+      }
+    },
+    "desktop": {
+      "kind": "desktop",
+      "purpose": "Packages the shell needs at run time",
+      "requires": {
+        "compositor": "Wayland compositor with window capture and a lock service",
+        "window-model": "Window listing and capture requests for QML",
+        "capture-view": "QML view of a captured PipeWire stream",
+        "layer-shell": "Layer shell surfaces for Qt Quick",
+        "theme-roles": "Theme roles and icons for QML",
+        "icon-theme": "Default icon theme",
+        "platform-theme": "Qt platform theme",
+        "control-style": "Qt Quick Controls style",
+        "widget-style": "Widget style and base colour schemes",
+        "svg-images": "SVG image support",
+        "config-tools": "Command-line access to desktop configuration",
+        "interface-font": "Default interface font",
+        "monospace-font": "Default monospace font",
+        "emoji-font": "Colour emoji font",
+        "qt-wayland": "Qt Wayland platform",
+        "media-server": "Media server for capture streams",
+        "media-session": "Media session manager"
+      }
+    },
+    "shell-build": {
+      "kind": "development",
+      "purpose": "Toolchain and headers for the shell",
+      "requires": {
+        "cxx-toolchain": "C++ toolchain and build system",
+        "python": "Python interpreter",
+        "qt-development": "Qt and Qt Quick development files",
+        "capture-development": "Capture library development files",
+        "config-development": "Desktop configuration development files"
+      }
+    },
+    "tests": {
+      "kind": "development",
+      "purpose": "Unit tests and component checks",
+      "requires": {
+        "test-bus": "Private D-Bus daemon for tests",
+        "settings-test-development": "Development files for driving settings modules"
+      }
+    },
+    "monitor": {
+      "kind": "diagnostics",
+      "purpose": "KWin benchmark monitor",
+      "requires": {
+        "compositor-development": "Compositor development files for the benchmark monitor"
+      }
+    },
+    "workloads": {
+      "kind": "diagnostics",
+      "purpose": "OpenGL benchmark workloads",
+      "requires": {
+        "opengl-development": "OpenGL development files"
+      }
+    },
+    "diagnostics": {
+      "kind": "diagnostics",
+      "purpose": "Sandbox, benchmark and diagnostic tools",
+      "requires": {
+        "sandbox": "Unprivileged sandbox",
+        "media-tools": "Media server tools and audio compatibility",
+        "qml-runner": "QML runtime",
+        "python-dbus": "Python D-Bus bindings",
+        "video-tools": "Video playback and generation",
+        "graphics-tools": "Graphics and Wayland inspection",
+        "display-configuration": "Display configuration tools",
+        "version-control": "Version control"
+      }
+    },
+    "plasma": {
+      "kind": "reference",
+      "purpose": "Conventional Plasma reference session",
+      "requires": {
+        "reference-session": "Conventional Plasma reference session"
+      }
+    },
+    "session": {
+      "kind": "desktop",
+      "purpose": "Standalone Black Swan session and interactive applications",
+      "requires": {
+        "file-manager": "File manager",
+        "text-editor": "Text editor",
+        "settings-application": "Desktop settings application"
+      }
+    },
+    "integration": {
+      "kind": "optional",
+      "purpose": "Optional desktop integration, not installed by default",
+      "requires": {
+        "desktop-portal": "Desktop portal and its backend",
+        "gtk-integration": "Appearance integration for GTK applications"
+      }
+    },
+    "hardware": {
+      "kind": "hardware",
+      "purpose": "Support for testing on physical hardware, not installed in the virtual machine",
+      "requires": {
+        "gpu-firmware": "Firmware for the integrated GPU",
+        "audio-output": "Audio output for applications",
+        "power-status": "Battery and power status",
+        "power-management": "Power and brightness management",
+        "network-management": "Wired and wireless networking",
+        "orientation-sensor": "Orientation sensor for display rotation",
+        "display-tool": "Command-line display configuration",
+        "input-inspection": "Input device inspection",
+        "authorisation-agent": "Graphical authorisation prompts"
+      }
+    }
+  }
+}

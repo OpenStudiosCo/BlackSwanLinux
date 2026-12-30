@@ -1,7 +1,8 @@
 - name: Install desktop runtime packages
-  ansible.builtin.apt:
-    name: "{{ manifest.groups.desktop.packages }}"
-    install_recommends: false
+  ansible.builtin.include_role:
+    name: packages
+  vars:
+    package_groups: [desktop]
 
 - name: Enable PipeWire and WirePlumber for users
   ansible.builtin.systemd_service:

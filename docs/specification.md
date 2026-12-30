@@ -1,6 +1,6 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../experiments/custom-shell/PresentationShell.qml) as of M3.4.1. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../experiments/custom-shell/PresentationShell.qml) as of M3.4.2. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended.
 
 Every behaviour names the regression checks that protect it. `experiments/custom-shell/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
@@ -12,12 +12,18 @@ Every behaviour names the regression checks that protect it. `experiments/custom
 | `theme` | `m340.py test` |
 | `desktop` | `m341.py test` |
 | `persist` | `m341.py persist` |
+| `scripts` | `m342.py scripts` |
+| `animations` | `m342.py animations` |
+| `display` | `m342.py display` |
+| `boundaries` | `m342.py boundaries` |
 | `unit` | Unit tests run by `experiments/shared/build.py tests` |
-| `vm` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-session` |
+| `vm` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle` |
 | `flight` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-flight`, with KWin animations forced on |
 | `monitor` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-monitor` |
 
-`m32.py test` repeats the capture checks on the historical `ScheduledShell` and is part of the regression run. `vm`, `flight` and `monitor` checks need the Ubuntu virtual machine and run separately.
+`m342.py regression` runs the same suites. `m32.py test` repeats the capture checks on the historical `ScheduledShell` and is part of the regression run. `vm`, `flight` and `monitor` checks need the Ubuntu virtual machine and run separately.
+
+Checks describe portable behaviour that any platform should provide, except those listed under [Platform implementation checks](#platform-implementation-checks), which test how the current KWin, KDE and Ubuntu platform provides it.
 
 ## Desktop and taskbar
 
@@ -28,7 +34,7 @@ Every behaviour names the regression checks that protect it. `experiments/custom
 | The taskbar stays visible on an empty desktop. | `capture:empty_taskbar_visible` `vm:empty_taskbar_visible` |
 | The taskbar grows to hold its cells, and each cell keeps the aspect ratio of its window. | `desktop:taskbar_grows_with_cells` |
 | Maximized windows end above the taskbar. | `desktop:maximized_respects_taskbar` `vm:maximized_respects_exclusion_zone` |
-| Each window has its own cell, including several windows of one process. Closed windows lose their cells. | `capture:two_windows_one_process` `capture:closed_windows_removed` |
+| Each window has its own cell, including several windows of one process. Closed windows lose their cells. | `capture:two_windows_one_process` `capture:closed_windows_removed` `unit:qml` |
 | The active window's cell uses the accent colour, other visible windows the raised surface and minimized windows the sunken surface. Each cell shows its application icon. | `desktop:active_cell_highlighted` `desktop:minimized_cell_marked` |
 | Windows on other workspaces remain in the taskbar and carry a mark in the secondary colour. | `desktop:current_workspace_unmarked` `desktop:other_workspace_marked` `desktop:workspace_mark_cleared` |
 
@@ -90,6 +96,8 @@ Every behaviour names the regression checks that protect it. `experiments/custom
 | Changing the mode of a minimized window takes effect immediately. | `presentation:switching_to_scale_restores` `presentation:switching_to_reflow_while_minimized` |
 | Maximized and other unsuitable windows fall back to Scale and keep their state. | `presentation:maximized_falls_back` `presentation:maximized_state_kept` `presentation:exclusion_disables_reflow` `unit:presentation` |
 | Geometry saved for a reflowed window is restored after a shell crash. | `presentation:crash_while_reflowed_restores` `presentation:bridge_reconnects` `presentation:restarted_shell_restores_leftover` |
+| Geometry control starts alongside other compositor scripts, recovers when its script is unloaded and reconnects after repeated shell and session restarts. | `scripts:starts_after_other_script_unloaded` `scripts:reflow_after_other_script_unloaded` `scripts:starts_unstarted_script` `scripts:reloads_unloaded_script` `scripts:reflow_after_reload` `scripts:usable_after_reload_while_reflowed` `scripts:repeated_restarts_reconnect` `scripts:reflow_after_repeated_restarts` `scripts:session_*_connects` |
+| The geometry script stays loaded for the life of the compositor. | `scripts:script_outlives_shell` `scripts:geometry_survives_other_unloads` |
 | The capture refresh used for resizing is bounded and returns to the normal schedule. | `lifecycle:reflow_refresh_ends_on_frame` `lifecycle:refresh_returns_to_schedule` `lifecycle:refresh_releases_offscreen_rendering` `lifecycle:refresh_reuses_stream` |
 
 ## Transitions
@@ -103,6 +111,20 @@ Every behaviour names the regression checks that protect it. `experiments/custom
 | Closing a window or losing the shell during a transition leaves the desktop usable. | `presentation:closed_during_scale_transition` `presentation:closed_during_reflow_transition` `presentation:closed_while_reflowing` `presentation:window_usable_after_crash` `presentation:shell_recovers_after_crash` |
 | Transitions follow the system animation speed and can be disabled. | `lifecycle:system_speed_scales_flight` `lifecycle:system_disabled_animations_respected` `presentation:no_flight_when_disabled` `presentation:reflow_without_animation` `presentation:restore_without_animation` |
 | Without the flight effect, including when KWin disables animations on software rendering, windows minimize and restore immediately. | `lifecycle:effect_load_failure_detected` `lifecycle:no_flight_without_effect` `lifecycle:effect_recovers` `vm:flight_follows_kwin_animations` |
+| Window management, Reflow, the menu and taskbar state settle with animations on and with them off. | `animations:enabled_*` `animations:system_off_*` `animations:shell_off_*` `animations:compositor_off_*` |
+| The animation speed chosen in System Settings reaches the shell. | `animations:settings_disable_animations` `animations:settings_restore_animations` |
+| If the flight effect is unloaded from outside, transitions become immediate. | `animations:unloaded_effect_noticed` `animations:immediate_after_effect_unloaded` `animations:effect_reloaded` |
+| Provisioning never forces compositor animations on. | `boundaries:animations_not_forced` |
+
+## Display and accessibility
+
+| Behaviour | Checks |
+| --- | --- |
+| The desktop, taskbar, menu and Services drawer fit the output. | `display:display_layout` `display:display_maximized_above_taskbar` `display:display_menu_and_drawer_fit` |
+| Cell labels and placeholders stay inside their cells. | `display:display_labels_inside_cell` |
+| From 40 to 72 pt the menu and Services drawer stay on screen, every menu entry is reachable and cell text stays inside its cell. | `display:large_font_*_contained` |
+| At output scales of 1.25, 1.5 and 2 the taskbar, menu and drawer fit the logical output. | `display:scale_*_layout` `display:scale_restored` |
+| Reflow uses the output's scale and matches the resized frame at fractional scales. | `display:scale_*_reported` `display:scale_*_reflow` |
 
 ## Appearance
 
@@ -116,6 +138,7 @@ Every behaviour names the regression checks that protect it. `experiments/custom
 | Changes applied in KDE System Settings reach the running shell without the theme review window. | `desktop:settings_without_review_window` `desktop:settings_colour_scheme` `desktop:settings_accent_colour` `desktop:settings_icon_theme` `desktop:settings_fonts` `desktop:capture_after_settings` |
 | Appearance settings persist across session and shell restarts. | `persist:settings_written` `persist:persisted_*` |
 | Noto Sans and Hack are the default fonts of the installed session. | `vm:kde_fonts_installed` `vm:kde_default_fonts` |
+| The installed session has a colour emoji font. | `vm:emoji_font_installed` |
 | Presentation works in either scheme. | `theme:minimize_in_light` `theme:restore_in_light` `theme:services_open_in_light` |
 
 ## Diagnostics
@@ -126,6 +149,7 @@ Every behaviour names the regression checks that protect it. `experiments/custom
 | The debug controls switch the default mode, animations and slow motion. | `desktop:debug_default_mode_toggle` `desktop:debug_animations_toggle` `desktop:debug_slow_motion_toggle` |
 | The shell reports no QML warnings. | `desktop:no_qml_warnings` `desktop:no_debug_qml_warnings` `theme:no_qml_warnings` |
 | The Cygnet v0.1 prototype is unchanged. | `desktop:prototype_preserved` |
+| Test scripts finish before they are unloaded. | `scripts:test_scripts_complete` `scripts:declarative_script_loads` |
 
 ## Installed session
 
@@ -137,3 +161,27 @@ Every behaviour names the regression checks that protect it. `experiments/custom
 | Only the declared shell executable can list and capture windows. | `vm:undeclared_executable_lists_nothing` |
 | Ctrl+Alt+T opens Konsole. | `vm:terminal_shortcut` |
 | Ending the session releases the display for the login greeter. | `monitor:sddm_greeter_visible` |
+| Repeated shell restarts in the session keep one shell and the open applications. | `vm:repeated_session_shell_restarts` `vm:application_survives_repeated_restarts` |
+| Geometry control returns after KWin restarts. | `vm:geometry_script_after_kwin_restart` `vm:bridge_after_kwin_restart` `vm:reflow_after_kwin_restart` |
+| Appearance settings persist across a reboot. | `vm:settings_persist_across_reboot` `vm:reflow_after_reboot` |
+| Ending the session leaves no compositor, shell or capture streams behind. | `vm:session_ends_cleanly` `vm:no_streams_after_session` |
+
+## Platform boundaries
+
+| Behaviour | Checks |
+| --- | --- |
+| Presentation code reaches windows, themes, capture and compositor animation only through their adapters. | `boundaries:window_handle_boundary` `boundaries:cell_theme_boundary` `boundaries:controller_boundary` `boundaries:capture_boundary` |
+| Every provisioning requirement maps to distribution packages, and one task installs them. | `boundaries:requirements_mapped` `boundaries:single_package_installer` |
+| Virtual machine settings are applied only when requested. | `boundaries:vm_settings_opt_in` |
+
+## Platform implementation checks
+
+These checks test the current platform integration. A different platform would replace them with its own.
+
+| Area | Checks |
+| --- | --- |
+| KWin scripting | `scripts:starts_after_other_script_unloaded` `scripts:starts_unstarted_script` `scripts:reloads_unloaded_script` `scripts:script_outlives_shell` `scripts:geometry_survives_other_unloads` `scripts:test_scripts_complete` `scripts:declarative_script_loads` `presentation:bridge_reconnects` `vm:geometry_bridge_connected` |
+| KWin effects | `presentation:flight_effect_loaded` `lifecycle:minimize_elevates_in_compositor` `lifecycle:restore_elevates_in_compositor` `lifecycle:minimize_releases_compositor_state` `lifecycle:restore_releases_compositor_state` `lifecycle:reversal_releases_compositor_state` `lifecycle:double_reversal_releases_compositor_state` `lifecycle:geometry_change_in_flight_releases` `lifecycle:closure_in_flight_clears_compositor` `lifecycle:shell_crash_releases_elevation` `lifecycle:effect_load_failure_detected` `lifecycle:effect_recovers` `animations:unloaded_effect_noticed` `animations:effect_reloaded` `vm:flight_effect_installed` `flight:flight_effect_loaded` `vm:flight_follows_kwin_animations` |
+| KWin capture | `presentation:preview_geometry_published` `capture:cached_releases_offscreen` `capture:exclusion_releases_offscreen` `lifecycle:refresh_releases_offscreen_rendering` `vm:undeclared_executable_lists_nothing` |
+| KDE appearance | `theme:dark_has_breeze_roles` `theme:light_has_breeze_roles` `theme:third_party_scheme` `desktop:settings_without_review_window` `vm:kde_fonts_installed` `vm:kde_default_fonts` `vm:emoji_font_installed` |
+| Session and provisioning | `vm:no_plasmashell` `vm:shell_started_by_session` `vm:session_runs_presentation_shell` `vm:scheduled_shell_retained` `vm:kwin_restarts` `vm:geometry_script_after_kwin_restart` `monitor:sddm_greeter_visible` `boundaries:requirements_mapped` `boundaries:single_package_installer` `boundaries:vm_settings_opt_in` `boundaries:animations_not_forced` |

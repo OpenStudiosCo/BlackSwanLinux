@@ -166,6 +166,36 @@ Shell RSS was 236 MiB before and after ten further Reflow cycles, compared with 
 
 ## Limitations
 
-- Refresh matching assumes the capture covers exactly the window frame at the screen's device pixel ratio. A popup extending beyond the window or a fractional scale that Qt reports differently makes the wait fall through to its timeout.
+- Refresh matching assumes the capture covers exactly the window frame at the output's scale. A popup extending beyond the window makes the wait fall through to its timeout.
 - A shell delayed by more than the 80 ms hold can still show a brief gap.
 - If many windows refresh at once, later ones wait for budget within the 1.5 s wake timeout.
+
+## M3.4.2 stabilisation
+
+```sh
+experiments/custom-shell/m342.py scripts --headless
+experiments/custom-shell/m342.py animations --headless
+experiments/custom-shell/m342.py display --headless
+```
+
+Results are in [m3.4.2-results](../../experiments/m3.4.2-results/README.md).
+
+### Geometry script lifecycle
+
+KWin 6.6.7 and 6.8.4 number a new script by the count of loaded scripts. After an earlier script is unloaded, that number can repeat one still in use, and `/Scripting/Script<id>.run` then reaches the wrong script. [GeometryBridge](../../experiments/custom-shell/presentation/geometry.cpp) now calls `org.kde.kwin.Scripting.start`, which runs every loaded script that is not yet running. It does so for a script left by an earlier shell as well.
+
+Every 2 s the bridge checks that the script is still loaded. If the script is gone, or has not polled for 6 s, the bridge reports itself disconnected and loads a replacement. It gives up after three attempts. The controller then forgets the window facts it had, and windows fall back to Scale until the replacement reports them.
+
+The script stays loaded for the life of KWin, so geometry saved for a reflowed window survives a shell crash. It ends with the compositor. The test helpers in [m3_hosts.py](../../experiments/shared/m3_hosts.py) use the same start call, and each test script unloads itself after its body has run.
+
+### Animation fallback
+
+[CompositorAnimation](../../experiments/custom-shell/presentation/animation.cpp) now owns the KWin effect calls and the `AnimationDurationFactor` lookup. Each flight checks that the effect is still loaded, and later transitions are immediate if it was unloaded from outside.
+
+The speed chosen in `kcm_animations` reaches the shell. The minimize effect chosen there is not followed: the shell unloads squash and magiclamp and uses its own flight effect. Provisioning does not force animations on, so KWin's decision to disable them on software rendering is respected.
+
+### Fractional scaling
+
+`geometry.js` reports `window.output.devicePixelRatio`, and Reflow matches frames with that scale. Qt's device pixel ratio is used only when the script reports none.
+
+On KWin 6.6.7 a configure event sent before a scale change could leave the taskbar at its previous width. `PresentationShell.qml` now reapplies its width when that happens, at most three times per output width.

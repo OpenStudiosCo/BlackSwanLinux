@@ -1,0 +1,407 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "shell": "m3.3.1",
+  "checks": {
+    "effect_load_confirmed": {
+      "ok": true,
+      "settings": {
+        "animations": true,
+        "connected": true,
+        "debug": false,
+        "default": "scale",
+        "duration": 280,
+        "effect": true,
+        "factor": 1,
+        "flight": 280,
+        "target": [
+          480,
+          320
+        ]
+      }
+    },
+    "probe_preview_filled": {
+      "ok": true,
+      "rgb": [
+        230,
+        46,
+        46
+      ]
+    },
+    "minimize_elevates_in_compositor": {
+      "ok": true,
+      "handover": {
+        "span_ms": 388.8,
+        "start": 1798588353247,
+        "end": 1798588353636,
+        "reveal_ms": 269,
+        "covered_ms": 120,
+        "latency_ms": 13
+      }
+    },
+    "preview_revealed_under_landed_window": {
+      "ok": true,
+      "handover": {
+        "span_ms": 388.8,
+        "start": 1798588353247,
+        "end": 1798588353636,
+        "reveal_ms": 269,
+        "covered_ms": 120,
+        "latency_ms": 13
+      }
+    },
+    "minimize_releases_compositor_state": {
+      "ok": true
+    },
+    "minimized_preview_shows_content": {
+      "ok": true,
+      "rgb": [
+        230,
+        46,
+        46
+      ]
+    },
+    "scale_keeps_geometry": {
+      "ok": true
+    },
+    "restore_elevates_in_compositor": {
+      "ok": true,
+      "handover": {
+        "span_ms": 309.1,
+        "start": 1798588353687,
+        "end": 1798588353996,
+        "reveal_ms": 280,
+        "covered_ms": 29,
+        "latency_ms": 9
+      }
+    },
+    "restore_releases_compositor_state": {
+      "ok": true
+    },
+    "restored_preview_shows_content": {
+      "ok": true
+    },
+    "flight_animates_both_attributes": {
+      "ok": true,
+      "compositor": {
+        "minimized": true,
+        "elevated": true,
+        "painted": true
+      },
+      "effect": "Animating window: BlackSwanProbe 0\nAnimation: Size\n     From: 900,520\n       To: 173,99\n  Started: 409ms ago\n Duration: 1500ms\n   Passed: 400ms\nAnimation: Position\n     From: 530,300\n       To: 669.5,651.5\n  Started: 409ms ago\n Duration: 1500ms\n   Passed: 400ms\n"
+    },
+    "no_placeholder_while_minimizing": {
+      "ok": true,
+      "rgb": [
+        19,
+        22,
+        26
+      ]
+    },
+    "no_placeholder_while_restoring": {
+      "ok": true,
+      "rgb": [
+        19,
+        22,
+        26
+      ]
+    },
+    "reversal_keeps_elevation": {
+      "ok": true
+    },
+    "reversal_releases_compositor_state": {
+      "ok": true
+    },
+    "double_reversal_releases_compositor_state": {
+      "ok": true
+    },
+    "after_double_reversal_restore": {
+      "ok": true
+    },
+    "slow_minimize_releases": {
+      "ok": true
+    },
+    "geometry_change_in_flight_releases": {
+      "ok": true
+    },
+    "geometry_change_in_flight_kept": {
+      "ok": true,
+      "geometry": [
+        120,
+        60,
+        860,
+        500
+      ]
+    },
+    "restore_during_handover_releases": {
+      "ok": true
+    },
+    "maximized_flies_in_compositor": {
+      "ok": true,
+      "handover": {
+        "span_ms": 408.7,
+        "start": 1798588364347,
+        "end": 1798588364756,
+        "reveal_ms": 269,
+        "covered_ms": 140,
+        "latency_ms": 11
+      }
+    },
+    "maximized_minimize_releases": {
+      "ok": true
+    },
+    "maximized_geometry_unchanged": {
+      "ok": true,
+      "reason": "maximized"
+    },
+    "maximized_restore_releases": {
+      "ok": true
+    },
+    "maximized_restored": {
+      "ok": true
+    },
+    "reflow_releases_compositor_state": {
+      "ok": true
+    },
+    "reflow_refresh_ends_on_frame": {
+      "ok": true,
+      "refresh": "frame",
+      "ms": 129,
+      "frame": [
+        480,
+        277
+      ],
+      "geometry": [
+        80,
+        40,
+        480,
+        277
+      ]
+    },
+    "refresh_returns_to_schedule": {
+      "ok": true,
+      "mode": "intermittent",
+      "reason": "minimized",
+      "content": "intermittent"
+    },
+    "refresh_releases_offscreen_rendering": {
+      "ok": true
+    },
+    "reflowed_preview_shows_content": {
+      "ok": true,
+      "rgb": [
+        217,
+        45,
+        46
+      ],
+      "source": [
+        480,
+        277
+      ]
+    },
+    "refresh_reuses_stream": {
+      "ok": true
+    },
+    "reflow_restore_releases": {
+      "ok": true
+    },
+    "reflow_restore_geometry": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "capture_live_after_reflow_restore": {
+      "ok": true,
+      "reason": "focused"
+    },
+    "rapid_scale_releases": {
+      "ok": true
+    },
+    "rapid_scale_state": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ],
+      "reason": "override"
+    },
+    "rapid_reflow_releases": {
+      "ok": true
+    },
+    "rapid_reflow_state": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ],
+      "reason": "override"
+    },
+    "exclusion_during_refresh_releases_capture": {
+      "ok": true,
+      "woke": true,
+      "reason": "capture ineligible"
+    },
+    "exclusion_during_refresh_releases_compositor": {
+      "ok": true
+    },
+    "exclusion_during_refresh_restores_geometry": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "lock_during_refresh_releases_capture": {
+      "ok": true,
+      "woke": true,
+      "reason": "capture ineligible"
+    },
+    "lock_during_refresh_releases_compositor": {
+      "ok": true
+    },
+    "lock_during_refresh_restores_geometry": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "fullscreen_during_refresh_suspends": {
+      "ok": true
+    },
+    "fullscreen_during_refresh_restores": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "closure_in_flight_clears_compositor": {
+      "ok": true
+    },
+    "disabling_in_flight_releases_elevation": {
+      "ok": true,
+      "compositor": {
+        "minimized": true,
+        "elevated": false,
+        "painted": false
+      }
+    },
+    "disabled_animations_do_not_elevate": {
+      "ok": true
+    },
+    "animations_reenabled": {
+      "ok": true
+    },
+    "system_speed_scales_flight": {
+      "ok": true,
+      "flight": 560,
+      "handover": {
+        "span_ms": 695.1,
+        "start": 1798588382895,
+        "end": 1798588383590,
+        "reveal_ms": 546,
+        "covered_ms": 149,
+        "latency_ms": 14
+      }
+    },
+    "scaled_flight_releases": {
+      "ok": true
+    },
+    "system_disabled_animations_respected": {
+      "ok": true,
+      "flight": 0
+    },
+    "system_speed_restored": {
+      "ok": true
+    },
+    "effect_load_failure_detected": {
+      "ok": true,
+      "settings": {
+        "animations": true,
+        "connected": true,
+        "debug": false,
+        "default": "scale",
+        "duration": 280,
+        "effect": false,
+        "factor": 1,
+        "flight": 0,
+        "target": [
+          480,
+          320
+        ]
+      }
+    },
+    "no_flight_without_effect": {
+      "ok": true
+    },
+    "reflow_without_effect": {
+      "ok": true,
+      "reason": "override"
+    },
+    "restore_without_effect": {
+      "ok": true
+    },
+    "effect_recovers": {
+      "ok": true
+    },
+    "concurrent_static_and_slow_reflow": {
+      "ok": true,
+      "failures": [],
+      "refresh_ms": [
+        125,
+        125,
+        125,
+        125,
+        92,
+        126,
+        125,
+        132,
+        201,
+        67,
+        117,
+        125
+      ]
+    },
+    "concurrent_release": {
+      "ok": true
+    },
+    "shell_crash_releases_elevation": {
+      "ok": true,
+      "compositor": {
+        "minimized": true,
+        "elevated": false,
+        "painted": false
+      }
+    },
+    "flight_after_restart": {
+      "ok": true,
+      "handover": {
+        "span_ms": 414.0,
+        "start": 1798588403691,
+        "end": 1798588404105,
+        "reveal_ms": 275,
+        "covered_ms": 139,
+        "latency_ms": 25
+      }
+    },
+    "release_after_restart": {
+      "ok": true
+    }
+  }
+}

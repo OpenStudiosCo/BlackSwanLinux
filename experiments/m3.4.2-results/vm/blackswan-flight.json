@@ -1,0 +1,196 @@
+{
+  "session": "blackswan",
+  "phase": "flight",
+  "checks": {
+    "geometry_bridge_connected": {
+      "ok": true
+    },
+    "flight_effect_installed": {
+      "ok": true
+    },
+    "flight_follows_kwin_animations": {
+      "ok": true,
+      "animations": true,
+      "loaded": true
+    },
+    "kde_default_fonts": {
+      "ok": true,
+      "font": "Noto Sans",
+      "fixed": "Hack"
+    },
+    "dark_scheme_default": {
+      "ok": true,
+      "scheme": "BlackSwanDark"
+    },
+    "flight_effect_loaded": {
+      "ok": true,
+      "effects": [
+        "shakecursor",
+        "outputlocator",
+        "colorpicker",
+        "zoom",
+        "screenedge",
+        "login",
+        "sessionquit",
+        "logout",
+        "slidingpopups",
+        "windowaperture",
+        "slide",
+        "blackswan-flight",
+        "maximize",
+        "scale",
+        "dimscreen",
+        "fadingpopups",
+        "frozenapp",
+        "fullscreen",
+        "dialogparent",
+        "windowview",
+        "tileseditor",
+        "overview",
+        "highlightwindow",
+        "blendchanges",
+        "startupfeedback",
+        "systembell",
+        "screentransform",
+        "kscreen"
+      ]
+    },
+    "preview_geometry_published": {
+      "ok": true,
+      "published": "589,18,138,100"
+    },
+    "presentation_menu_fits": {
+      "ok": true,
+      "rect": [
+        658,
+        52,
+        144,
+        98
+      ],
+      "window": [
+        1256,
+        276
+      ]
+    },
+    "reflow_resizes": {
+      "ok": true,
+      "before": [
+        80,
+        40,
+        900,
+        500
+      ],
+      "after": [
+        80,
+        40,
+        480,
+        267
+      ],
+      "reason": "override"
+    },
+    "reflow_restores": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        500
+      ]
+    },
+    "minimize_flies": {
+      "ok": true,
+      "flying": true,
+      "active": true
+    },
+    "flight_ends": {
+      "ok": true
+    },
+    "restore_flies": {
+      "ok": true
+    },
+    "restore_ends": {
+      "ok": true
+    }
+  },
+  "compositor": {
+    "kwin": "6.6.7",
+    "compositing": "OpenGL",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "output": [
+      1280,
+      720
+    ],
+    "cursor_theme": "default"
+  },
+  "kwin_animations": true,
+  "theme": {
+    "applying": false,
+    "colors": {
+      "accent": [
+        255,
+        127,
+        102
+      ],
+      "accent_text": [
+        28,
+        18,
+        16
+      ],
+      "control": [
+        35,
+        41,
+        48
+      ],
+      "desktop": [
+        47,
+        51,
+        57
+      ],
+      "focus": [
+        255,
+        127,
+        102
+      ],
+      "muted": [
+        163,
+        173,
+        184
+      ],
+      "raised": [
+        37,
+        43,
+        51
+      ],
+      "secondary": [
+        92,
+        200,
+        188
+      ],
+      "sunken": [
+        19,
+        22,
+        26
+      ],
+      "surface": [
+        26,
+        30,
+        36
+      ],
+      "text": [
+        238,
+        240,
+        242
+      ]
+    },
+    "fixed_font": "Hack",
+    "font": "Noto Sans",
+    "font_points": 10,
+    "icon_revision": 1,
+    "icons": "breeze",
+    "scheme": "BlackSwanDark",
+    "small_points": 8
+  },
+  "logs": {
+    "shell.log": "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nerror creating screencast \"Could not find window id {fa911876-6507-4213-b278-d91dfc17dc24}\"\n"
+  }
+}

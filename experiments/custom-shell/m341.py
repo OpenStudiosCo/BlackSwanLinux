@@ -33,7 +33,8 @@ PROTOTYPE = "prototypes/desktop/Cygnet v0.1.html"
 PROTOTYPE_SHA256 = "5b92ef9cff97f870ec4cfb6ec53dae289440915798ea9130f86b625d1d7d3d6d"
 SIZES = ("1280x720", "1920x1080")
 SUITES = (("m32", "test"), ("m33", "test"), ("m331", "test"), ("m340", "test"),
-          ("m341", "capture"), ("m341", "test"), ("m341", "persist"))
+          ("m341", "capture"), ("m341", "test"), ("m341", "persist"),
+          ("m342", "scripts"), ("m342", "animations"), ("m342", "display"))
 FONT_SIZES = (6, 8, 10, 14, 20, 26, 32)
 ACCENT = (60, 140, 230)
 
@@ -447,14 +448,29 @@ def sandbox(args, argv, stage="", extra=()):
 SPEC = "docs/specification.md"
 SPEC_SUITES = {"capture": "m341-capture-{}.json", "presentation": "presentation-test-{}.json",
                "lifecycle": "m331-test-{}.json", "theme": "m340-test-{}.json", "desktop": "m341-test-{}.json",
-               "persist": "m341-persist-{}.json"}
+               "persist": "m341-persist-{}.json", "scripts": "m342-scripts-{}.json",
+               "animations": "m342-animations-{}.json", "display": "m342-display-{}.json",
+               "boundaries": "m342-boundaries.json"}
+PLATFORM_SECTION = "## Platform implementation checks"
+
+
+def references(text):
+    prefixes = "|".join([*SPEC_SUITES, "unit", "vm", "flight", "monitor"])
+    return re.findall(rf"`({prefixes}):([\w*]+)`", text)
 
 
 def spec_references():
     """Return the suite:check references named in the desktop specification."""
+    return references((ROOT / SPEC).read_text().split(PLATFORM_SECTION)[0])
+
+
+def spec_classes():
+    """Split the references into portable behaviour and platform implementation checks."""
     text = (ROOT / SPEC).read_text()
-    prefixes = "|".join([*SPEC_SUITES, "unit", "vm", "flight", "monitor"])
-    return re.findall(rf"`({prefixes}):([\w*]+)`", text)
+    refs = spec_references()
+    platform = references(text.split(PLATFORM_SECTION, 1)[1]) if PLATFORM_SECTION in text else []
+    unknown = [f"{p}:{n}" for p, n in platform if (p, n) not in refs]
+    return {"portable": [r for r in refs if r not in platform], "platform": platform, "unknown": unknown}
 
 
 def check_spec(out, size, units):
@@ -469,7 +485,10 @@ def check_spec(out, size, units):
         found = [v for k, v in suites[prefix].items() if fnmatch.fnmatchcase(k, name)]
         if not found or not all(v["ok"] and "skipped" not in v for v in found):
             missing.append(f"{prefix}:{name}")
-    return {"ok": bool(refs) and not missing, "passed": len(refs) - len(missing), "failed": missing}
+    classes = spec_classes()
+    missing += [f"unclassified:{r}" for r in classes["unknown"]]
+    return {"ok": bool(refs) and bool(classes["platform"]) and not missing, "passed": len(refs) - len(missing),
+            "failed": missing, "portable": len(classes["portable"]), "platform": len(classes["platform"])}
 
 
 def regression(args):
@@ -492,6 +511,12 @@ def regression(args):
     failed = [k for k, v in units.items() if not v["ok"]]
     summary["unit"] = {"ok": not failed, "passed": len(units) - len(failed), "failed": failed}
     print(json.dumps({"unit": summary["unit"]}), flush=True)
+    r = subprocess.run([sys.executable, str(ROOT / HERE / "m342.py"), "boundaries", "--results", str(out)],
+                       capture_output=True, text=True)
+    lines = [line for line in r.stdout.splitlines() if line.startswith('{"passed"')]
+    summary["m342-boundaries"] = {"ok": r.returncode == 0, **(json.loads(lines[-1]) if lines else
+                                                             {"output": (r.stdout + r.stderr)[-1500:]})}
+    print(json.dumps({"m342-boundaries": summary["m342-boundaries"]}), flush=True)
     for size in SIZES:
         for script, mode in SUITES:
             key = f"{script}-{mode}-{size}"

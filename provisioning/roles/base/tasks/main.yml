@@ -1,9 +1,9 @@
 - name: Install base packages
-  ansible.builtin.apt:
-    name: "{{ manifest.groups.base.packages }}"
-    install_recommends: false
-    update_cache: true
-    cache_valid_time: 86400
+  ansible.builtin.include_role:
+    name: packages
+  vars:
+    package_groups: [base]
+    package_update_cache: true
 
 - name: Boot into the graphical target
   ansible.builtin.file:

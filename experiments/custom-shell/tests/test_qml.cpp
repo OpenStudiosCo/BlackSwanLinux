@@ -5,7 +5,12 @@
 #include "launcher.h"
 
 #include <QGuiApplication>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QQmlComponent>
+#include <QQuickItem>
+#include <QQuickWindow>
 #include <QQmlEngine>
 #include <QTemporaryDir>
 #include <QTest>
@@ -55,7 +60,7 @@ private Q_SLOTS:
                                  "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/TestChannel.qml",
                                  "qml/ServicesButton.qml", "qml/ServicesDrawer.qml", "PresentationShell.qml",
                                  "qml/PresentationBar.qml", "qml/PresentationCell.qml",
-                                 "qml/PresentationControls.qml", "theme/ThemeIcon.qml", "theme/ThemeReview.qml"})
+                                 "qml/PresentationControls.qml", "theme/ThemeIcon.qml", "theme/ThemeMenu.qml", "theme/ThemeReview.qml"})
             QTest::newRow(name) << Shell + QLatin1Char('/') + QLatin1String(name);
         for (const char *name : {"KWinAdapter.qml", "KWinWindow.qml", "KWinPreview.qml"})
             QTest::newRow(name) << Adapter + QStringLiteral("/BlackSwan/") + QLatin1String(name);
@@ -115,6 +120,53 @@ private Q_SLOTS:
         QVERIFY(source);
         QVERIFY(source->metaObject()->indexOfProperty("ready") >= 0);
         QVERIFY(source->metaObject()->indexOfProperty("usingDmaBuf") >= 0);
+    }
+
+    // Desktop behaviour against a stand-in window adapter, without KWin.
+    void taskbarFollowsFakeAdapter()
+    {
+        auto adapter = create(Shell + QStringLiteral("/tests/FakeAdapter.qml"));
+        QVERIFY(adapter);
+        QQuickWindow window;
+        window.resize(1280, 136);
+        auto bar = create(Shell + QStringLiteral("/qml/PresentationBar.qml"),
+                          {{QStringLiteral("adapter"), QVariant::fromValue(adapter.get())}});
+        QVERIFY(bar);
+        auto *item = qobject_cast<QQuickItem *>(bar.get());
+        item->setParentItem(window.contentItem());
+        item->setWidth(1000);
+        window.show();
+
+        auto call = [&](const char *method, const QString &id) {
+            QVERIFY(QMetaObject::invokeMethod(adapter.get(), method, Q_ARG(QVariant, id)));
+        };
+        auto command = [&](const QString &verb, const QString &id = QString()) {
+            QVariant out;
+            QMetaObject::invokeMethod(bar.get(), "command", Q_RETURN_ARG(QVariant, out), Q_ARG(QVariant, verb),
+                                      Q_ARG(QVariant, id), Q_ARG(QVariant, QString()));
+            return QJsonDocument::fromJson(out.toString().toUtf8()).object();
+        };
+        auto windows = [&] { return command(QStringLiteral("list")).value(QStringLiteral("windows")).toArray(); };
+        auto actions = [&] { return adapter->property("actions").toStringList(); };
+
+        call("add", QStringLiteral("one"));
+        call("add", QStringLiteral("two"));
+        QCOMPARE(windows().size(), 2);
+        QCOMPARE(windows()[0].toObject().value(QStringLiteral("id")).toString(), QStringLiteral("one"));
+
+        QVERIFY(command(QStringLiteral("activate"), QStringLiteral("one")).value(QStringLiteral("ok")).toBool());
+        QVERIFY(windows()[0].toObject().value(QStringLiteral("active")).toBool());
+        QVERIFY(command(QStringLiteral("minimize"), QStringLiteral("one")).value(QStringLiteral("ok")).toBool());
+        QVERIFY(windows()[0].toObject().value(QStringLiteral("minimized")).toBool());
+        QVERIFY(command(QStringLiteral("restore"), QStringLiteral("one")).value(QStringLiteral("ok")).toBool());
+        QVERIFY(!windows()[0].toObject().value(QStringLiteral("minimized")).toBool());
+        QVERIFY(command(QStringLiteral("exclude"), QStringLiteral("two")).value(QStringLiteral("ok")).toBool());
+        QVERIFY(command(QStringLiteral("close"), QStringLiteral("two")).value(QStringLiteral("ok")).toBool());
+        QCOMPARE(windows().size(), 1);
+        QCOMPARE(actions(), QStringList({"activate:one", "minimize:one", "activate:one", "close:two"}));
+        call("remove", QStringLiteral("one"));
+        QCOMPARE(windows().size(), 0);
+        item->setParentItem(nullptr);
     }
 
     void taskModelProvidesUsedMembers()

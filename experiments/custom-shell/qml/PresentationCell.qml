@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Controls
-import org.kde.kirigami as Kirigami
 import BlackSwan.Capture 1.0
 import BlackSwan.Presentation 1.0
 import "../theme"
@@ -42,8 +41,8 @@ Rectangle {
         focused: cell.handle.active
         minimized: cell.handle.minimized
         otherWorkspace: !cell.handle.onAllWorkspaces && cell.handle.workspace !== cell.bar.adapter.currentDesktop
-        fullscreen: !!cell.handle.model.IsFullScreen
-        output: cell.bar.outputOf(cell.handle.model.ScreenGeometry)
+        fullscreen: cell.handle.fullscreen
+        output: cell.bar.outputOf(cell.handle.screenGeometry)
         previewVisible: cell.onScreen
     }
 
@@ -56,7 +55,7 @@ Rectangle {
         // Only a running refresh keeps the hidden client drawing.
         streaming: capture.refreshReady
         hasContent: capture.content !== "none"
-        captureScale: cell.bar.scaleOf(cell.handle.model.ScreenGeometry)
+        captureScale: cell.bar.scaleOf(cell.handle.screenGeometry)
         available: cell.bar.taskbarShown && capture.mode !== "suspended" && cell.onScreen
         onRestoreReady: cell.handle.activate()
     }
@@ -73,6 +72,11 @@ Rectangle {
     Text {
         id: placeholder
         anchors.centerIn: parent
+        width: Math.min(implicitWidth, Math.max(0, cell.width - 8))
+        height: Math.min(implicitHeight, Math.max(0, cell.height - 8))
+        clip: implicitHeight > height
+        verticalAlignment: Text.AlignVCenter
+        elide: Text.ElideRight
         visible: cell.capture.content === "none" && !presentation.inFlight
         text: !cell.capture.eligible ? "hidden" : cell.capture.state === "failed" ? "failed"
               : cell.capture.mode === "suspended" ? "off" : "..."
@@ -85,14 +89,17 @@ Rectangle {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 4
-        width: label.implicitWidth + 6
-        height: label.implicitHeight + 2
+        width: Math.min(label.implicitWidth + 6, Math.max(0, cell.width - 8))
+        height: Math.min(label.implicitHeight + 2, Math.max(0, cell.height - 8))
+        clip: label.implicitHeight + 2 > height
         radius: 2
         color: Theme.overlay
         visible: label.text !== "" && cell.width > 50 && !presentation.inFlight
         Text {
             id: label
             anchors.centerIn: parent
+            width: Math.min(implicitWidth, Math.max(0, tag.width - 6))
+            elide: Text.ElideRight
             text: ({ intermittent: "periodic", cached: "cached", stale: "stale" })[cell.capture.content] || ""
             color: Theme.warning
             font: Theme.text10
@@ -143,7 +150,9 @@ Rectangle {
     function look() {
         return { color: Theme.rgb(color), opacity: preview.opacity,
                  placeholder: placeholder.visible ? placeholder.text : "",
-                 label: tag.visible ? label.text : "", icon: icon.visible, badge: debugBadge.active }
+                 label: tag.visible ? label.text : "", icon: icon.visible, badge: debugBadge.active,
+                 label_rect: tag.visible ? [tag.x, tag.y, tag.width, tag.height] : [],
+                 placeholder_rect: placeholder.visible ? [placeholder.x, placeholder.y, placeholder.width, placeholder.height] : [] }
     }
 
     function show() {
@@ -183,7 +192,7 @@ Rectangle {
     property Menu menu: null
     Component {
         id: menuComponent
-        Menu {
+        ThemeMenu {
             parent: cell.bar.menuHost || cell
             popupType: Popup.Item
             // Keep the menu inside the taskbar window horizontally. The host
@@ -199,6 +208,7 @@ Rectangle {
             property real anchorY: 0
             readonly property bool scrollable: cell.bar.menuLimit > 0 && implicitHeight > cell.bar.menuLimit
             height: scrollable ? cell.bar.menuLimit : implicitHeight
+            width: cell.bar.menuHost && cell.bar.menuHost.width > 0 ? Math.min(implicitWidth, cell.bar.menuHost.width) : implicitWidth
             onImplicitHeightChanged: if (visible) cell.bar.menuHeight = implicitHeight
             onHeightChanged: if (visible) y = anchorY - height
             onOpened: y = anchorY - height
@@ -217,8 +227,6 @@ Rectangle {
                 when: popup.scrollable
                 restoreMode: Binding.RestoreBindingOrValue
             }
-            Kirigami.Theme.inherit: false
-            Kirigami.Theme.colorGroup: Kirigami.Theme.Active
             onAboutToShow: cell.bar.menuOpen = true
             onClosed: cell.bar.menuOpen = false
             Choice { text: "Default"; choice: "default"; target: presentation }
@@ -306,7 +314,7 @@ Rectangle {
         var key = [r.x, r.y, r.width, r.height].join(",")
         if (key === published) return
         published = key
-        bar.adapter.tasks.requestPublishDelegateGeometry(handle.row(), r, landing)
+        handle.publishPreviewGeometry(r, landing)
     }
 
     onXChanged: if (bar) bar.publishLater()

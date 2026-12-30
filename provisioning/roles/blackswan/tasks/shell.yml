@@ -28,6 +28,7 @@
       - "{{ source_dir }}/experiments/custom-shell"
       - "{{ source_dir }}/experiments/kwin/qml/BlackSwan"
     patterns: ["*.qml", qmldir]
+    excludes: [FakeAdapter.qml]
     recurse: true
   register: blackswan_qml
 

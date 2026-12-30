@@ -33,8 +33,8 @@ Rectangle {
         focused: cell.handle.active
         minimized: cell.handle.minimized
         otherWorkspace: !cell.handle.onAllWorkspaces && cell.handle.workspace !== cell.bar.adapter.currentDesktop
-        fullscreen: !!cell.handle.model.IsFullScreen
-        output: cell.bar.outputOf(cell.handle.model.ScreenGeometry)
+        fullscreen: cell.handle.fullscreen
+        output: cell.bar.outputOf(cell.handle.screenGeometry)
         previewVisible: cell.x + cell.width > cell.bar.viewportX && cell.x < cell.bar.viewportX + cell.bar.width
     }
 

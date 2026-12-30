@@ -7,6 +7,7 @@
 
 #include <QDBusContext>
 #include <QDBusMessage>
+#include <QElapsedTimer>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QObject>
@@ -35,8 +36,17 @@ Q_SIGNALS:
 
 private:
     void flush();
-    void loadScript(const QString &script);
+    void loadScript();
+    void runScripts();
+    void watch();
+    void recover();
+    void setConnected(bool v);
 
+    QString m_script;
+    QTimer m_watch;
+    QElapsedTimer m_seen;
+    int m_attempts = 0;
+    bool m_loading = false;
     QJsonArray m_queue;
     QDBusMessage m_waiting;
     bool m_hasWaiting = false;

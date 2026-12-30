@@ -2,19 +2,12 @@
 
 #include <algorithm>
 #include <cmath>
-#include <KConfigGroup>
-#include <QDBusConnection>
 #include <QDateTime>
-#include <QDBusMessage>
-#include <QDBusPendingCallWatcher>
-#include <QDBusPendingReply>
-#include <QDBusVariant>
 #include <QJsonArray>
 
 using namespace blackswan::presentation;
 
 namespace {
-const QString Effect = QStringLiteral("blackswan-flight");
 constexpr int WakeTimeout = 1500;
 constexpr int ReplyTimeout = 2500;
 constexpr int RefreshTimeout = 600;
@@ -42,35 +35,6 @@ Size toSize(const QJsonValue &v)
 
 QVariantList list(const Rect &r) { return {r.x, r.y, r.width, r.height}; }
 
-QDBusPendingCall effectCall(const QString &method, const QString &name)
-{
-    auto m = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"),
-                                            QStringLiteral("org.kde.kwin.Effects"), method);
-    m << name;
-    return QDBusConnection::sessionBus().asyncCall(m);
-}
-
-void effectQuery(QObject *context, const QString &method, std::function<void(bool)> done)
-{
-    auto *w = new QDBusPendingCallWatcher(effectCall(method, Effect), context);
-    QObject::connect(w, &QDBusPendingCallWatcher::finished, context, [done](QDBusPendingCallWatcher *w) {
-        w->deleteLater();
-        QDBusPendingReply<bool> reply = *w;
-        done(!reply.isError() && reply.value());
-    });
-}
-
-// Store the flight duration where the scripted effect reads it.
-void writeDuration(int ms)
-{
-    KSharedConfigPtr kwin = KSharedConfig::openConfig(QStringLiteral("kwinrc"), KConfig::NoGlobals);
-    kwin->reparseConfiguration();
-    KConfigGroup group = kwin->group(QStringLiteral("Effect-%1").arg(Effect));
-    if (group.readEntry("Duration", 280) == ms) return;
-    group.writeEntry("Duration", ms);
-    // Writes the pending change on every supported KConfig version.
-    kwin->reparseConfiguration();
-}
 } // namespace
 
 PresentationWindow::PresentationWindow(QObject *parent)
@@ -200,8 +164,8 @@ void PresentationWindow::setStreaming(bool v)
 
 bool PresentationWindow::matches(const Size &want) const
 {
-    // KWin captures a window at its output's scale.
-    const double scale = m_captureScale > 0 ? m_captureScale : 1.0;
+    // KWin captures a window at its output's scale, which Qt may round.
+    const double scale = m_outputScale > 0 ? m_outputScale : m_captureScale > 0 ? m_captureScale : 1.0;
     return std::abs(m_frame.width - want.width * scale) <= 2 && std::abs(m_frame.height - want.height * scale) <= 2;
 }
 
@@ -294,6 +258,7 @@ void PresentationWindow::beginFlight()
     }
     m_flightClock.start();
     setInFlight(true);
+    m_controller->verifyEffect();
     // The compositor holds a landed window over the preview for Handover ms,
     // so revealing at the expected landing time is covered by the window.
     m_flight.start(m_flightSpan);
@@ -506,6 +471,16 @@ void PresentationWindow::cancelShow()
     reevaluate();
 }
 
+void PresentationWindow::lostGeometry()
+{
+    m_facts.known = false;
+    m_reflowed = false;
+    m_inspected = false;
+    m_adopted = false;
+    if (m_step != Step::Idle && m_step != Step::Landing && m_step != Step::Showing) finish();
+    reevaluate();
+}
+
 void PresentationWindow::handle(const QJsonObject &e)
 {
     const QString type = e.value(QStringLiteral("type")).toString();
@@ -514,6 +489,7 @@ void PresentationWindow::handle(const QJsonObject &e)
     if (type == QLatin1String("info")) {
         m_facts.known = true;
         m_facts.geometry = geometry;
+        m_outputScale = e.value(QStringLiteral("scale")).toDouble();
         m_facts.minimum = toSize(e.value(QStringLiteral("min")));
         m_facts.maximum = toSize(e.value(QStringLiteral("max")));
         m_facts.resizable = e.value(QStringLiteral("resizable")).toBool();
@@ -606,6 +582,7 @@ QVariantMap PresentationWindow::report() const
         {QStringLiteral("refresh"), m_refreshed},
         {QStringLiteral("refresh_ms"), m_refreshMs},
         {QStringLiteral("frame"), QVariantList{m_frame.width, m_frame.height}},
+        {QStringLiteral("scale"), m_outputScale},
     };
 }
 
@@ -614,17 +591,19 @@ PresentationController::PresentationController(QObject *parent)
 {
     m_debug = qEnvironmentVariableIntValue("BLACKSWAN_DEBUG") == 1;
     m_animations = qEnvironmentVariable("BLACKSWAN_ANIMATIONS") != QLatin1String("0");
-    m_globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"), KConfig::NoGlobals);
-    m_watcher = KConfigWatcher::create(m_globals);
-    connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group, const QByteArrayList &names) {
-        if (group.name() == QLatin1String("KDE") && names.contains("AnimationDurationFactor")) {
-            readFactor();
-            applyEffect();
-            notifyAll();
-        }
+    connect(&m_animation, &CompositorAnimation::factorChanged, this, [this] {
+        applyEffect();
+        notifyAll();
     });
-    readFactor();
-    connect(&m_bridge, &GeometryBridge::connectedChanged, this, &PresentationController::changed);
+    connect(&m_animation, &CompositorAnimation::loadedChanged, this, &PresentationController::notifyAll);
+    connect(&m_bridge, &GeometryBridge::connectedChanged, this, [this] {
+        if (!m_bridge.connected()) {
+            // A replacement script knows none of the geometry the old one saved.
+            m_facts.clear();
+            for (auto *w : std::as_const(m_windows)) w->lostGeometry();
+        }
+        Q_EMIT changed();
+    });
     connect(&m_bridge, &GeometryBridge::event, this, [this](const QJsonObject &e) {
         const QString id = e.value(QStringLiteral("id")).toString();
         const QString type = e.value(QStringLiteral("type")).toString();
@@ -680,69 +659,27 @@ void PresentationController::setDuration(int ms)
     notifyAll();
 }
 
-void PresentationController::readFactor()
-{
-    m_globals->reparseConfiguration();
-    m_factor = m_globals->group(QStringLiteral("KDE")).readEntry("AnimationDurationFactor", 1.0);
-}
-
 int PresentationController::wanted() const
 {
-    if (!m_animations || m_factor <= 0 || m_duration <= 0) return 0;
-    return std::max(1, int(m_duration * m_factor));
+    const double factor = m_animation.factor();
+    if (!m_animations || factor <= 0 || m_duration <= 0) return 0;
+    return std::max(1, int(m_duration * factor));
 }
 
 int PresentationController::flightDuration() const
 {
-    return m_effectLoaded ? wanted() : 0;
-}
-
-void PresentationController::setEffectLoaded(bool v)
-{
-    if (v == m_effectLoaded) return;
-    m_effectLoaded = v;
-    notifyAll();
+    return m_animation.loaded() ? wanted() : 0;
 }
 
 void PresentationController::applyEffect()
 {
     if (!m_started) return;
-    const int request = ++m_effectRequest;
-    // The stock minimize effects would otherwise animate instead.
-    effectCall(QStringLiteral("unloadEffect"), QStringLiteral("squash"));
-    effectCall(QStringLiteral("unloadEffect"), QStringLiteral("magiclamp"));
-    if (wanted() <= 0) {
-        // Let the effect release any elevated window before it is unloaded.
-        writeDuration(0);
-        effectCall(QStringLiteral("reconfigureEffect"), Effect);
-        effectCall(QStringLiteral("unloadEffect"), Effect);
-        setEffectLoaded(false);
-        return;
-    }
-    writeDuration(m_duration);
-    effectQuery(this, QStringLiteral("isEffectLoaded"), [this, request](bool loaded) {
-        if (request != m_effectRequest) return;
-        auto ready = [this, request](bool ok) {
-            if (request != m_effectRequest) return;
-            if (ok) effectCall(QStringLiteral("reconfigureEffect"), Effect);
-            setEffectLoaded(ok);
-        };
-        if (loaded) ready(true);
-        else effectQuery(this, QStringLiteral("loadEffect"), ready);
-    });
+    m_animation.apply(wanted() > 0 ? m_duration : 0);
 }
 
 void PresentationController::animating(QObject *context, std::function<void(bool)> done)
 {
-    auto m = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"),
-                                            QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
-    m << QStringLiteral("org.kde.kwin.Effects") << QStringLiteral("activeEffects");
-    auto *w = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(m, ReleaseLimit), context);
-    connect(w, &QDBusPendingCallWatcher::finished, context, [done](QDBusPendingCallWatcher *w) {
-        w->deleteLater();
-        QDBusPendingReply<QDBusVariant> reply = *w;
-        done(!reply.isError() && reply.value().variant().toStringList().contains(Effect));
-    });
+    m_animation.animating(context, ReleaseLimit, done);
 }
 
 void PresentationController::setTarget(double width, double height)
@@ -780,8 +717,8 @@ QVariantMap PresentationController::describe() const
         {QStringLiteral("flight"), flightDuration()},
         {QStringLiteral("debug"), m_debug},
         {QStringLiteral("connected"), connected()},
-        {QStringLiteral("effect"), m_effectLoaded},
-        {QStringLiteral("factor"), m_factor},
+        {QStringLiteral("effect"), m_animation.loaded()},
+        {QStringLiteral("factor"), m_animation.factor()},
         {QStringLiteral("target"), QVariantList{m_config.target.width, m_config.target.height}},
     };
 }

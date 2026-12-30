@@ -23,9 +23,7 @@ Item {
         var w = s.width * f, h = s.height * f
         return Qt.rect((width - w) / 2, (height - h) / 2, w, h)
     }
-    readonly property string path: stream && stream.source.ready
-                                   ? (stream.source.usingDmaBuf ? "pipewire-dmabuf" : "pipewire-shm")
-                                   : (cache ? "cached" : "none")
+    readonly property string path: stream && stream.transport !== "" ? stream.transport : (cache ? "cached" : "none")
 
     Item {
         id: holder
@@ -103,10 +101,9 @@ Item {
     }
 
     Connections {
-        target: view.stream ? view.stream.source : null
-        ignoreUnknownSignals: true
+        target: view.stream
         function onStreamSizeChanged() {
-            var s = view.stream.source.streamSize
+            var s = view.stream.streamSize
             if (s.width > 0 && (s.width !== view.sourceSize.width || s.height !== view.sourceSize.height))
                 view.sourceSize = s
         }

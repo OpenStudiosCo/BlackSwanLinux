@@ -113,7 +113,7 @@ Noto Sans 10 pt and Hack 10 pt, the KDE defaults, remain selected. The shell sca
 | Hack | `fonts-hack` | MIT and Bitstream Vera | KDE default monospace |
 | JetBrains Mono | `fonts-jetbrains-mono` | Apache-2.0 in the Ubuntu package | Monospace alternative |
 
-DM Sans, used by Cygnet v0.1, is not packaged in Ubuntu 26.04. `fonts-noto-core` and `fonts-hack` are installed by the Ubuntu provisioning.
+DM Sans, used by Cygnet v0.1, is not packaged in Ubuntu 26.04. `fonts-noto-core` and `fonts-hack` are installed by the Ubuntu provisioning, and `fonts-noto-color-emoji` since M3.4.2.
 
 ## Icons
 
@@ -160,7 +160,7 @@ Ubuntu provisioning installs packages without their recommendations. The depende
 | `qml6-module-qtquick-controls`, `qml6-module-qtquick-layouts` | Qt Quick Controls and Layouts | Dependencies of Kirigami and `qml6-module-org-kde-breeze` |
 | `libkf6kcmutilsquick6`, `qml6-module-org-kde-kcmutils` | Loading the settings modules | Dependencies of `plasma-workspace` |
 
-The fonts were the only runtime packages missing. The core theme packages are now listed directly so that the integration does not rely on the dependency list of `plasma-workspace`. `libkf6kcmutils-dev` was added to the `tests` group for the settings test helper. `fonts-noto-ui-core`, `fonts-noto-color-emoji` and `xdg-desktop-portal-kde` are also recommended by `plasma-integration` and remain uninstalled. `kcmshell6` is absent because `libkf6kcmutils-bin` is only recommended; the modules open through System Settings.
+The fonts were the only runtime packages missing. The core theme packages are now listed directly so that the integration does not rely on the dependency list of `plasma-workspace`. `libkf6kcmutils-dev` was added to the `tests` group for the settings test helper. `fonts-noto-ui-core`, `fonts-noto-color-emoji` and `xdg-desktop-portal-kde` are also recommended by `plasma-integration` and were left uninstalled in M3.4.1. [M3.4.2](#m342-integration) reviewed them. `kcmshell6` is absent because `libkf6kcmutils-bin` is only recommended; the modules open through System Settings.
 
 ### Installed session
 
@@ -182,11 +182,28 @@ When the menu is taller than the space above the taskbar, its height is limited 
 
 The Services drawer is limited in the same way to the output and scrolls its rows in its `Flickable`.
 
+## M3.4.2 integration
+
+The presentation menu is now a [ThemeMenu](../../experiments/custom-shell/theme/ThemeMenu.qml), which holds the Kirigami colour settings, and the Services drawer draws its icons with `ThemeIcon`. `PresentationCell.qml` no longer imports Kirigami.
+
+Cell labels and placeholders are limited to the cell and elided. The menu is no wider than the taskbar window. At the default 10 pt the appearance is unchanged.
+
+| Package | Decision | Reason |
+| --- | --- | --- |
+| `fonts-noto-color-emoji` | Default | No emoji font was installed |
+| `fonts-noto-ui-core` | Unnecessary | `fonts-noto-core` covers these scripts |
+| `xdg-desktop-portal` | Unnecessary alone | Needs a backend |
+| `xdg-desktop-portal-kde` | Optional | In the `integration` group with the frontend |
+| `kde-config-gtk-style`, `breeze-gtk-theme` | Optional | In the `integration` group; needs `kded6` running |
+| Konsole colour sync | Deferred | Konsole 25.12 cannot follow the system theme |
+
+Costs are recorded in [m3.4.2-results](../../experiments/m3.4.2-results/README.md).
+
 ## Compatibility
 
 Verified on KWin 6.8.4, Qt 6.12.1 and KDE Frameworks 6.33, and in the [Ubuntu 26.04 virtual machine](../development/ubuntu-26.04.md#m341-session) with KWin 6.6.7, Qt 6.10.2 and KDE Frameworks 6.24. The shell itself needs no new build dependency.
 
-- Menu and drawer layout are verified for fonts from 6 to 32 pt. System Settings allows larger sizes, which are untested.
+- Menu and drawer layout are verified for fonts from 6 to 72 pt. System Settings allows sizes up to 999 pt, which are untested.
 - The taskbar height is fixed, so labels on cells grow with the font inside a cell of constant height.
 - Konsole's terminal colours come from its own profile and stay dark in Light.
 - GTK applications follow the scheme only where the GTK integration is installed.

@@ -33,7 +33,7 @@ import m340  # noqa: E402
 import measure  # noqa: E402
 import workloads  # noqa: E402
 from m3_control import Control  # noqa: E402
-from m3_hosts import has_name, kwin_script, spawn  # noqa: E402
+from m3_hosts import has_name, kwin_script, scripting, spawn  # noqa: E402
 from scenario import Probe, kwin, run  # noqa: E402
 
 PREFIX = Path("/usr/local/lib/blackswan")
@@ -302,6 +302,7 @@ def session_checks(t):
                                             for n in ("Dark", "Light")))
     fonts = [f for f in ("Noto Sans", "Hack") if run("fc-list", f, "family").stdout.strip()]
     t.check("kde_fonts_installed", fonts == ["Noto Sans", "Hack"], fonts=fonts)
+    t.check("emoji_font_installed", bool(run("fc-list", "Noto Color Emoji", "family").stdout.strip()))
     if t.session == "plasma":
         t.check("plasmashell_running", bool(wait(lambda: pids("plasmashell"), 30)))
         time.sleep(5)
@@ -809,8 +810,9 @@ def started_at(pid):
 
 
 def versions():
-    manifest = json.loads((ROOT / "provisioning/ubuntu-26.04/packages.json").read_text())
-    names = [p for g in manifest["groups"].values() for p in g["packages"]]
+    sys.path.insert(0, str(ROOT / "provisioning"))
+    import requirements
+    names = requirements.packages()
     names += ["libkscreenlocker6", "plasma-desktop-data", "kglobalacceld", "libqt6core6t64", "libkf6service6"]
     r = run("dpkg-query", "-W", "-f", "${Package} ${Version} ${db:Status-Abbrev}\n", *names)
     return {f[0]: f[1] for f in map(str.split, r.stdout.splitlines()) if len(f) == 3 and f[2].startswith("ii")}
@@ -942,10 +944,127 @@ def greeter(t):
         t.info["drm_users"] = run("sudo", "-n", "sh", "-c", "fuser -v /dev/dri/* 2>&1").stdout
 
 
+def geometry_script():
+    return scripting("isScriptLoaded", "s", "blackswan-geometry")
+
+
+def harness_shell(t):
+    wait(lambda: pids("blackswan-shell"), 60, 0.5)
+    pause_supervisor()
+    t.host.start()
+    t.control("pointer", 0)
+    return bool(wait(lambda: t.control("presentation", "list")["presentation"]["connected"], 15))
+
+
+def release_shell(t):
+    t.host.stop()
+    for p in supervisors():
+        os.kill(int(p), signal.SIGCONT)
+    return wait(lambda: pids("blackswan-shell"), 15)
+
+
+def reflow_window(t, i):
+    """Reflow a new window and return its id and original geometry."""
+    c = t.control
+    _, wid = t.probe(i, "--static")
+    t.until(wid, m32.live, 15)
+
+    def pres():
+        return next((w["presentation"] for w in c.windows() if w["id"] == wid), {})
+    wait(lambda: pres().get("known"), 10)
+    m33.place(wid, 80, 40, 900, 500)
+    wait(lambda: m33.same(t.windows.find(f"BlackSwanProbe {i}")["geometry"], (80, 40, 900, 500)), 5)
+    time.sleep(0.5)
+    before = t.windows.find(f"BlackSwanProbe {i}")["geometry"]
+    c("choice", wid, "reflow")
+    c("minimize", wid)
+    p = wait(lambda: (q := pres()).get("reflowed") and not q["busy"] and q, 12) or pres()
+    after = t.windows.find(f"BlackSwanProbe {i}")["geometry"]
+    return wid, before, bool(p.get("reflowed") and after[2] < before[2])
+
+
+def restore_window(t, i, wid, before):
+    t.control("restore", wid)
+    title = f"BlackSwanProbe {i}"
+    wait(lambda: not t.control.find(title)["minimized"], 10)
+    return bool(wait(lambda: m33.same(t.windows.find(title)["geometry"], before), 5))
+
+
+def lifecycle_checks(t):
+    """Repeated restarts, recovery after a KWin restart and settings kept for the next boot."""
+    shell = wait(lambda: pids("blackswan-shell"), 60, 0.5)
+    t.check("lifecycle_shell_started", bool(shell) and bool(wait(geometry_script, 15)))
+    probe = Probe(0, "--static")
+    probe.ready()
+    t.probes.append(probe)
+    wait(streams, 15)
+    results = []
+    for _ in range(3):
+        # The supervisor gives up on a shell that keeps exiting within ten seconds.
+        time.sleep(11)
+        old = pids("blackswan-shell")[0]
+        os.kill(old, signal.SIGTERM)
+        new = wait(lambda: [p for p in pids("blackswan-shell") if p != old], 20)
+        results.append(bool(new) and geometry_script() and bool(wait(streams, 20)))
+    t.check("repeated_session_shell_restarts", all(results) and len(pids("blackswan-shell")) == 1, results=results)
+    t.check("application_survives_repeated_restarts", probe.proc.poll() is None)
+    t.close_apps()
+
+    t.check("lifecycle_bridge_connected", harness_shell(t))
+    wid, before, reflowed = reflow_window(t, 1)
+    t.check("reflow_before_kwin_restart", reflowed)
+    # Kill KWin while a window is reflowed.
+    old = pids("kwin_wayland")[0]
+    os.kill(old, signal.SIGKILL)
+    new = wait(lambda: [p for p in pids("kwin_wayland") if p != old] and owner("org.kde.KWin") not in (None, old), 30)
+    t.check("kwin_restarts_while_reflowed", bool(new))
+    t.host.stop()
+    t.close_apps()
+    # Let the paused supervisor of the old KWin end.
+    for p in supervisors():
+        os.kill(int(p), signal.SIGCONT)
+    shell = wait(lambda: len(pids("blackswan-shell")) == 1 and len(supervisors()) == 1, 30)
+    t.check("geometry_script_after_kwin_restart", bool(shell) and bool(wait(geometry_script, 20)),
+            supervisors=len(supervisors()))
+    time.sleep(3)
+    t.check("bridge_after_kwin_restart", harness_shell(t))
+    wid, before, reflowed = reflow_window(t, 2)
+    t.check("reflow_after_kwin_restart", reflowed and restore_window(t, 2, wid, before))
+    t.close_apps()
+
+    ok = t.control("theme", "scheme", "BlackSwanLight")["ok"]
+    wait(lambda: not m340.theme(t)["applying"], 10)
+    ok = t.control("theme", "font", f"{m340.theme(t)['font']}:12")["ok"] and ok
+    written = wait(lambda: (th := m340.theme(t))["scheme"] == "BlackSwanLight" and th["font_points"] == 12, 10)
+    t.check("settings_written_before_reboot", ok and written)
+    time.sleep(1)
+    t.check("session_shell_returns", bool(release_shell(t)))
+
+
+def rebooted_checks(t):
+    """Settings after a reboot and a clean end of the session."""
+    t.check("bridge_after_reboot", harness_shell(t))
+    theme = m340.theme(t)
+    t.check("settings_persist_across_reboot", theme["scheme"] == "BlackSwanLight" and theme["font_points"] == 12,
+            scheme=theme["scheme"], font_points=theme["font_points"])
+    wid, before, reflowed = reflow_window(t, 0)
+    t.check("reflow_after_reboot", reflowed and restore_window(t, 0, wid, before))
+    t.close_apps()
+    release_shell(t)
+    time.sleep(2)
+    # Stopping the display manager ends the session the way a shutdown does.
+    subprocess.run(["sudo", "-n", "systemctl", "stop", "sddm"], check=True)
+    ended = wait(lambda: not pids("kwin_wayland") and not pids("blackswan-shell") and not supervisors()
+                 and not pids("kwin_wayland_wr"), 30, 0.5)
+    left = [name for name, _ in user_processes().values() if name.startswith(("kwin", "blackswan", "Xwayland"))]
+    t.check("session_ends_cleanly", ended and not left and not has_name("org.kde.KWin"), left=left)
+    t.check("no_streams_after_session", not pids("pipewire") or not streams())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("session", choices=["plasma", "blackswan"])
-    parser.add_argument("phase", choices=["session", "footprint", "nolock", "monitor", "flight"])
+    parser.add_argument("phase", choices=["session", "footprint", "nolock", "monitor", "flight", "lifecycle", "rebooted"])
     parser.add_argument("--brief", action="store_true")
     args = parser.parse_args()
     result = {"session": args.session, "phase": args.phase}
@@ -956,6 +1075,10 @@ def main():
             footprint(t)
         elif args.phase == "flight":
             flight_checks(t)
+        elif args.phase == "lifecycle":
+            lifecycle_checks(t)
+        elif args.phase == "rebooted":
+            rebooted_checks(t)
         elif args.phase == "nolock":
             no_lock(t)
         elif args.phase == "monitor":

@@ -113,7 +113,7 @@ Item {
             var o = c.mapToItem(null, 0, 0)
             list.push({
                 id: h.id, title: h.title, app_id: h.appId, pid: h.pid, active: h.active,
-                minimized: h.minimized, workspace: h.workspace, fullscreen: !!h.model.IsFullScreen,
+                minimized: h.minimized, workspace: h.workspace, fullscreen: h.fullscreen,
                 geometry: [h.geometry.x, h.geometry.y, h.geometry.width, h.geometry.height],
                 cell: [o.x, o.y, c.width, c.height], preview: p
             })
@@ -176,7 +176,7 @@ Item {
         case "restore": h.restore(); break
         case "close": h.close(); break
         case "retry": c.capture.retry(); break
-        case "exclude": adapter.tasks.requestToggleExcludeFromCapture(h.row()); break
+        case "exclude": h.toggleCaptureExclusion(); break
         case "rebind": c.identityOverride = arg === "-" ? "" : arg; break
         case "fail": c.capture.failed(c.capture.generation, "injected failure"); break
         default: return JSON.stringify({ ok: false, error: "unknown command" })

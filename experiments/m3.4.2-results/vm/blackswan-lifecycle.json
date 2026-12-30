@@ -1,0 +1,79 @@
+{
+  "session": "blackswan",
+  "phase": "lifecycle",
+  "checks": {
+    "lifecycle_shell_started": {
+      "ok": true
+    },
+    "repeated_session_shell_restarts": {
+      "ok": true,
+      "results": [
+        true,
+        true,
+        true
+      ]
+    },
+    "application_survives_repeated_restarts": {
+      "ok": true
+    },
+    "lifecycle_bridge_connected": {
+      "ok": true
+    },
+    "reflow_before_kwin_restart": {
+      "ok": true
+    },
+    "kwin_restarts_while_reflowed": {
+      "ok": true
+    },
+    "geometry_script_after_kwin_restart": {
+      "ok": true,
+      "supervisors": 1
+    },
+    "bridge_after_kwin_restart": {
+      "ok": true
+    },
+    "reflow_after_kwin_restart": {
+      "ok": true
+    },
+    "settings_written_before_reboot": {
+      "ok": true
+    },
+    "session_shell_returns": {
+      "ok": true
+    },
+    "bridge_after_reboot": {
+      "ok": true
+    },
+    "settings_persist_across_reboot": {
+      "ok": true,
+      "scheme": "BlackSwanLight",
+      "font_points": 12
+    },
+    "reflow_after_reboot": {
+      "ok": true
+    },
+    "session_ends_cleanly": {
+      "ok": true,
+      "left": []
+    },
+    "no_streams_after_session": {
+      "ok": true
+    }
+  },
+  "compositor": {
+    "kwin": "6.6.7",
+    "compositing": "OpenGL",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "output": [
+      1280,
+      720
+    ],
+    "cursor_theme": "default"
+  },
+  "logs": {
+    "shell.log": "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nerror creating screencast \"Could not find window id {f94138f7-c90f-411b-9bc0-3a5fcc6efe01}\"\nThe Wayland connection broke. Did the Wayland compositor die?\nqt.qpa.wayland: Attempting wayland reconnect\nFailed to write to the pipe: Bad file descriptor.\nqt.qpa.wayland: There are no outputs - creating placeholder screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nerror creating screencast \"Could not find window id {fc1c8c8b-e57b-4d9b-bfc2-47442b2c6c95}\"\nMESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\n"
+  },
+  "rebooted_logs": {
+    "shell.log": "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nerror creating screencast \"Could not find window id {ff169479-62b0-470d-b5ba-08a3691b07c5}\"\n"
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "session": "blackswan",
+  "phase": "session",
+  "checks": {
+    "kwin_running": {
+      "ok": true,
+      "version": "6.6.7"
+    },
+    "opengl_compositing": {
+      "ok": true,
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)"
+    },
+    "pipewire_running": {
+      "ok": true
+    },
+    "lock_service_owned_by_kwin": {
+      "ok": true,
+      "owner": "kwin_wayland"
+    },
+    "desktop_entry_installed": {
+      "ok": true
+    },
+    "presentation_shell_launched": {
+      "ok": true
+    },
+    "scheduled_shell_retained": {
+      "ok": true
+    },
+    "colour_schemes_installed": {
+      "ok": true
+    },
+    "kde_fonts_installed": {
+      "ok": true,
+      "fonts": [
+        "Noto Sans",
+        "Hack"
+      ]
+    },
+    "emoji_font_installed": {
+      "ok": true
+    },
+    "no_plasmashell": {
+      "ok": true
+    },
+    "session_selectable": {
+      "ok": true
+    },
+    "shell_started_by_session": {
+      "ok": true
+    },
+    "shell_environment": {
+      "ok": true,
+      "desktop": "BlackSwan:KDE",
+      "kwin_compose": "O2"
+    },
+    "session_runs_presentation_shell": {
+      "ok": true
+    },
+    "desktop_entry_precedes_session": {
+      "ok": true
+    },
+    "desktop_surface": {
+      "ok": true,
+      "geometry": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "desktop": true
+    },
+    "taskbar_surface": {
+      "ok": true,
+      "geometry": [
+        12,
+        944,
+        1896,
+        136
+      ],
+      "dock": true
+    },
+    "taskbar_at_bottom": {
+      "ok": true
+    },
+    "desktop_rendered": {
+      "ok": true,
+      "rgb": [
+        47,
+        51,
+        57
+      ]
+    },
+    "empty_taskbar_visible": {
+      "ok": true,
+      "rgb": [
+        26,
+        30,
+        36
+      ]
+    },
+    "application_launches": {
+      "ok": true
+    },
+    "capture_stream_without_harness": {
+      "ok": true,
+      "streams": [
+        "blackswan-shell [Stream/Input/Video]"
+      ]
+    },
+    "preview_visible_without_harness": {
+      "ok": true,
+      "rgb": [
+        230,
+        46,
+        46
+      ],
+      "expected": [
+        230,
+        46,
+        46
+      ]
+    },
+    "session_restarts_shell": {
+      "ok": true
+    },
+    "application_survives_shell_restart": {
+      "ok": true
+    },
+    "capture_after_shell_restart": {
+      "ok": true
+    },
+    "terminal_shortcut": {
+      "ok": true
+    },
+    "lock_state_unlocked": {
+      "ok": true,
+      "lock_state": "unlocked"
+    },
+    "geometry_bridge_connected": {
+      "ok": true
+    },
+    "flight_effect_installed": {
+      "ok": true
+    },
+    "flight_follows_kwin_animations": {
+      "ok": true,
+      "animations": false,
+      "loaded": false
+    },
+    "kde_default_fonts": {
+      "ok": true,
+      "font": "Noto Sans",
+      "fixed": "Hack"
+    },
+    "dark_scheme_default": {
+      "ok": true,
+      "scheme": "BlackSwanDark"
+    },
+    "services_empty_desktop": {
+      "ok": true
+    },
+    "services_apps_available": {
+      "ok": true,
+      "ids": [
+        "konsole",
+        "dolphin",
+        "systemsettings",
+        "kate",
+        "mpv",
+        "gl-cube",
+        "gl-swarm",
+        "gl-field"
+      ]
+    },
+    "services_omits_missing": {
+      "ok": true
+    },
+    "services_click_opens_drawer": {
+      "ok": true,
+      "state": {
+        "applications": [
+          {
+            "desktopFile": "/usr/share/applications/org.kde.konsole.desktop",
+            "exec": "konsole",
+            "icon": "utilities-terminal",
+            "id": "konsole",
+            "kind": "desktop",
+            "name": "Konsole",
+            "workingDirectory": ""
+          },
+          {
+            "desktopFile": "/usr/share/applications/org.kde.dolphin.desktop",
+            "exec": "dolphin %u",
+            "icon": "org.kde.dolphin",
+            "id": "dolphin",
+            "kind": "desktop",
+            "name": "Dolphin",
+            "workingDirectory": ""
+          },
+          {
+            "desktopFile": "/usr/share/applications/systemsettings.desktop",
+            "exec": "systemsettings",
+            "icon": "preferences-system",
+            "id": "systemsettings",
+            "kind": "desktop",
+            "name": "System Settings",
+            "workingDirectory": ""
+          },
+          {
+            "desktopFile": "/usr/share/applications/org.kde.kate.desktop",
+            "exec": "kate -b %U",
+            "icon": "kate",
+            "id": "kate",
+            "kind": "desktop",
+            "name": "Kate",
+            "workingDirectory": ""
+          },
+          {
+            "desktopFile": "/usr/share/applications/mpv.desktop",
+            "exec": "mpv --player-operation-mode=pseudo-gui -- %U",
+            "icon": "mpv",
+            "id": "mpv",
+            "kind": "desktop",
+            "name": "mpv Media Player",
+            "workingDirectory": ""
+          },
+          {
+            "command": [
+              "/home/blackswan/BlackSwanLinux/build/workloads/glwork",
+              "cube",
+              "--size",
+              "640x400"
+            ],
+            "icon": "applications-graphics",
+            "id": "gl-cube",
+            "kind": "command",
+            "name": "OpenGL Cube"
+          },
+          {
+            "command": [
+              "/home/blackswan/BlackSwanLinux/build/workloads/glwork",
+              "swarm",
+              "--size",
+              "640x400",
+              "--count",
+              "2000"
+            ],
+            "icon": "applications-graphics",
+            "id": "gl-swarm",
+            "kind": "command",
+            "name": "OpenGL Swarm"
+          },
+          {
+            "command": [
+              "/home/blackswan/BlackSwanLinux/build/workloads/glwork",
+              "field",
+              "--size",
+              "640x400",
+              "--complexity",
+              "light"
+            ],
+            "icon": "applications-graphics",
+            "id": "gl-field",
+            "kind": "command",
+            "name": "OpenGL Field"
+          }
+        ],
+        "button": [
+          918,
+          348,
+          48,
+          48
+        ],
+        "drawer": [
+          910,
+          6,
+          248,
+          296
+        ],
+        "height": 440,
+        "ok": true,
+        "open": true,
+        "rows": [
+          {
+            "id": "konsole",
+            "name": "Konsole",
+            "rect": [
+              914,
+              10,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "dolphin",
+            "name": "Dolphin",
+            "rect": [
+              914,
+              46,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "systemsettings",
+            "name": "System Settings",
+            "rect": [
+              914,
+              82,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "kate",
+            "name": "Kate",
+            "rect": [
+              914,
+              118,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "mpv",
+            "name": "mpv Media Player",
+            "rect": [
+              914,
+              154,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "gl-cube",
+            "name": "OpenGL Cube",
+            "rect": [
+              914,
+              190,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "gl-swarm",
+            "name": "OpenGL Swarm",
+            "rect": [
+              914,
+              226,
+              240,
+              36
+            ]
+          },
+          {
+            "id": "gl-field",
+            "name": "OpenGL Field",
+            "rect": [
+              914,
+              262,
+              240,
+              36
+            ]
+          }
+        ]
+      }
+    },
+    "services_escape_closes": {
+      "ok": true
+    },
+    "services_outside_click_closes": {
+      "ok": true
+    },
+    "services_konsole_row": {
+      "ok": true,
+      "row": [
+        914,
+        10,
+        240,
+        36
+      ]
+    },
+    "services_mouse_launches_konsole": {
+      "ok": true,
+      "pids": [
+        1929
+      ]
+    },
+    "services_launch_preview": {
+      "ok": true
+    },
+    "live_preview": {
+      "ok": true
+    },
+    "second_live_preview": {
+      "ok": true
+    },
+    "previews_match_their_windows": {
+      "ok": true,
+      "previews": [
+        [
+          127,
+          230,
+          46
+        ],
+        [
+          46,
+          64,
+          230
+        ]
+      ],
+      "expected": [
+        [
+          127,
+          230,
+          46
+        ],
+        [
+          46,
+          64,
+          230
+        ]
+      ]
+    },
+    "taskbar_click_activates": {
+      "ok": true
+    },
+    "window_known_to_presentation": {
+      "ok": true
+    },
+    "presentation_menu_fits": {
+      "ok": true,
+      "rect": [
+        903,
+        52,
+        144,
+        98
+      ],
+      "window": [
+        1896,
+        276
+      ]
+    },
+    "reflow_resizes": {
+      "ok": true,
+      "before": [
+        80,
+        40,
+        900,
+        500
+      ],
+      "after": [
+        80,
+        40,
+        480,
+        267
+      ],
+      "reason": "override"
+    },
+    "reflow_restores": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        500
+      ]
+    },
+    "multiple_windows_distinct": {
+      "ok": true
+    },
+    "focused_has_priority": {
+      "ok": true
+    },
+    "visible_is_limited": {
+      "ok": true
+    },
+    "live_mode": {
+      "ok": true
+    },
+    "live_preview_updates": {
+      "ok": true
+    },
+    "minimized_is_intermittent": {
+      "ok": true
+    },
+    "intermittent_refreshes": {
+      "ok": true,
+      "refreshes": 2
+    },
+    "offscreen_is_cached": {
+      "ok": true
+    },
+    "cached_content": {
+      "ok": true
+    },
+    "cached_pixels_held": {
+      "ok": true
+    },
+    "fullscreen_suspends": {
+      "ok": true
+    },
+    "fullscreen_restores": {
+      "ok": true
+    },
+    "maximized_respects_exclusion_zone": {
+      "ok": true,
+      "window": [
+        0,
+        0,
+        1920,
+        944
+      ],
+      "taskbar_top": 944
+    }
+  },
+  "compositor": {
+    "kwin": "6.6.7",
+    "compositing": "OpenGL",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "output": [
+      1920,
+      1080
+    ],
+    "cursor_theme": "default"
+  },
+  "logind_desktop": "BlackSwan:KDE",
+  "shell_graphics_api": "opengl",
+  "kwin_animations": false,
+  "theme": {
+    "applying": false,
+    "colors": {
+      "accent": [
+        255,
+        127,
+        102
+      ],
+      "accent_text": [
+        28,
+        18,
+        16
+      ],
+      "control": [
+        35,
+        41,
+        48
+      ],
+      "desktop": [
+        47,
+        51,
+        57
+      ],
+      "focus": [
+        255,
+        127,
+        102
+      ],
+      "muted": [
+        163,
+        173,
+        184
+      ],
+      "raised": [
+        37,
+        43,
+        51
+      ],
+      "secondary": [
+        92,
+        200,
+        188
+      ],
+      "sunken": [
+        19,
+        22,
+        26
+      ],
+      "surface": [
+        26,
+        30,
+        36
+      ],
+      "text": [
+        238,
+        240,
+        242
+      ]
+    },
+    "fixed_font": "Hack",
+    "font": "Noto Sans",
+    "font_points": 10,
+    "icon_revision": 1,
+    "icons": "breeze",
+    "scheme": "BlackSwanDark",
+    "small_points": 8
+  },
+  "services_applications": [
+    "konsole",
+    "dolphin",
+    "systemsettings",
+    "kate",
+    "mpv",
+    "gl-cube",
+    "gl-swarm",
+    "gl-field"
+  ],
+  "capture_path": "pipewire-dmabuf",
+  "logs": {
+    "shell.log": "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nMESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: egl: failed to create dri2 screen\nqt.qpa.services: Failed to register with host portal QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.freedesktop.portal.Desktop was not provided by any .service files\")\nerror creating screencast \"Could not find window id {da86b7c3-0082-492f-9068-b9b3e73d8594}\"\nerror creating screencast \"Could not find window id {f1805f63-3bde-4e35-8267-cec6457e7927}\"\nerror creating screencast \"Could not find window id {922bb947-1138-4a87-b569-73997b97b47d}\"\nkpipewire_logging: invalid image \"EGL_BAD_ALLOC\"\nerror creating screencast \"Could not find window id {c559b912-d6e2-4d38-b99c-a4f1a0187420}\"\nerror creating screencast \"Could not find window id {d4239d9d-7094-4530-8fb0-30f2c0870b12}\"\nerror creating screencast \"Could not find window id {9f0491af-d912-4024-a641-8c0c955b553b}\"\n"
+  }
+}

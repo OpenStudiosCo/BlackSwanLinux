@@ -5,15 +5,20 @@
 #   plasma     the Plasma reference session
 #   blackswan  the standalone Black Swan session
 #   all        base followed by blackswan
-# Set vm_host to false on physical hardware.
+# vm_host applies the settings of the QEMU development machine. vm.py sets it.
+# integration installs the optional desktop integration packages.
+# hardware installs the packages for testing on physical hardware.
 - name: Black Swan on Ubuntu 26.04
   hosts: all
   become: true
   vars:
     stage: all
-    vm_host: true
+    vm_host: false
+    integration: false
+    hardware: false
     desktop_user: "{{ ansible_user | default(ansible_facts['user_id']) }}"
     source_dir: "{{ ansible_facts['user_dir'] }}/BlackSwanLinux"
+    requirements: "{{ lookup('file', playbook_dir ~ '/../requirements.json') | from_json }}"
     manifest: "{{ lookup('file', playbook_dir ~ '/packages.json') | from_json }}"
   tasks:
     - name: Base system
@@ -40,6 +45,20 @@
       ansible.builtin.import_role:
         name: blackswan
       when: stage in ['blackswan', 'all']
+
+    - name: Optional desktop integration
+      ansible.builtin.include_role:
+        name: packages
+      vars:
+        package_groups: [integration]
+      when: integration | bool
+
+    - name: Physical hardware support
+      ansible.builtin.include_role:
+        name: packages
+      vars:
+        package_groups: [hardware]
+      when: hardware | bool
 
     - name: Virtual machine settings
       ansible.builtin.import_role:

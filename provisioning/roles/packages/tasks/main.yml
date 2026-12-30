@@ -1,0 +1,17 @@
+# Install the distribution's packages for the named requirement groups.
+- name: Resolve the required packages
+  ansible.builtin.set_fact:
+    resolved_packages: >-
+      {{ package_groups
+         | map('extract', requirements.groups, 'requires')
+         | map('list') | flatten
+         | map('extract', manifest.packages)
+         | flatten | unique }}
+
+- name: Install the required packages
+  ansible.builtin.apt:
+    name: "{{ resolved_packages }}"
+    install_recommends: false
+    update_cache: "{{ package_update_cache }}"
+    cache_valid_time: 86400
+  when: resolved_packages | length > 0

@@ -192,6 +192,9 @@ def outer(argv, args):
     # Lets a software-rendered machine force KWin's compositing mode.
     if os.environ.get("KWIN_COMPOSE"):
         env["KWIN_COMPOSE"] = os.environ["KWIN_COMPOSE"]
+    # Lets tests on software rendering exercise KWin's animations.
+    if os.environ.get("KWIN_EFFECTS_FORCE_ANIMATIONS"):
+        env["KWIN_EFFECTS_FORCE_ANIMATIONS"] = os.environ["KWIN_EFFECTS_FORCE_ANIMATIONS"]
     for item in args.env:
         key, sep, value = item.partition("=")
         if not sep:

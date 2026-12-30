@@ -18,6 +18,13 @@ Window {
     flags: Qt.FramelessWindowHint
     color: "transparent"
     width: Screen.width - 24
+    // A configure sent before an output scale change can leave the old width.
+    property int widthRetries: 0
+    onWidthChanged: if (width !== Screen.width - 24 && widthRetries < 3) {
+        widthRetries++
+        Qt.callLater(function() { shell.width = Qt.binding(function() { return shell.Screen.width - 24 }) })
+    }
+    Screen.onWidthChanged: widthRetries = 0
     // Room above the taskbar for the presentation menu, which grows with the font.
     readonly property real menuRoom: Math.min(Screen.height - closedHeight, Math.max(140, Math.ceil(bar.menuHeight) + 8))
     height: servicesOpen ? closedHeight + drawer.height + 8 : bar.menuOpen ? closedHeight + menuRoom : closedHeight
@@ -137,6 +144,7 @@ Window {
         visible: shell.servicesOpen
         applications: catalog.applications
         theme: Theme
+        iconComponent: ThemeIcon {}
         limit: shell.Screen.height - shell.closedHeight - 8
         x: Math.max(0, Math.min(chrome.x, shell.width - width))
         y: chrome.y - height - 8

@@ -8,107 +8,194 @@
     "url": "https://cloud-images.ubuntu.com/releases/26.04/release-20261212/ubuntu-26.04-server-cloudimg-amd64.img",
     "sha256": "3deac6366b7ab3a2f0c60e96292362ec707ea245c8a5d3cbdff02f5afaa6f1c0"
   },
-  "build_environment": ["desktop", "shell-build", "tests", "monitor", "workloads"],
-  "groups": {
-    "base": {
-      "purpose": "Operating system requirements for a desktop",
-      "packages": [
-        "dbus-user-session",
-        "libgl1-mesa-dri",
-        "fonts-dejavu-core",
-        "sddm",
-        "konsole",
-        "rsync"
-      ]
-    },
-    "desktop": {
-      "purpose": "Packages the shell needs at run time",
-      "packages": [
-        "kwin-wayland",
-        "plasma-workspace",
-        "qml6-module-org-kde-pipewire",
-        "qml6-module-org-kde-layershell",
-        "layer-shell-qt",
-        "qml6-module-org-kde-kirigami",
-        "kf6-breeze-icon-theme",
-        "plasma-integration",
-        "qml6-module-org-kde-breeze",
-        "kde-style-breeze",
-        "qt6-svg-plugins",
-        "libkf6config-bin",
-        "fonts-noto-core",
-        "fonts-hack",
-        "qt6-wayland",
-        "pipewire",
-        "wireplumber"
-      ]
-    },
-    "shell-build": {
-      "purpose": "Toolchain and headers for the shell",
-      "packages": [
-        "g++",
-        "cmake",
-        "make",
-        "python3",
-        "qt6-base-dev",
-        "qt6-declarative-dev",
-        "libkpipewire-dev",
-        "libkf6config-dev"
-      ]
-    },
-    "tests": {
-      "purpose": "Unit tests and component checks",
-      "packages": [
-        "dbus-daemon",
-        "libkf6kcmutils-dev"
-      ]
-    },
-    "monitor": {
-      "purpose": "KWin benchmark monitor",
-      "packages": [
-        "kwin-dev",
-        "extra-cmake-modules",
-        "libwayland-dev",
-        "libdrm-dev",
-        "pkgconf"
-      ]
-    },
-    "workloads": {
-      "purpose": "OpenGL benchmark workloads",
-      "packages": [
-        "libgl-dev"
-      ]
-    },
-    "diagnostics": {
-      "purpose": "Sandbox, benchmark and diagnostic tools",
-      "packages": [
-        "bubblewrap",
-        "pipewire-bin",
-        "pipewire-pulse",
-        "qml-qt6",
-        "python3-gi",
-        "mpv",
-        "ffmpeg",
-        "mesa-utils-bin",
-        "wayland-utils",
-        "kscreen",
-        "git"
-      ]
-    },
-    "plasma": {
-      "purpose": "Conventional Plasma reference session",
-      "packages": [
-        "plasma-desktop",
-        "plasma-session-wayland"
-      ]
-    },
-    "session": {
-      "purpose": "Standalone Black Swan session and interactive applications",
-      "packages": [
-        "dolphin",
-        "kate",
-        "systemsettings"
-      ]
-    }
+  "build_environment": [
+    "desktop",
+    "shell-build",
+    "tests",
+    "monitor",
+    "workloads"
+  ],
+  "packages": {
+    "session-bus": [
+      "dbus-user-session"
+    ],
+    "opengl-drivers": [
+      "libgl1-mesa-dri"
+    ],
+    "fallback-font": [
+      "fonts-dejavu-core"
+    ],
+    "display-manager": [
+      "sddm"
+    ],
+    "terminal": [
+      "konsole"
+    ],
+    "file-sync": [
+      "rsync"
+    ],
+    "compositor": [
+      "kwin-wayland"
+    ],
+    "window-model": [
+      "plasma-workspace"
+    ],
+    "capture-view": [
+      "qml6-module-org-kde-pipewire"
+    ],
+    "layer-shell": [
+      "qml6-module-org-kde-layershell",
+      "layer-shell-qt"
+    ],
+    "theme-roles": [
+      "qml6-module-org-kde-kirigami"
+    ],
+    "icon-theme": [
+      "kf6-breeze-icon-theme"
+    ],
+    "platform-theme": [
+      "plasma-integration"
+    ],
+    "control-style": [
+      "qml6-module-org-kde-breeze"
+    ],
+    "widget-style": [
+      "kde-style-breeze"
+    ],
+    "svg-images": [
+      "qt6-svg-plugins"
+    ],
+    "config-tools": [
+      "libkf6config-bin"
+    ],
+    "interface-font": [
+      "fonts-noto-core"
+    ],
+    "monospace-font": [
+      "fonts-hack"
+    ],
+    "emoji-font": [
+      "fonts-noto-color-emoji"
+    ],
+    "qt-wayland": [
+      "qt6-wayland"
+    ],
+    "media-server": [
+      "pipewire"
+    ],
+    "media-session": [
+      "wireplumber"
+    ],
+    "cxx-toolchain": [
+      "g++",
+      "cmake",
+      "make"
+    ],
+    "python": [
+      "python3"
+    ],
+    "qt-development": [
+      "qt6-base-dev",
+      "qt6-declarative-dev"
+    ],
+    "capture-development": [
+      "libkpipewire-dev"
+    ],
+    "config-development": [
+      "libkf6config-dev"
+    ],
+    "test-bus": [
+      "dbus-daemon"
+    ],
+    "settings-test-development": [
+      "libkf6kcmutils-dev"
+    ],
+    "compositor-development": [
+      "kwin-dev",
+      "extra-cmake-modules",
+      "libwayland-dev",
+      "libdrm-dev",
+      "pkgconf"
+    ],
+    "opengl-development": [
+      "libgl-dev"
+    ],
+    "sandbox": [
+      "bubblewrap"
+    ],
+    "media-tools": [
+      "pipewire-bin",
+      "pipewire-pulse"
+    ],
+    "qml-runner": [
+      "qml-qt6"
+    ],
+    "python-dbus": [
+      "python3-gi"
+    ],
+    "video-tools": [
+      "mpv",
+      "ffmpeg"
+    ],
+    "graphics-tools": [
+      "mesa-utils-bin",
+      "wayland-utils"
+    ],
+    "display-configuration": [
+      "kscreen"
+    ],
+    "version-control": [
+      "git"
+    ],
+    "reference-session": [
+      "plasma-desktop",
+      "plasma-session-wayland"
+    ],
+    "file-manager": [
+      "dolphin"
+    ],
+    "text-editor": [
+      "kate"
+    ],
+    "settings-application": [
+      "systemsettings"
+    ],
+    "desktop-portal": [
+      "xdg-desktop-portal",
+      "xdg-desktop-portal-kde"
+    ],
+    "gtk-integration": [
+      "kde-config-gtk-style",
+      "breeze-gtk-theme"
+    ],
+    "gpu-firmware": [
+      "linux-firmware-amd-graphics"
+    ],
+    "audio-output": [
+      "pipewire-audio",
+      "alsa-utils"
+    ],
+    "power-status": [
+      "upower"
+    ],
+    "power-management": [
+      "powerdevil"
+    ],
+    "network-management": [
+      "network-manager",
+      "wpasupplicant"
+    ],
+    "orientation-sensor": [
+      "iio-sensor-proxy"
+    ],
+    "display-tool": [
+      "libkscreen-bin"
+    ],
+    "input-inspection": [
+      "evtest"
+    ],
+    "authorisation-agent": [
+      "polkit-kde-agent-1"
+    ]
   }
 }

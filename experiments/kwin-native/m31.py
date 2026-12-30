@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/shared"))
 import m3  # noqa: E402
 import results as result_files  # noqa: E402
-from m3_hosts import REPO, RUN, Host, kwin_script  # noqa: E402
+from m3_hosts import REPO, RUN, Host, kwin_script, load_kwin_script  # noqa: E402
 from scenario import kwin  # noqa: E402
 
 INNER = "/home/repo/experiments/kwin-native/m31.py"
@@ -57,11 +57,7 @@ class NativeHost(Host):
 
     def start(self):
         if self.candidate == "native-qml":
-            sid = kwin("/Scripting", "org.kde.kwin.Scripting", "loadDeclarativeScript", "ss",
-                       f"{BUILT}/native-qml-test.qml", PLUGIN)[0]
-            if sid < 0:
-                raise RuntimeError("native-qml script was rejected")
-            kwin(f"/Scripting/Script{sid}", "org.kde.kwin.Script", "run")
+            load_kwin_script(f"{BUILT}/native-qml-test.qml", PLUGIN, declarative=True)
         elif self.candidate == "native-draw":
             if not effect("loadEffect", DRAW)[0]:
                 raise RuntimeError("native-draw effect failed to load")

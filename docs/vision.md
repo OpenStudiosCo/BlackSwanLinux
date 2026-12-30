@@ -10,6 +10,7 @@ Black Swan Linux is an experimental desktop Linux distribution for experienced u
 - Existing Linux applications that work without knowing about Black Swan.
 - A desktop that users can inspect and change through readable, version-controlled configuration.
 - Reliable support for development, gaming, media playback and media production.
+- A desktop whose behaviour and appearance stay independent of its host platform, maintained as an ongoing requirement. See [platform independence](architecture/platform-independence.md).
 
 ## Provisional decisions
 

@@ -1,0 +1,1902 @@
+{
+  "phase": "desktop-suites",
+  "checks": {
+    "m33-test": {
+      "ok": true,
+      "forced_animations": true,
+      "result": {
+        "mode": "test",
+        "size": "1280x720",
+        "session": "headless",
+        "checks": {
+          "geometry_bridge_connected": {
+            "ok": true
+          },
+          "scale_is_default": {
+            "ok": true
+          },
+          "debug_off_by_default": {
+            "ok": true
+          },
+          "flight_effect_loaded": {
+            "ok": true
+          },
+          "empty_taskbar_visible": {
+            "ok": true,
+            "windows": 0
+          },
+          "services_lists_available_apps": {
+            "ok": true,
+            "ids": [
+              "konsole",
+              "dolphin",
+              "systemsettings",
+              "kate",
+              "mpv",
+              "gl-cube",
+              "gl-swarm",
+              "gl-field"
+            ]
+          },
+          "unavailable_apps_omitted": {
+            "ok": true,
+            "ids": [
+              "konsole",
+              "dolphin",
+              "systemsettings",
+              "kate",
+              "mpv",
+              "gl-cube",
+              "gl-swarm",
+              "gl-field"
+            ]
+          },
+          "services_drawer_opens": {
+            "ok": true,
+            "height": 440
+          },
+          "services_drawer_closes": {
+            "ok": true
+          },
+          "services_launch_opens_window": {
+            "ok": true,
+            "app": "konsole",
+            "window": "repo : sh \u2014 Konsole"
+          },
+          "services_launch_closes_drawer": {
+            "ok": true
+          },
+          "services_windows_cleared": {
+            "ok": true,
+            "windows": 0
+          },
+          "window_defaults_to_scale": {
+            "ok": true
+          },
+          "preview_geometry_published": {
+            "ok": true,
+            "icon": [
+              583,
+              602,
+              173,
+              99
+            ]
+          },
+          "context_menu_entries": {
+            "ok": true,
+            "items": [
+              {
+                "checked": true,
+                "text": "Default"
+              },
+              {
+                "checked": false,
+                "text": "Scale"
+              },
+              {
+                "checked": false,
+                "text": "Reflow"
+              }
+            ]
+          },
+          "minimize_starts_flight": {
+            "ok": true
+          },
+          "scale_keeps_geometry": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "scale_restores": {
+            "ok": true
+          },
+          "context_menu_selects_reflow": {
+            "ok": true
+          },
+          "reflow_resizes": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              480,
+              277
+            ],
+            "reason": "override"
+          },
+          "reflow_updates_preview": {
+            "ok": true,
+            "source": [
+              480,
+              277
+            ]
+          },
+          "reflow_reuses_stream": {
+            "ok": true,
+            "before": 2,
+            "after": 2
+          },
+          "geometry_back_when_shown": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "reflow_restores": {
+            "ok": true,
+            "reason": "override"
+          },
+          "switching_to_scale_restores": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "switching_to_reflow_while_minimized": {
+            "ok": true,
+            "reason": "override"
+          },
+          "external_restore_keeps_geometry": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "maximized_starts_flight": {
+            "ok": true
+          },
+          "maximized_falls_back": {
+            "ok": true,
+            "reason": "maximized"
+          },
+          "maximized_state_kept": {
+            "ok": true
+          },
+          "interrupted_animation": {
+            "ok": true,
+            "active": true
+          },
+          "rapid_toggle_scale": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ],
+            "reason": "override"
+          },
+          "rapid_toggle_reflow": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ],
+            "reason": "override"
+          },
+          "closed_during_scale_transition": {
+            "ok": true
+          },
+          "closed_during_reflow_transition": {
+            "ok": true
+          },
+          "closed_while_reflowing": {
+            "ok": true
+          },
+          "exclusion_disables_reflow": {
+            "ok": true,
+            "reason": "capture ineligible"
+          },
+          "exclusion_withdraws_geometry": {
+            "ok": true
+          },
+          "excluded_window_restores_geometry": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "fullscreen_suspends": {
+            "ok": true
+          },
+          "fullscreen_withdraws_geometry": {
+            "ok": true
+          },
+          "fullscreen_restores": {
+            "ok": true
+          },
+          "lock_releases_capture": {
+            "ok": true
+          },
+          "lock_withdraws_geometry": {
+            "ok": true
+          },
+          "unlock_restores_capture": {
+            "ok": true
+          },
+          "animations_disabled": {
+            "ok": true
+          },
+          "no_flight_when_disabled": {
+            "ok": true
+          },
+          "reflow_without_animation": {
+            "ok": true,
+            "reason": "override"
+          },
+          "restore_without_animation": {
+            "ok": true
+          },
+          "animations_reenabled": {
+            "ok": true
+          },
+          "crash_while_reflowed_restores": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "bridge_reconnects": {
+            "ok": true
+          },
+          "restarted_shell_restores_leftover": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "crash_in_flight_ends_effect": {
+            "ok": true
+          },
+          "window_usable_after_crash": {
+            "ok": true
+          },
+          "shell_recovers_after_crash": {
+            "ok": true
+          }
+        }
+      }
+    },
+    "m331-test": {
+      "ok": true,
+      "forced_animations": true,
+      "result": {
+        "mode": "test",
+        "size": "1280x720",
+        "session": "headless",
+        "shell": "m3.3.1",
+        "checks": {
+          "effect_load_confirmed": {
+            "ok": true,
+            "settings": {
+              "animations": true,
+              "connected": true,
+              "debug": false,
+              "default": "scale",
+              "duration": 280,
+              "effect": true,
+              "factor": 1,
+              "flight": 280,
+              "target": [
+                480,
+                320
+              ]
+            }
+          },
+          "probe_preview_filled": {
+            "ok": true,
+            "rgb": [
+              230,
+              46,
+              46
+            ]
+          },
+          "minimize_elevates_in_compositor": {
+            "ok": true,
+            "handover": {
+              "span_ms": 376.5,
+              "start": 1798589038169,
+              "end": 1798589038546,
+              "reveal_ms": 300,
+              "covered_ms": 77,
+              "latency_ms": 30
+            }
+          },
+          "preview_revealed_under_landed_window": {
+            "ok": true,
+            "handover": {
+              "span_ms": 376.5,
+              "start": 1798589038169,
+              "end": 1798589038546,
+              "reveal_ms": 300,
+              "covered_ms": 77,
+              "latency_ms": 30
+            }
+          },
+          "minimize_releases_compositor_state": {
+            "ok": true
+          },
+          "minimized_preview_shows_content": {
+            "ok": true,
+            "rgb": [
+              230,
+              46,
+              46
+            ]
+          },
+          "scale_keeps_geometry": {
+            "ok": true
+          },
+          "restore_elevates_in_compositor": {
+            "ok": true,
+            "handover": {
+              "span_ms": 267.9,
+              "start": 1798589038627,
+              "end": 1798589038895,
+              "reveal_ms": 276,
+              "covered_ms": -8,
+              "latency_ms": 27
+            }
+          },
+          "restore_releases_compositor_state": {
+            "ok": true
+          },
+          "restored_preview_shows_content": {
+            "ok": true
+          },
+          "flight_animates_both_attributes": {
+            "ok": true,
+            "compositor": {
+              "minimized": true,
+              "elevated": true,
+              "painted": true
+            },
+            "effect": "Animating window: BlackSwanProbe 0\nAnimation: Size\n     From: 900,520\n       To: 173,99\n  Started: 414ms ago\n Duration: 1500ms\n   Passed: 433ms\nAnimation: Position\n     From: 530,300\n       To: 669.5,651.5\n  Started: 414ms ago\n Duration: 1500ms\n   Passed: 433ms\n"
+          },
+          "no_placeholder_while_minimizing": {
+            "ok": true,
+            "rgb": [
+              19,
+              22,
+              26
+            ]
+          },
+          "no_placeholder_while_restoring": {
+            "ok": true,
+            "rgb": [
+              19,
+              22,
+              26
+            ]
+          },
+          "reversal_keeps_elevation": {
+            "ok": true
+          },
+          "reversal_releases_compositor_state": {
+            "ok": true
+          },
+          "double_reversal_releases_compositor_state": {
+            "ok": true
+          },
+          "after_double_reversal_restore": {
+            "ok": true
+          },
+          "slow_minimize_releases": {
+            "ok": true
+          },
+          "geometry_change_in_flight_releases": {
+            "ok": true
+          },
+          "geometry_change_in_flight_kept": {
+            "ok": true,
+            "geometry": [
+              120,
+              60,
+              860,
+              500
+            ]
+          },
+          "restore_during_handover_releases": {
+            "ok": true
+          },
+          "maximized_flies_in_compositor": {
+            "ok": true,
+            "handover": {
+              "span_ms": 373.8,
+              "start": 1798589049755,
+              "end": 1798589050128,
+              "reveal_ms": 303,
+              "covered_ms": 70,
+              "latency_ms": 36
+            }
+          },
+          "maximized_minimize_releases": {
+            "ok": true
+          },
+          "maximized_geometry_unchanged": {
+            "ok": true,
+            "reason": "maximized"
+          },
+          "maximized_restore_releases": {
+            "ok": true
+          },
+          "maximized_restored": {
+            "ok": true
+          },
+          "reflow_releases_compositor_state": {
+            "ok": true
+          },
+          "reflow_refresh_ends_on_frame": {
+            "ok": true,
+            "refresh": "frame",
+            "ms": 45,
+            "frame": [
+              480,
+              277
+            ],
+            "geometry": [
+              80,
+              40,
+              480,
+              277
+            ]
+          },
+          "refresh_returns_to_schedule": {
+            "ok": true,
+            "mode": "intermittent",
+            "reason": "minimized",
+            "content": "intermittent"
+          },
+          "refresh_releases_offscreen_rendering": {
+            "ok": true
+          },
+          "reflowed_preview_shows_content": {
+            "ok": true,
+            "rgb": [
+              217,
+              45,
+              46
+            ],
+            "source": [
+              480,
+              277
+            ]
+          },
+          "refresh_reuses_stream": {
+            "ok": true
+          },
+          "reflow_restore_releases": {
+            "ok": true
+          },
+          "reflow_restore_geometry": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "capture_live_after_reflow_restore": {
+            "ok": true,
+            "reason": "focused"
+          },
+          "rapid_scale_releases": {
+            "ok": true
+          },
+          "rapid_scale_state": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ],
+            "reason": "override"
+          },
+          "rapid_reflow_releases": {
+            "ok": true
+          },
+          "rapid_reflow_state": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ],
+            "reason": "override"
+          },
+          "exclusion_during_refresh_releases_capture": {
+            "ok": true,
+            "woke": true,
+            "reason": "capture ineligible"
+          },
+          "exclusion_during_refresh_releases_compositor": {
+            "ok": true
+          },
+          "exclusion_during_refresh_restores_geometry": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "lock_during_refresh_releases_capture": {
+            "ok": true,
+            "woke": true,
+            "reason": "capture ineligible"
+          },
+          "lock_during_refresh_releases_compositor": {
+            "ok": true
+          },
+          "lock_during_refresh_restores_geometry": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "fullscreen_during_refresh_suspends": {
+            "ok": true
+          },
+          "fullscreen_during_refresh_restores": {
+            "ok": true,
+            "geometry": [
+              80,
+              40,
+              900,
+              520
+            ]
+          },
+          "closure_in_flight_clears_compositor": {
+            "ok": true
+          },
+          "disabling_in_flight_releases_elevation": {
+            "ok": true,
+            "compositor": {
+              "minimized": true,
+              "elevated": false,
+              "painted": false
+            }
+          },
+          "disabled_animations_do_not_elevate": {
+            "ok": true
+          },
+          "animations_reenabled": {
+            "ok": true
+          },
+          "system_speed_scales_flight": {
+            "ok": true,
+            "flight": 560,
+            "handover": {
+              "span_ms": 668.6,
+              "start": 1798589069298,
+              "end": 1798589069966,
+              "reveal_ms": 583,
+              "covered_ms": 85,
+              "latency_ms": 28
+            }
+          },
+          "scaled_flight_releases": {
+            "ok": true
+          },
+          "system_disabled_animations_respected": {
+            "ok": true,
+            "flight": 0
+          },
+          "system_speed_restored": {
+            "ok": true
+          },
+          "effect_load_failure_detected": {
+            "ok": true,
+            "settings": {
+              "animations": true,
+              "connected": true,
+              "debug": false,
+              "default": "scale",
+              "duration": 280,
+              "effect": false,
+              "factor": 1,
+              "flight": 0,
+              "target": [
+                480,
+                320
+              ]
+            }
+          },
+          "no_flight_without_effect": {
+            "ok": true
+          },
+          "reflow_without_effect": {
+            "ok": true,
+            "reason": "override"
+          },
+          "restore_without_effect": {
+            "ok": true
+          },
+          "effect_recovers": {
+            "ok": true
+          },
+          "concurrent_static_and_slow_reflow": {
+            "ok": true,
+            "failures": [],
+            "refresh_ms": [
+              62,
+              53,
+              66,
+              87,
+              26,
+              75,
+              64,
+              83,
+              82,
+              82,
+              32,
+              18
+            ]
+          },
+          "concurrent_release": {
+            "ok": true
+          },
+          "shell_crash_releases_elevation": {
+            "ok": true,
+            "compositor": {
+              "minimized": true,
+              "elevated": false,
+              "painted": false
+            }
+          },
+          "flight_after_restart": {
+            "ok": true,
+            "handover": {
+              "span_ms": 380.5,
+              "start": 1798589090720,
+              "end": 1798589091101,
+              "reveal_ms": 284,
+              "covered_ms": 97,
+              "latency_ms": 24
+            }
+          },
+          "release_after_restart": {
+            "ok": true
+          }
+        }
+      }
+    },
+    "m340-test": {
+      "ok": true,
+      "forced_animations": true,
+      "result": {
+        "mode": "test",
+        "size": "1280x720",
+        "session": "headless",
+        "checks": {
+          "dark_identity": {
+            "ok": true
+          },
+          "dark_has_breeze_roles": {
+            "ok": true,
+            "missing": []
+          },
+          "dark_contrast": {
+            "ok": true,
+            "lowest": 5.85,
+            "low": {}
+          },
+          "light_identity": {
+            "ok": true
+          },
+          "light_has_breeze_roles": {
+            "ok": true,
+            "missing": []
+          },
+          "light_contrast": {
+            "ok": true,
+            "lowest": 5.11,
+            "low": {}
+          },
+          "dark_is_default": {
+            "ok": true,
+            "theme": {
+              "applying": false,
+              "colors": {
+                "accent": [
+                  255,
+                  127,
+                  102
+                ],
+                "accent_text": [
+                  28,
+                  18,
+                  16
+                ],
+                "control": [
+                  35,
+                  41,
+                  48
+                ],
+                "desktop": [
+                  47,
+                  51,
+                  57
+                ],
+                "focus": [
+                  255,
+                  127,
+                  102
+                ],
+                "muted": [
+                  163,
+                  173,
+                  184
+                ],
+                "raised": [
+                  37,
+                  43,
+                  51
+                ],
+                "secondary": [
+                  92,
+                  200,
+                  188
+                ],
+                "sunken": [
+                  19,
+                  22,
+                  26
+                ],
+                "surface": [
+                  26,
+                  30,
+                  36
+                ],
+                "text": [
+                  238,
+                  240,
+                  242
+                ]
+              },
+              "fixed_font": "Hack",
+              "font": "Noto Sans",
+              "font_points": 10,
+              "icon_revision": 1,
+              "icons": "breeze",
+              "scheme": "BlackSwanDark",
+              "small_points": 8
+            }
+          },
+          "review_panel_absent": {
+            "ok": true
+          },
+          "menu_fits_above_taskbar": {
+            "ok": true,
+            "height": 98
+          },
+          "runtime_switch_to_light": {
+            "ok": true,
+            "colors": {
+              "accent": [
+                179,
+                48,
+                26
+              ],
+              "accent_text": [
+                255,
+                255,
+                255
+              ],
+              "control": [
+                250,
+                249,
+                245
+              ],
+              "desktop": [
+                222,
+                221,
+                216
+              ],
+              "focus": [
+                179,
+                48,
+                26
+              ],
+              "muted": [
+                85,
+                94,
+                104
+              ],
+              "raised": [
+                230,
+                227,
+                219
+              ],
+              "secondary": [
+                14,
+                107,
+                102
+              ],
+              "sunken": [
+                251,
+                250,
+                247
+              ],
+              "surface": [
+                243,
+                241,
+                235
+              ],
+              "text": [
+                30,
+                37,
+                45
+              ]
+            }
+          },
+          "capture_survives_switch": {
+            "ok": true
+          },
+          "services_open_in_light": {
+            "ok": true
+          },
+          "third_party_scheme": {
+            "ok": true,
+            "theme": {
+              "applying": false,
+              "colors": {
+                "accent": [
+                  255,
+                  127,
+                  102
+                ],
+                "accent_text": [
+                  28,
+                  18,
+                  16
+                ],
+                "control": [
+                  35,
+                  41,
+                  48
+                ],
+                "desktop": [
+                  60,
+                  42,
+                  78
+                ],
+                "focus": [
+                  255,
+                  127,
+                  102
+                ],
+                "muted": [
+                  163,
+                  173,
+                  184
+                ],
+                "raised": [
+                  37,
+                  43,
+                  51
+                ],
+                "secondary": [
+                  92,
+                  200,
+                  188
+                ],
+                "sunken": [
+                  19,
+                  22,
+                  26
+                ],
+                "surface": [
+                  40,
+                  20,
+                  60
+                ],
+                "text": [
+                  238,
+                  240,
+                  242
+                ]
+              },
+              "fixed_font": "Hack",
+              "font": "Noto Sans",
+              "font_points": 10,
+              "icon_revision": 1,
+              "icons": "breeze",
+              "scheme": "ThirdParty",
+              "small_points": 8
+            }
+          },
+          "user_accent_colour": {
+            "ok": true,
+            "colors": {
+              "accent": [
+                47,
+                104,
+                168
+              ],
+              "accent_text": [
+                255,
+                255,
+                255
+              ],
+              "control": [
+                35,
+                41,
+                48
+              ],
+              "desktop": [
+                47,
+                51,
+                57
+              ],
+              "focus": [
+                60,
+                140,
+                230
+              ],
+              "muted": [
+                163,
+                173,
+                184
+              ],
+              "raised": [
+                37,
+                43,
+                51
+              ],
+              "secondary": [
+                92,
+                200,
+                188
+              ],
+              "sunken": [
+                19,
+                22,
+                26
+              ],
+              "surface": [
+                26,
+                30,
+                36
+              ],
+              "text": [
+                238,
+                240,
+                242
+              ]
+            }
+          },
+          "accent_restored": {
+            "ok": true
+          },
+          "runtime_font_change": {
+            "ok": true,
+            "font": "DejaVu Sans",
+            "points": 12
+          },
+          "services_follow_font_scale": {
+            "ok": true,
+            "row": [
+              503,
+              10,
+              290,
+              43
+            ]
+          },
+          "small_font_preference": {
+            "ok": true,
+            "points": 9
+          },
+          "runtime_icon_theme_change": {
+            "ok": true,
+            "icons": "breeze-dark"
+          },
+          "icon_theme_restored": {
+            "ok": true
+          },
+          "unknown_choices_refused": {
+            "ok": true
+          },
+          "minimize_in_light": {
+            "ok": true
+          },
+          "restore_in_light": {
+            "ok": true
+          },
+          "no_qml_warnings": {
+            "ok": true,
+            "warnings": []
+          }
+        }
+      }
+    },
+    "m341-capture": {
+      "ok": true,
+      "forced_animations": false,
+      "result": {
+        "mode": "capture",
+        "size": "1280x720",
+        "session": "headless",
+        "checks": {
+          "kpipewire_compatibility": {
+            "ok": true
+          },
+          "empty_taskbar_visible": {
+            "ok": true,
+            "windows": 0
+          },
+          "services_lists_available_apps": {
+            "ok": true,
+            "ids": [
+              "konsole",
+              "dolphin",
+              "systemsettings",
+              "kate",
+              "mpv",
+              "gl-cube",
+              "gl-swarm",
+              "gl-field"
+            ]
+          },
+          "unavailable_apps_omitted": {
+            "ok": true,
+            "ids": [
+              "konsole",
+              "dolphin",
+              "systemsettings",
+              "kate",
+              "mpv",
+              "gl-cube",
+              "gl-swarm",
+              "gl-field"
+            ]
+          },
+          "services_drawer_opens": {
+            "ok": true,
+            "height": 440
+          },
+          "services_drawer_closes": {
+            "ok": true
+          },
+          "services_launch_opens_window": {
+            "ok": true,
+            "app": "konsole",
+            "window": "repo : sh \u2014 Konsole"
+          },
+          "services_launch_closes_drawer": {
+            "ok": true
+          },
+          "services_windows_cleared": {
+            "ok": true,
+            "windows": 0
+          },
+          "two_windows_one_process": {
+            "ok": true
+          },
+          "scheduled_startup": {
+            "ok": true
+          },
+          "second_window_startup": {
+            "ok": true
+          },
+          "live_pixels": {
+            "ok": true
+          },
+          "exclusion_while_streaming": {
+            "ok": true
+          },
+          "exclusion_releases_offscreen": {
+            "ok": true
+          },
+          "policy_cannot_override_exclusion": {
+            "ok": true
+          },
+          "sibling_unaffected": {
+            "ok": true
+          },
+          "eligibility_restored": {
+            "ok": true
+          },
+          "cached_content": {
+            "ok": true
+          },
+          "cached_releases_offscreen": {
+            "ok": true
+          },
+          "cached_pixels": {
+            "ok": true,
+            "rgb": [
+              42,
+              147,
+              68
+            ]
+          },
+          "cached_is_not_live": {
+            "ok": true
+          },
+          "exclusion_while_cached": {
+            "ok": true
+          },
+          "cached_after_restore": {
+            "ok": true
+          },
+          "cached_without_stream": {
+            "ok": true
+          },
+          "cached_pixels_without_stream": {
+            "ok": true
+          },
+          "identity_replacement": {
+            "ok": true
+          },
+          "identity_restored": {
+            "ok": true
+          },
+          "transient_failure_recovers": {
+            "ok": true
+          },
+          "retry_exhaustion": {
+            "ok": true
+          },
+          "recovery_after_rebind": {
+            "ok": true
+          },
+          "simulated_lock_releases": {
+            "ok": true
+          },
+          "simulated_unlock_restores": {
+            "ok": true
+          },
+          "sandbox_fallback_without_lock_service": {
+            "ok": true
+          },
+          "intermittent_content": {
+            "ok": true
+          },
+          "intermittent_refreshes": {
+            "ok": true,
+            "refreshes": 3
+          },
+          "static_window_goes_stale": {
+            "ok": true
+          },
+          "static_window_resumes": {
+            "ok": true
+          },
+          "minimized_is_intermittent": {
+            "ok": true
+          },
+          "hover_priority": {
+            "ok": true
+          },
+          "hover_released": {
+            "ok": true
+          },
+          "restored_is_limited": {
+            "ok": true
+          },
+          "fullscreen_suspends": {
+            "ok": true
+          },
+          "fullscreen_restores": {
+            "ok": true
+          },
+          "hidden_taskbar_suspends": {
+            "ok": true
+          },
+          "shown_taskbar_restores": {
+            "ok": true
+          },
+          "offscreen_preview_cached": {
+            "ok": true
+          },
+          "onscreen_preview_restored": {
+            "ok": true
+          },
+          "bounded_budget": {
+            "ok": true,
+            "allocated": 4
+          },
+          "repeated_suspend_resume": {
+            "ok": true
+          },
+          "repeated_pause_resume": {
+            "ok": true
+          },
+          "closed_during_negotiation": {
+            "ok": true
+          },
+          "closed_windows_removed": {
+            "ok": true
+          },
+          "no_leftover_streams": {
+            "ok": true,
+            "streams": []
+          },
+          "repeated_shell_restarts": {
+            "ok": true
+          },
+          "unknown_lock_state_blocks_capture": {
+            "ok": true
+          },
+          "lock_service_reports_locked": {
+            "ok": true
+          },
+          "restart_while_locked": {
+            "ok": true
+          },
+          "unlock_after_restart": {
+            "ok": true
+          },
+          "lost_lock_service_releases": {
+            "ok": true
+          }
+        }
+      }
+    },
+    "m342-scripts": {
+      "ok": true,
+      "forced_animations": false,
+      "result": {
+        "mode": "scripts",
+        "size": "1280x720",
+        "session": "headless",
+        "checks": {
+          "geometry_script_loaded": {
+            "ok": true
+          },
+          "starts_after_other_script_unloaded": {
+            "ok": true
+          },
+          "reflow_after_other_script_unloaded": {
+            "ok": true,
+            "reason": "override"
+          },
+          "starts_unstarted_script": {
+            "ok": true
+          },
+          "reloads_unloaded_script": {
+            "ok": true
+          },
+          "reflow_after_reload": {
+            "ok": true,
+            "reason": "override"
+          },
+          "usable_after_reload_while_reflowed": {
+            "ok": true,
+            "reason": "override"
+          },
+          "repeated_restarts_reconnect": {
+            "ok": true,
+            "results": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "reflow_after_repeated_restarts": {
+            "ok": true,
+            "reason": "override"
+          },
+          "test_scripts_complete": {
+            "ok": true
+          },
+          "declarative_script_loads": {
+            "ok": true
+          },
+          "geometry_survives_other_unloads": {
+            "ok": true
+          },
+          "script_outlives_shell": {
+            "ok": true
+          },
+          "scripts_no_qml_warnings": {
+            "ok": true,
+            "warnings": []
+          },
+          "session_second_connects": {
+            "ok": true,
+            "reason": "override"
+          },
+          "scripts_second_no_qml_warnings": {
+            "ok": true,
+            "warnings": []
+          },
+          "session_third_connects": {
+            "ok": true,
+            "reason": "override"
+          },
+          "scripts_third_no_qml_warnings": {
+            "ok": true,
+            "warnings": []
+          }
+        }
+      }
+    },
+    "m342-animations": {
+      "ok": true,
+      "forced_animations": true,
+      "result": {
+        "mode": "animations",
+        "size": "1280x720",
+        "session": "headless",
+        "checks": {
+          "enabled_effect_state": {
+            "ok": true,
+            "flight": 280
+          },
+          "enabled_minimizes": {
+            "ok": true,
+            "flying": true
+          },
+          "enabled_restores": {
+            "ok": true
+          },
+          "enabled_reflows": {
+            "ok": true,
+            "reason": "override"
+          },
+          "enabled_rapid_scale": {
+            "ok": true
+          },
+          "enabled_rapid_reflow": {
+            "ok": true
+          },
+          "enabled_menu": {
+            "ok": true
+          },
+          "enabled_taskbar_state": {
+            "ok": true
+          },
+          "unloaded_effect_noticed": {
+            "ok": true
+          },
+          "immediate_after_effect_unloaded": {
+            "ok": true
+          },
+          "effect_reloaded": {
+            "ok": true
+          },
+          "settings_disable_animations": {
+            "ok": true
+          },
+          "system_off_effect_state": {
+            "ok": true,
+            "flight": 0
+          },
+          "system_off_minimizes": {
+            "ok": true,
+            "flying": false
+          },
+          "system_off_restores": {
+            "ok": true
+          },
+          "system_off_reflows": {
+            "ok": true,
+            "reason": "override"
+          },
+          "system_off_rapid_scale": {
+            "ok": true
+          },
+          "system_off_rapid_reflow": {
+            "ok": true
+          },
+          "system_off_menu": {
+            "ok": true
+          },
+          "system_off_taskbar_state": {
+            "ok": true
+          },
+          "settings_restore_animations": {
+            "ok": true
+          },
+          "shell_off_effect_state": {
+            "ok": true,
+            "flight": 0
+          },
+          "shell_off_minimizes": {
+            "ok": true,
+            "flying": false
+          },
+          "shell_off_restores": {
+            "ok": true
+          },
+          "shell_off_reflows": {
+            "ok": true,
+            "reason": "override"
+          },
+          "shell_off_rapid_scale": {
+            "ok": true
+          },
+          "shell_off_rapid_reflow": {
+            "ok": true
+          },
+          "shell_off_menu": {
+            "ok": true
+          },
+          "shell_off_taskbar_state": {
+            "ok": true
+          },
+          "animations_no_qml_warnings": {
+            "ok": true,
+            "warnings": []
+          },
+          "compositor_animations_disabled": {
+            "ok": true
+          },
+          "compositor_off_effect_state": {
+            "ok": true,
+            "flight": 0
+          },
+          "compositor_off_minimizes": {
+            "ok": true,
+            "flying": false
+          },
+          "compositor_off_restores": {
+            "ok": true
+          },
+          "compositor_off_reflows": {
+            "ok": true,
+            "reason": "override"
+          },
+          "compositor_off_rapid_scale": {
+            "ok": true
+          },
+          "compositor_off_rapid_reflow": {
+            "ok": true
+          },
+          "compositor_off_menu": {
+            "ok": true
+          },
+          "compositor_off_taskbar_state": {
+            "ok": true
+          },
+          "animations_disabled_no_qml_warnings": {
+            "ok": true,
+            "warnings": []
+          }
+        }
+      }
+    },
+    "m342-display": {
+      "ok": true,
+      "forced_animations": false,
+      "result": {
+        "mode": "display",
+        "size": "1280x720",
+        "session": "headless",
+        "checks": {
+          "display_layout": {
+            "ok": true
+          },
+          "display_maximized_above_taskbar": {
+            "ok": true,
+            "geometry": [
+              0,
+              0,
+              1280,
+              584
+            ]
+          },
+          "display_menu_and_drawer_fit": {
+            "ok": true,
+            "menu": [
+              144,
+              98
+            ],
+            "menu_fits": true,
+            "menu_reachable": true,
+            "menu_scrolls": false,
+            "drawer": [
+              248,
+              296
+            ],
+            "drawer_fits": true
+          },
+          "display_labels_inside_cell": {
+            "ok": true,
+            "cell": [
+              181,
+              108
+            ],
+            "label": [
+              132.96875,
+              88,
+              44.03125,
+              16
+            ],
+            "placeholder": [
+              70,
+              45,
+              42.703125,
+              18
+            ],
+            "label_inside": true,
+            "placeholder_inside": true
+          },
+          "display_reflow": {
+            "ok": true,
+            "reason": "override"
+          },
+          "display_fullscreen_suspends": {
+            "ok": true
+          },
+          "display_other_workspace_marked": {
+            "ok": true
+          },
+          "large_font_40pt_contained": {
+            "ok": true,
+            "menu": [
+              347,
+              263
+            ],
+            "menu_fits": true,
+            "menu_reachable": true,
+            "menu_scrolls": false,
+            "drawer": [
+              992,
+              576
+            ],
+            "drawer_fits": true,
+            "label_inside": true,
+            "placeholder_inside": true
+          },
+          "large_font_48pt_contained": {
+            "ok": true,
+            "menu": [
+              414,
+              308
+            ],
+            "menu_fits": true,
+            "menu_reachable": true,
+            "menu_scrolls": false,
+            "drawer": [
+              1190,
+              576
+            ],
+            "drawer_fits": true,
+            "label_inside": true,
+            "placeholder_inside": true
+          },
+          "large_font_64pt_contained": {
+            "ok": true,
+            "menu": [
+              543,
+              392
+            ],
+            "menu_fits": true,
+            "menu_reachable": true,
+            "menu_scrolls": false,
+            "drawer": [
+              1256,
+              576
+            ],
+            "drawer_fits": true,
+            "label_inside": true,
+            "placeholder_inside": true
+          },
+          "large_font_72pt_contained": {
+            "ok": true,
+            "menu": [
+              611,
+              437
+            ],
+            "menu_fits": true,
+            "menu_reachable": true,
+            "menu_scrolls": false,
+            "drawer": [
+              1256,
+              576
+            ],
+            "drawer_fits": true,
+            "label_inside": true,
+            "placeholder_inside": true
+          },
+          "scale_1.25_layout": {
+            "ok": true,
+            "logical": [
+              1024,
+              576
+            ]
+          },
+          "scale_1.25_reported": {
+            "ok": true,
+            "scale": 1.25
+          },
+          "scale_1.25_reflow": {
+            "ok": true,
+            "reason": "override",
+            "refresh": "frame"
+          },
+          "scale_1.5_layout": {
+            "ok": true,
+            "logical": [
+              853,
+              480
+            ]
+          },
+          "scale_1.5_reported": {
+            "ok": true,
+            "scale": 1.5
+          },
+          "scale_1.5_reflow": {
+            "ok": true,
+            "reason": "override",
+            "refresh": "frame"
+          },
+          "scale_2_layout": {
+            "ok": true,
+            "logical": [
+              640,
+              360
+            ]
+          },
+          "scale_2_reported": {
+            "ok": true,
+            "scale": 2
+          },
+          "scale_2_reflow": {
+            "ok": true,
+            "reason": "override",
+            "refresh": "frame"
+          },
+          "scale_restored": {
+            "ok": true
+          },
+          "display_no_qml_warnings": {
+            "ok": true,
+            "warnings": []
+          }
+        },
+        "report": {
+          "size": "1280x720",
+          "default": {
+            "menu": [
+              144,
+              98
+            ],
+            "menu_fits": true,
+            "menu_reachable": true,
+            "menu_scrolls": false,
+            "drawer": [
+              248,
+              296
+            ],
+            "drawer_fits": true
+          },
+          "labels": {
+            "cell": [
+              181,
+              108
+            ],
+            "label": [
+              132.96875,
+              88,
+              44.03125,
+              16
+            ],
+            "placeholder": [
+              70,
+              45,
+              42.703125,
+              18
+            ],
+            "label_inside": true,
+            "placeholder_inside": true
+          },
+          "cells_before_overflow": 22,
+          "fonts": {
+            "40": {
+              "menu": [
+                347,
+                263
+              ],
+              "menu_fits": true,
+              "menu_reachable": true,
+              "menu_scrolls": false,
+              "drawer": [
+                992,
+                576
+              ],
+              "drawer_fits": true,
+              "label_inside": true,
+              "placeholder_inside": true
+            },
+            "48": {
+              "menu": [
+                414,
+                308
+              ],
+              "menu_fits": true,
+              "menu_reachable": true,
+              "menu_scrolls": false,
+              "drawer": [
+                1190,
+                576
+              ],
+              "drawer_fits": true,
+              "label_inside": true,
+              "placeholder_inside": true
+            },
+            "64": {
+              "menu": [
+                543,
+                392
+              ],
+              "menu_fits": true,
+              "menu_reachable": true,
+              "menu_scrolls": false,
+              "drawer": [
+                1256,
+                576
+              ],
+              "drawer_fits": true,
+              "label_inside": true,
+              "placeholder_inside": true
+            },
+            "72": {
+              "menu": [
+                611,
+                437
+              ],
+              "menu_fits": true,
+              "menu_reachable": true,
+              "menu_scrolls": false,
+              "drawer": [
+                1256,
+                576
+              ],
+              "drawer_fits": true,
+              "label_inside": true,
+              "placeholder_inside": true
+            }
+          },
+          "scales": {
+            "1.25": {
+              "logical": [
+                1024,
+                576
+              ],
+              "applied": true,
+              "taskbar_fits": true,
+              "taskbar": [
+                1000,
+                136
+              ],
+              "menu": [
+                144,
+                98
+              ],
+              "menu_fits": true,
+              "menu_reachable": true,
+              "menu_scrolls": false,
+              "drawer": [
+                248,
+                296
+              ],
+              "drawer_fits": true,
+              "reflowed": true,
+              "restored": true,
+              "reason": "override",
+              "refresh": "frame",
+              "reported_scale": 1.25
+            },
+            "1.5": {
+              "logical": [
+                853,
+                480
+              ],
+              "applied": true,
+              "taskbar_fits": true,
+              "taskbar": [
+                829,
+                136
+              ],
+              "menu": [
+                144,
+                98
+              ],
+              "menu_fits": true,
+              "menu_reachable": true,
+              "menu_scrolls": false,
+              "drawer": [
+                248,
+                296
+              ],
+              "drawer_fits": true,
+              "reflowed": true,
+              "restored": true,
+              "reason": "override",
+              "refresh": "frame",
+              "reported_scale": 1.5
+            },
+            "2": {
+              "logical": [
+                640,
+                360
+              ],
+              "applied": true,
+              "taskbar_fits": true,
+              "taskbar": [
+                616,
+                136
+              ],
+              "menu": [
+                144,
+                98
+              ],
+              "menu_fits": true,
+              "menu_reachable": true,
+              "menu_scrolls": false,
+              "drawer": [
+                248,
+                216
+              ],
+              "drawer_fits": true,
+              "reflowed": true,
+              "restored": true,
+              "reason": "override",
+              "refresh": "frame",
+              "reported_scale": 2
+            }
+          }
+        }
+      }
+    },
+    "m342-boundaries": {
+      "ok": true,
+      "output": "PASS window_handle_boundary {\"leaks\": []}\nPASS cell_theme_boundary \nPASS controller_boundary \nPASS capture_boundary \nPASS requirements_mapped {\"missing\": [], \"unused\": []}\nPASS single_package_installer {\"installers\": [\"provisioning/roles/packages/tasks/main.yml\"]}\nPASS animations_not_forced {\"files\": []}\nPASS vm_settings_opt_in \n{\"passed\": 8, \"failed\": [], \"error\": null}\n"
+    }
+  }
+}

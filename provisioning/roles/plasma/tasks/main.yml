@@ -1,4 +1,5 @@
 - name: Install the Plasma session
-  ansible.builtin.apt:
-    name: "{{ manifest.groups.plasma.packages }}"
-    install_recommends: false
+  ansible.builtin.include_role:
+    name: packages
+  vars:
+    package_groups: [plasma]

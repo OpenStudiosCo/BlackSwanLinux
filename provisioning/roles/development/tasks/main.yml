@@ -1,10 +1,12 @@
 - name: Install development packages
-  ansible.builtin.apt:
-    name: "{{ manifest.groups['shell-build'].packages + manifest.groups.tests.packages }}"
-    install_recommends: false
+  ansible.builtin.include_role:
+    name: packages
+  vars:
+    package_groups: [shell-build, tests]
 
 - name: Build the shell
   ansible.builtin.command:
-    cmd: "{{ source_dir }}/experiments/shared/build.py shell"
-    creates: "{{ source_dir }}/build/custom-shell/blackswan-shell"
+    cmd: "{{ source_dir }}/experiments/shared/build.py --if-changed shell"
+  register: shell_build
+  changed_when: shell_build.stdout_lines[-1] == 'built'
   become: false

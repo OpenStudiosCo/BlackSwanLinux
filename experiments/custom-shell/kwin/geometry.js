@@ -65,6 +65,7 @@ function info(w) {
         fullscreen: w.fullScreen,
         tiled: !!w.tile,
         minimized: w.minimized,
+        scale: w.output ? w.output.devicePixelRatio : 1,
         saved: s ? s.rect : null
     };
 }
