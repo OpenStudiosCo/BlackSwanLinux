@@ -81,6 +81,20 @@ tests/desktop/m342.py regression
 
 On 30 December 2026 this Yoga host completed that baseline. Nested sessions composited with OpenGL on Mesa Intel Iris Xe, and live previews used `pipewire-dmabuf`. The second full regression matched the committed M3.4.2 suite counts at 1280x720 and 1920x1080. An earlier run of the same suite failed `lifecycle` concurrent reflow and `capture:repeated_suspend_resume` at 1280x720; both checks passed on an isolated rerun and on the second full run. Those first-run failures were not treated as assertion changes.
 
+## Screenshots
+
+Public product screenshots live in [`docs/screenshots/`](../screenshots/) under stable names: `desktop.png`, `live-previews.png`, `window-controls.png`, `reflow.png`, `presentation-preferences.png`, `quick-settings.png` and `services.png`. A milestone that changes the visible desktop must refresh the files that changed.
+
+Keep three kinds of image separate:
+
+- **Public product screenshots** in `docs/screenshots/` show the running nested desktop for the README.
+- **Acceptance evidence** in `experiments/m3.5-results/acceptance/` records a review of the current desktop.
+- **Regression screenshots** are taskbar or suite grabs written by the desktop tests.
+
+Capture public and acceptance shots with `spectacle` inside the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The current desktop background is the solid theme colour.
+
+Until native wallpaper exists, public screenshots show that colour. Refresh `docs/screenshots/` after wallpaper lands.
+
 ## Portability issues
 
 These Ubuntu host issues are recorded for later work. They were not fixed in this pass, and host AppArmor or sysctl settings were left unchanged.

@@ -30,6 +30,8 @@ Quick settings show volume, mute and output device when audio is available; netw
 
 The shell does not start `plasmashell` or `kded6`. StatusNotifier registration uses the sender's bus name when an item registers by object path.
 
+Property reads, activation, menu layout and menu events use asynchronous D-Bus calls with a 400 ms timeout. An item that does not reply is omitted from the tray. Refresh, activation and menu requests stay off the GUI thread wait path, so an unresponsive item cannot freeze the shell. Context menus are requested asynchronously and shown when `menuReady` arrives.
+
 Fake providers in `src/platform/fake/` are used only when `BLACKSWAN_TRAY_FAKE=1`, `BLACKSWAN_RUN=/run/blackswan` and `HOME=/home/blackswan`. Nested production sessions do not share the host system bus, so NetworkManager and UPower report unavailable there. Real network and power behaviour needs a virtual machine or hardware session. Nested audio can use the private PipeWire instance.
 
 Network scans run only when the user asks for them. Battery is omitted when no battery is present. Multiple batteries use the UPower display device summary and list the devices in quick settings.

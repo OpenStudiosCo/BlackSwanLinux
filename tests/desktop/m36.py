@@ -9,6 +9,8 @@ import argparse
 import json
 import os
 import re
+import select
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -40,6 +42,29 @@ def shot(s, name):
     path = Path(os.environ["BLACKSWAN_RUN"]) / f"{name}-{s.size[0]}x{s.size[1]}.png"
     reply = s.control("screenshot", str(path))
     return path if reply.get("ok") and path.exists() else None
+
+
+def image_detail(path):
+    try:
+        from PIL import Image
+    except ImportError:
+        return False, "Pillow is not available"
+    image = Image.open(path).convert("RGB")
+    extrema = image.getextrema()
+    varied = any(high - low > 12 for low, high in extrema)
+    colours = image.getcolors(maxcolors=4096)
+    unique = 4096 if colours is None else len(colours)
+    return varied and unique >= 8, {"size": list(image.size), "unique": unique, "varied": varied}
+
+
+def record_shot(s, name, path):
+    captured = bool(path)
+    s.check(f"{name}_screenshot_captured", captured, path=str(path) if path else "")
+    if not captured:
+        s.check(f"{name}_screenshot_shows_content", False, path="")
+        return
+    ok, info = image_detail(path)
+    s.check(f"{name}_screenshot_shows_content", ok, path=str(path), **(info if isinstance(info, dict) else {"reason": info}))
 
 
 def tray(s):
@@ -74,7 +99,7 @@ def test(s):
     s.check("services_remain_on_the_left", services["button"][0] < state["rect"][0],
             button=services["button"], tray=state["rect"])
     shot_path = shot(s, "system-tray")
-    s.check("tray_screenshot", bool(shot_path), path=str(shot_path) if shot_path else "")
+    record_shot(s, "tray", shot_path)
 
     click(s, state["clock"])
     opened = wait_for(lambda: tray(s)["quick"].get("open") and tray(s), 3) or tray(s)
@@ -85,7 +110,7 @@ def test(s):
     s.check("quick_settings_usable_at_this_size", opened["quick"]["rect"][2] >= 280 and opened["quick"]["rect"][3] >= 120,
             rect=opened["quick"]["rect"])
     shot_path = shot(s, "quick-settings")
-    s.check("quick_settings_screenshot", bool(shot_path), path=str(shot_path) if shot_path else "")
+    record_shot(s, "quick_settings", shot_path)
     c("key", "escape")
     s.check("quick_settings_escape_closes", wait_for(lambda: not tray(s)["quick"]["open"] and tray(s)["height"] == 136, 3))
 
@@ -99,7 +124,7 @@ def test(s):
     s.check("taskbar_configuration_opens", config["config"]["open"]
             and inside(config["config"]["rect"], [0, 0, W - 24, config["height"]]), config=config["config"])
     shot_path = shot(s, "taskbar-config")
-    s.check("taskbar_config_screenshot", bool(shot_path), path=str(shot_path) if shot_path else "")
+    record_shot(s, "taskbar_config", shot_path)
     c("key", "escape")
     s.check("taskbar_configuration_escape_closes", wait_for(lambda: not tray(s)["config"]["open"], 3))
 
@@ -149,7 +174,7 @@ def test(s):
     s.check("tray_application_context_menu", bool(menu["menu"]) and menu["menu"][0]["text"].startswith("Open"),
             menu=menu["menu"])
     shot_path = shot(s, "tray-application")
-    s.check("tray_application_screenshot", bool(shot_path), path=str(shot_path) if shot_path else "")
+    record_shot(s, "tray_application", shot_path)
     if menu["menu"]:
         # The first menu row sits near the top of the popup.
         click(s, [menu["rect"][0], 8, 40, 20])
@@ -214,7 +239,7 @@ def test(s):
             overflow=overflow_bar, tray=tray_now["rect"], chrome=layout["chrome"])
     s.check("overflow_keeps_services_and_tray", c("services", "list")["button"][2] > 0 and tray_now["clock"][2] > 0)
     shot_path = shot(s, "tray-overflow")
-    s.check("tray_overflow_screenshot", bool(shot_path), path=str(shot_path) if shot_path else "")
+    record_shot(s, "tray_overflow", shot_path)
     for probe, _ in extras:
         s.drop(probe)
 
@@ -239,13 +264,15 @@ def test(s):
     c("theme", "font", f"{family}:10")
 
     light = c("theme", "scheme", "BlackSwanLight")
-    time.sleep(0.4)
+    light_theme = wait_for(lambda: (lambda t: t if t["scheme"] == "BlackSwanLight" and not t["applying"] else None)(c("theme")["theme"]), 8)
     shot_path = shot(s, "tray-light")
-    s.check("light_scheme_tray_screenshot", light["ok"] and bool(shot_path), path=str(shot_path) if shot_path else "")
+    s.check("light_scheme_applied", light["ok"] and bool(light_theme), scheme=light_theme or c("theme")["theme"])
+    record_shot(s, "tray_light", shot_path)
     dark = c("theme", "scheme", "BlackSwanDark")
-    time.sleep(0.4)
+    dark_theme = wait_for(lambda: (lambda t: t if t["scheme"] == "BlackSwanDark" and not t["applying"] else None)(c("theme")["theme"]), 8)
     shot_path = shot(s, "tray-dark")
-    s.check("dark_scheme_tray_screenshot", dark["ok"] and bool(shot_path), path=str(shot_path) if shot_path else "")
+    s.check("dark_scheme_applied", dark["ok"] and bool(dark_theme), scheme=dark_theme or c("theme")["theme"])
+    record_shot(s, "tray_dark", shot_path)
 
     compositor.set_scale(1.25)
     scaled = wait_for(lambda: abs(c("layout")["desktop"][0] - round(W / 1.25)) <= 2 and tray(s), 8, 0.1) or tray(s)
@@ -277,6 +304,34 @@ def providers(s):
     s.check("production_quick_settings_open", opened["quick"]["open"], quick=opened["quick"])
     s.control("key", "escape")
     s.check("production_quick_settings_escape", wait_for(lambda: tray(s)["height"] == 136, 3))
+
+    hang = subprocess.Popen([sys.executable, str(ROOT / "tests/desktop/sni_hang.py")],
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    ready = False
+    deadline = time.monotonic() + 6
+    while time.monotonic() < deadline and hang.poll() is None:
+        if hang.stdout and select.select([hang.stdout], [], [], 0.1)[0]:
+            line = hang.stdout.readline()
+            if "hung-status-notifier-ready" in line:
+                ready = True
+                break
+    s.check("hung_tray_item_registers", ready, pid=hang.pid, output="" if ready else "no ready line")
+    started = time.monotonic()
+    click(s, tray(s)["clock"])
+    opened = wait_for(lambda: tray(s)["quick"]["open"] and tray(s), 2) or tray(s)
+    elapsed = time.monotonic() - started
+    listed = s.control("list")
+    s.check("unresponsive_tray_item_does_not_freeze_shell",
+            ready and opened.get("quick", {}).get("open") and elapsed < 2.0 and listed.get("ok"),
+            elapsed=elapsed, quick=opened.get("quick"), listed=listed.get("ok"))
+    s.control("key", "escape")
+    wait_for(lambda: tray(s)["height"] == 136, 3)
+    if hang.poll() is None:
+        hang.terminate()
+        try:
+            hang.wait(3)
+        except subprocess.TimeoutExpired:
+            hang.kill()
 
 
 def inner(args):

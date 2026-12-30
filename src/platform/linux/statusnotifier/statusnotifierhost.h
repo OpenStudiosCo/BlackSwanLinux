@@ -23,11 +23,13 @@ public:
     Q_INVOKABLE virtual void activate(const QString &id) = 0;
     Q_INVOKABLE virtual void secondaryActivate(const QString &id) = 0;
     Q_INVOKABLE virtual QVariantList menu(const QString &id) = 0;
+    Q_INVOKABLE virtual void requestMenu(const QString &id) { emit menuReady(id, menu(id)); }
     Q_INVOKABLE virtual void triggerMenu(const QString &id, int menuId) = 0;
     Q_INVOKABLE virtual void refresh() {}
 
 Q_SIGNALS:
     void changed();
+    void menuReady(const QString &id, const QVariantList &entries);
 
 protected:
     bool m_available = false;

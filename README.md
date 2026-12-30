@@ -1,7 +1,44 @@
 # BlackSwanLinux
 A Linux distribution for experienced users who still want computers to be exciting.
 
-Black Swan Linux is an experimental desktop Linux distribution. It changes the desktop experience and reuses mature upstream infrastructure everywhere else. The intended desktop has a wallpaper, one floating taskbar whose entries are live miniatures of application windows, and Services, a single interface for launching, inspecting and managing software. See the [vision](docs/vision.md).
+Black Swan Linux is an experimental desktop Linux distribution. It changes the desktop experience and reuses mature upstream infrastructure everywhere else. The current desktop has one floating taskbar whose entries are live miniatures of application windows, overlay window controls, Scale and Reflow presentation, a system tray, and Services for launching applications. See the [vision](docs/vision.md).
+
+![Black Swan desktop at 1920×1080 with Kate, Konsole, Dolphin and System Settings, and live window previews in the floating taskbar](docs/screenshots/desktop.png)
+
+## What the desktop does today
+
+- Each window has its own taskbar cell. The cell is a live preview of that window.
+- Hovering or focusing a preview reveals close, and when they fit, menu and new-window controls.
+- Preview, Icon and Hidden are available for each application. Hidden applications stay reachable from Services.
+- Scale keeps a window’s size and shrinks the preview. Reflow resizes a minimized window so the preview stays readable.
+- When more windows are open than the bar can show, the window area scrolls. Services and the tray stay reachable.
+- The tray shows the clock and date, audio when PipeWire is available, and third-party StatusNotifier items. Quick settings report unavailable network or power instead of inventing status.
+- Taskbar configuration and per-application presentation preferences persist in `~/.config/blackswan/desktop.toml`.
+- Light and dark Black Swan colour schemes follow KDE appearance settings.
+
+The desktop colour is a solid theme colour. Native wallpaper, Inspect, a full Services manager, Widget/MPRIS controls and a Control Panel are later work. The [Cygnet v0.1 prototype](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference.
+
+![Live previews of Kate, Dolphin, Konsole and System Settings in the floating taskbar](docs/screenshots/live-previews.png)
+
+Hovering a preview reveals window controls without covering the miniature.
+
+![Hover controls on a Konsole preview](docs/screenshots/window-controls.png)
+
+Reflow resizes a minimized window so the taskbar preview stays readable.
+
+![Kate, Dolphin and System Settings remain open while a minimized Konsole shows a readable Reflow preview](docs/screenshots/reflow.png)
+
+Taskbar configuration sets the default presentation and per-application overrides.
+
+![Taskbar presentation preferences](docs/screenshots/presentation-preferences.png)
+
+Quick settings show live audio and report nested network and power as unavailable.
+
+![Quick settings with nested audio and unavailable network](docs/screenshots/quick-settings.png)
+
+Services launches installed applications. Hidden windows remain reachable from the same drawer.
+
+![Services drawer listing installed applications](docs/screenshots/services.png)
 
 ## Philosophy
 
@@ -9,9 +46,7 @@ The design borrows responsive layout from the web, spatial rendering and budgeti
 
 ## Status
 
-This is a feasibility study. There is no installable distribution yet. The repository contains research notes and experiments that run in an isolated nested desktop or in an Ubuntu 26.04 virtual machine. The behaviour established so far is recorded in the [desktop specification](docs/specification.md).
-
-The interaction design reference is the [Cygnet v0.1 prototype](<prototypes/desktop/Cygnet v0.1.html>), an HTML page that can be opened in a browser.
+This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. Increments 0–4 of M3.5 established window controls, presentation preferences, overflow and the system tray. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public screenshots are captured from that nested desktop; see [screenshot maintenance](docs/development/environment.md#screenshots).
 
 ## Architecture
 
@@ -24,6 +59,7 @@ The provisional production architecture is a standalone Qt Quick shell on KWin, 
 - [Preview scheduling](docs/architecture/scheduling.md)
 - [Framework integration](docs/architecture/framework-integration.md)
 - [Theming](docs/architecture/theming.md)
+- [System tray and quick settings](docs/architecture/tray.md)
 - [Platform independence](docs/architecture/platform-independence.md)
 - [Object model](docs/architecture/object-model.md)
 
@@ -39,7 +75,7 @@ tests/desktop/m342.py run --demo --debug           # presentation badges and con
 tests/desktop/m342.py run --no-animations
 ```
 
-The current desktop is [PresentationShell.qml](src/shell/PresentationShell.qml). Click Services at the left of the taskbar to launch an installed application. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. System Settings in the Services drawer changes the colours, fonts and icons.
+The current desktop is [PresentationShell.qml](src/shell/PresentationShell.qml). Click Services at the left of the taskbar to launch an installed application. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. Hover a preview for close, menu and new-window controls. The tray clock opens quick settings. System Settings in the Services drawer changes the colours, fonts and icons.
 
 The same desktop runs in the [Ubuntu 26.04 virtual machine](docs/development/ubuntu-26.04.md#ubuntu-virtual-machine):
 
@@ -68,6 +104,9 @@ tests/desktop/m342.py animations --headless
 tests/desktop/m342.py display --headless
 tests/desktop/m342.py survey                       # display checks across resolutions
 tests/desktop/m342.py boundaries
+tests/desktop/m35.py test --headless
+tests/desktop/m36.py test --headless
+tests/desktop/m36.py providers --headless
 provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle,desktop-suites
 ```
 
@@ -79,7 +118,7 @@ benchmarks/scripts/bench.py run representative --warmup 1.5 --duration 4 --resul
 benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results benchmarks/results/raw/m32
 ```
 
-[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results), [experiments/m3.2.4-results](experiments/m3.2.4-results), [experiments/m3.3-results](experiments/m3.3-results), [experiments/m3.3.1-results](experiments/m3.3.1-results), [experiments/m3.4.0-results](experiments/m3.4.0-results), [experiments/m3.4.1-results](experiments/m3.4.1-results) and [experiments/m3.4.2-results](experiments/m3.4.2-results).
+[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results), [experiments/m3.2.4-results](experiments/m3.2.4-results), [experiments/m3.3-results](experiments/m3.3-results), [experiments/m3.3.1-results](experiments/m3.3.1-results), [experiments/m3.4.0-results](experiments/m3.4.0-results), [experiments/m3.4.1-results](experiments/m3.4.1-results), [experiments/m3.4.2-results](experiments/m3.4.2-results) and [experiments/m3.5-results](experiments/m3.5-results).
 
 ## Roadmap
 
@@ -89,9 +128,9 @@ benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results b
 | M3.3 | Responsive application presentation (prototyped) |
 | M3.4.0 | [Native KDE theme integration](docs/architecture/theming.md) (integrated) |
 | M3.4.1 | [Refinement and integration](docs/specification.md) (integrated) |
-| M3.4.2 | [Stabilisation and platform independence](docs/architecture/platform-independence.md) (in review) |
-| M3.4 | Spatial presentation |
-| M3.5 | Implementation language |
+| M3.4.2 | [Stabilisation and platform independence](docs/architecture/platform-independence.md) (integrated) |
+| M3.5 | Window controls, presentation preferences, overflow and system tray (increments 0–4) |
+| M3.5 later | Wallpaper, Inspect, full Services manager, Widget/MPRIS, Control Panel |
 | M4 | Application and service integration |
 
 The desktop runs on [Ubuntu 26.04](docs/development/ubuntu-26.04.md) in a virtual machine. Native hardware measurements are planned in [hardware validation](docs/development/hardware-validation.md). Details are in [presentation.md](docs/architecture/presentation.md#later-experiments).

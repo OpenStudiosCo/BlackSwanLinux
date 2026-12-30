@@ -164,6 +164,7 @@ Rectangle {
 
     function controls() {
         return { shown: controlsShown, focused: activeFocus, can_new: handle.canLaunchNewInstance,
+                 coarse: coarsePointer, hover_effects: Qt.styleHints.useHoverEffects,
                  menu: controlRect(menuButton), close: controlRect(closeButton), add: controlRect(newButton) }
     }
 

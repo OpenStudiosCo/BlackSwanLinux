@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "tests/desktop"))
 import m33  # noqa: E402
 from m33 import wait_for  # noqa: E402
 from m3_hosts import qml_env  # noqa: E402
+from nested_eis import NestedEis  # noqa: E402
 
 m32 = m33.m32
 HERE = "tests/desktop"
@@ -49,6 +50,38 @@ def inside(inner, outer):
 def controls(s, wid):
     window = s.win(wid)
     return window["controls"] if window else {}
+
+
+def skip(s, name, reason, **info):
+    s.checks[name] = {"ok": False, "skipped": True, "reason": reason, **info}
+    print(f"SKIP {name} {json.dumps({'reason': reason, **info})}", flush=True)
+
+
+def image_detail(path, box=None):
+    try:
+        from PIL import Image
+    except ImportError:
+        return False, "Pillow is not available"
+    image = Image.open(path).convert("RGB")
+    if box:
+        x, y, w, h = [int(v) for v in box]
+        x, y = max(0, x), max(0, y)
+        image = image.crop((x, y, min(image.width, x + max(1, w)), min(image.height, y + max(1, h))))
+    extrema = image.getextrema()
+    varied = any(high - low > 12 for low, high in extrema)
+    colours = image.getcolors(maxcolors=4096)
+    unique = 4096 if colours is None else len(colours)
+    return varied and unique >= 8, {"size": list(image.size), "unique": unique, "varied": varied}
+
+
+def record_shot(s, name, path, box=None):
+    captured = bool(path)
+    s.check(f"{name}_screenshot_captured", captured, path=str(path) if path else "")
+    if not captured:
+        s.check(f"{name}_screenshot_shows_content", False, path="")
+        return
+    ok, info = image_detail(path, box)
+    s.check(f"{name}_screenshot_shows_content", ok, path=str(path), **(info if isinstance(info, dict) else {"reason": info}))
 
 
 def test(s):
@@ -155,7 +188,7 @@ def test(s):
         move(s, s.win(konsole)["cell"])
         wait_for(lambda: controls(s, konsole).get("shown"), 3)
     shot = RUN_SHOT(s, "window-controls")
-    s.check("window_controls_screenshot", bool(shot), path=str(shot) if shot else "")
+    record_shot(s, "window_controls", shot, (s.win(konsole) or {}).get("cell") if konsole else None)
 
     konsole_state = s.win(konsole) if konsole else None
     app_id = (konsole_state or {}).get("application_id") or ""
@@ -178,7 +211,7 @@ def test(s):
                 and icon_cell["look"]["icon"],
                 cell=(icon_cell or {}).get("cell"), look=(icon_cell or {}).get("look"))
         shot = RUN_SHOT(s, "taskbar-icon")
-        s.check("icon_screenshot", bool(shot), path=str(shot) if shot else "")
+        record_shot(s, "icon", shot, (s.win(konsole) or {}).get("cell") if konsole else None)
         c("representation", konsole, "hidden")
         hidden = wait_for(lambda: s.win(konsole) and s.win(konsole).get("hidden") and s.win(konsole), 3)
         visible_cells = [w for w in c.windows() if not w.get("hidden")]
@@ -233,7 +266,8 @@ def test(s):
             wait_for(lambda: s.win(remaining_konsole["id"]) and s.win(remaining_konsole["id"]).get("representation") == "preview", 3)
     else:
         for name in ("representation_menu_lists_preview_icon_hidden", "icon_representation_compacts_the_cell",
-                     "icon_screenshot", "hidden_removes_application_from_taskbar",
+                     "icon_screenshot_captured", "icon_screenshot_shows_content",
+                     "hidden_removes_application_from_taskbar",
                      "hidden_windows_remain_reachable_from_services", "services_activates_hidden_window",
                      "services_can_restore_hidden_application", "presentation_preferences_written_to_toml",
                      "presentation_preferences_survive_shell_restart", "closing_does_not_change_presentation_preferences"):
@@ -263,14 +297,13 @@ def test(s):
             not overlap(narrow_controls.get("menu"), narrow_controls.get("close"))
             and not overlap(narrow_controls.get("close"), narrow_controls.get("add")),
             controls=narrow_controls)
-    if not narrow_controls.get("menu"):
-        c("menu", narrow["id"], "open")
-        texts = [i["text"] for i in c("menu", narrow["id"])["items"]]
-        s.check("narrow_cell_menu_keeps_secondary_actions", "Close" in texts and texts[-3:] == ["Default", "Scale", "Reflow"],
-                items=texts)
-        c("menu", narrow["id"], "close")
-    else:
-        s.check("narrow_cell_menu_keeps_secondary_actions", True, menu=narrow_controls.get("menu"))
+    c("menu", narrow["id"], "open")
+    opened = wait_for(lambda: c("menu", narrow["id"]).get("items") and c("menu", narrow["id"]), 3) or {}
+    texts = [i["text"] for i in opened.get("items", [])]
+    s.check("narrow_cell_menu_keeps_secondary_actions",
+            "Close" in texts and texts[-3:] == ["Default", "Scale", "Reflow"],
+            items=texts, menu=narrow_controls.get("menu"), cell=narrow["cell"])
+    c("menu", narrow["id"], "close")
 
     while len(extras) < 48:
         overflow = c("list")["overflow"]
@@ -317,11 +350,24 @@ def test(s):
     s.check("overflow_clamps_at_ends", abs(end["viewport"] - end["max"]) < 1.5 and start_clamp["viewport"] == 0,
             end=end, start=start_clamp)
     shot = RUN_SHOT(s, "taskbar-overflow")
-    s.check("overflow_screenshot", bool(shot), path=str(shot) if shot else "")
+    record_shot(s, "overflow", shot)
+    hover_effects = bool((controls(s, extras[-1][1]) if extras else {}).get("hover_effects", True))
+    for probe, _ in extras:
+        s.drop(probe)
+        time.sleep(0.05)
+    extras = []
+    wait_for(lambda: c("list").get("windows") is not None and not c("list")["overflow"]["active"], 8)
 
-    # Touch-style pointers keep the controls visible without hover.
-    s.check("touch_controls_follow_hover_capability", True,
-            hover=True, note="coarse pointers keep controls visible through Qt.styleHints.useHoverEffects")
+    if hover_effects:
+        skip(s, "touch_controls_follow_hover_capability",
+             "nested session reports hover effects, so coarse-pointer visibility cannot be exercised",
+             hover_effects=True)
+    else:
+        move(s, [0, 0, 8, 8])
+        sample = extras[-1][1] if extras else None
+        shown = controls(s, sample) if sample else {}
+        s.check("touch_controls_follow_hover_capability", bool(shown.get("shown") and shown.get("close")),
+                hover_effects=False, controls=shown)
 
     kate = subprocess.Popen(["kate", "--new", "--startanon", "--stdin"], stdin=subprocess.PIPE,
                             env=dict(qml_env(False), QT_QPA_PLATFORM="wayland"), text=True)
@@ -332,21 +378,44 @@ def test(s):
     s.check("kate_unsaved_document_opens", bool(kate_window), title=kate_window["title"] if kate_window else None)
     if kate_window:
         before = {w["id"] for w in m32.monitor()["windows"]}
-        c("close", kate_window["id"])
+        kate_id = kate_window["id"]
+        wait_for(lambda: s.win(kate_id), 4)
+        move(s, s.win(kate_id)["cell"])
+        close = wait_for(lambda: controls(s, kate_id).get("close") and controls(s, kate_id)["close"], 3)
+        s.check("kate_overlay_close_available", bool(close), controls=controls(s, kate_id))
+        if close:
+            click(s, close)
         dialogs = wait_for(lambda: [w for w in m32.monitor()["windows"] if w.get("id") not in before
-                                    and w.get("id") != kate_window["id"]], 6) or []
-        s.check("kate_close_prompts_for_unsaved_document", bool(dialogs) and s.win(kate_window["id"]) is not None,
-                dialogs=[{"id": w.get("id"), "title": w.get("title") or w.get("caption")} for w in dialogs])
-        for dialog in dialogs:
-            m32.on_window(dialog["id"], "w.closeWindow();")
-        time.sleep(0.6)
-        s.check("kate_unsaved_close_can_be_cancelled", s.win(kate_window["id"]) is not None,
+                                    and w.get("id") != kate_id], 6) or []
+        s.check("kate_close_prompts_for_unsaved_document", bool(dialogs) and s.win(kate_id) is not None,
+                dialogs=[{"id": w.get("id"), "title": w.get("title") or w.get("caption")} for w in dialogs],
+                overlay=bool(close))
+        eis = NestedEis()
+        if dialogs:
+            m32.on_window(dialogs[0]["id"], "workspace.activeWindow = w;")
+        eis.escape()
+        remaining = wait_for(lambda: s.win(kate_id) if not any(
+            "close document" in ((w.get("title") or "").lower()) for w in m32.monitor()["windows"]) else None, 4)
+        remaining = remaining or s.win(kate_id)
+        s.check("kate_unsaved_close_can_be_cancelled",
+                remaining is not None and remaining.get("cell") and kate.poll() is None
+                and not any("close document" in ((w.get("title") or "").lower()) for w in m32.monitor()["windows"]),
+                windows=[{"id": w["id"], "title": w["title"]} for w in c.windows()],
+                preview=(remaining or {}).get("preview"), process=kate.poll())
+        if remaining:
+            move(s, remaining["cell"])
+            close = wait_for(lambda: controls(s, kate_id).get("close") and controls(s, kate_id)["close"], 3)
+            if close:
+                click(s, close)
+        dialogs = wait_for(lambda: [w for w in m32.monitor()["windows"]
+                                    if "close document" in ((w.get("title") or "").lower())], 6) or []
+        if dialogs:
+            m32.on_window(dialogs[0]["id"], "workspace.activeWindow = w;")
+            eis.discard()
+        s.check("kate_overlay_close_closes_after_discard",
+                bool(dialogs) and wait_for(lambda: s.win(kate_id) is None, 6),
+                dialogs=[{"id": w.get("id"), "title": w.get("title")} for w in dialogs],
                 windows=[{"id": w["id"], "title": w["title"]} for w in c.windows()])
-        c("close", kate_window["id"])
-        time.sleep(0.4)
-        for w in list(c.windows()):
-            if w["id"] != kate_window["id"] and ("save" in w["title"].lower() or "kate" in w["title"].lower()):
-                m32.on_window(w["id"], "w.closeWindow();")
     if kate.poll() is None:
         kate.terminate()
         try:
@@ -384,8 +453,10 @@ def inner(args):
         result["checks"] = s.checks
         (Path(os.environ["BLACKSWAN_RUN"]) / "m35.json").write_text(json.dumps(result, indent=2) + "\n")
         s.cleanup()
-    failed = [k for k, v in s.checks.items() if not v["ok"]]
-    print(json.dumps({"passed": len(s.checks) - len(failed), "failed": failed, "error": result.get("error")}))
+    failed = [k for k, v in s.checks.items() if not v["ok"] and not v.get("skipped")]
+    skipped = [k for k, v in s.checks.items() if v.get("skipped")]
+    print(json.dumps({"passed": len(s.checks) - len(failed) - len(skipped), "failed": failed,
+                      "skipped": skipped, "error": result.get("error")}))
     return 1 if failed or "error" in result else 0
 
 

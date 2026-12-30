@@ -148,7 +148,15 @@ Window {
 
     function openTrayMenu(id) {
         trayMenuId = id
-        trayMenuEntries = session.tray.menu(id)
+        trayMenuEntries = []
+        trayMenu.visible = false
+        session.tray.requestMenu(id)
+    }
+
+    function showTrayMenu(id, entries) {
+        if (trayMenuId !== id)
+            return
+        trayMenuEntries = entries
         trayMenu.visible = trayMenuEntries.length > 0
         if (trayMenu.visible) {
             shell.requestActivate()
@@ -221,6 +229,11 @@ Window {
     }
 
     Component.onCompleted: bar.presentation.start(Qt.resolvedUrl("../platform/kwin/geometry.js").toString().replace("file://", ""))
+
+    Connections {
+        target: session.tray
+        function onMenuReady(id, entries) { shell.showTrayMenu(id, entries) }
+    }
 
     Window {
         id: desktop

@@ -1,0 +1,259 @@
+[
+  {
+    "name": "scene",
+    "ok": true,
+    "titles": {
+      "kate": "PresentationShell.qml \u2014 Kate",
+      "konsole": "repo : bash \u2014 Konsole",
+      "dolphin": "repo \u2014 Dolphin",
+      "settings": "Quick Settings \u2014 System Settings"
+    }
+  },
+  {
+    "name": "live_kate",
+    "ok": true
+  },
+  {
+    "name": "live_konsole",
+    "ok": true
+  },
+  {
+    "name": "live_dolphin",
+    "ok": true
+  },
+  {
+    "name": "live_settings",
+    "ok": true
+  },
+  {
+    "name": "new_window_control",
+    "ok": true,
+    "add": [
+      379,
+      98,
+      21,
+      21
+    ]
+  },
+  {
+    "name": "new_window_settled",
+    "ok": true,
+    "geometry": [
+      333,
+      112,
+      614,
+      360
+    ],
+    "preview": "live",
+    "windows": [
+      {
+        "id": "{638169c2-e9a6-4d74-a4aa-8ddaedd9c3b2}",
+        "title": "repo : bash \u2014 Konsole",
+        "application_id": "org.kde.konsole",
+        "app_id": "org.kde.konsole.desktop",
+        "representation": "preview",
+        "cell": [
+          133,
+          14,
+          179,
+          108
+        ]
+      },
+      {
+        "id": "{9df7e442-e8e0-4611-bb47-f2afa7b9702f}",
+        "title": "repo \u2014 Dolphin",
+        "application_id": "org.kde.dolphin",
+        "app_id": "org.kde.dolphin.desktop",
+        "representation": "preview",
+        "cell": [
+          316,
+          14,
+          186,
+          108
+        ]
+      },
+      {
+        "id": "{267f4518-dc00-44c2-b6f5-219d7fc2b92e}",
+        "title": "PresentationShell.qml \u2014 Kate",
+        "application_id": "org.kde.kate",
+        "app_id": "org.kde.kate.desktop",
+        "representation": "preview",
+        "cell": [
+          506,
+          14,
+          167,
+          108
+        ]
+      },
+      {
+        "id": "{27b1ac97-25e2-46a8-b089-d6388a842fa4}",
+        "title": "Quick Settings \u2014 System Settings",
+        "application_id": "systemsettings",
+        "app_id": "systemsettings.desktop",
+        "representation": "preview",
+        "cell": [
+          677,
+          14,
+          171,
+          108
+        ]
+      },
+      {
+        "id": "{f272e7db-847c-4955-be6e-880c1a9cb28b}",
+        "title": "repo : sh \u2014 Konsole",
+        "application_id": "org.kde.konsole",
+        "app_id": "org.kde.konsole.desktop",
+        "representation": "preview",
+        "cell": [
+          852,
+          14,
+          179,
+          108
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shot_05-new-application-window",
+    "ok": true,
+    "bytes": 157829
+  },
+  {
+    "name": "shot_07-multiple-windows-one-application",
+    "ok": true,
+    "bytes": 157827
+  },
+  {
+    "name": "shot_04-window-context-menu",
+    "ok": true,
+    "bytes": 161391
+  },
+  {
+    "name": "icon_applies_to_every_window",
+    "ok": true,
+    "windows": [
+      {
+        "id": "{638169c2-e9a6-4d74-a4aa-8ddaedd9c3b2}",
+        "representation": "icon",
+        "cell": [
+          204,
+          14,
+          108,
+          108
+        ],
+        "application_id": "org.kde.konsole",
+        "app_id": "org.kde.konsole.desktop"
+      },
+      {
+        "id": "{f272e7db-847c-4955-be6e-880c1a9cb28b}",
+        "representation": "icon",
+        "cell": [
+          852,
+          14,
+          108,
+          108
+        ],
+        "application_id": "org.kde.konsole",
+        "app_id": "org.kde.konsole.desktop"
+      }
+    ]
+  },
+  {
+    "name": "shot_08-icon-and-preview",
+    "ok": true,
+    "bytes": 149293
+  },
+  {
+    "name": "shot_11-quick-settings",
+    "ok": true,
+    "bytes": 152088
+  },
+  {
+    "name": "shot_12-taskbar-configuration",
+    "ok": true,
+    "bytes": 154964
+  },
+  {
+    "name": "shot_13-light-appearance",
+    "ok": true,
+    "bytes": 173787
+  },
+  {
+    "name": "shot_14-dark-appearance",
+    "ok": true,
+    "bytes": 152476
+  },
+  {
+    "name": "shot_15-scale-presentation",
+    "ok": true,
+    "bytes": 202869
+  },
+  {
+    "name": "reflow_minimized",
+    "ok": true,
+    "presentation": {
+      "accepted": [
+        588,
+        64,
+        480,
+        281
+      ],
+      "busy": false,
+      "choice": "reflow",
+      "fallback": false,
+      "frame": [
+        480,
+        281
+      ],
+      "hidden_at": 1798630392842,
+      "in_flight": false,
+      "known": true,
+      "max": [
+        0,
+        0
+      ],
+      "min": [
+        176,
+        150
+      ],
+      "mode": "reflow",
+      "original": [
+        588,
+        64,
+        614,
+        360
+      ],
+      "published": "228,18,171,100",
+      "publishes": true,
+      "reason": "override",
+      "reflowed": true,
+      "refresh": "frame",
+      "refresh_ms": 70,
+      "requested": [
+        480,
+        281
+      ],
+      "resizable": true,
+      "restore_ms": 0,
+      "restored": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "settle_ms": 18,
+      "shown_at": 1798630393124,
+      "target": [
+        480,
+        281
+      ],
+      "wake": false
+    }
+  },
+  {
+    "name": "shot_16-reflow-presentation",
+    "ok": true,
+    "bytes": 202828
+  }
+]

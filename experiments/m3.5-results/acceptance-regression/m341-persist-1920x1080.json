@@ -1,0 +1,310 @@
+{
+  "mode": "persist",
+  "size": "1920x1080",
+  "session": "headless",
+  "appearance": {
+    "scheme": "BlackSwanLight",
+    "icons": "breeze-dark",
+    "font": "DejaVu Sans",
+    "font_points": 12,
+    "small_points": 10,
+    "fixed_font": "DejaVu Sans Mono",
+    "colors": {
+      "accent": [
+        117,
+        172,
+        235
+      ],
+      "accent_text": [
+        0,
+        0,
+        0
+      ],
+      "control": [
+        250,
+        249,
+        245
+      ],
+      "desktop": [
+        222,
+        221,
+        216
+      ],
+      "focus": [
+        60,
+        140,
+        230
+      ],
+      "muted": [
+        85,
+        94,
+        104
+      ],
+      "raised": [
+        230,
+        227,
+        219
+      ],
+      "secondary": [
+        14,
+        107,
+        102
+      ],
+      "sunken": [
+        251,
+        250,
+        247
+      ],
+      "surface": [
+        243,
+        241,
+        235
+      ],
+      "text": [
+        30,
+        37,
+        45
+      ]
+    }
+  },
+  "checks": {
+    "settings_without_review_window": {
+      "ok": true
+    },
+    "settings_colour_scheme": {
+      "ok": true,
+      "theme": {
+        "applying": false,
+        "colors": {
+          "accent": [
+            179,
+            48,
+            26
+          ],
+          "accent_text": [
+            255,
+            255,
+            255
+          ],
+          "control": [
+            250,
+            249,
+            245
+          ],
+          "desktop": [
+            222,
+            221,
+            216
+          ],
+          "focus": [
+            179,
+            48,
+            26
+          ],
+          "muted": [
+            85,
+            94,
+            104
+          ],
+          "raised": [
+            230,
+            227,
+            219
+          ],
+          "secondary": [
+            14,
+            107,
+            102
+          ],
+          "sunken": [
+            251,
+            250,
+            247
+          ],
+          "surface": [
+            243,
+            241,
+            235
+          ],
+          "text": [
+            30,
+            37,
+            45
+          ]
+        },
+        "fixed_font": "Hack",
+        "font": "Noto Sans",
+        "font_points": 10,
+        "icon_revision": 1,
+        "icons": "breeze",
+        "scheme": "BlackSwanLight",
+        "small_points": 8
+      }
+    },
+    "settings_accent_colour": {
+      "ok": true,
+      "colors": {
+        "accent": [
+          47,
+          104,
+          168
+        ],
+        "accent_text": [
+          255,
+          255,
+          255
+        ],
+        "control": [
+          35,
+          41,
+          48
+        ],
+        "desktop": [
+          47,
+          51,
+          57
+        ],
+        "focus": [
+          60,
+          140,
+          230
+        ],
+        "muted": [
+          163,
+          173,
+          184
+        ],
+        "raised": [
+          37,
+          43,
+          51
+        ],
+        "secondary": [
+          92,
+          200,
+          188
+        ],
+        "sunken": [
+          19,
+          22,
+          26
+        ],
+        "surface": [
+          26,
+          30,
+          36
+        ],
+        "text": [
+          238,
+          240,
+          242
+        ]
+      }
+    },
+    "settings_icon_theme": {
+      "ok": true,
+      "icons": "breeze-dark"
+    },
+    "settings_fonts": {
+      "ok": true,
+      "theme": {
+        "font": "DejaVu Sans",
+        "font_points": 12,
+        "small_points": 10,
+        "fixed_font": "DejaVu Sans Mono"
+      }
+    },
+    "settings_written": {
+      "ok": true
+    },
+    "persisted_scheme": {
+      "ok": true
+    },
+    "persisted_icons": {
+      "ok": true
+    },
+    "persisted_font": {
+      "ok": true
+    },
+    "persisted_font_points": {
+      "ok": true
+    },
+    "persisted_small_points": {
+      "ok": true
+    },
+    "persisted_fixed_font": {
+      "ok": true
+    },
+    "persisted_colors": {
+      "ok": true
+    },
+    "persisted_after_shell_restart": {
+      "ok": true
+    }
+  },
+  "written": {
+    "scheme": "BlackSwanLight",
+    "icons": "breeze-dark",
+    "font": "DejaVu Sans",
+    "font_points": 12,
+    "small_points": 10,
+    "fixed_font": "DejaVu Sans Mono",
+    "colors": {
+      "accent": [
+        117,
+        172,
+        235
+      ],
+      "accent_text": [
+        0,
+        0,
+        0
+      ],
+      "control": [
+        250,
+        249,
+        245
+      ],
+      "desktop": [
+        222,
+        221,
+        216
+      ],
+      "focus": [
+        60,
+        140,
+        230
+      ],
+      "muted": [
+        85,
+        94,
+        104
+      ],
+      "raised": [
+        230,
+        227,
+        219
+      ],
+      "secondary": [
+        14,
+        107,
+        102
+      ],
+      "sunken": [
+        251,
+        250,
+        247
+      ],
+      "surface": [
+        243,
+        241,
+        235
+      ],
+      "text": [
+        30,
+        37,
+        45
+      ]
+    }
+  }
+}

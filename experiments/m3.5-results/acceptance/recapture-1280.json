@@ -1,0 +1,258 @@
+[
+  {
+    "name": "clean_scene",
+    "ok": true,
+    "titles": {
+      "kate": "PresentationShell.qml \u2014 Kate",
+      "konsole": "repo : bash \u2014 Konsole",
+      "dolphin": "repo \u2014 Dolphin",
+      "settings": "Quick Settings \u2014 System Settings"
+    }
+  },
+  {
+    "name": "live_kate",
+    "ok": true
+  },
+  {
+    "name": "live_konsole",
+    "ok": true
+  },
+  {
+    "name": "live_dolphin",
+    "ok": true
+  },
+  {
+    "name": "live_settings",
+    "ok": true
+  },
+  {
+    "name": "opengl_cube_opens",
+    "ok": true,
+    "title": "BlackSwanGL cube"
+  },
+  {
+    "name": "opengl_cube_live_preview",
+    "ok": true
+  },
+  {
+    "name": "scale_choice",
+    "ok": true,
+    "presentation": {
+      "accepted": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "busy": false,
+      "choice": "scale",
+      "fallback": false,
+      "frame": [
+        0,
+        0
+      ],
+      "hidden_at": 0,
+      "in_flight": false,
+      "known": true,
+      "max": [
+        0,
+        0
+      ],
+      "min": [
+        176,
+        150
+      ],
+      "mode": "scale",
+      "original": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published": "214,18,200,100",
+      "publishes": true,
+      "reason": "override",
+      "reflowed": false,
+      "refresh": "",
+      "refresh_ms": -1,
+      "requested": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "restore_ms": 0,
+      "restored": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "settle_ms": 0,
+      "shown_at": 0,
+      "target": [
+        911,
+        496
+      ],
+      "wake": false
+    }
+  },
+  {
+    "name": "shot_15-scale-presentation",
+    "ok": true,
+    "bytes": 192305
+  },
+  {
+    "name": "reflow_choice",
+    "ok": false,
+    "presentation": {
+      "accepted": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "busy": false,
+      "choice": "reflow",
+      "fallback": false,
+      "frame": [
+        0,
+        0
+      ],
+      "hidden_at": 0,
+      "in_flight": false,
+      "known": true,
+      "max": [
+        0,
+        0
+      ],
+      "min": [
+        176,
+        150
+      ],
+      "mode": "reflow",
+      "original": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published": "214,18,200,100",
+      "publishes": true,
+      "reason": "override",
+      "reflowed": false,
+      "refresh": "",
+      "refresh_ms": -1,
+      "requested": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "restore_ms": 0,
+      "restored": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "settle_ms": 0,
+      "shown_at": 0,
+      "target": [
+        480,
+        261
+      ],
+      "wake": false
+    },
+    "geometry": [
+      80,
+      40,
+      896,
+      446
+    ]
+  },
+  {
+    "name": "shot_16-reflow-presentation",
+    "ok": true,
+    "bytes": 191759
+  },
+  {
+    "name": "shot_product-reflow",
+    "ok": true,
+    "bytes": 191759
+  },
+  {
+    "name": "overflow_with_probes",
+    "ok": true,
+    "overflow": {
+      "active": true,
+      "area": [
+        64,
+        10,
+        1036,
+        116
+      ],
+      "left": false,
+      "max": 48,
+      "right": true,
+      "viewport": 0
+    },
+    "windows": 21
+  },
+  {
+    "name": "overflow_wheel",
+    "ok": true,
+    "overflow": {
+      "active": true,
+      "area": [
+        64,
+        10,
+        1036,
+        116
+      ],
+      "left": true,
+      "max": 60,
+      "right": false,
+      "viewport": 60
+    }
+  },
+  {
+    "name": "overflow_hover_after_scroll",
+    "ok": true
+  },
+  {
+    "name": "shot_10-taskbar-overflow",
+    "ok": true,
+    "bytes": 158237
+  },
+  {
+    "name": "shot_product-desktop",
+    "ok": true,
+    "bytes": 229686
+  },
+  {
+    "name": "shot_product-live-previews",
+    "ok": true,
+    "bytes": 229669
+  },
+  {
+    "name": "shot_product-window-controls",
+    "ok": true,
+    "bytes": 230086
+  },
+  {
+    "name": "shot_product-presentation-preferences",
+    "ok": true,
+    "bytes": 225324
+  },
+  {
+    "name": "shot_product-quick-settings",
+    "ok": true,
+    "bytes": 229568
+  },
+  {
+    "name": "shot_product-services",
+    "ok": true,
+    "bytes": 232416
+  }
+]

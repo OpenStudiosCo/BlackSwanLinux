@@ -2,7 +2,7 @@
 
 Recorded on 30 December 2026 on the Ubuntu Yoga workstation. Nested sessions used KWin 6.6.7. The host Plasma session, SDDM and the Cygnet v0.1 prototype were left unchanged. The prototype SHA-256 is still `5b92ef9cff97f870ec4cfb6ec53dae289440915798ea9130f86b625d1d7d3d6d`.
 
-This record covers the build-concurrency recovery and M3.5 increment 4, the system tray and quick settings. Increment 5, the object model and Inspect, has not started.
+This record covers the build-concurrency recovery and M3.5 increment 4, the system tray and quick settings. Increment 5, the object model and Inspect, has not started. The later functional acceptance review is in [acceptance](acceptance/README.md).
 
 ## Build concurrency
 
@@ -64,6 +64,29 @@ The second full run is in [regression-rerun](regression-rerun). Every suite pass
 | Specification references | 315 | 315 |
 
 The nine unit groups and ten boundary checks passed. The specification names 307 portable checks and 55 platform implementation checks, including those that run only in the virtual machine.
+
+## Acceptance regression
+
+After the StatusNotifier timeout fix and the assertion audit, `tests/desktop/m342.py regression` ran sequentially at 1280x720 and 1920x1080. Results are in [acceptance-regression](acceptance-regression). Every suite passed. The specification named 318 checks at each size: 308 portable and 57 platform, including virtual-machine-only names that this nested run does not execute.
+
+| Suite | 1280x720 | 1920x1080 |
+| --- | --- | --- |
+| `m32.py test` | 60 | 60 |
+| `m33.py test` | 56 | 56 |
+| `m331.py test` | 65 | 65 |
+| `m340.py test` | 24 | 24 |
+| `m341.py capture` | 60 | 60 |
+| `m341.py test` | 63 | 63 |
+| `m341.py persist` | 14 | 14 |
+| `m342.py scripts` | 18 | 18 |
+| `m342.py animations` | 40 | 40 |
+| `m342.py display` | 22 | 22 |
+| `m35.py test` | 51 passed, 1 skipped | 51 passed, 1 skipped |
+| `m36.py test` | 54 | 54 |
+| `m36.py providers` | 10 | 10 |
+| Specification references | 318 | 318 |
+
+`touch_controls_follow_hover_capability` was skipped because the nested session reported hover effects. The skip is recorded and is not a pass. `repeated_suspend_resume`, `repeated_pause_resume` and the hung StatusNotifier check all passed. The hung-item providers check opened quick settings in 0.39 s.
 
 ## Limitations
 

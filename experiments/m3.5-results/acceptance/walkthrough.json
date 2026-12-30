@@ -1,0 +1,985 @@
+[
+  {
+    "name": "scene_windows_open",
+    "ok": true,
+    "titles": {
+      "kate": "PresentationShell.qml \u2014 Kate",
+      "konsole": "repo : bash \u2014 Konsole",
+      "dolphin": "repo \u2014 Dolphin",
+      "settings": "Quick Settings \u2014 System Settings"
+    }
+  },
+  {
+    "name": "live_preview_kate",
+    "ok": true,
+    "preview": {
+      "age_kind": "measured",
+      "age_ms": 1037,
+      "cached": false,
+      "captured": 3,
+      "content": "live",
+      "discarded": 0,
+      "drawn": [
+        612,
+        18.148120300751877,
+        159,
+        99.70375939849625
+      ],
+      "eligible": true,
+      "failures": 0,
+      "fps": 15,
+      "generation": 3,
+      "mode": "limited",
+      "negotiation_ms": 50,
+      "path": "pipewire-dmabuf",
+      "period_ms": 0,
+      "ready": true,
+      "reason": "recent activity",
+      "refreshes": 0,
+      "refreshing": false,
+      "shown": 3,
+      "source": [
+        665,
+        417
+      ],
+      "stale_refreshes": 0,
+      "state": "streaming",
+      "stream": true,
+      "stream_active": true,
+      "streams": 2,
+      "wakeup_ms": -1
+    }
+  },
+  {
+    "name": "live_preview_konsole",
+    "ok": true,
+    "preview": {
+      "age_kind": "measured",
+      "age_ms": 488,
+      "cached": false,
+      "captured": 5,
+      "content": "live",
+      "discarded": 0,
+      "drawn": [
+        224.2463768115942,
+        18,
+        185.5072463768116,
+        100
+      ],
+      "eligible": true,
+      "failures": 0,
+      "fps": 15,
+      "generation": 1,
+      "mode": "limited",
+      "negotiation_ms": 327,
+      "path": "pipewire-dmabuf",
+      "period_ms": 0,
+      "ready": true,
+      "reason": "recent activity",
+      "refreshes": 0,
+      "refreshing": false,
+      "shown": 5,
+      "source": [
+        640,
+        345
+      ],
+      "stale_refreshes": 0,
+      "state": "streaming",
+      "stream": true,
+      "stream_active": true,
+      "streams": 1,
+      "wakeup_ms": -1
+    }
+  },
+  {
+    "name": "live_preview_dolphin",
+    "ok": true,
+    "preview": {
+      "age_kind": "measured",
+      "age_ms": 1365,
+      "cached": false,
+      "captured": 13,
+      "content": "live",
+      "discarded": 0,
+      "drawn": [
+        422.17824773413895,
+        18,
+        177.64350453172204,
+        100
+      ],
+      "eligible": true,
+      "failures": 0,
+      "fps": 15,
+      "generation": 1,
+      "mode": "limited",
+      "negotiation_ms": 217,
+      "path": "pipewire-dmabuf",
+      "period_ms": 0,
+      "ready": true,
+      "reason": "recent activity",
+      "refreshes": 0,
+      "refreshing": false,
+      "shown": 13,
+      "source": [
+        588,
+        331
+      ],
+      "stale_refreshes": 0,
+      "state": "streaming",
+      "stream": true,
+      "stream_active": true,
+      "streams": 1,
+      "wakeup_ms": -1
+    }
+  },
+  {
+    "name": "live_preview_settings",
+    "ok": true,
+    "preview": {
+      "age_kind": "measured",
+      "age_ms": 164,
+      "cached": false,
+      "captured": 7,
+      "content": "live",
+      "discarded": 0,
+      "drawn": [
+        783,
+        18.12433392539964,
+        156,
+        99.75133214920072
+      ],
+      "eligible": true,
+      "failures": 0,
+      "fps": 30,
+      "generation": 1,
+      "mode": "limited",
+      "negotiation_ms": 108,
+      "path": "pipewire-dmabuf",
+      "period_ms": 0,
+      "ready": true,
+      "reason": "focused",
+      "refreshes": 0,
+      "refreshing": false,
+      "shown": 7,
+      "source": [
+        563,
+        360
+      ],
+      "stale_refreshes": 0,
+      "state": "streaming",
+      "stream": true,
+      "stream_active": true,
+      "streams": 1,
+      "wakeup_ms": -1
+    }
+  },
+  {
+    "name": "shot_01-several-populated-previews",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/01-several-populated-previews.png",
+    "bytes": 232753
+  },
+  {
+    "name": "shot_desktop",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/desktop.png",
+    "bytes": 232463
+  },
+  {
+    "name": "shot_live-previews",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/live-previews.png",
+    "bytes": 231999
+  },
+  {
+    "name": "overlay_hidden_until_hover",
+    "ok": true,
+    "controls": {
+      "add": [],
+      "can_new": true,
+      "close": [],
+      "coarse": false,
+      "focused": false,
+      "hover_effects": true,
+      "menu": [],
+      "shown": false
+    }
+  },
+  {
+    "name": "overlay_reveals_on_hover",
+    "ok": true,
+    "controls": {
+      "add": [
+        751,
+        98,
+        21,
+        21
+      ],
+      "can_new": true,
+      "close": [
+        751,
+        17,
+        21,
+        21
+      ],
+      "coarse": false,
+      "focused": false,
+      "hover_effects": true,
+      "menu": [
+        611,
+        98,
+        21,
+        21
+      ],
+      "shown": true
+    }
+  },
+  {
+    "name": "hover_travel_preview_to_buttons",
+    "ok": true,
+    "controls": {
+      "add": [
+        751,
+        98,
+        21,
+        21
+      ],
+      "can_new": true,
+      "close": [
+        751,
+        17,
+        21,
+        21
+      ],
+      "coarse": false,
+      "focused": false,
+      "hover_effects": true,
+      "menu": [
+        611,
+        98,
+        21,
+        21
+      ],
+      "shown": true
+    }
+  },
+  {
+    "name": "shot_02-hover-kate",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/02-hover-kate.png",
+    "bytes": 232499
+  },
+  {
+    "name": "shot_03-hover-konsole",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/03-hover-konsole.png",
+    "bytes": 232426
+  },
+  {
+    "name": "konsole_new_window_available",
+    "ok": true,
+    "controls": {
+      "add": [
+        390,
+        98,
+        21,
+        21
+      ],
+      "can_new": true,
+      "close": [
+        390,
+        17,
+        21,
+        21
+      ],
+      "coarse": false,
+      "focused": false,
+      "hover_effects": true,
+      "menu": [
+        223,
+        98,
+        21,
+        21
+      ],
+      "shown": true
+    }
+  },
+  {
+    "name": "new_window_opens_another_instance",
+    "ok": true,
+    "after": {
+      "active": false,
+      "app_id": "org.kde.konsole.desktop",
+      "application_id": "org.kde.konsole",
+      "cell": [
+        121,
+        14,
+        194,
+        108
+      ],
+      "controls": {
+        "add": [],
+        "can_new": true,
+        "close": [],
+        "coarse": false,
+        "focused": false,
+        "hover_effects": true,
+        "menu": [],
+        "shown": false
+      },
+      "elsewhere": false,
+      "fullscreen": false,
+      "geometry": [
+        537,
+        70,
+        640,
+        345
+      ],
+      "hidden": false,
+      "id": "{e365b725-a29d-4d94-9f95-6380571c0f4b}",
+      "look": {
+        "badge": false,
+        "color": [
+          37,
+          43,
+          51
+        ],
+        "icon": true,
+        "label": "",
+        "label_rect": [],
+        "opacity": 1,
+        "placeholder": "",
+        "placeholder_rect": []
+      },
+      "maximized": false,
+      "minimized": false,
+      "pid": 82,
+      "presentation": {
+        "accepted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "busy": false,
+        "choice": "default",
+        "fallback": false,
+        "frame": [
+          0,
+          0
+        ],
+        "hidden_at": 0,
+        "in_flight": false,
+        "known": true,
+        "max": [
+          0,
+          0
+        ],
+        "min": [
+          176,
+          150
+        ],
+        "mode": "scale",
+        "original": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "published": "125,18,186,100",
+        "publishes": true,
+        "reason": "default",
+        "reflowed": false,
+        "refresh": "",
+        "refresh_ms": -1,
+        "requested": [
+          0,
+          0
+        ],
+        "resizable": true,
+        "restore_ms": 0,
+        "restored": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "settle_ms": 0,
+        "shown_at": 0,
+        "target": [
+          911,
+          496
+        ],
+        "wake": false
+      },
+      "preview": {
+        "age_kind": "measured",
+        "age_ms": 62,
+        "cached": false,
+        "captured": 8,
+        "content": "live",
+        "discarded": 0,
+        "drawn": [
+          125.2463768115942,
+          18,
+          185.5072463768116,
+          100
+        ],
+        "eligible": true,
+        "failures": 0,
+        "fps": 15,
+        "generation": 1,
+        "mode": "limited",
+        "negotiation_ms": 327,
+        "path": "pipewire-dmabuf",
+        "period_ms": 0,
+        "ready": true,
+        "reason": "recent activity",
+        "refreshes": 0,
+        "refreshing": false,
+        "shown": 8,
+        "source": [
+          640,
+          345
+        ],
+        "stale_refreshes": 0,
+        "state": "streaming",
+        "stream": true,
+        "stream_active": true,
+        "streams": 1,
+        "wakeup_ms": -1
+      },
+      "representation": "preview",
+      "title": "repo : bash \u2014 Konsole",
+      "workspace": 0
+    },
+    "before_active": false
+  },
+  {
+    "name": "shot_05-new-application-window",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/05-new-application-window.png",
+    "bytes": 200794
+  },
+  {
+    "name": "shot_07-multiple-windows-one-application",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/07-multiple-windows-one-application.png",
+    "bytes": 200423
+  },
+  {
+    "name": "window_menu_entries",
+    "ok": true,
+    "items": [
+      "Open",
+      "New Window",
+      "Close",
+      "Preview",
+      "Icon",
+      "Hidden",
+      "Default",
+      "Scale",
+      "Reflow"
+    ]
+  },
+  {
+    "name": "shot_04-window-context-menu",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/04-window-context-menu.png",
+    "bytes": 201296
+  },
+  {
+    "name": "unsaved_kate_opens",
+    "ok": true,
+    "title": "Untitled * \u2014 Kate"
+  },
+  {
+    "name": "unsaved_close_prompts",
+    "ok": true,
+    "dialogs": [
+      "Close Document \u2014 Kate"
+    ]
+  },
+  {
+    "name": "shot_06-unsaved-document-close-confirmation",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/06-unsaved-document-close-confirmation.png",
+    "bytes": 228318
+  },
+  {
+    "name": "unsaved_close_cancel_keeps_window",
+    "ok": true,
+    "title": "Untitled * \u2014 Kate"
+  },
+  {
+    "name": "unsaved_close_discard_closes",
+    "ok": true
+  },
+  {
+    "name": "icon_representation",
+    "ok": true,
+    "cell": [
+      207,
+      14,
+      108,
+      108
+    ]
+  },
+  {
+    "name": "shot_08-icon-and-preview",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/08-icon-and-preview.png",
+    "bytes": 189800
+  },
+  {
+    "name": "hidden_reachable_from_services",
+    "ok": false,
+    "hidden": [
+      {
+        "application": "org.kde.konsole",
+        "icon": "",
+        "id": "{e365b725-a29d-4d94-9f95-6380571c0f4b}",
+        "name": "repo : bash \u2014 Konsole"
+      },
+      {
+        "application": "org.kde.konsole",
+        "icon": "",
+        "id": "{c2e2a820-c3b5-4914-920c-d6e418b47631}",
+        "name": "repo : sh \u2014 Konsole"
+      }
+    ],
+    "rows": [
+      {
+        "id": "konsole",
+        "name": "Konsole",
+        "rect": [
+          255,
+          10,
+          240,
+          36
+        ]
+      },
+      {
+        "id": "dolphin",
+        "name": "Dolphin",
+        "rect": [
+          255,
+          46,
+          240,
+          36
+        ]
+      },
+      {
+        "id": "systemsettings",
+        "name": "System Settings",
+        "rect": [
+          255,
+          82,
+          240,
+          36
+        ]
+      },
+      {
+        "id": "kate",
+        "name": "Kate",
+        "rect": [
+          255,
+          118,
+          240,
+          36
+        ]
+      },
+      {
+        "id": "gl-cube",
+        "name": "OpenGL Cube",
+        "rect": [
+          255,
+          154,
+          240,
+          36
+        ]
+      },
+      {
+        "id": "gl-swarm",
+        "name": "OpenGL Swarm",
+        "rect": [
+          255,
+          190,
+          240,
+          36
+        ]
+      },
+      {
+        "id": "gl-field",
+        "name": "OpenGL Field",
+        "rect": [
+          255,
+          226,
+          240,
+          36
+        ]
+      },
+      {
+        "hidden": true,
+        "id": "{e365b725-a29d-4d94-9f95-6380571c0f4b}",
+        "name": "repo : bash \u2014 Konsole",
+        "rect": [
+          255,
+          262,
+          240,
+          36
+        ]
+      },
+      {
+        "hidden": true,
+        "id": "{c2e2a820-c3b5-4914-920c-d6e418b47631}",
+        "name": "repo : sh \u2014 Konsole",
+        "rect": [
+          255,
+          298,
+          240,
+          36
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shot_09-hidden-application-recovery",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/09-hidden-application-recovery.png",
+    "bytes": 194123
+  },
+  {
+    "name": "scale_presentation",
+    "ok": true,
+    "presentation": {
+      "accepted": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "busy": false,
+      "choice": "default",
+      "fallback": false,
+      "frame": [
+        0,
+        0
+      ],
+      "hidden_at": 0,
+      "in_flight": false,
+      "known": true,
+      "max": [
+        0,
+        0
+      ],
+      "min": [
+        176,
+        150
+      ],
+      "mode": "scale",
+      "original": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published": "125,18,186,100",
+      "publishes": true,
+      "reason": "default",
+      "reflowed": false,
+      "refresh": "",
+      "refresh_ms": -1,
+      "requested": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "restore_ms": 0,
+      "restored": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "settle_ms": 0,
+      "shown_at": 0,
+      "target": [
+        911,
+        496
+      ],
+      "wake": false
+    }
+  },
+  {
+    "name": "shot_15-scale-presentation",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/15-scale-presentation.png",
+    "bytes": 195049
+  },
+  {
+    "name": "reflow_presentation",
+    "ok": false,
+    "presentation": {
+      "accepted": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "busy": false,
+      "choice": "default",
+      "fallback": false,
+      "frame": [
+        0,
+        0
+      ],
+      "hidden_at": 0,
+      "in_flight": false,
+      "known": true,
+      "max": [
+        0,
+        0
+      ],
+      "min": [
+        176,
+        150
+      ],
+      "mode": "scale",
+      "original": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published": "125,18,186,100",
+      "publishes": true,
+      "reason": "default",
+      "reflowed": false,
+      "refresh": "",
+      "refresh_ms": -1,
+      "requested": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "restore_ms": 0,
+      "restored": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "settle_ms": 0,
+      "shown_at": 0,
+      "target": [
+        911,
+        496
+      ],
+      "wake": false
+    }
+  },
+  {
+    "name": "shot_16-reflow-presentation",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/16-reflow-presentation.png",
+    "bytes": 195081
+  },
+  {
+    "name": "overflow_with_real_windows",
+    "ok": false,
+    "overflow": {
+      "active": false,
+      "area": [
+        66,
+        10,
+        1032,
+        116
+      ],
+      "left": false,
+      "max": 0,
+      "right": false,
+      "viewport": 0
+    },
+    "windows": 13
+  },
+  {
+    "name": "tray_clock_and_date",
+    "ok": true,
+    "time": "7:23\u202fPM",
+    "date": "12/30/26"
+  },
+  {
+    "name": "nested_network_unavailable",
+    "ok": true,
+    "network": {
+      "available": false,
+      "connected": false,
+      "kind": "",
+      "name": "",
+      "strength": -1
+    }
+  },
+  {
+    "name": "nested_power_unavailable",
+    "ok": true,
+    "power": {
+      "available": false,
+      "charging": false,
+      "low": false,
+      "percentage": -1,
+      "present": false
+    }
+  },
+  {
+    "name": "nested_audio_reported",
+    "ok": true,
+    "audio": {
+      "available": true,
+      "muted": false,
+      "name": "Dummy Output",
+      "volume": 1
+    }
+  },
+  {
+    "name": "quick_settings_open",
+    "ok": true,
+    "quick": {
+      "audioAvailable": true,
+      "muted": false,
+      "networkAvailable": false,
+      "open": true,
+      "powerPresent": false,
+      "rect": [
+        882,
+        6,
+        320,
+        186
+      ],
+      "volume": 1
+    }
+  },
+  {
+    "name": "shot_11-quick-settings",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/11-quick-settings.png",
+    "bytes": 194736
+  },
+  {
+    "name": "taskbar_configuration_open",
+    "ok": true,
+    "config": {
+      "applications": [
+        "org.kde.konsole"
+      ],
+      "defaultPresentation": "preview",
+      "open": true,
+      "rect": [
+        862,
+        6,
+        340,
+        576
+      ]
+    }
+  },
+  {
+    "name": "shot_12-taskbar-configuration",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/12-taskbar-configuration.png",
+    "bytes": 167666
+  },
+  {
+    "name": "light_appearance",
+    "ok": true,
+    "scheme": "BlackSwanLight"
+  },
+  {
+    "name": "shot_13-light-appearance",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/13-light-appearance.png",
+    "bytes": 219184
+  },
+  {
+    "name": "dark_appearance",
+    "ok": true,
+    "scheme": "BlackSwanDark"
+  },
+  {
+    "name": "shot_14-dark-appearance",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/14-dark-appearance.png",
+    "bytes": 194799
+  },
+  {
+    "name": "keyboard_focus_reveals_controls",
+    "ok": true
+  },
+  {
+    "name": "keyboard_menu",
+    "ok": true
+  },
+  {
+    "name": "services_lists_installed_apps",
+    "ok": true,
+    "names": [
+      "Konsole",
+      "Dolphin",
+      "System Settings",
+      "Kate",
+      "OpenGL Cube",
+      "OpenGL Swarm",
+      "OpenGL Field"
+    ]
+  },
+  {
+    "name": "shot_services-drawer",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/services-drawer.png",
+    "bytes": 189519
+  },
+  {
+    "name": "shot_product-desktop",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/product-desktop.png",
+    "bytes": 194526
+  },
+  {
+    "name": "shot_product-window-controls",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/product-window-controls.png",
+    "bytes": 195004
+  },
+  {
+    "name": "shot_product-reflow",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/product-reflow.png",
+    "bytes": 194560
+  },
+  {
+    "name": "shot_product-presentation-preferences",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/product-presentation-preferences.png",
+    "bytes": 167666
+  },
+  {
+    "name": "shot_product-quick-settings",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/product-quick-settings.png",
+    "bytes": 194848
+  },
+  {
+    "name": "shot_product-services",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/product-services.png",
+    "bytes": 189601
+  },
+  {
+    "name": "shot_product-live-previews",
+    "ok": true,
+    "path": "/run/blackswan/acceptance/product-live-previews.png",
+    "bytes": 194526
+  }
+]
