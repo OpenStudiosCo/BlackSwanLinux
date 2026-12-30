@@ -1,8 +1,13 @@
 # Development environment
 
-## Workstation
+## Development targets
 
-Inspected on 29 December 2026.
+- **CachyOS workstation:** earlier daily development and native NVIDIA testing. Inspected on 29 December 2026.
+- **Ubuntu Yoga workstation:** additional daily development on Ubuntu 26.04. Inspected on 30 December 2026.
+- **Minimum laptop:** Dell convertible with an AMD A9, integrated AMD graphics and a 1280x720 display. Used for lightweight usability and resource tests. Nested sessions default to this resolution.
+- The XCP-ng server is unavailable and is not a dependency.
+
+## CachyOS workstation
 
 | Area | Details |
 | --- | --- |
@@ -20,26 +25,79 @@ Installed and relevant:
 - Virtualisation and builds: QEMU 11.2 with virgl and OVMF, libvirt (inactive), Ansible, bubblewrap, GCC, Clang, CMake, Meson and Ninja.
 - Workloads: OBS Studio, Steam, Cyberpunk 2077, MangoHud, gamescope, Krita, Godot, Kdenlive, Inkscape, Audacity, GIMP, VLC, mpv, Zed, Firefox and Chromium.
 
-Not installed: podman, docker, labwc, Wayfire, Xephyr, Blender, stress-ng, tmux, Rust and `mpv-mpris`. Nothing was installed for this pass.
+Not installed: podman, docker, labwc, Wayfire, Xephyr, Blender, stress-ng, tmux, Rust and `mpv-mpris`. Nothing was installed for that pass.
 
-## Development targets
+The CachyOS host runs newer versions than Ubuntu 26.04, notably KWin 6.8.4 against 6.6.7 and Enlightenment 0.28.0 against 0.27.1. Nested results on that host must be rechecked in the VM.
 
-- **Primary workstation:** daily development and native NVIDIA testing later.
-- **Minimum laptop:** Dell convertible with an AMD A9, integrated AMD graphics and a 1280x720 display. Used for lightweight usability and resource tests. Nested sessions default to this resolution.
-- The XCP-ng server is unavailable and is not a dependency.
+## Ubuntu Yoga workstation
+
+| Area | Details |
+| --- | --- |
+| Host | Lenovo Yoga Slim 7 Pro 14IAH7, Ubuntu 26.04.1 LTS, kernel 7.0.0-48-generic |
+| Desktop | KDE Plasma 6.6.7 on Wayland, KWin 6.6.7, SDDM |
+| CPU and memory | Intel Core i7-12700H, 20 threads, 15 GiB RAM, KVM available |
+| GPU | Intel Iris Xe (ADL GT2), i915, Mesa 26.2.4 |
+| Displays | 1920x1200 at 90 Hz laptop panel and 2560x1440 at 60 Hz external display |
+| Storage | 138 GB free on a 468 GB ext4 root |
+
+This machine is an additional development workstation. It is not the minimum hardware target.
+
+The Plasma session, SDDM and login configuration were left unchanged. Black Swan is not installed as a native session. Nested KWin on this host is 6.6.7, matching Ubuntu 26.04. Installed-session checks still belong in the Ubuntu virtual machine.
+
+## Ubuntu onboarding
+
+Use nested sessions. Do not run [site.yml](../../provisioning/ubuntu-26.04/site.yml) against localhost, and do not replace the host desktop.
+
+The desktop runtime packages from [packages.json](../../provisioning/ubuntu-26.04/packages.json) are already present on a Plasma 26.04 install, including `kwin-wayland`, `plasma-workspace`, KPipeWire, layer-shell-qt, PipeWire and bubblewrap. A new Ubuntu development host still needs the compiler, Qt and KDE development files:
+
+```sh
+sudo apt install --no-install-recommends \
+  g++ cmake \
+  qt6-base-dev qt6-declarative-dev \
+  libkpipewire-dev libkf6config-dev libkf6kcmutils-dev \
+  qml-qt6
+```
+
+Full M3.4.2 regression also builds the KWin monitor and the OpenGL workloads:
+
+```sh
+sudo apt install --no-install-recommends \
+  kwin-dev extra-cmake-modules libdrm-dev
+```
+
+`libwayland-dev`, `pkgconf` and `libgl-dev` are required by those builds and are often already installed. `mpv` is optional; Services omits it when it is absent. QEMU, OVMF and Ansible are only needed for virtual machine work.
+
+Build and test with the existing repository tools:
+
+```sh
+experiments/shared/build.py capture
+experiments/shared/build.py shell tests
+experiments/shared/build.py monitor workloads
+QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml
+experiments/custom-shell/m342.py boundaries
+experiments/custom-shell/m342.py run --size 1280x720
+experiments/custom-shell/m342.py regression
+```
+
+On 30 December 2026 this Yoga host completed that baseline. Nested sessions composited with OpenGL on Mesa Intel Iris Xe, and live previews used `pipewire-dmabuf`. The second full regression matched the committed M3.4.2 suite counts at 1280x720 and 1920x1080. An earlier run of the same suite failed `lifecycle` concurrent reflow and `capture:repeated_suspend_resume` at 1280x720; both checks passed on an isolated rerun and on the second full run. Those first-run failures were not treated as assertion changes.
+
+## Portability issues
+
+These Ubuntu host issues are recorded for later work. They were not fixed in this pass, and host AppArmor or sysctl settings were left unchanged.
+
+- **Rootless build environment.** [buildenv.py](../../provisioning/ubuntu-26.04/buildenv.py) starts the environment with `unshare --map-root-user --map-auto`. Ubuntu 26.04 sets `kernel.apparmor_restrict_unprivileged_userns=1`, so an unprivileged `unshare --map-root-user` fails with `write failed /proc/self/uid_map: Operation not permitted`. `uidmap` was also absent on the Yoga host. Bubblewrap works because Ubuntu ships an AppArmor profile for `bwrap`. Native compilation on Ubuntu 26.04 currently replaces this environment for day-to-day builds.
+- **Virtual machine firmware paths.** [vm.py](../../provisioning/ubuntu-26.04/vm.py) looks for `/usr/share/edk2/x64/OVMF_CODE.4m.fd` and `OVMF_VARS.4m.fd`, the CachyOS/Arch layout. Ubuntu 26.04 `ovmf` ships `/usr/share/OVMF/OVMF_CODE_4M.fd` and `/usr/share/OVMF/OVMF_VARS_4M.fd`.
 
 ## Sandbox strategy
 
 1. **Nested sessions** are the default. See [experiments/shared/README.md](../../experiments/shared/README.md).
 2. **Ubuntu 26.04 QEMU VM** runs the Plasma reference session and the standalone Black Swan session. `provisioning/ubuntu-26.04/vm.py` provisions it with Ansible and boots copy-on-write overlays. See the [Ubuntu virtual machine](ubuntu-26.04.md#ubuntu-virtual-machine).
-3. **Rootless Ubuntu 26.04 build environment** checks compilation and the unit tests. See [ubuntu-26.04.md](ubuntu-26.04.md#build-environment).
+3. **Rootless Ubuntu 26.04 build environment** checks compilation and the unit tests. See [ubuntu-26.04.md](ubuntu-26.04.md#build-environment). It currently expects an unprivileged `unshare` mapping that Ubuntu 26.04 restricts.
 4. **Native Ubuntu installation** is reserved for candidates that pass the preview and integration stages. The plan for the Dell convertible is in [hardware-validation.md](hardware-validation.md).
 
-The host runs newer versions than Ubuntu 26.04, notably KWin 6.8.4 against 6.6.7 and Enlightenment 0.28.0 against 0.27.1. Nested results on the host must be rechecked in the VM.
+## Observations from the CachyOS sandbox
 
-## Observations from the sandbox
-
-These come from single functional runs on the host and are not benchmarks.
+These come from single functional runs on the CachyOS host and are not benchmarks.
 
 | Session | Visible probe | Minimized probe |
 | --- | --- | --- |
@@ -52,6 +110,18 @@ These come from single functional runs on the host and are not benchmarks.
 - KWin window screencasting worked inside the sandbox. A throwaway QML client using `TasksModel`, `ScreencastingRequest` and `PipeWireSourceItem` received a DMA-BUF stream.
 - With `E_COMP_ENGINE=gl`, nested Enlightenment 0.28.0 on this NVIDIA host failed to present the Qt probe with EGL errors and reported 0 fps. The sandbox therefore keeps the default engine.
 - VLC exposed MPRIS on the private bus and obeyed pause and play.
+
+## Observations from the Yoga nested sessions
+
+These are nested KWin 6.6.7 results on Intel Iris Xe, not native Black Swan session measurements.
+
+- Headless and visible nested KWin both reported `Compositing Type: OpenGL` and `OpenGL renderer string: Mesa Intel(R) Iris(R) Xe Graphics (ADL GT2)`.
+- A live probe preview reported `path: pipewire-dmabuf` in both headless and visible nested sessions.
+- `m341.py capture` covered live pixels, minimized intermittent refresh, hover priority, stale static windows and the rest of the capture schedule.
+- `m33.py test` kept Scale as the default, resized Reflow windows and reused the capture stream.
+- `m331.py test` and `m342.py animations` loaded the flight effect without `KWIN_EFFECTS_FORCE_ANIMATIONS`. The software-rendered Ubuntu VM disables that effect unless animations are forced.
+- `m342.py display` passed layout, Reflow and output scales 1.25, 1.5 and 2.
+- Services listed Konsole, Dolphin, System Settings, Kate and the OpenGL workloads. Firefox and mpv were omitted because they are not installed on this host.
 
 ## Building
 
@@ -85,7 +155,7 @@ experiments/custom-shell/m33.py test --headless
 experiments/custom-shell/m33.py run --demo --debug
 ```
 
-`m342.py regression`, which forwards to `m341.py regression`, runs the unit tests, the boundary checks and every desktop suite headless at 1280x720 and 1920x1080, and confirms that each check named in the [desktop specification](../specification.md) passed. It also reports how many of those checks are portable and how many test the current platform. Results go to `build/regression` or `--results`. Each suite accepts `--size`. The System Settings checks need the KCMUtils development files to build `kcm_apply`.
+`m342.py regression`, which forwards to `m341.py regression`, runs the unit tests, the boundary checks and every desktop suite headless at 1280x720 and 1920x1080, and confirms that each check named in the [desktop specification](../specification.md) passed. It also reports how many of those checks are portable and how many test the current platform. Results go to `build/regression` or `--results`. Each suite accepts `--size`. The System Settings checks need the KCMUtils development files to build `kcm_apply`. Full regression also needs the monitor and workload builds.
 
 The unit tests need no display. The integration checks run inside the sandbox. `m341.py run`, `m33.py run` and `m32.py run` open visible nested sessions. `m342.py run` and `m341.py run` forward to `m33.py run`. `m33.py run` rebuilds only the shell binary when needed, and `--no-build` skips that.
 
@@ -108,10 +178,10 @@ The sandbox starts KWin with `--no-lockscreen`, so the scheduled shell runs ther
 - Gaming frame pacing, direct scanout, VRR, HDR and input latency.
 - NVIDIA and AMD driver behaviour, multi-monitor gaming, suspend and resume.
 - Responsiveness under GPU saturation, OBS capture and encoding overhead.
-- Power consumption. CPU RAPL counters are readable only by root on this host.
+- Power consumption. CPU RAPL counters are readable only by root on the CachyOS host.
 - Graphics tablets, controllers and low-latency audio.
 
-VRR, HDR and mixed refresh rates cannot be tested on the current displays. [Hardware validation](hardware-validation.md) covers the laptop.
+VRR, HDR and mixed refresh rates cannot be tested on the CachyOS displays. Nested Intel results on the Yoga do not replace native-session validation. [Hardware validation](hardware-validation.md) covers the Dell laptop.
 
 ## Storage estimates
 
