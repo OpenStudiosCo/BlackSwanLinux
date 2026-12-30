@@ -3,17 +3,28 @@
 
   build.py shell tests     build the shell and run its unit tests
   build.py --list          describe the components
+
+Compilation uses at most four jobs by default. Set CMAKE_BUILD_PARALLEL_LEVEL
+to a positive integer to override that limit.
 """
 
 import argparse
+import fcntl
 import hashlib
+import os
+import re
 import subprocess
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build"
 SHELL = "src"
+DEFAULT_JOBS = 4
+LOCK = OUT / ".build.lock"
+_LOCK_DEPTH = 0
+_LOCK_HANDLE = None
 
 # name: (description, source, output, CMake options, target)
 CMAKE = {
@@ -36,11 +47,60 @@ SCRIPTS = {
 COMPONENTS = {**{k: v[0] for k, v in CMAKE.items()}, **{k: v[0] for k, v in SCRIPTS.items()}}
 
 
+def build_jobs(env=None):
+    """Return the compilation job count. Invalid CMAKE_BUILD_PARALLEL_LEVEL values fail."""
+    env = os.environ if env is None else env
+    raw = env.get("CMAKE_BUILD_PARALLEL_LEVEL")
+    if raw is None or raw.strip() == "":
+        return DEFAULT_JOBS
+    value = raw.strip()
+    if not re.fullmatch(r"[1-9][0-9]*", value):
+        raise ValueError("CMAKE_BUILD_PARALLEL_LEVEL must be a positive integer")
+    return int(value)
+
+
+@contextmanager
+def exclusive_build():
+    """Serialize independent builds so two compilations cannot share the machine."""
+    global _LOCK_DEPTH, _LOCK_HANDLE
+    if _LOCK_DEPTH:
+        _LOCK_DEPTH += 1
+        try:
+            yield
+        finally:
+            _LOCK_DEPTH -= 1
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    handle = open(LOCK, "a+")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        handle.seek(0)
+        handle.truncate()
+        handle.write(f"pid {os.getpid()}\n")
+        handle.flush()
+        _LOCK_HANDLE = handle
+        _LOCK_DEPTH = 1
+        yield
+    finally:
+        _LOCK_DEPTH = 0
+        _LOCK_HANDLE = None
+        handle.close()
+
+
+def cmake_build(build_dir, target=None, stdout=None):
+    jobs = build_jobs()
+    command = ["cmake", "--build", str(build_dir), "--parallel", str(jobs)]
+    if target:
+        command += ["--target", target]
+    with exclusive_build():
+        subprocess.check_call(command, stdout=stdout)
+
+
 def cmake(source, output, options=(), target=None):
-    subprocess.check_call(["cmake", "-S", str(ROOT / source), "-B", str(OUT / output),
-                           "-DCMAKE_BUILD_TYPE=Release", *options], stdout=subprocess.DEVNULL)
-    subprocess.check_call(["cmake", "--build", str(OUT / output), "--parallel",
-                           *(["--target", target] if target else [])], stdout=subprocess.DEVNULL)
+    with exclusive_build():
+        subprocess.check_call(["cmake", "-S", str(ROOT / source), "-B", str(OUT / output),
+                               "-DCMAKE_BUILD_TYPE=Release", *options], stdout=subprocess.DEVNULL)
+        cmake_build(OUT / output, target, stdout=subprocess.DEVNULL)
 
 
 def build(*names):
@@ -51,9 +111,11 @@ def build(*names):
     # The tests share the shell's build directory and build the shell as well.
     if "shell" in names and "tests" in names:
         names.remove("shell")
+    build_jobs()
     for name in names:
         if name in SCRIPTS:
-            subprocess.check_call([str(ROOT / SCRIPTS[name][1])])
+            with exclusive_build():
+                subprocess.check_call([str(ROOT / SCRIPTS[name][1])])
             continue
         _, source, output, options, target = CMAKE[name]
         cmake(source, output, options, target)
@@ -100,12 +162,17 @@ def main():
         if name not in COMPONENTS:
             parser.error(f"unknown component {name}")
     try:
+        jobs = build_jobs()
+        print(f"build jobs: {jobs}", flush=True)
         if args.if_changed:
             if any(n not in CMAKE for n in args.components):
                 parser.error("--if-changed needs CMake components")
             print("built" if build_if_changed(args.components) else "unchanged")
             return 0
         build(*args.components)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
     except subprocess.CalledProcessError as error:
         return error.returncode
     return 0
