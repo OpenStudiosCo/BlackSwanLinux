@@ -1,6 +1,6 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.5. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.5 increment 5. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended.
 
 Every behaviour names the regression checks that protect it. `tests/desktop/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
@@ -20,13 +20,14 @@ Desktop tests may also write screenshot files. Checks named `*_screenshot_captur
 | `controls` | `m35.py test` |
 | `tray` | `m36.py test` |
 | `providers` | `m36.py providers` |
+| `experience` | `m37.py test` |
 | `boundaries` | `m342.py boundaries` |
 | `unit` | Unit tests run by `tools/build.py tests` |
 | `vm` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle` |
 | `flight` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-flight`, with KWin animations forced on |
 | `monitor` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-monitor` |
 
-`m342.py regression` runs the same suites. `m32.py test` repeats the capture checks on the historical `ScheduledShell` and is part of the regression run. `vm`, `flight` and `monitor` checks need the Ubuntu virtual machine and run separately.
+`m342.py regression` runs the same suites, including `m37.py test`. `m32.py test` repeats the capture checks on the historical `ScheduledShell` and is part of the regression run. `vm`, `flight` and `monitor` checks need the Ubuntu virtual machine and run separately.
 
 Checks describe portable behaviour that any platform should provide, except those listed under [Platform implementation checks](#platform-implementation-checks), which test how the current KWin, KDE and Ubuntu platform provides it.
 
@@ -34,7 +35,8 @@ Checks describe portable behaviour that any platform should provide, except thos
 
 | Behaviour | Checks |
 | --- | --- |
-| The desktop surface fills the output with the theme's desktop colour. | `desktop:desktop_fills_output` `vm:desktop_surface` `vm:desktop_rendered` |
+| The desktop surface fills the output. It shows the selected wallpaper, or the theme desktop colour when no image is available. | `desktop:desktop_fills_output` `experience:wallpaper_resolves_default` `vm:desktop_surface` `vm:desktop_rendered` |
+| Taskbar height changes update the closed taskbar surface and restore to 136 px. | `experience:taskbar_height_updates_closed_geometry` `experience:taskbar_height_restores_default` |
 | One taskbar sits centred at the bottom edge. Its layer surface is 136 px tall and 24 px narrower than the output. | `desktop:taskbar_centred_at_bottom` `desktop:taskbar_closed_height` `vm:taskbar_surface` `vm:taskbar_at_bottom` |
 | The taskbar stays visible on an empty desktop. | `capture:empty_taskbar_visible` `vm:empty_taskbar_visible` |
 | The taskbar grows to hold its cells, and each cell keeps the aspect ratio of its window. | `desktop:taskbar_grows_with_cells` |
@@ -85,6 +87,18 @@ Checks describe portable behaviour that any platform should provide, except thos
 | Escape, a click outside the drawer or a second click on the button closes it. | `desktop:services_escape_closes` `desktop:services_outside_click_closes` `desktop:services_click_toggles_closed` |
 | Clicking a row launches the application and closes the drawer. | `desktop:services_row_click_launches` `capture:services_launch_opens_window` `capture:services_launch_closes_drawer` `vm:services_mouse_launches_konsole` |
 | The drawer follows the user's font size and stays on screen from 6 to 32 pt. Rows beyond its height scroll. | `theme:services_follow_font_scale` `desktop:services_fit_at_*` |
+| The launcher remains the first Services surface. Search filters the curated list, and Open Services opens the manager. | `experience:launcher_still_opens` `experience:launcher_escape_closes` |
+| The Services manager is one conventional window. Reopening it raises the same instance. | `experience:services_window_is_listed` `experience:services_reopens_without_second_instance` `experience:services_manager_closes` |
+| Programs lists installed desktop entries. Overview reads live processes and samples only while a live view is open. Sampling stays idle until a live view is shown. | `experience:programs_catalogue_lists_entries` `experience:overview_reads_processes` `experience:overview_samples_while_visible` `experience:sampling_stops_when_closed` `experience:sampling_idle_before_manager` |
+| Settings opens Appearance as a panel inside the manager. | `experience:settings_view_opens` `experience:appearance_panel_opens` |
+| Nested sessions report systemd as unavailable rather than touching host services. | `experience:system_units_view_opens` `experience:nested_systemd_does_not_invent_availability` |
+
+## Wallpaper and desktop menu
+
+| Behaviour | Checks |
+| --- | --- |
+| A missing wallpaper is reported and restore returns the default image and fill mode. | `experience:missing_wallpaper_is_reported` `experience:wallpaper_restore_defaults` `experience:wallpaper_mode_persists` |
+| Right-clicking the desktop opens a menu of implemented actions, including Services. | `experience:desktop_menu_opens` `experience:desktop_menu_closes` `experience:desktop_menu_opens_services` |
 
 ## Previews and capture
 

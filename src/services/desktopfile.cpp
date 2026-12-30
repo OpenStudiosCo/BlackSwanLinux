@@ -81,6 +81,12 @@ DesktopEntry readDesktopEntry(const QString &path)
             localizedName = localizedName.isEmpty() ? value : localizedName;
         else if (key == QLatin1String("GenericName[") + locale + QLatin1Char(']'))
             localizedGeneric = value;
+        else if (key == QLatin1String("Comment"))
+            entry.comment = value;
+        else if (key == QLatin1String("Comment[") + locale + QLatin1Char(']'))
+            entry.comment = value;
+        else if (key == QLatin1String("Comment[") + language + QLatin1Char(']') && entry.comment.isEmpty())
+            entry.comment = value;
         else if (key == QLatin1String("Icon"))
             entry.icon = value;
         else if (key == QLatin1String("Exec"))
@@ -93,6 +99,8 @@ DesktopEntry readDesktopEntry(const QString &path)
             entry.onlyShowIn = splitList(value);
         else if (key == QLatin1String("NotShowIn"))
             entry.notShowIn = splitList(value);
+        else if (key == QLatin1String("Categories"))
+            entry.categories = splitList(value);
         else if (key == QLatin1String("Actions"))
             entry.actions = splitList(value);
         else if (key == QLatin1String("Hidden"))

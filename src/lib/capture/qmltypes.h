@@ -5,7 +5,10 @@
 #include "pipewirebridge.h"
 #include "runtime.h"
 #include "catalog.h"
+#include "inventory.h"
 #include "launcher.h"
+#include "systemmonitor.h"
+#include "wallpaper.h"
 #include "controller.h"
 #include "desktopconfig.h"
 #include "themesession.h"
@@ -25,7 +28,10 @@ inline void registerCaptureTypes()
     qmlRegisterType<PipeWireBridge>("BlackSwan.Capture", 1, 0, "PipeWireBridge");
     qmlRegisterType<ScheduledHarness>("BlackSwan.Capture", 1, 0, "ScheduledHarness");
     qmlRegisterType<ApplicationCatalog>("BlackSwan.Services", 1, 0, "ApplicationCatalog");
+    qmlRegisterType<ApplicationInventory>("BlackSwan.Services", 1, 0, "ApplicationInventory");
     qmlRegisterType<ApplicationLauncher>("BlackSwan.Services", 1, 0, "ApplicationLauncher");
+    qmlRegisterType<SystemMonitor>("BlackSwan.Services", 1, 0, "SystemMonitor");
+    qmlRegisterType<WallpaperLibrary>("BlackSwan.Services", 1, 0, "WallpaperLibrary");
     qmlRegisterType<PresentationController>("BlackSwan.Presentation", 1, 0, "PresentationController");
     qmlRegisterType<PresentationWindow>("BlackSwan.Presentation", 1, 0, "PresentationWindow");
     qmlRegisterSingletonType<DesktopConfig>("BlackSwan.Config", 1, 0, "DesktopConfig", [](QQmlEngine *, QJSEngine *) -> QObject * {

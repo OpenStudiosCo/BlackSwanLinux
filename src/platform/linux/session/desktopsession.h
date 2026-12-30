@@ -36,6 +36,7 @@ public:
     bool fake() const { return m_fake; }
 
     Q_INVOKABLE void refreshClock();
+    Q_INVOKABLE void setClockFormat(const QString &format);
     Q_INVOKABLE bool openSettings(const QString &module);
     Q_INVOKABLE QVariantMap snapshot() const;
     Q_INVOKABLE bool testAudio(qreal volume, bool muted, const QString &device);
@@ -60,5 +61,6 @@ private:
     QString m_timeText;
     QString m_dateText;
     QString m_clockTooltip;
+    QString m_clockFormat;
     bool m_fake = false;
 };

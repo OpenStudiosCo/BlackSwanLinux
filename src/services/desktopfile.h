@@ -10,6 +10,7 @@ struct DesktopEntry {
     QString path;
     QString id;
     QString name;
+    QString comment;
     QString icon;
     QString exec;
     QString tryExec;
@@ -17,6 +18,7 @@ struct DesktopEntry {
     QString type;
     QStringList onlyShowIn;
     QStringList notShowIn;
+    QStringList categories;
     QStringList actions;
     QHash<QString, QString> actionExec;
     bool hidden = false;

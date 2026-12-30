@@ -75,6 +75,39 @@ ScheduledBar {
         switch (verb) {
         case "layout":
             return bar.servicesHost ? bar.servicesHost.layoutState() : { ok: false, error: "layout unavailable" }
+        case "manager":
+            if (!bar.servicesHost || !bar.servicesHost.openManager) return { ok: false, error: "manager unavailable" }
+            if (id === "open") bar.servicesHost.openManager(arg || "Overview")
+            else if (id === "close") bar.servicesHost.closeManager()
+            else if (id === "view") bar.servicesHost.openManager(arg)
+            else if (id === "panel") bar.servicesHost.setManagerPanel(arg)
+            return bar.servicesHost.managerState()
+        case "wallpaper":
+            if (!bar.servicesHost || !bar.servicesHost.wallpaperState) return { ok: false, error: "wallpaper unavailable" }
+            if (id === "image") bar.servicesHost.desktopConfig.wallpaperImage = arg
+            else if (id === "mode") bar.servicesHost.desktopConfig.wallpaperMode = arg
+            else if (id === "color") bar.servicesHost.desktopConfig.backgroundColor = arg
+            else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
+            return bar.servicesHost.wallpaperState()
+        case "desktop":
+            if (!bar.servicesHost) return { ok: false, error: "desktop unavailable" }
+            if (id === "menu") {
+                var menu = bar.servicesHost.desktopSurface.desktopMenu
+                if (arg.indexOf(",") >= 0) {
+                    var at = arg.split(",")
+                    menu.x = parseInt(at[0])
+                    menu.y = parseInt(at[1])
+                    menu.visible = true
+                } else {
+                    menu.visible = arg !== "0"
+                }
+            }
+            else if (id === "action") bar.servicesHost.desktopAction(arg)
+            else if (id === "treatment") bar.servicesHost.desktopConfig.treatment = arg
+            else if (id === "height") bar.servicesHost.desktopConfig.taskbarHeight = parseInt(arg)
+            else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
+            return { ok: true, menu: bar.servicesHost.desktopSurface.desktopMenu.visible, treatment: bar.servicesHost.desktopConfig.treatment,
+                     height: bar.servicesHost.desktopConfig.taskbarHeight }
         case "theme":
             var applied = true
             if (id === "scheme") applied = Theme.session.applyColorScheme(arg)

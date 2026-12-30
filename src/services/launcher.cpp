@@ -2,6 +2,8 @@
 
 #include "desktopfile.h"
 
+#include <QStringList>
+
 ApplicationLauncher::ApplicationLauncher(QObject *parent)
     : QObject(parent)
 {
@@ -39,6 +41,31 @@ bool ApplicationLauncher::launch(const QString &id)
         return false;
     }
     emit launched(id);
+    return true;
+}
+
+bool ApplicationLauncher::launchFile(const QString &path)
+{
+    const DesktopEntry entry = readDesktopEntry(path);
+    if (entry.terminal && !entry.exec.isEmpty()) {
+        QStringList command{QStringLiteral("konsole"), QStringLiteral("-e")};
+        command += desktopExecCommand(entry.exec);
+        if (!startCommand(command, entry.workingDirectory)) {
+            emit failed(path, QStringLiteral("start failed"));
+            return false;
+        }
+        emit launched(path);
+        return true;
+    }
+    if (!desktopEntryAvailable(entry)) {
+        emit failed(path, QStringLiteral("unavailable"));
+        return false;
+    }
+    if (!startDesktopCommand(entry.exec, entry.workingDirectory)) {
+        emit failed(path, QStringLiteral("start failed"));
+        return false;
+    }
+    emit launched(path);
     return true;
 }
 

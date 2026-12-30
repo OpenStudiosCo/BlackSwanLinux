@@ -7,6 +7,7 @@ Rectangle {
     id: panel
 
     required property var session
+    property var look: null
     signal dismissed()
     signal configureRequested()
 
@@ -20,10 +21,10 @@ Rectangle {
     width: implicitWidth
     height: implicitHeight
     property real limit: 0
-    radius: 6
-    color: Theme.surface
-    border.width: 1
-    border.color: Theme.separator
+    radius: look ? look.radius : 6
+    color: look ? look.panel : Theme.surface
+    border.width: look ? look.border : 1
+    border.color: look ? look.line : Theme.separator
     clip: true
     focus: true
 

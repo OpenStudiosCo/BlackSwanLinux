@@ -143,6 +143,33 @@ private Q_SLOTS:
         QCOMPARE(again.defaultPresentation(), QStringLiteral("preview"));
         QCOMPARE(again.presentation(QStringLiteral("org.kde.konsole")), QStringLiteral("preview"));
     }
+
+    void persistsWallpaperAndTaskbarPreferences()
+    {
+        QFile::remove(path());
+        DesktopConfig config;
+        config.setPath(path());
+        config.setWallpaperImage(QStringLiteral("DSC_0080.JPG"));
+        config.setWallpaperMode(QStringLiteral("fit"));
+        config.setBackgroundColor(QStringLiteral("#112233"));
+        config.setTreatment(QStringLiteral("glass"));
+        config.setTaskbarHeight(148);
+        config.setAnimations(false);
+
+        DesktopConfig again;
+        again.setPath(path());
+        QVERIFY(again.loaded());
+        QCOMPARE(again.wallpaperImage(), QStringLiteral("DSC_0080.JPG"));
+        QCOMPARE(again.wallpaperMode(), QStringLiteral("fit"));
+        QCOMPARE(again.backgroundColor(), QStringLiteral("#112233"));
+        QCOMPARE(again.treatment(), QStringLiteral("glass"));
+        QCOMPARE(again.taskbarHeight(), 148);
+        QVERIFY(!again.animations());
+        again.restoreAppearance();
+        QCOMPARE(again.wallpaperMode(), QStringLiteral("fill"));
+        QCOMPARE(again.taskbarHeight(), 136);
+        QCOMPARE(again.treatment(), QStringLiteral("baseline"));
+    }
 };
 
 QTEST_GUILESS_MAIN(TestConfig)

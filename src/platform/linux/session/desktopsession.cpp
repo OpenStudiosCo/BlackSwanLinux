@@ -79,11 +79,19 @@ void DesktopSession::refreshClock()
 {
     const QDateTime now = QDateTime::currentDateTime();
     const QLocale locale;
-    const QString format = configuredTimeFormat();
+    const QString format = !m_clockFormat.isEmpty() ? m_clockFormat : configuredTimeFormat();
     m_timeText = format.isEmpty() ? locale.toString(now.time(), QLocale::ShortFormat) : now.toString(format);
     m_dateText = locale.toString(now.date(), QLocale::ShortFormat);
     m_clockTooltip = locale.toString(now, QLocale::LongFormat) + QLatin1Char('\n') + QTimeZone::systemTimeZoneId();
     emit clockChanged();
+}
+
+void DesktopSession::setClockFormat(const QString &format)
+{
+    if (m_clockFormat == format)
+        return;
+    m_clockFormat = format;
+    refreshClock();
 }
 
 bool DesktopSession::openSettings(const QString &module)

@@ -91,9 +91,9 @@ Keep three kinds of image separate:
 - **Acceptance evidence** in `experiments/m3.5-results/acceptance/` records a review of the current desktop.
 - **Regression screenshots** are taskbar or suite grabs written by the desktop tests.
 
-Capture public and acceptance shots with `spectacle` inside the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The current desktop background is the solid theme colour.
+Capture public and acceptance shots with `spectacle` inside the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The nested desktop now paints a wallpaper. Public screenshots still show the previously approved solid-colour desktop.
 
-Until native wallpaper exists, public screenshots show that colour. Refresh `docs/screenshots/` after wallpaper lands.
+Refresh `docs/screenshots/` when the approved default appearance changes. Do not replace those public shots with unapproved visual treatments.
 
 ## Portability issues
 

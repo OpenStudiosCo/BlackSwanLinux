@@ -18,6 +18,7 @@ public:
     void setCatalog(ApplicationCatalog *catalog);
 
     Q_INVOKABLE bool launch(const QString &id);
+    Q_INVOKABLE bool launchFile(const QString &path);
     Q_INVOKABLE bool canOpenNewWindow(const QString &appId) const;
     Q_INVOKABLE bool openNewWindow(const QString &appId);
 

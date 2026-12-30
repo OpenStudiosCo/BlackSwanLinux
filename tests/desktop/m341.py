@@ -35,7 +35,8 @@ SIZES = ("1280x720", "1920x1080")
 SUITES = (("m32", "test"), ("m33", "test"), ("m331", "test"), ("m340", "test"),
           ("m341", "capture"), ("m341", "test"), ("m341", "persist"),
           ("m342", "scripts"), ("m342", "animations"), ("m342", "display"),
-          ("m35", "test"), ("m36", "test"), ("m36", "providers"))
+          ("m35", "test"), ("m36", "test"), ("m36", "providers"),
+          ("m37", "test"))
 FONT_SIZES = (6, 8, 10, 14, 20, 26, 32)
 ACCENT = (60, 140, 230)
 
@@ -98,8 +99,9 @@ def interaction(s):
 
     colors = theme(s)["colors"]
     layout = c("layout")
-    s.check("desktop_fills_output", layout["desktop"] == [W, H] and layout["desktop_color"] == colors["desktop"],
-            desktop=layout["desktop"])
+    s.check("desktop_fills_output", layout["desktop"] == [W, H]
+            and (layout["desktop_color"] == colors["desktop"] or bool(layout.get("wallpaper"))),
+            desktop=layout["desktop"], wallpaper=layout.get("wallpaper"))
     cx, cy, cw, ch = layout["chrome"]
     s.check("taskbar_centred_at_bottom", layout["taskbar"] == [W - 24, 136] and abs(cx + cw / 2 - (W - 24) / 2) <= 1
             and cy + ch == 130 and layout["chrome_color"] == colors["surface"] and not layout["controls"],
@@ -460,6 +462,7 @@ SPEC_SUITES = {"capture": "m341-capture-{}.json", "presentation": "presentation-
                "animations": "m342-animations-{}.json", "display": "m342-display-{}.json",
                "controls": "m35-test-{}.json",
                "tray": "m36-test-{}.json", "providers": "m36-providers-{}.json",
+               "experience": "m37-test-{}.json",
                "boundaries": "m342-boundaries.json"}
 PLATFORM_SECTION = "## Platform implementation checks"
 

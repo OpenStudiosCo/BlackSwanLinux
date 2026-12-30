@@ -8,6 +8,7 @@ Rectangle {
 
     required property var config
     property var applications: []
+    property var look: null
     signal dismissed()
 
     implicitWidth: Math.min(Screen.width - 24, Math.max(340, Theme.size(340)))
@@ -15,10 +16,10 @@ Rectangle {
     width: implicitWidth
     height: implicitHeight
     property real limit: 0
-    radius: 6
-    color: Theme.surface
-    border.width: 1
-    border.color: Theme.separator
+    radius: look ? look.radius : 6
+    color: look ? look.panel : Theme.surface
+    border.width: look ? look.border : 1
+    border.color: look ? look.line : Theme.separator
     clip: true
     focus: true
 
@@ -69,6 +70,30 @@ Rectangle {
                 model: ["preview", "icon", "hidden"]
                 currentIndex: Math.max(0, model.indexOf(config ? config.defaultPresentation : "preview"))
                 onActivated: if (config) config.defaultPresentation = currentText
+            }
+
+            Text { text: "Height"; color: Theme.textMuted; font: Theme.text10 }
+            Slider {
+                width: parent.width
+                from: 96
+                to: 180
+                stepSize: 2
+                value: config ? config.taskbarHeight : 136
+                onMoved: if (config) config.taskbarHeight = value
+            }
+            Text { text: "Surface opacity"; color: Theme.textMuted; font: Theme.text10 }
+            Slider {
+                width: parent.width
+                from: 0.45
+                to: 1
+                stepSize: 0.05
+                value: config ? config.taskbarOpacity : 1
+                onMoved: if (config) config.taskbarOpacity = value
+            }
+            CheckBox {
+                text: "Floating taskbar"
+                checked: config ? config.taskbarFloating : true
+                onToggled: if (config) config.taskbarFloating = checked
             }
 
             Text {

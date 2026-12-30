@@ -32,7 +32,10 @@ Rectangle {
            : Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
     height: bar.height - 8
     y: 4
-    radius: 3
+    radius: cell.config && cell.config.treatment === "classic" ? 0
+            : cell.config && cell.config.treatment === "glass" ? 8
+            : cell.config && cell.config.treatment === "cygnet" ? 5
+            : 3
     visible: handle.isWindow && representation !== "hidden"
     color: presentation.inFlight ? Theme.surfaceSunken : handle.active ? Theme.accent
            : handle.minimized ? Theme.surfaceSunken : Theme.surfaceRaised
@@ -71,7 +74,7 @@ Rectangle {
     CaptureView {
         id: preview
         anchors.fill: parent
-        anchors.margins: 4
+        anchors.margins: cell.config && cell.config.previewPadding !== undefined ? cell.config.previewPadding : 4
         capture: cell.capture
         visible: cell.representation === "preview"
         opacity: presentation.inFlight ? 0
@@ -209,7 +212,8 @@ Rectangle {
 
     readonly property bool coarsePointer: !Qt.styleHints.useHoverEffects
     readonly property bool hovered: hover.hovered
-    readonly property bool controlsShown: !presentation.inFlight && (hovered || activeFocus || coarsePointer
+    readonly property bool controlsShown: (!cell.config || cell.config.overlayControls)
+                                          && !presentation.inFlight && (hovered || activeFocus || coarsePointer
                                                                    || cell.bar.hoverOverride === cell.handle.id)
     readonly property int controlSize: Math.max(14, Math.min(21, Math.floor(Math.min(width, height) / 3)))
     readonly property bool roomForMenu: width >= controlSize * 2 + 10 && height >= controlSize * 2 + 10

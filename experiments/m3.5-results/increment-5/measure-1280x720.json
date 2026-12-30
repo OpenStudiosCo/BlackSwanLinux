@@ -1,0 +1,403 @@
+{
+  "size": "1280x720",
+  "idle_closed": {
+    "shell_pid": 50,
+    "shell_pss_mib": 94.53,
+    "session_pss_mib": 214.26,
+    "idle_shell_cpu_percent": 1.5,
+    "wallpaper_maps": 0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.24
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.47
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.16
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.6
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 82.49
+      },
+      {
+        "pid": 46,
+        "comm": "sleep",
+        "pss_mib": 3.25
+      },
+      {
+        "pid": 48,
+        "comm": "python3",
+        "pss_mib": 12.91
+      },
+      {
+        "pid": 50,
+        "comm": "blackswan-shell",
+        "pss_mib": 94.53
+      }
+    ]
+  },
+  "open_programs_s": 0.513,
+  "programs_open": {
+    "shell_pid": 50,
+    "shell_pss_mib": 114.93,
+    "session_pss_mib": 240.09,
+    "idle_shell_cpu_percent": 25.0,
+    "wallpaper_maps": 0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.24
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.72
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.16
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.61
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 85.95
+      },
+      {
+        "pid": 46,
+        "comm": "sleep",
+        "pss_mib": 3.29
+      },
+      {
+        "pid": 48,
+        "comm": "python3",
+        "pss_mib": 14.59
+      },
+      {
+        "pid": 50,
+        "comm": "blackswan-shell",
+        "pss_mib": 114.93
+      }
+    ]
+  },
+  "open_overview_s": 0.268,
+  "overview_open": {
+    "shell_pid": 50,
+    "shell_pss_mib": 117.14,
+    "session_pss_mib": 242.22,
+    "idle_shell_cpu_percent": 22.5,
+    "wallpaper_maps": 0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.24
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.72
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.16
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.61
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 86.74
+      },
+      {
+        "pid": 46,
+        "comm": "sleep",
+        "pss_mib": 3.16
+      },
+      {
+        "pid": 48,
+        "comm": "python3",
+        "pss_mib": 14.22
+      },
+      {
+        "pid": 50,
+        "comm": "blackswan-shell",
+        "pss_mib": 116.76
+      }
+    ]
+  },
+  "performance_open": {
+    "shell_pid": 50,
+    "shell_pss_mib": 117.38,
+    "session_pss_mib": 242.92,
+    "idle_shell_cpu_percent": 20.0,
+    "wallpaper_maps": 0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.24
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.72
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.16
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.61
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 86.74
+      },
+      {
+        "pid": 46,
+        "comm": "sleep",
+        "pss_mib": 3.22
+      },
+      {
+        "pid": 48,
+        "comm": "python3",
+        "pss_mib": 14.24
+      },
+      {
+        "pid": 50,
+        "comm": "blackswan-shell",
+        "pss_mib": 117.37
+      }
+    ]
+  },
+  "closed_again": {
+    "shell_pid": 50,
+    "shell_pss_mib": 113.07,
+    "session_pss_mib": 234.9,
+    "idle_shell_cpu_percent": 1.0,
+    "wallpaper_maps": 0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.24
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.63
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.16
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.61
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 83.17
+      },
+      {
+        "pid": 46,
+        "comm": "sleep",
+        "pss_mib": 3.16
+      },
+      {
+        "pid": 48,
+        "comm": "python3",
+        "pss_mib": 14.25
+      },
+      {
+        "pid": 50,
+        "comm": "blackswan-shell",
+        "pss_mib": 113.07
+      }
+    ]
+  },
+  "reopen_s": 0.216,
+  "glass_idle": {
+    "shell_pid": 50,
+    "shell_pss_mib": 113.07,
+    "session_pss_mib": 235.61,
+    "idle_shell_cpu_percent": 1.0,
+    "wallpaper_maps": 0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.24
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.65
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.16
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.61
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 83.68
+      },
+      {
+        "pid": 46,
+        "comm": "sleep",
+        "pss_mib": 3.35
+      },
+      {
+        "pid": 48,
+        "comm": "python3",
+        "pss_mib": 14.24
+      },
+      {
+        "pid": 50,
+        "comm": "blackswan-shell",
+        "pss_mib": 113.07
+      }
+    ]
+  },
+  "solid_background": {
+    "shell_pid": 50,
+    "shell_pss_mib": 113.09,
+    "session_pss_mib": 235.67,
+    "idle_shell_cpu_percent": 1.0,
+    "wallpaper_maps": 0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.24
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.65
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.16
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.61
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 83.68
+      },
+      {
+        "pid": 46,
+        "comm": "sleep",
+        "pss_mib": 3.36
+      },
+      {
+        "pid": 48,
+        "comm": "python3",
+        "pss_mib": 14.27
+      },
+      {
+        "pid": 50,
+        "comm": "blackswan-shell",
+        "pss_mib": 113.09
+      }
+    ]
+  },
+  "wallpaper_restored": {
+    "shell_pid": 50,
+    "shell_pss_mib": 117.57,
+    "session_pss_mib": 239.84,
+    "idle_shell_cpu_percent": 1.0,
+    "wallpaper_maps": 0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.24
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.65
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.16
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.61
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 83.68
+      },
+      {
+        "pid": 46,
+        "comm": "sleep",
+        "pss_mib": 3.1
+      },
+      {
+        "pid": 48,
+        "comm": "python3",
+        "pss_mib": 14.23
+      },
+      {
+        "pid": 50,
+        "comm": "blackswan-shell",
+        "pss_mib": 117.57
+      }
+    ]
+  },
+  "gpu": {
+    "available": false,
+    "busy": null
+  },
+  "qml": []
+}

@@ -33,6 +33,21 @@ QString quote(const QString &value)
     return QLatin1Char('"') + escaped + QLatin1Char('"');
 }
 
+bool parseBool(const QString &value, bool *ok)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("true") || name == QLatin1String("1")) {
+        *ok = true;
+        return true;
+    }
+    if (name == QLatin1String("false") || name == QLatin1String("0")) {
+        *ok = true;
+        return false;
+    }
+    *ok = false;
+    return false;
+}
+
 } // namespace
 
 DesktopConfig::DesktopConfig(QObject *parent)
@@ -66,6 +81,24 @@ QString DesktopConfig::normalizePreview(const QString &value)
     return {};
 }
 
+QString DesktopConfig::normalizeWallpaperMode(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("fill") || name == QLatin1String("fit") || name == QLatin1String("stretch")
+        || name == QLatin1String("center") || name == QLatin1String("tile"))
+        return name;
+    return {};
+}
+
+QString DesktopConfig::normalizeTreatment(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("baseline") || name == QLatin1String("cygnet") || name == QLatin1String("glass")
+        || name == QLatin1String("classic"))
+        return name;
+    return {};
+}
+
 void DesktopConfig::setPath(const QString &path)
 {
     m_path = path;
@@ -78,6 +111,140 @@ void DesktopConfig::setDefaultPresentation(const QString &value)
     if (name.isEmpty() || name == m_defaultPresentation)
         return;
     m_defaultPresentation = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setWallpaperImage(const QString &value)
+{
+    if (value == m_wallpaperImage)
+        return;
+    m_wallpaperImage = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setWallpaperMode(const QString &value)
+{
+    const QString name = normalizeWallpaperMode(value);
+    if (name.isEmpty() || name == m_wallpaperMode)
+        return;
+    m_wallpaperMode = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setBackgroundColor(const QString &value)
+{
+    if (value == m_backgroundColor)
+        return;
+    m_backgroundColor = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTreatment(const QString &value)
+{
+    const QString name = normalizeTreatment(value);
+    if (name.isEmpty() || name == m_treatment)
+        return;
+    m_treatment = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setAnimations(bool value)
+{
+    if (value == m_animations)
+        return;
+    m_animations = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarHeight(int value)
+{
+    value = qBound(96, value, 220);
+    if (value == m_taskbarHeight)
+        return;
+    m_taskbarHeight = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarRadius(int value)
+{
+    value = qBound(0, value, 28);
+    if (value == m_taskbarRadius)
+        return;
+    m_taskbarRadius = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarOpacity(qreal value)
+{
+    value = qBound(0.45, value, 1.0);
+    if (qFuzzyCompare(value, m_taskbarOpacity))
+        return;
+    m_taskbarOpacity = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarMargin(int value)
+{
+    value = qBound(0, value, 32);
+    if (value == m_taskbarMargin)
+        return;
+    m_taskbarMargin = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarFloating(bool value)
+{
+    if (value == m_taskbarFloating)
+        return;
+    m_taskbarFloating = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setOverlayControls(bool value)
+{
+    if (value == m_overlayControls)
+        return;
+    m_overlayControls = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setClockFormat(const QString &value)
+{
+    if (value == m_clockFormat)
+        return;
+    m_clockFormat = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setPreviewPadding(int value)
+{
+    value = qBound(0, value, 16);
+    if (value == m_previewPadding)
+        return;
+    m_previewPadding = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setCellSpacing(int value)
+{
+    value = qBound(0, value, 16);
+    if (value == m_cellSpacing)
+        return;
+    m_cellSpacing = value;
     save();
     emit changed();
 }
@@ -128,14 +295,36 @@ void DesktopConfig::setPreview(const QString &appId, const QString &value)
     emit changed();
 }
 
+void DesktopConfig::resetAppearance()
+{
+    m_wallpaperImage.clear();
+    m_wallpaperMode = QStringLiteral("fill");
+    m_backgroundColor.clear();
+    m_treatment = QStringLiteral("baseline");
+    m_animations = true;
+    m_taskbarHeight = 136;
+    m_taskbarRadius = 6;
+    m_taskbarOpacity = 1.0;
+    m_taskbarMargin = 6;
+    m_taskbarFloating = true;
+    m_overlayControls = true;
+    m_clockFormat.clear();
+    m_previewPadding = 4;
+    m_cellSpacing = 4;
+}
+
 bool DesktopConfig::reload()
 {
     m_error.clear();
     m_apps.clear();
     m_presentationExtra.clear();
+    m_wallpaperExtra.clear();
+    m_appearanceExtra.clear();
+    m_taskbarExtra.clear();
     m_unknown.clear();
     m_version = CurrentVersion;
     m_defaultPresentation = QStringLiteral("preview");
+    resetAppearance();
     QFile file(m_path);
     if (!file.exists()) {
         m_loaded = true;
@@ -161,17 +350,26 @@ bool DesktopConfig::parse(const QString &text)
     QString section;
     QString appId;
     const QStringList lines = text.split(QLatin1Char('\n'));
+    auto extraFor = [&](const QString &raw) {
+        if (section == QLatin1String("presentation"))
+            m_presentationExtra << raw;
+        else if (section == QLatin1String("wallpaper"))
+            m_wallpaperExtra << raw;
+        else if (section == QLatin1String("appearance"))
+            m_appearanceExtra << raw;
+        else if (section == QLatin1String("taskbar"))
+            m_taskbarExtra << raw;
+        else if (!appId.isEmpty())
+            m_apps[appId].extra << raw;
+        else if (section == QLatin1String("unknown") || !section.isEmpty())
+            m_unknown << raw;
+    };
+
     for (QString line : lines) {
         const QString raw = line;
         line = line.trimmed();
         if (line.isEmpty() || line.startsWith(QLatin1Char('#'))) {
-            if (section == QLatin1String("presentation"))
-                m_presentationExtra << raw;
-            else if (!appId.isEmpty())
-                m_apps[appId].extra << raw;
-            else if (section == QLatin1String("unknown") || (!section.isEmpty() && section != QLatin1String("presentation")
-                                                             && !section.startsWith(QLatin1String("apps."))))
-                m_unknown << raw;
+            extraFor(raw);
             continue;
         }
         if (line.startsWith(QLatin1Char('[')) && line.endsWith(QLatin1Char(']'))) {
@@ -181,7 +379,8 @@ bool DesktopConfig::parse(const QString &text)
                 appId = applicationId(unquote(section.mid(5)));
                 if (appId.isEmpty())
                     return false;
-            } else if (section != QLatin1String("presentation")) {
+            } else if (section != QLatin1String("presentation") && section != QLatin1String("wallpaper")
+                       && section != QLatin1String("appearance") && section != QLatin1String("taskbar")) {
                 m_unknown << raw;
                 section = QStringLiteral("unknown");
             }
@@ -208,6 +407,69 @@ bool DesktopConfig::parse(const QString &text)
             if (name.isEmpty())
                 return false;
             m_defaultPresentation = name;
+            continue;
+        }
+        if (section == QLatin1String("wallpaper")) {
+            if (key == QLatin1String("image")) {
+                m_wallpaperImage = value;
+                continue;
+            }
+            if (key == QLatin1String("mode")) {
+                const QString name = normalizeWallpaperMode(value);
+                if (name.isEmpty())
+                    return false;
+                m_wallpaperMode = name;
+                continue;
+            }
+            if (key == QLatin1String("color")) {
+                m_backgroundColor = value;
+                continue;
+            }
+            m_wallpaperExtra << raw;
+            continue;
+        }
+        if (section == QLatin1String("appearance")) {
+            if (key == QLatin1String("treatment")) {
+                const QString name = normalizeTreatment(value);
+                if (name.isEmpty())
+                    return false;
+                m_treatment = name;
+                continue;
+            }
+            if (key == QLatin1String("animations")) {
+                bool ok = false;
+                m_animations = parseBool(value, &ok);
+                if (!ok)
+                    return false;
+                continue;
+            }
+            m_appearanceExtra << raw;
+            continue;
+        }
+        if (section == QLatin1String("taskbar")) {
+            bool ok = true;
+            if (key == QLatin1String("height"))
+                m_taskbarHeight = qBound(96, value.toInt(&ok), 220);
+            else if (key == QLatin1String("radius"))
+                m_taskbarRadius = qBound(0, value.toInt(&ok), 28);
+            else if (key == QLatin1String("opacity"))
+                m_taskbarOpacity = qBound(0.45, value.toDouble(&ok), 1.0);
+            else if (key == QLatin1String("margin"))
+                m_taskbarMargin = qBound(0, value.toInt(&ok), 32);
+            else if (key == QLatin1String("floating"))
+                m_taskbarFloating = parseBool(value, &ok);
+            else if (key == QLatin1String("overlays"))
+                m_overlayControls = parseBool(value, &ok);
+            else if (key == QLatin1String("clock"))
+                m_clockFormat = value;
+            else if (key == QLatin1String("preview_padding"))
+                m_previewPadding = qBound(0, value.toInt(&ok), 16);
+            else if (key == QLatin1String("cell_spacing"))
+                m_cellSpacing = qBound(0, value.toInt(&ok), 16);
+            else
+                m_taskbarExtra << raw;
+            if (!ok)
+                return false;
             continue;
         }
         if (section == QLatin1String("presentation")) {
@@ -245,6 +507,29 @@ QString DesktopConfig::serialize() const
     out << "[presentation]\n";
     out << "default = " << quote(m_defaultPresentation) << "\n";
     for (const QString &extra : m_presentationExtra)
+        out << extra << "\n";
+    out << "\n[wallpaper]\n";
+    out << "image = " << quote(m_wallpaperImage) << "\n";
+    out << "mode = " << quote(m_wallpaperMode) << "\n";
+    out << "color = " << quote(m_backgroundColor) << "\n";
+    for (const QString &extra : m_wallpaperExtra)
+        out << extra << "\n";
+    out << "\n[appearance]\n";
+    out << "treatment = " << quote(m_treatment) << "\n";
+    out << "animations = " << (m_animations ? "true" : "false") << "\n";
+    for (const QString &extra : m_appearanceExtra)
+        out << extra << "\n";
+    out << "\n[taskbar]\n";
+    out << "height = " << m_taskbarHeight << "\n";
+    out << "radius = " << m_taskbarRadius << "\n";
+    out << "opacity = " << m_taskbarOpacity << "\n";
+    out << "margin = " << m_taskbarMargin << "\n";
+    out << "floating = " << (m_taskbarFloating ? "true" : "false") << "\n";
+    out << "overlays = " << (m_overlayControls ? "true" : "false") << "\n";
+    out << "clock = " << quote(m_clockFormat) << "\n";
+    out << "preview_padding = " << m_previewPadding << "\n";
+    out << "cell_spacing = " << m_cellSpacing << "\n";
+    for (const QString &extra : m_taskbarExtra)
         out << extra << "\n";
     QStringList ids = m_apps.keys();
     ids.sort();
@@ -292,6 +577,14 @@ void DesktopConfig::restoreDefaults()
 {
     m_defaultPresentation = QStringLiteral("preview");
     m_apps.clear();
+    resetAppearance();
+    save();
+    emit changed();
+}
+
+void DesktopConfig::restoreAppearance()
+{
+    resetAppearance();
     save();
     emit changed();
 }

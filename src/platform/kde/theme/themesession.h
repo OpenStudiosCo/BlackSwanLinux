@@ -42,6 +42,8 @@ public:
     Q_INVOKABLE bool applyIconTheme(const QString &id);
     // Set the general interface font the way the KDE fonts module does.
     Q_INVOKABLE bool applyFont(const QString &family, int points);
+    Q_INVOKABLE bool applyAccentColor(const QString &color);
+    Q_INVOKABLE QString accentColor() const;
     // The -symbolic variant of an icon when the current theme has one.
     Q_INVOKABLE QString symbolicIcon(const QString &name, int revision) const;
 

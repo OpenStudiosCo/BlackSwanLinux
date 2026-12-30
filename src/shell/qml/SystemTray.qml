@@ -7,6 +7,7 @@ Item {
     id: tray
 
     required property var session
+    property var look: null
     signal quickRequested()
     signal configRequested()
     signal itemActivated(string id)
@@ -37,7 +38,7 @@ Item {
                                           : power.percentage <= 70 ? "battery-good" : "battery-full"
 
     implicitWidth: row.implicitWidth
-    implicitHeight: 116
+    implicitHeight: parent ? Math.max(72, parent.height - 8) : 116
     width: implicitWidth
     height: implicitHeight
 
@@ -218,7 +219,7 @@ Item {
             id: clock
             width: Math.max(64, clockColumn.implicitWidth + 10)
             height: 48
-            radius: 4
+            radius: tray.look && tray.look.treatment === "classic" ? 0 : 4
             color: clockPointer.containsMouse || clock.activeFocus ? Theme.controlHover : "transparent"
             border.width: clock.activeFocus ? 1 : 0
             border.color: Theme.focusRing

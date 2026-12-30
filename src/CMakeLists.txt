@@ -36,7 +36,8 @@ set(BLACKSWAN_TRAY_INCLUDES
     platform/linux/power platform/linux/statusnotifier platform/fake)
 
 add_executable(blackswan-shell shell/main.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
-               lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
+               lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/inventory.cpp
+               services/launcher.cpp services/systemmonitor.cpp services/wallpaper.cpp
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(blackswan-shell PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
@@ -66,7 +67,7 @@ target_link_libraries(test_kpipewire PRIVATE Qt6::Quick Qt6::Test K::KPipeWire)
 add_test(NAME kpipewire COMMAND test_kpipewire)
 set_tests_properties(kpipewire PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
-add_executable(test_services ${BLACKSWAN_TESTS_DIR}/test_services.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp)
+add_executable(test_services ${BLACKSWAN_TESTS_DIR}/test_services.cpp services/desktopfile.cpp services/catalog.cpp services/inventory.cpp services/launcher.cpp services/wallpaper.cpp)
 target_include_directories(test_services PRIVATE services)
 target_link_libraries(test_services PRIVATE Qt6::Gui Qt6::Test)
 add_test(NAME services COMMAND test_services)
@@ -84,7 +85,8 @@ set_tests_properties(config PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # Needs the installed QML modules, so it is run on request.
 add_executable(test_qml ${BLACKSWAN_TESTS_DIR}/test_qml.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
-               lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
+               lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/inventory.cpp
+               services/launcher.cpp services/systemmonitor.cpp services/wallpaper.cpp
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(test_qml PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})

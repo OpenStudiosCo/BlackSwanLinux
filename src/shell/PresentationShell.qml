@@ -12,22 +12,25 @@ Window {
     id: shell
 
     property string testHarness: ""
-    readonly property int closedHeight: 136
-    readonly property int chromeHeight: 124
+    readonly property int closedHeight: desktopConfig.taskbarHeight
+    readonly property int chromeHeight: Math.max(72, closedHeight - 12)
     property bool servicesOpen: false
     property bool quickOpen: false
     property bool configOpen: false
+    property bool managerOpen: false
     readonly property var session: DesktopSession
+    readonly property var desktopSurface: desktop
 
     visible: true
     flags: Qt.FramelessWindowHint
     color: "transparent"
-    width: Screen.width - 24
+    readonly property int expectedWidth: desktopConfig.taskbarFloating ? Screen.width - 24 : Screen.width
+    width: expectedWidth
     // A configure sent before an output scale change can leave the old width.
     property int widthRetries: 0
-    onWidthChanged: if (width !== Screen.width - 24 && widthRetries < 3) {
+    onWidthChanged: if (width !== expectedWidth && widthRetries < 3) {
         widthRetries++
-        Qt.callLater(function() { shell.width = Qt.binding(function() { return shell.Screen.width - 24 }) })
+        Qt.callLater(function() { shell.width = Qt.binding(function() { return shell.expectedWidth }) })
     }
     Screen.onWidthChanged: widthRetries = 0
     // Room above the taskbar for the presentation menu, which grows with the font.
@@ -51,9 +54,25 @@ Window {
         id: catalog
     }
 
+    ApplicationInventory {
+        id: inventory
+    }
+
     ApplicationLauncher {
         id: launcher
         catalog: catalog
+    }
+
+    SystemMonitor {
+        id: monitor
+    }
+
+    WallpaperLibrary {
+        id: wallpapers
+    }
+
+    Look {
+        id: look
     }
 
     readonly property var desktopConfig: DesktopConfig
@@ -71,6 +90,68 @@ Window {
         var ok = launcher.launch(id)
         setServicesOpen(false)
         return ok
+    }
+
+    function openManager(section) {
+        managerOpen = true
+        manager.open(section || "Overview")
+    }
+
+    function setManagerPanel(name) {
+        openManager("Settings")
+        manager.panel = name || ""
+    }
+
+    function closeManager() {
+        manager.visible = false
+        managerOpen = false
+        monitor.sampling = false
+    }
+
+    function windowRows() {
+        var rows = []
+        for (var i = 0; i < bar.cells.length; i++) {
+            var cell = bar.cells[i]
+            if (!cell.handle.isWindow) continue
+            rows.push({
+                id: cell.handle.id,
+                name: cell.handle.title || cell.handle.appName,
+                icon: cell.handle.icon,
+                application: cell.applicationId,
+                appId: cell.handle.appId,
+                pid: cell.handle.pid,
+                minimized: cell.handle.minimized
+            })
+        }
+        return rows
+    }
+
+    function desktopAction(id) {
+        if (id === "wallpaper") { openManager("Settings"); manager.panel = "Wallpaper" }
+        else if (id === "appearance") { openManager("Settings"); manager.panel = "Appearance" }
+        else if (id === "display") session.openSettings("kcm_kscreen")
+        else if (id === "taskbar") { openManager("Settings"); manager.panel = "Taskbar" }
+        else if (id === "terminal") launchApplication("konsole")
+        else if (id === "files") launchApplication("dolphin")
+        else if (id === "services") openManager("Overview")
+        desktop.desktopMenu.visible = false
+    }
+
+    function managerState() {
+        var state = manager.state()
+        state.ok = true
+        return state
+    }
+
+    function wallpaperState() {
+        return {
+            ok: true,
+            image: desktopConfig.wallpaperImage,
+            resolved: desktop.desktopWallpaper.resolved,
+            missing: desktop.desktopWallpaper.missing,
+            mode: desktopConfig.wallpaperMode,
+            color: desktopConfig.backgroundColor
+        }
     }
 
     function hiddenWindows() {
@@ -211,9 +292,11 @@ Window {
             ok: true,
             desktop: [desktop.width, desktop.height],
             desktop_color: Theme.rgb(desktop.color),
+            wallpaper: desktop.desktopWallpaper.resolved,
+            treatment: desktopConfig.treatment,
             taskbar: [shell.width, shell.height],
             chrome: [chrome.x, chrome.y, chrome.width, chrome.height],
-            chrome_color: Theme.rgb(chrome.color),
+            chrome_color: Theme.rgb(Theme.surface),
             tray: tray.state().rect,
             controls: debugControls.active ? [debugControls.x + chrome.x, debugControls.y + chrome.y,
                                               debugControls.width, debugControls.height] : []
@@ -228,7 +311,10 @@ Window {
         source: "../platform/kde/theme/ThemeReview.qml"
     }
 
-    Component.onCompleted: bar.presentation.start(Qt.resolvedUrl("../platform/kwin/geometry.js").toString().replace("file://", ""))
+    Component.onCompleted: {
+        bar.presentation.start(Qt.resolvedUrl("../platform/kwin/geometry.js").toString().replace("file://", ""))
+        session.setClockFormat(desktopConfig.clockFormat)
+    }
 
     Connections {
         target: session.tray
@@ -237,19 +323,86 @@ Window {
 
     Window {
         id: desktop
+        property alias desktopMenu: desktopMenu
+        property alias desktopWallpaper: desktopWallpaper
         transientParent: null
         visible: true
         flags: Qt.FramelessWindowHint
-        color: Theme.desktop
+        color: desktopConfig.backgroundColor ? desktopConfig.backgroundColor : Theme.desktop
         width: shell.Screen.width
         height: shell.Screen.height
         title: "BlackSwan Desktop"
         LayerShell.Window.layer: LayerShell.Window.LayerBackground
         LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
         LayerShell.Window.exclusionZone: -1
-        LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
+        LayerShell.Window.keyboardInteractivity: desktopMenu.visible ? LayerShell.Window.KeyboardInteractivityOnDemand
+                                                 : LayerShell.Window.KeyboardInteractivityNone
         LayerShell.Window.scope: "desktop"
         LayerShell.Window.activateOnShow: false
+
+        WallpaperView {
+            id: desktopWallpaper
+            anchors.fill: parent
+            library: wallpapers
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onClicked: function(mouse) {
+                desktopMenu.x = Math.min(mouse.x, desktop.width - desktopMenu.width - 8)
+                desktopMenu.y = Math.min(mouse.y, desktop.height - desktopMenu.height - 8)
+                desktopMenu.visible = true
+                desktop.requestActivate()
+                desktopMenu.forceActiveFocus()
+            }
+        }
+
+        DesktopMenu {
+            id: desktopMenu
+            look: look
+            actions: [
+                { id: "wallpaper", label: "Change wallpaper" },
+                { id: "appearance", label: "Appearance settings" },
+                { id: "display", label: "Display settings" },
+                { id: "taskbar", label: "Taskbar settings" },
+                { id: "terminal", label: "Open terminal" },
+                { id: "files", label: "Open file manager" },
+                { id: "services", label: "Open Services" }
+            ]
+            onChosen: function(id) { shell.desktopAction(id) }
+            onDismissed: desktopMenu.visible = false
+        }
+    }
+
+    ServicesWindow {
+        id: manager
+        catalog: catalog
+        inventory: inventory
+        launcher: launcher
+        monitor: monitor
+        library: wallpapers
+        config: desktopConfig
+        session: session
+        look: look
+        windows: shell.windowRows()
+        hiddenWindows: shell.hiddenWindows()
+        onActivateWindow: function(id) { shell.activateWindow(id) }
+        onShowApplication: function(id) { shell.showApplication(id) }
+        onLaunchCatalog: function(id) { shell.launchApplication(id) }
+        onClosedByUser: shell.managerOpen = false
+        onVisibleChanged: {
+            shell.managerOpen = visible
+            if (visible) {
+                windows = shell.windowRows()
+                hiddenWindows = shell.hiddenWindows()
+            }
+        }
+    }
+
+    Connections {
+        target: desktopConfig
+        function onChanged() { session.setClockFormat(desktopConfig.clockFormat) }
     }
 
     MouseArea {
@@ -280,22 +433,39 @@ Window {
         id: drawer
         visible: shell.servicesOpen
         applications: catalog.applications
+        inventory: inventory
         windows: shell.hiddenWindows()
         theme: Theme
+        look: look
         iconComponent: ThemeIcon {}
         limit: shell.Screen.height - shell.closedHeight - 8
         x: Math.max(0, Math.min(chrome.x, shell.width - width))
         y: chrome.y - height - 8
         z: 2
-        onChosen: function(id) { shell.launchApplication(id) }
+        onChosen: function(id) {
+            if (catalog.application(id).id)
+                shell.launchApplication(id)
+            else {
+                var program = inventory.program(id)
+                if (program.path) {
+                    launcher.launchFile(program.path)
+                    shell.setServicesOpen(false)
+                }
+            }
+        }
         onWindowChosen: function(id) { shell.activateWindow(id) }
         onWindowShown: function(id) { shell.showApplication(id) }
+        onManageRequested: {
+            shell.setServicesOpen(false)
+            shell.openManager("Programs")
+        }
     }
 
     QuickSettings {
         id: quick
         visible: shell.quickOpen
         session: shell.session
+        look: look
         limit: shell.Screen.height - shell.closedHeight - 8
         x: Math.max(0, Math.min(chrome.x + chrome.width - width, shell.width - width))
         y: chrome.y - height - 8
@@ -309,10 +479,10 @@ Window {
         visible: false
         width: 180
         height: Math.max(8, trayMenuColumn.height + 8)
-        radius: 6
-        color: Theme.surface
-        border.width: 1
-        border.color: Theme.separator
+        radius: look.radius
+        color: look.panel
+        border.width: look.border
+        border.color: look.line
         x: Math.max(0, Math.min(chrome.x + chrome.width - width, shell.width - width))
         y: chrome.y - height - 8
         z: 4
@@ -356,6 +526,7 @@ Window {
         id: taskbarConfig
         visible: shell.configOpen
         config: shell.desktopConfig
+        look: look
         applications: shell.configApplications()
         limit: shell.Screen.height - shell.closedHeight - 8
         x: Math.max(0, Math.min(chrome.x + chrome.width - width, shell.width - width))
@@ -368,13 +539,15 @@ Window {
         id: chrome
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 6
+        anchors.bottomMargin: desktopConfig.taskbarFloating ? desktopConfig.taskbarMargin : 0
         readonly property real debugWidth: debugControls.active ? debugControls.width + 8 : 0
         readonly property real trayWidth: tray.implicitWidth
         width: Math.min(shell.width, Math.max(64, servicesButton.width + bar.implicitWidth + trayWidth + 28 + debugWidth))
         height: chromeHeight
-        radius: 6
-        color: Theme.surface
+        radius: look.chromeRadius
+        color: look.chrome
+        border.width: look.border
+        border.color: look.line
         visible: bar.taskbarShown
         z: 1
 
@@ -391,6 +564,8 @@ Window {
             id: bar
             x: servicesButton.x + servicesButton.width + 8
             y: 4
+            preferredHeight: Math.max(64, chrome.height - 8)
+            cellSpacing: desktopConfig.cellSpacing
             width: Math.max(0, parent.width - x - tray.width - 12 - chrome.debugWidth)
             availableWidth: shell.width - x - tray.width - 12 - chrome.debugWidth
             adapter: KWinAdapter {}
@@ -405,6 +580,7 @@ Window {
         SystemTray {
             id: tray
             session: shell.session
+            look: look
             anchors.right: parent.right
             anchors.rightMargin: 8 + chrome.debugWidth
             anchors.verticalCenter: parent.verticalCenter

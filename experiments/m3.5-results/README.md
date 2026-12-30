@@ -2,7 +2,7 @@
 
 Recorded on 30 December 2026 on the Ubuntu Yoga workstation. Nested sessions used KWin 6.6.7. The host Plasma session, SDDM and the Cygnet v0.1 prototype were left unchanged. The prototype SHA-256 is still `5b92ef9cff97f870ec4cfb6ec53dae289440915798ea9130f86b625d1d7d3d6d`.
 
-This record covers the build-concurrency recovery and M3.5 increment 4, the system tray and quick settings. Increment 5, the object model and Inspect, has not started. The later functional acceptance review is in [acceptance](acceptance/README.md).
+This record covers the build-concurrency recovery and M3.5 increment 4, the system tray and quick settings. The later functional acceptance review is in [acceptance](acceptance/README.md). Increment 5, desktop experience, appearance and Services, is in [increment-5](increment-5/README.md). The shared object model and Inspect remain deferred.
 
 ## Build concurrency
 
@@ -94,4 +94,4 @@ After the StatusNotifier timeout fix and the assertion audit, `tests/desktop/m34
 - Quick settings shortcuts open KDE settings modules when those modules are present.
 - Help remains omitted until a real help surface exists.
 - StatusNotifier overflow shows four items and a remainder count.
-- Inspect, the full Services manager, MPRIS widgets, Control Panel and native wallpaper are later increments.
+- Inspect, MPRIS widgets and the shared object model are later increments. Increment 5 added wallpaper and the Services manager; see [increment-5](increment-5/README.md).

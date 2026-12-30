@@ -183,6 +183,20 @@ bool ThemeSession::applyFont(const QString &family, int points)
     return true;
 }
 
+QString ThemeSession::accentColor() const
+{
+    return m_globals->group(QStringLiteral("General")).readEntry("AccentColor", QString());
+}
+
+bool ThemeSession::applyAccentColor(const QString &color)
+{
+    if (color.isEmpty())
+        return false;
+    store(QStringLiteral("General"), "AccentColor", color);
+    const QString scheme = m_scheme.isEmpty() ? QStringLiteral("BlackSwanDark") : m_scheme;
+    return applyColorScheme(scheme);
+}
+
 QString ThemeSession::symbolicIcon(const QString &name, int) const
 {
     if (name.isEmpty() || name.endsWith(QLatin1String("-symbolic")) || QDir::isAbsolutePath(name))

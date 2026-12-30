@@ -16,7 +16,7 @@ Black Swan Linux is an experimental desktop Linux distribution. It changes the d
 - Taskbar configuration and per-application presentation preferences persist in `~/.config/blackswan/desktop.toml`.
 - Light and dark Black Swan colour schemes follow KDE appearance settings.
 
-The desktop colour is a solid theme colour. Native wallpaper, Inspect, a full Services manager, Widget/MPRIS controls and a Control Panel are later work. The [Cygnet v0.1 prototype](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference.
+The nested desktop now shows a wallpaper and a Services manager. Public screenshots still show the previously approved solid-colour desktop until a visual direction is chosen. Inspect, Widget/MPRIS controls and a full object model remain later work. The [Cygnet v0.1 prototype](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference.
 
 ![Live previews of Kate, Dolphin, Konsole and System Settings in the floating taskbar](docs/screenshots/live-previews.png)
 
@@ -36,7 +36,7 @@ Quick settings show live audio and report nested network and power as unavailabl
 
 ![Quick settings with nested audio and unavailable network](docs/screenshots/quick-settings.png)
 
-Services launches installed applications. Hidden windows remain reachable from the same drawer.
+Services launches installed applications from the taskbar drawer. Hidden windows remain reachable there. Open Services enters the manager for programs, running software, settings and live measurements.
 
 ![Services drawer listing installed applications](docs/screenshots/services.png)
 
@@ -46,7 +46,7 @@ The design borrows responsive layout from the web, spatial rendering and budgeti
 
 ## Status
 
-This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. Increments 0–4 of M3.5 established window controls, presentation preferences, overflow and the system tray. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public screenshots are captured from that nested desktop; see [screenshot maintenance](docs/development/environment.md#screenshots).
+This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. Increments 0–4 of M3.5 established window controls, presentation preferences, overflow and the system tray. Increment 5 added wallpaper, a desktop menu and the Services manager. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public screenshots remain the previously approved set until a visual direction is chosen; see [screenshot maintenance](docs/development/environment.md#screenshots).
 
 ## Architecture
 
@@ -75,7 +75,7 @@ tests/desktop/m342.py run --demo --debug           # presentation badges and con
 tests/desktop/m342.py run --no-animations
 ```
 
-The current desktop is [PresentationShell.qml](src/shell/PresentationShell.qml). Click Services at the left of the taskbar to launch an installed application. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. Hover a preview for close, menu and new-window controls. The tray clock opens quick settings. System Settings in the Services drawer changes the colours, fonts and icons.
+The current desktop is [PresentationShell.qml](src/shell/PresentationShell.qml). Click Services at the left of the taskbar to launch an installed application, or open the Services manager from that drawer. Right-click the desktop for wallpaper, appearance, display, taskbar, terminal, file manager and Services. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. Hover a preview for close, menu and new-window controls. The tray clock opens quick settings. Appearance in the Services manager changes wallpaper and Black Swan presentation preferences; KDE modules still own colours, fonts and icons.
 
 The same desktop runs in the [Ubuntu 26.04 virtual machine](docs/development/ubuntu-26.04.md#ubuntu-virtual-machine):
 
@@ -107,6 +107,7 @@ tests/desktop/m342.py boundaries
 tests/desktop/m35.py test --headless
 tests/desktop/m36.py test --headless
 tests/desktop/m36.py providers --headless
+tests/desktop/m37.py test --headless
 provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle,desktop-suites
 ```
 
@@ -129,8 +130,8 @@ benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results b
 | M3.4.0 | [Native KDE theme integration](docs/architecture/theming.md) (integrated) |
 | M3.4.1 | [Refinement and integration](docs/specification.md) (integrated) |
 | M3.4.2 | [Stabilisation and platform independence](docs/architecture/platform-independence.md) (integrated) |
-| M3.5 | Window controls, presentation preferences, overflow and system tray (increments 0–4) |
-| M3.5 later | Wallpaper, Inspect, full Services manager, Widget/MPRIS, Control Panel |
+| M3.5 | Window controls, presentation preferences, overflow, system tray, wallpaper and Services (increments 0–5) |
+| M3.5 later | Inspect, Widget/MPRIS, shared object model |
 | M4 | Application and service integration |
 
 The desktop runs on [Ubuntu 26.04](docs/development/ubuntu-26.04.md) in a virtual machine. Native hardware measurements are planned in [hardware validation](docs/development/hardware-validation.md). Details are in [presentation.md](docs/architecture/presentation.md#later-experiments).

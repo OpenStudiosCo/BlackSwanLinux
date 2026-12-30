@@ -51,8 +51,10 @@ Item {
         return Math.max(40, Math.min((height - 16) * 2, (room - 8) / n - 12))
     }
 
+    property int preferredHeight: 116
+    property int cellSpacing: 4
     implicitWidth: row.width + 8
-    implicitHeight: 116
+    implicitHeight: preferredHeight
     height: implicitHeight
     clip: true
 
@@ -113,7 +115,7 @@ Item {
             id: row
             x: bar.overflowing ? 4 : Math.max(4, (flick.width - width) / 2)
             height: flick.height
-            spacing: 4
+            spacing: bar.cellSpacing
         }
     }
 
