@@ -1,0 +1,541 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "tray_closed_height": {
+      "ok": true,
+      "height": 136
+    },
+    "tray_on_the_right": {
+      "ok": true,
+      "tray": [
+        590,
+        10,
+        144,
+        116
+      ],
+      "chrome": [
+        514,
+        6,
+        228,
+        124
+      ]
+    },
+    "clock_and_date_rendered": {
+      "ok": true,
+      "time": "6:29\u202fPM",
+      "date": "12/30/26"
+    },
+    "clock_tooltip_includes_timezone": {
+      "ok": true,
+      "tooltip": "Wednesday, December 30, 2026 6:29:00\u202fPM Australian Western Standard Time\nAustralia/Perth"
+    },
+    "fake_providers_isolated": {
+      "ok": true,
+      "snapshot": {
+        "audio": {
+          "available": true,
+          "devices": [
+            {
+              "id": "fake-output",
+              "name": "Test Output"
+            },
+            {
+              "id": "fake-headphones",
+              "name": "Test Headphones"
+            }
+          ],
+          "id": "fake-output",
+          "muted": false,
+          "name": "Test Output",
+          "volume": 0.6
+        },
+        "date": "12/30/26",
+        "fake": true,
+        "network": {
+          "available": true,
+          "connected": true,
+          "kind": "wifi",
+          "name": "Test Network",
+          "networks": [
+            {
+              "name": "Test Network",
+              "strength": 72
+            }
+          ],
+          "strength": 72
+        },
+        "power": {
+          "available": true,
+          "charging": false,
+          "devices": [
+            {
+              "name": "Battery",
+              "percentage": 82
+            }
+          ],
+          "low": false,
+          "percentage": 82,
+          "present": true,
+          "remaining": 5400
+        },
+        "time": "6:29\u202fPM",
+        "tooltip": "Wednesday, December 30, 2026 6:29:00\u202fPM Australian Western Standard Time\nAustralia/Perth",
+        "tray": {
+          "available": true,
+          "items": [],
+          "overflow": 0
+        }
+      }
+    },
+    "services_remain_on_the_left": {
+      "ok": true,
+      "button": [
+        522,
+        44,
+        48,
+        48
+      ],
+      "tray": [
+        590,
+        10,
+        144,
+        116
+      ]
+    },
+    "tray_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/system-tray-1280x720.png"
+    },
+    "clock_opens_quick_settings": {
+      "ok": true,
+      "state": {
+        "audioAvailable": true,
+        "muted": false,
+        "networkAvailable": true,
+        "open": true,
+        "powerPresent": true,
+        "rect": [
+          422,
+          6,
+          320,
+          331
+        ],
+        "volume": 0.6
+      },
+      "clock": [
+        670,
+        44,
+        64,
+        48
+      ]
+    },
+    "quick_settings_stay_on_screen": {
+      "ok": true,
+      "rect": [
+        422,
+        6,
+        320,
+        331
+      ],
+      "height": 475
+    },
+    "quick_settings_usable_at_this_size": {
+      "ok": true,
+      "rect": [
+        422,
+        6,
+        320,
+        331
+      ]
+    },
+    "quick_settings_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/quick-settings-1280x720.png"
+    },
+    "quick_settings_escape_closes": {
+      "ok": true
+    },
+    "quick_settings_outside_click_closes": {
+      "ok": true
+    },
+    "taskbar_configuration_opens": {
+      "ok": true,
+      "config": {
+        "applications": [],
+        "defaultPresentation": "preview",
+        "open": true,
+        "rect": [
+          402,
+          6,
+          340,
+          156
+        ]
+      }
+    },
+    "taskbar_config_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/taskbar-config-1280x720.png"
+    },
+    "taskbar_configuration_escape_closes": {
+      "ok": true
+    },
+    "audio_state_transitions": {
+      "ok": true,
+      "audio": {
+        "available": true,
+        "muted": true,
+        "name": "Test Headphones",
+        "volume": 0.25
+      }
+    },
+    "network_state_transitions": {
+      "ok": true,
+      "network": {
+        "available": true,
+        "connected": false,
+        "kind": "wifi",
+        "name": "Offline",
+        "strength": 0
+      }
+    },
+    "ethernet_status_reported": {
+      "ok": true,
+      "network": {
+        "available": true,
+        "connected": true,
+        "kind": "ethernet",
+        "name": "Wired",
+        "strength": -1
+      }
+    },
+    "battery_omitted_without_battery": {
+      "ok": true,
+      "power": {
+        "available": true,
+        "charging": false,
+        "low": false,
+        "percentage": -1,
+        "present": false
+      }
+    },
+    "low_battery_indicated": {
+      "ok": true,
+      "power": {
+        "available": true,
+        "charging": false,
+        "low": true,
+        "percentage": 9,
+        "present": true
+      }
+    },
+    "charging_state_reported": {
+      "ok": true,
+      "power": {
+        "available": true,
+        "charging": true,
+        "low": false,
+        "percentage": 82,
+        "present": true
+      }
+    },
+    "tray_application_registered": {
+      "ok": true,
+      "items": [
+        {
+          "id": "chat",
+          "rect": [
+            596,
+            56,
+            24,
+            24
+          ],
+          "status": "Active",
+          "title": "Chat"
+        },
+        {
+          "id": "sync",
+          "rect": [
+            622,
+            56,
+            24,
+            24
+          ],
+          "status": "NeedsAttention",
+          "title": "Sync"
+        }
+      ]
+    },
+    "tray_application_activation": {
+      "ok": true,
+      "action": "activate:chat"
+    },
+    "tray_application_secondary_activation": {
+      "ok": true,
+      "action": "secondary:chat"
+    },
+    "tray_application_context_menu": {
+      "ok": true,
+      "menu": [
+        {
+          "id": 1,
+          "text": "Open chat"
+        },
+        {
+          "id": 2,
+          "text": "Quit chat"
+        }
+      ]
+    },
+    "tray_application_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/tray-application-1280x720.png"
+    },
+    "tray_application_removed": {
+      "ok": true,
+      "items": [
+        {
+          "id": "sync",
+          "rect": [
+            609,
+            56,
+            24,
+            24
+          ],
+          "status": "NeedsAttention",
+          "title": "Sync"
+        }
+      ]
+    },
+    "tray_overflow_caps_visible_items": {
+      "ok": true,
+      "overflow": 2,
+      "items": [
+        {
+          "id": "sync",
+          "rect": [
+            557,
+            56,
+            24,
+            24
+          ],
+          "status": "NeedsAttention",
+          "title": "Sync"
+        },
+        {
+          "id": "extra-0",
+          "rect": [
+            583,
+            56,
+            24,
+            24
+          ],
+          "status": "Active",
+          "title": "Extra 0"
+        },
+        {
+          "id": "extra-1",
+          "rect": [
+            609,
+            56,
+            24,
+            24
+          ],
+          "status": "Active",
+          "title": "Extra 1"
+        },
+        {
+          "id": "extra-2",
+          "rect": [
+            635,
+            56,
+            24,
+            24
+          ],
+          "status": "Active",
+          "title": "Extra 2"
+        }
+      ]
+    },
+    "passive_tray_items_omitted": {
+      "ok": true
+    },
+    "missing_network_provider": {
+      "ok": true,
+      "network": {
+        "available": false,
+        "connected": false,
+        "kind": "",
+        "name": "",
+        "strength": -1
+      }
+    },
+    "missing_power_provider": {
+      "ok": true,
+      "power": {
+        "available": false,
+        "charging": true,
+        "low": false,
+        "percentage": -1,
+        "present": false
+      }
+    },
+    "unavailable_controls_not_presented_as_working": {
+      "ok": true,
+      "quick": {
+        "audioAvailable": true,
+        "muted": false,
+        "networkAvailable": false,
+        "open": true,
+        "powerPresent": false,
+        "rect": [
+          489,
+          6,
+          320,
+          224
+        ],
+        "volume": 0
+      }
+    },
+    "provider_restart_restores_state": {
+      "ok": true,
+      "snapshot": {
+        "audio": {
+          "available": true,
+          "devices": [
+            {
+              "id": "fake-output",
+              "name": "Test Output"
+            },
+            {
+              "id": "fake-headphones",
+              "name": "Test Headphones"
+            }
+          ],
+          "id": "fake-output",
+          "muted": false,
+          "name": "Test Output",
+          "volume": 0.6
+        },
+        "date": "12/30/26",
+        "fake": true,
+        "network": {
+          "available": true,
+          "connected": true,
+          "kind": "wifi",
+          "name": "Test Network",
+          "networks": [
+            {
+              "name": "Test Network",
+              "strength": 72
+            }
+          ],
+          "strength": 72
+        },
+        "power": {
+          "available": true,
+          "charging": false,
+          "devices": [
+            {
+              "name": "Battery",
+              "percentage": 82
+            }
+          ],
+          "low": false,
+          "percentage": 82,
+          "present": true,
+          "remaining": 5400
+        },
+        "time": "6:29\u202fPM",
+        "tooltip": "Wednesday, December 30, 2026 6:29:04\u202fPM Australian Western Standard Time\nAustralia/Perth",
+        "tray": {
+          "available": true,
+          "items": [],
+          "overflow": 0
+        }
+      }
+    },
+    "tray_click_does_not_toggle_windows": {
+      "ok": true,
+      "before": true
+    },
+    "overflow_keeps_tray_visible": {
+      "ok": true,
+      "overflow": {
+        "active": true,
+        "area": [
+          64,
+          10,
+          1036,
+          116
+        ],
+        "left": false,
+        "max": 60,
+        "right": true,
+        "viewport": 0
+      },
+      "tray": [
+        1104,
+        10,
+        144,
+        116
+      ],
+      "chrome": [
+        0,
+        6,
+        1256,
+        124
+      ]
+    },
+    "overflow_keeps_services_and_tray": {
+      "ok": true
+    },
+    "tray_overflow_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/tray-overflow-1280x720.png"
+    },
+    "configuration_round_trip_preserves_unknown_keys": {
+      "ok": true,
+      "text": "version = 1\n\n[presentation]\ndefault = \"icon\"\nfuture = \"keep\"\n\n"
+    },
+    "large_font_tray_fits": {
+      "ok": true,
+      "tray": [
+        623,
+        10,
+        185.140625,
+        116
+      ],
+      "height": 136
+    },
+    "light_scheme_tray_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/tray-light-1280x720.png"
+    },
+    "dark_scheme_tray_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/tray-dark-1280x720.png"
+    },
+    "fractional_scale_tray_fits": {
+      "ok": true,
+      "desktop": [
+        1024,
+        576
+      ],
+      "tray": [
+        516,
+        10,
+        144,
+        116
+      ]
+    },
+    "keyboard_navigation_and_escape": {
+      "ok": true
+    },
+    "test_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

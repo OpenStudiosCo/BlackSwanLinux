@@ -101,6 +101,9 @@
     "capture-development": [
       "libkpipewire-dev"
     ],
+    "pipewire-development": [
+      "libpipewire-0.3-dev"
+    ],
     "config-development": [
       "libkf6config-dev"
     ],

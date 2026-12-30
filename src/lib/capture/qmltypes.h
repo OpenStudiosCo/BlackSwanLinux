@@ -9,6 +9,11 @@
 #include "controller.h"
 #include "desktopconfig.h"
 #include "themesession.h"
+#include "audioprovider.h"
+#include "networkprovider.h"
+#include "powerprovider.h"
+#include "statusnotifierhost.h"
+#include "desktopsession.h"
 
 #include <QtQml/QQmlEngine>
 #include <QtQml/qqml.h>
@@ -30,6 +35,15 @@ inline void registerCaptureTypes()
     });
     qmlRegisterSingletonType<ThemeSession>("BlackSwan.Theme", 1, 0, "ThemeSession", [](QQmlEngine *, QJSEngine *) -> QObject * {
         ThemeSession *session = ThemeSession::instance();
+        QQmlEngine::setObjectOwnership(session, QQmlEngine::CppOwnership);
+        return session;
+    });
+    qmlRegisterUncreatableType<AudioProvider>("BlackSwan.Session", 1, 0, "AudioProvider", QStringLiteral("Audio state"));
+    qmlRegisterUncreatableType<NetworkProvider>("BlackSwan.Session", 1, 0, "NetworkProvider", QStringLiteral("Network state"));
+    qmlRegisterUncreatableType<PowerProvider>("BlackSwan.Session", 1, 0, "PowerProvider", QStringLiteral("Power state"));
+    qmlRegisterUncreatableType<StatusNotifierHost>("BlackSwan.Session", 1, 0, "StatusNotifierHost", QStringLiteral("Tray items"));
+    qmlRegisterSingletonType<DesktopSession>("BlackSwan.Session", 1, 0, "DesktopSession", [](QQmlEngine *, QJSEngine *) -> QObject * {
+        DesktopSession *session = DesktopSession::instance();
         QQmlEngine::setObjectOwnership(session, QQmlEngine::CppOwnership);
         return session;
     });

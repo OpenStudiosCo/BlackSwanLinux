@@ -17,7 +17,10 @@ Paths below are relative to the repository root unless stated otherwise.
 | D-Bus session bus | Lock state and compositor control | Portable Linux integration |
 | `org.freedesktop.ScreenSaver` | Session lock state | Portable Linux integration |
 | freedesktop desktop entries and icon themes | Application discovery and icons | Portable Linux integration |
-| PipeWire and WirePlumber | Transport for captured frames | Portable Linux integration |
+| PipeWire and WirePlumber | Transport for captured frames and audio control | Portable Linux integration |
+| NetworkManager | Network status and scans on the system bus | Portable Linux integration |
+| UPower | Battery and power status on the system bus | Portable Linux integration |
+| StatusNotifierItem and dbusmenu | Third-party tray items on the session bus | Portable Linux integration |
 | systemd user manager and logind | Session services and login session | Portable Linux integration |
 | SDDM and `/usr/share/wayland-sessions` | Login and session selection | Portable Linux integration |
 | KConfig | Appearance settings and animation speed | Desktop environment integration |
@@ -47,13 +50,14 @@ Package management, service management and display configuration have no shell c
 
 | Layer | Portable | Platform-specific |
 | --- | --- | --- |
-| Cygnet visual presentation | `src/shell/qml/PresentationCell.qml`, `src/shell/qml/PresentationBar.qml`, `src/shell/qml/PresentationControls.qml`, `src/shell/qml/ServicesButton.qml` | `src/shell/PresentationShell.qml` hosts the surfaces |
+| Cygnet visual presentation | `src/shell/qml/PresentationCell.qml`, `src/shell/qml/PresentationBar.qml`, `src/shell/qml/PresentationControls.qml`, `src/shell/qml/ServicesButton.qml`, `src/shell/qml/SystemTray.qml`, `src/shell/qml/QuickSettings.qml`, `src/shell/qml/TaskbarConfig.qml` | `src/shell/PresentationShell.qml` hosts the surfaces |
 | Desktop behaviour and state | `src/lib/presentation/policy.cpp`, `src/lib/presentation/controller.cpp`, `src/lib/capture/scheduler.cpp`, `src/lib/capture/capture.cpp`, `src/lib/capture/lockstate.cpp` | |
 | Window management | The handle contract | `src/platform/kwin/qml/BlackSwan/KWinAdapter.qml`, `KWinWindow.qml`, `src/lib/presentation/geometry.cpp`, `src/platform/kwin/geometry.js` |
 | Compositor effects and capture | `src/shell/qml/CaptureView.qml`, `src/lib/capture/runtime.cpp` | `src/lib/presentation/animation.cpp`, `src/platform/kwin/effects/blackswan-flight`, `src/shell/qml/CaptureStream.qml`, `src/lib/capture/pipewirebridge.cpp` |
 | Theme and settings | The roles exposed by `src/platform/kde/theme/Theme.qml` | `src/platform/kde/theme/Theme.qml`, `ThemeIcon.qml`, `ThemeMenu.qml`, `themesession.cpp` |
 | Application discovery | `src/services/desktopfile.cpp`, `src/services/launcher.cpp` | The catalogue in `src/services/catalog.cpp` |
 | Operating system services | `src/lib/capture/lockwatcher.cpp` | `session/blackswan-session` and `session/session` |
+| Tray providers | The roles exposed by `AudioProvider`, `NetworkProvider`, `PowerProvider` and `StatusNotifierHost` | `src/platform/linux/audio/pipewireaudio.cpp`, `src/platform/linux/network/networkmanager.cpp`, `src/platform/linux/power/upower.cpp`, `src/platform/linux/statusnotifier/statusnotifierhost.cpp` |
 | Provisioning | `provisioning/requirements.json` | `provisioning/ubuntu-26.04/packages.json`, `provisioning/roles/packages` |
 | Tests | Unit tests for capture, lock and presentation policy, `tests/shell/FakeAdapter.qml` | `tools/compositor.py`, `tools/m3_hosts.py`, `tests/shell/kcm_apply.cpp`, the KWin suites |
 
@@ -85,6 +89,7 @@ flowchart TD
 | Applications | `services/` | A list of installed applications that can be launched. |
 | Provisioning | `provisioning/requirements.json` | Named requirements per group, mapped to packages by each distribution. |
 | Test driver | `tools/compositor.py` | Named compositor actions for the M3.4.2 suites. |
+| Tray session | `DesktopSession` | Selects production providers, or isolated fakes only inside the nested sandbox. |
 
 ## Capabilities and fallbacks
 
@@ -96,6 +101,10 @@ flowchart TD
 | Capture | Each preview's capture state | The cell shows a placeholder. |
 | Lock state | `lock_state` | Capture stays blocked. |
 | Installed applications | The Services list | Missing applications are omitted. |
+| Audio output | `AudioProvider.available` | Quick settings report that audio is unavailable. |
+| Network status | `NetworkProvider.available` | The tray shows an offline icon and quick settings report that the network is unavailable. |
+| Power status | `PowerProvider.available` and `present` | Battery is omitted when no battery is present. |
+| StatusNotifier items | `StatusNotifierHost.available` | The tray shows no third-party items. |
 
 ## Rules for new dependencies
 
@@ -108,7 +117,7 @@ flowchart TD
 7. Record the dependency in this document and classify its specification checks as portable or platform-specific.
 8. Do not add plugin loading, generic abstraction layers or duplicate Qt and KDE facilities in anticipation of another platform.
 
-`m342.py boundaries` checks the window handle, theme, controller, capture and provisioning boundaries. The [specification](../specification.md#platform-implementation-checks) lists the checks that test the current platform.
+`m342.py boundaries` checks the window handle, theme, controller, capture, tray and provisioning boundaries. The [specification](../specification.md#platform-implementation-checks) lists the checks that test the current platform.
 
 ## Known coupling
 

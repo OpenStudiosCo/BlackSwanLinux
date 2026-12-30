@@ -55,6 +55,8 @@ tools/scenario.py kwin media
 
 `selftest.py` runs the `minimize` scenario on KWin and Enlightenment, checks for leftover processes and compares watched host configuration files.
 
+`build.py` compiles each component into `build/`. It defaults to four concurrent jobs, accepts a positive integer `CMAKE_BUILD_PARALLEL_LEVEL` override, and serializes independent builds.
+
 ## M3 preview experiments
 
 `m3.py` builds and runs the live window preview experiments in this sandbox. See [experiments/M3.md](../experiments/M3.md).

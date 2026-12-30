@@ -1,0 +1,75 @@
+{
+  "fake": false,
+  "startup_s": 0.3,
+  "shell": {
+    "pid": 51,
+    "comm": "blackswan-shell",
+    "pss_kb": 80067,
+    "cmd": "/home/repo/build/custom-shell/blackswan-shell /home/repo/src/shell/PresentationShell.qml"
+  },
+  "idle_cpu_percent": 0.0,
+  "processes": [
+    {
+      "pid": 1,
+      "comm": "bwrap",
+      "pss_kb": 271,
+      "cmd": "bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --dir /tmp/.X11-unix --chmod 1777 /tmp/.X11-unix --tmpfs /var/tmp --tmpfs /home --tmpfs /run --dir /run"
+    },
+    {
+      "pid": 3,
+      "comm": "dbus-daemon",
+      "pss_kb": 753,
+      "cmd": "dbus-daemon --nofork --nopidfile --config-file=/run/user/blackswan/bus.conf"
+    },
+    {
+      "pid": 4,
+      "comm": "dbus-daemon",
+      "pss_kb": 685,
+      "cmd": "dbus-daemon --nofork --nopidfile --config-file=/run/user/blackswan/system-bus.conf"
+    },
+    {
+      "pid": 5,
+      "comm": "pipewire",
+      "pss_kb": 2577,
+      "cmd": "pipewire"
+    },
+    {
+      "pid": 9,
+      "comm": "wireplumber",
+      "pss_kb": 4783,
+      "cmd": "wireplumber --profile blackswan"
+    },
+    {
+      "pid": 33,
+      "comm": "kwin_wayland",
+      "pss_kb": 92028,
+      "cmd": "kwin_wayland --xwayland --socket wayland-0 --width 1280 --height 720 --output-count 1 --no-lockscreen --no-kactivities --no-global-shortcuts --virtual /home/rep"
+    },
+    {
+      "pid": 51,
+      "comm": "blackswan-shell",
+      "pss_kb": 80119,
+      "cmd": "/home/repo/build/custom-shell/blackswan-shell /home/repo/src/shell/PresentationShell.qml"
+    }
+  ],
+  "session_pss_kb": 181216,
+  "dbus": [
+    "org.kde.StatusNotifierHost-51",
+    "org.kde.StatusNotifierWatcher"
+  ],
+  "audio_available": true,
+  "network_available": false,
+  "power_available": false,
+  "tray_available": true,
+  "kded6": {
+    "started": true,
+    "pid": 83,
+    "pss_kb": 28826,
+    "dbus": [
+      "org.kde.StatusNotifierHost-51",
+      "org.kde.StatusNotifierWatcher",
+      "org.kde.kded6"
+    ],
+    "modules": "as 0\n"
+  }
+}

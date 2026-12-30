@@ -439,6 +439,12 @@ def boundaries():
     check("controller_boundary", not re.search(r"org\.kde|kwinrc|kdeglobals|QDBus", controller))
     view = (shell / "qml/CaptureView.qml").read_text()
     check("capture_boundary", not re.search(r"usingDmaBuf|source\.streamSize|source\.ready", view))
+    tray_leaks = []
+    for path in (shell / "qml/SystemTray.qml", shell / "qml/QuickSettings.qml", shell / "qml/TaskbarConfig.qml"):
+        text = path.read_text()
+        if re.search(r"PipeWire|NetworkManager|UPower|kded|org\.freedesktop|StatusNotifier", text):
+            tray_leaks.append(path.name)
+    check("tray_presentation_boundary", not tray_leaks, leaks=tray_leaks)
 
     sys.path.insert(0, str(ROOT / "provisioning"))
     import requirements
@@ -457,6 +463,14 @@ def boundaries():
     check("animations_not_forced", not forced, files=forced)
     site = (ROOT / "provisioning/ubuntu-26.04/site.yml").read_text()
     check("vm_settings_opt_in", re.search(r"^\s+vm_host: false$", site, re.M) is not None)
+    unbounded = []
+    for path in [ROOT / "tools/build.py", ROOT / "tests/desktop/m33.py", ROOT / "tests/desktop/m331.py",
+                 ROOT / "tests/vm/run_tests.py"]:
+        for n, line in enumerate(path.read_text().splitlines(), 1):
+            if "cmake" in line and "--build" in line and re.search(r"--parallel(?:\"|,|\s|$)", line) \
+                    and not re.search(r"--parallel(?:\"|,)?\s*(?:str\()?[^\n]*jobs|\"--parallel\",\s*str\(|--parallel\s+[0-9]+", line):
+                unbounded.append(f"{path.relative_to(ROOT)}:{n}")
+    check("build_parallelism_bounded", not unbounded, unbounded=unbounded)
     return checks
 
 

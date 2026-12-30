@@ -1,0 +1,11 @@
+{
+  "default_jobs": 4,
+  "override": "CMAKE_BUILD_PARALLEL_LEVEL",
+  "rebuild": "tools/build.py tests after cmake --target clean",
+  "peak_cc1plus": 4,
+  "samples_over_4": 0,
+  "peak_mem_used_mib": 6560,
+  "min_mem_avail_mib_approx": 9300,
+  "peak_swap_used_mib": 1559,
+  "note": "Measured during a clean tests rebuild. Swap use was already present after the earlier OOM and was not changed."
+}

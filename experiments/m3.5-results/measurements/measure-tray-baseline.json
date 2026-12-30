@@ -1,0 +1,47 @@
+{
+  "startup_s": 0.232,
+  "shell": {
+    "pid": 51,
+    "comm": "blackswan-shell",
+    "pss_kb": 68780
+  },
+  "idle_cpu_percent": 0.5,
+  "processes": [
+    {
+      "pid": 1,
+      "comm": "bwrap",
+      "pss_kb": 275
+    },
+    {
+      "pid": 3,
+      "comm": "dbus-daemon",
+      "pss_kb": 755
+    },
+    {
+      "pid": 4,
+      "comm": "dbus-daemon",
+      "pss_kb": 654
+    },
+    {
+      "pid": 5,
+      "comm": "pipewire",
+      "pss_kb": 2509
+    },
+    {
+      "pid": 9,
+      "comm": "wireplumber",
+      "pss_kb": 4765
+    },
+    {
+      "pid": 33,
+      "comm": "kwin_wayland",
+      "pss_kb": 92138
+    },
+    {
+      "pid": 51,
+      "comm": "blackswan-shell",
+      "pss_kb": 68780
+    }
+  ],
+  "session_pss_kb": 169876
+}

@@ -90,6 +90,58 @@ private Q_SLOTS:
         QVERIFY(text.contains(QStringLiteral("note = \"keep\"")));
         QVERIFY(text.contains(QStringLiteral("[future]")));
         QVERIFY(text.contains(QStringLiteral("flag = true")));
+        const int presentation = text.indexOf(QStringLiteral("[presentation]"));
+        const int apps = text.indexOf(QStringLiteral("[apps."));
+        const int note = text.indexOf(QStringLiteral("note = \"keep\""));
+        QVERIFY(presentation >= 0 && apps > presentation && note > apps);
+    }
+
+    void preservesUnknownKeysInTheirOriginalSections()
+    {
+        write(QStringLiteral("version = 1\n\n[presentation]\ndefault = \"icon\"\nfuture = \"keep\"\n\n"
+                             "[apps.\"org.kde.kate\"]\npresentation = \"hidden\"\nnote = \"keep\"\n"));
+        DesktopConfig config;
+        config.setPath(path());
+        QVERIFY(config.loaded());
+        config.setDefaultPresentation(QStringLiteral("preview"));
+        const QString text = config.describe();
+        const int presentation = text.indexOf(QStringLiteral("[presentation]"));
+        const int future = text.indexOf(QStringLiteral("future = \"keep\""));
+        const int apps = text.indexOf(QStringLiteral("[apps."));
+        QVERIFY(presentation >= 0 && future > presentation && (apps < 0 || future < apps));
+        QVERIFY(text.contains(QStringLiteral("note = \"keep\"")));
+    }
+
+    void rejectsUnsupportedSchemaVersions()
+    {
+        write(QStringLiteral("version = 2\n\n[presentation]\ndefault = \"preview\"\n"));
+        DesktopConfig config;
+        config.setPath(path());
+        QVERIFY(!config.loaded());
+        QCOMPARE(config.error(), QStringLiteral("unsupported"));
+        QVERIFY(!config.save());
+        QFile file(path());
+        QVERIFY(file.open(QIODevice::ReadOnly | QIODevice::Text));
+        QCOMPARE(QString::fromUtf8(file.readAll()), QStringLiteral("version = 2\n\n[presentation]\ndefault = \"preview\"\n"));
+    }
+
+    void roundTripKeepsKnownSettings()
+    {
+        QFile::remove(path());
+        DesktopConfig config;
+        config.setPath(path());
+        config.setDefaultPresentation(QStringLiteral("icon"));
+        config.setPresentation(QStringLiteral("org.kde.konsole"), QStringLiteral("hidden"));
+        config.setPreview(QStringLiteral("org.kde.konsole"), QStringLiteral("scale"));
+        DesktopConfig again;
+        again.setPath(path());
+        QVERIFY(again.loaded());
+        QCOMPARE(again.defaultPresentation(), QStringLiteral("icon"));
+        QCOMPARE(again.presentation(QStringLiteral("org.kde.konsole")), QStringLiteral("hidden"));
+        QCOMPARE(again.preview(QStringLiteral("org.kde.konsole")), QStringLiteral("scale"));
+        again.restoreDefaults();
+        QCOMPARE(again.defaultPresentation(), QStringLiteral("preview"));
+        QCOMPARE(again.presentation(QStringLiteral("org.kde.konsole")), QStringLiteral("preview"));
     }
 };
 

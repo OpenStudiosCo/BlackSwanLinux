@@ -228,7 +228,7 @@ M3.2.4 adds a minimal Services launcher to the same shell. Discovery, launching 
 
 M3.3 to M3.4.1 develop C1 as [PresentationShell.qml](../../src/shell/PresentationShell.qml), which is now the desktop started by the [Ubuntu session](../development/ubuntu-26.04.md#black-swan-session). It combines [presentation](presentation.md), [framework integration](framework-integration.md) and [KDE theming](theming.md). Its behaviour is recorded in the [desktop specification](../specification.md). `ScheduledShell.qml` is kept as a historical reference.
 
-M3.4.2 stabilises that shell and documents its platform boundaries in [platform-independence.md](platform-independence.md).
+M3.4.2 stabilises that shell and documents its platform boundaries in [platform-independence.md](platform-independence.md). M3.5 adds the system tray and quick settings described in [tray.md](tray.md).
 
 1. **C1 after M3:** run the same shell on Ubuntu 26.04 to confirm the 6.6 interface permission check.
 2. **Optional C2 spike:** capture one labwc 0.20 window with `ext-image-copy-capture-v1` while visible and minimized, using dux-qt-runtime or a minimal client. Record whether frames keep arriving. Hyprland 0.57.2 also exposes this protocol and can be used to debug the client, but only labwc shows labwc's behaviour.

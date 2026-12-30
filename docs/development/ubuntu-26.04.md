@@ -68,7 +68,7 @@ These pull in the Qt Quick QML modules, `libkscreenlocker6` 6.6.5, `libtaskmanag
 
 | Group | Packages |
 | --- | --- |
-| Shell build | `g++` 15.2.0, `cmake` 4.2.3, `make` 4.4.1, `python3` 3.14.3, `qt6-base-dev` 6.10.2, `qt6-declarative-dev` 6.10.2, `libkpipewire-dev` 6.6.7, `libkf6config-dev` 6.24.0 |
+| Shell build | `g++` 15.2.0, `cmake` 4.2.3, `make` 4.4.1, `python3` 3.14.3, `qt6-base-dev` 6.10.2, `qt6-declarative-dev` 6.10.2, `libkpipewire-dev` 6.6.7, `libpipewire-0.3-dev` 1.6.2, `libkf6config-dev` 6.24.0 |
 | Tests | `dbus-daemon` 1.16.2, `libkf6kcmutils-dev` 6.24.0 |
 | Monitor | `kwin-dev` 6.6.7, `extra-cmake-modules` 6.24.0, `libwayland-dev` 1.24.0, `libdrm-dev` 2.4.134, `pkgconf` 2.5.1 |
 | Workloads | `libgl-dev` 1.7.0 |

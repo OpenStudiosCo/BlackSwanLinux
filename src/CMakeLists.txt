@@ -16,13 +16,31 @@ set(CMAKE_AUTOMOC ON)
 find_package(Qt6 REQUIRED COMPONENTS Quick Gui Qml DBus)
 find_package(KPipeWire REQUIRED)
 find_package(KF6Config REQUIRED)
+find_path(PIPEWIRE_INCLUDE_DIR pipewire/pipewire.h PATH_SUFFIXES pipewire-0.3 REQUIRED)
+find_path(SPA_INCLUDE_DIR spa/param/props.h PATH_SUFFIXES spa-0.2 REQUIRED)
+find_library(PIPEWIRE_LIBRARY pipewire-0.3 REQUIRED)
+
+set(BLACKSWAN_TRAY_SOURCES
+    platform/linux/session/desktopsession.cpp
+    platform/linux/audio/audioprovider.cpp
+    platform/linux/audio/pipewireaudio.cpp
+    platform/linux/network/networkprovider.cpp
+    platform/linux/network/networkmanager.cpp
+    platform/linux/power/powerprovider.cpp
+    platform/linux/power/upower.cpp
+    platform/linux/statusnotifier/statusnotifierhost.cpp
+    platform/fake/faketray.cpp)
+set(BLACKSWAN_TRAY_INCLUDES
+    lib/capture lib/presentation lib/config services platform/kde/theme
+    platform/linux/session platform/linux/audio platform/linux/network
+    platform/linux/power platform/linux/statusnotifier platform/fake)
 
 add_executable(blackswan-shell shell/main.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
                lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
-               lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp)
-target_include_directories(blackswan-shell PRIVATE lib/capture lib/presentation lib/config services platform/kde/theme)
-target_link_libraries(blackswan-shell PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire KF6::ConfigCore)
+               lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
+target_include_directories(blackswan-shell PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
+target_link_libraries(blackswan-shell PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire KF6::ConfigCore ${PIPEWIRE_LIBRARY})
 
 if(NOT BLACKSWAN_TESTS)
   return()
@@ -68,10 +86,16 @@ set_tests_properties(config PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_qml ${BLACKSWAN_TESTS_DIR}/test_qml.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
                lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
-               lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp)
-target_include_directories(test_qml PRIVATE lib/capture lib/presentation lib/config services platform/kde/theme)
+               lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
+target_include_directories(test_qml PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
 target_compile_definitions(test_qml PRIVATE BLACKSWAN_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/..")
-target_link_libraries(test_qml PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire KF6::ConfigCore)
+target_link_libraries(test_qml PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire KF6::ConfigCore ${PIPEWIRE_LIBRARY})
+
+add_executable(test_tray ${BLACKSWAN_TESTS_DIR}/test_tray.cpp ${BLACKSWAN_TRAY_SOURCES})
+target_include_directories(test_tray PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
+target_link_libraries(test_tray PRIVATE Qt6::Core Qt6::DBus Qt6::Test KF6::ConfigCore ${PIPEWIRE_LIBRARY})
+add_test(NAME tray COMMAND test_tray)
+set_tests_properties(tray PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # Drives the KDE System Settings modules for the appearance checks.
 find_package(KF6KCMUtils QUIET)

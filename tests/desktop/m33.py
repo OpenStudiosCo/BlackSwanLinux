@@ -865,8 +865,7 @@ def build(args):
     shell = ROOT / "build/custom-shell"
     if args.mode == "run":
         if (shell / "CMakeCache.txt").exists():
-            subprocess.check_call(["cmake", "--build", str(shell), "--parallel", "--target", "blackswan-shell"],
-                                  stdout=subprocess.DEVNULL)
+            m32.builder.cmake_build(shell, "blackswan-shell", stdout=subprocess.DEVNULL)
         else:
             m32.builder.build("shell")
         if args.demo and not (ROOT / "build/workloads/glwork").exists():

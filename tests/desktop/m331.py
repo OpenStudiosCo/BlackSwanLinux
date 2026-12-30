@@ -580,7 +580,7 @@ def prepare_baseline():
         out = base / "out"
         subprocess.check_call(["cmake", "-S", str(base / "experiments/custom-shell"), "-B", str(out),
                                "-DCMAKE_BUILD_TYPE=Release", "-DBLACKSWAN_TESTS=OFF"], stdout=subprocess.DEVNULL)
-        subprocess.check_call(["cmake", "--build", str(out), "--parallel"], stdout=subprocess.DEVNULL)
+        m32.builder.cmake_build(out, stdout=subprocess.DEVNULL)
         shutil.copy2(out / "blackswan-shell", base / "blackswan-shell")
     src = f"$BLACKSWAN_REPO/{BASELINE}/experiments/custom-shell"
     (base / "setup.sh").write_text(

@@ -1,0 +1,71 @@
+{
+  "fake": true,
+  "startup_s": 0.301,
+  "shell": {
+    "pid": 51,
+    "comm": "blackswan-shell",
+    "pss_kb": 79090,
+    "cmd": "/home/repo/build/custom-shell/blackswan-shell /home/repo/src/shell/PresentationShell.qml"
+  },
+  "idle_cpu_percent": 1.0,
+  "processes": [
+    {
+      "pid": 1,
+      "comm": "bwrap",
+      "pss_kb": 271,
+      "cmd": "bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --dir /tmp/.X11-unix --chmod 1777 /tmp/.X11-unix --tmpfs /var/tmp --tmpfs /home --tmpfs /run --dir /run"
+    },
+    {
+      "pid": 3,
+      "comm": "dbus-daemon",
+      "pss_kb": 743,
+      "cmd": "dbus-daemon --nofork --nopidfile --config-file=/run/user/blackswan/bus.conf"
+    },
+    {
+      "pid": 4,
+      "comm": "dbus-daemon",
+      "pss_kb": 675,
+      "cmd": "dbus-daemon --nofork --nopidfile --config-file=/run/user/blackswan/system-bus.conf"
+    },
+    {
+      "pid": 5,
+      "comm": "pipewire",
+      "pss_kb": 2533,
+      "cmd": "pipewire"
+    },
+    {
+      "pid": 9,
+      "comm": "wireplumber",
+      "pss_kb": 4768,
+      "cmd": "wireplumber --profile blackswan"
+    },
+    {
+      "pid": 33,
+      "comm": "kwin_wayland",
+      "pss_kb": 92140,
+      "cmd": "kwin_wayland --xwayland --socket wayland-0 --width 1280 --height 720 --output-count 1 --no-lockscreen --no-kactivities --no-global-shortcuts --virtual /home/rep"
+    },
+    {
+      "pid": 51,
+      "comm": "blackswan-shell",
+      "pss_kb": 79134,
+      "cmd": "/home/repo/build/custom-shell/blackswan-shell /home/repo/src/shell/PresentationShell.qml"
+    }
+  ],
+  "session_pss_kb": 180264,
+  "dbus": [],
+  "audio_available": true,
+  "network_available": true,
+  "power_available": true,
+  "tray_available": true,
+  "kded6": {
+    "started": true,
+    "pid": 81,
+    "pss_kb": 28894,
+    "dbus": [
+      "org.kde.StatusNotifierWatcher",
+      "org.kde.kded6"
+    ],
+    "modules": "as 0\n"
+  }
+}

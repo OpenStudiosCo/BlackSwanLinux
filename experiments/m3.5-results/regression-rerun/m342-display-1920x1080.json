@@ -1,0 +1,381 @@
+{
+  "mode": "display",
+  "size": "1920x1080",
+  "session": "headless",
+  "checks": {
+    "display_layout": {
+      "ok": true
+    },
+    "display_maximized_above_taskbar": {
+      "ok": true,
+      "geometry": [
+        0,
+        0,
+        1920,
+        944
+      ]
+    },
+    "display_menu_and_drawer_fit": {
+      "ok": true,
+      "menu": [
+        152,
+        258
+      ],
+      "menu_fits": true,
+      "menu_reachable": true,
+      "menu_scrolls": false,
+      "drawer": [
+        248,
+        260
+      ],
+      "drawer_fits": true
+    },
+    "display_labels_inside_cell": {
+      "ok": true,
+      "cell": [
+        181,
+        108
+      ],
+      "label": [
+        132.96875,
+        88,
+        44.03125,
+        16
+      ],
+      "placeholder": [
+        70,
+        45,
+        42.703125,
+        18
+      ],
+      "label_inside": true,
+      "placeholder_inside": true
+    },
+    "display_reflow": {
+      "ok": true,
+      "reason": "override"
+    },
+    "display_fullscreen_suspends": {
+      "ok": true
+    },
+    "display_other_workspace_marked": {
+      "ok": true
+    },
+    "large_font_40pt_contained": {
+      "ok": true,
+      "menu": [
+        371,
+        698
+      ],
+      "menu_fits": true,
+      "menu_reachable": true,
+      "menu_scrolls": false,
+      "drawer": [
+        992,
+        936
+      ],
+      "drawer_fits": true,
+      "label_inside": true,
+      "placeholder_inside": true
+    },
+    "large_font_48pt_contained": {
+      "ok": true,
+      "menu": [
+        445,
+        818
+      ],
+      "menu_fits": true,
+      "menu_reachable": true,
+      "menu_scrolls": false,
+      "drawer": [
+        1190,
+        936
+      ],
+      "drawer_fits": true,
+      "label_inside": true,
+      "placeholder_inside": true
+    },
+    "large_font_64pt_contained": {
+      "ok": true,
+      "menu": [
+        584,
+        936
+      ],
+      "menu_fits": true,
+      "menu_reachable": true,
+      "menu_scrolls": true,
+      "drawer": [
+        1587,
+        936
+      ],
+      "drawer_fits": true,
+      "label_inside": true,
+      "placeholder_inside": true
+    },
+    "large_font_72pt_contained": {
+      "ok": true,
+      "menu": [
+        658,
+        936
+      ],
+      "menu_fits": true,
+      "menu_reachable": true,
+      "menu_scrolls": true,
+      "drawer": [
+        1786,
+        936
+      ],
+      "drawer_fits": true,
+      "label_inside": true,
+      "placeholder_inside": true
+    },
+    "scale_1.25_layout": {
+      "ok": true,
+      "logical": [
+        1536,
+        864
+      ]
+    },
+    "scale_1.25_reported": {
+      "ok": true,
+      "scale": 1.25
+    },
+    "scale_1.25_reflow": {
+      "ok": true,
+      "reason": "override",
+      "refresh": "frame"
+    },
+    "scale_1.5_layout": {
+      "ok": true,
+      "logical": [
+        1280,
+        720
+      ]
+    },
+    "scale_1.5_reported": {
+      "ok": true,
+      "scale": 1.5
+    },
+    "scale_1.5_reflow": {
+      "ok": true,
+      "reason": "override",
+      "refresh": "frame"
+    },
+    "scale_2_layout": {
+      "ok": true,
+      "logical": [
+        960,
+        540
+      ]
+    },
+    "scale_2_reported": {
+      "ok": true,
+      "scale": 2
+    },
+    "scale_2_reflow": {
+      "ok": true,
+      "reason": "override",
+      "refresh": "frame"
+    },
+    "scale_restored": {
+      "ok": true
+    },
+    "display_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  },
+  "report": {
+    "size": "1920x1080",
+    "default": {
+      "menu": [
+        152,
+        258
+      ],
+      "menu_fits": true,
+      "menu_reachable": true,
+      "menu_scrolls": false,
+      "drawer": [
+        248,
+        260
+      ],
+      "drawer_fits": true
+    },
+    "labels": {
+      "cell": [
+        181,
+        108
+      ],
+      "label": [
+        132.96875,
+        88,
+        44.03125,
+        16
+      ],
+      "placeholder": [
+        70,
+        45,
+        42.703125,
+        18
+      ],
+      "label_inside": true,
+      "placeholder_inside": true
+    },
+    "cells_before_overflow": 34,
+    "fonts": {
+      "40": {
+        "menu": [
+          371,
+          698
+        ],
+        "menu_fits": true,
+        "menu_reachable": true,
+        "menu_scrolls": false,
+        "drawer": [
+          992,
+          936
+        ],
+        "drawer_fits": true,
+        "label_inside": true,
+        "placeholder_inside": true
+      },
+      "48": {
+        "menu": [
+          445,
+          818
+        ],
+        "menu_fits": true,
+        "menu_reachable": true,
+        "menu_scrolls": false,
+        "drawer": [
+          1190,
+          936
+        ],
+        "drawer_fits": true,
+        "label_inside": true,
+        "placeholder_inside": true
+      },
+      "64": {
+        "menu": [
+          584,
+          936
+        ],
+        "menu_fits": true,
+        "menu_reachable": true,
+        "menu_scrolls": true,
+        "drawer": [
+          1587,
+          936
+        ],
+        "drawer_fits": true,
+        "label_inside": true,
+        "placeholder_inside": true
+      },
+      "72": {
+        "menu": [
+          658,
+          936
+        ],
+        "menu_fits": true,
+        "menu_reachable": true,
+        "menu_scrolls": true,
+        "drawer": [
+          1786,
+          936
+        ],
+        "drawer_fits": true,
+        "label_inside": true,
+        "placeholder_inside": true
+      }
+    },
+    "scales": {
+      "1.25": {
+        "logical": [
+          1536,
+          864
+        ],
+        "applied": true,
+        "taskbar_fits": true,
+        "taskbar": [
+          1512,
+          136
+        ],
+        "menu": [
+          152,
+          258
+        ],
+        "menu_fits": true,
+        "menu_reachable": true,
+        "menu_scrolls": false,
+        "drawer": [
+          248,
+          260
+        ],
+        "drawer_fits": true,
+        "reflowed": true,
+        "restored": true,
+        "reason": "override",
+        "refresh": "frame",
+        "reported_scale": 1.25
+      },
+      "1.5": {
+        "logical": [
+          1280,
+          720
+        ],
+        "applied": true,
+        "taskbar_fits": true,
+        "taskbar": [
+          1256,
+          136
+        ],
+        "menu": [
+          152,
+          258
+        ],
+        "menu_fits": true,
+        "menu_reachable": true,
+        "menu_scrolls": false,
+        "drawer": [
+          248,
+          260
+        ],
+        "drawer_fits": true,
+        "reflowed": true,
+        "restored": true,
+        "reason": "override",
+        "refresh": "frame",
+        "reported_scale": 1.5
+      },
+      "2": {
+        "logical": [
+          960,
+          540
+        ],
+        "applied": true,
+        "taskbar_fits": true,
+        "taskbar": [
+          936,
+          136
+        ],
+        "menu": [
+          152,
+          258
+        ],
+        "menu_fits": true,
+        "menu_reachable": true,
+        "menu_scrolls": false,
+        "drawer": [
+          248,
+          260
+        ],
+        "drawer_fits": true,
+        "reflowed": true,
+        "restored": true,
+        "reason": "override",
+        "refresh": "frame",
+        "reported_scale": 2
+      }
+    }
+  }
+}

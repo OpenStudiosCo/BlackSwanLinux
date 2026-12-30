@@ -132,6 +132,7 @@ bool DesktopConfig::reload()
 {
     m_error.clear();
     m_apps.clear();
+    m_presentationExtra.clear();
     m_unknown.clear();
     m_version = CurrentVersion;
     m_defaultPresentation = QStringLiteral("preview");
@@ -164,8 +165,12 @@ bool DesktopConfig::parse(const QString &text)
         const QString raw = line;
         line = line.trimmed();
         if (line.isEmpty() || line.startsWith(QLatin1Char('#'))) {
-            if (section == QLatin1String("unknown") || (!section.isEmpty() && section != QLatin1String("presentation")
-                                                        && !section.startsWith(QLatin1String("apps."))))
+            if (section == QLatin1String("presentation"))
+                m_presentationExtra << raw;
+            else if (!appId.isEmpty())
+                m_apps[appId].extra << raw;
+            else if (section == QLatin1String("unknown") || (!section.isEmpty() && section != QLatin1String("presentation")
+                                                             && !section.startsWith(QLatin1String("apps."))))
                 m_unknown << raw;
             continue;
         }
@@ -192,6 +197,10 @@ bool DesktopConfig::parse(const QString &text)
             m_version = value.toInt(&ok);
             if (!ok || m_version < 1)
                 return false;
+            if (m_version > CurrentVersion) {
+                m_error = QStringLiteral("unsupported");
+                return false;
+            }
             continue;
         }
         if (section == QLatin1String("presentation") && key == QLatin1String("default")) {
@@ -199,6 +208,10 @@ bool DesktopConfig::parse(const QString &text)
             if (name.isEmpty())
                 return false;
             m_defaultPresentation = name;
+            continue;
+        }
+        if (section == QLatin1String("presentation")) {
+            m_presentationExtra << raw;
             continue;
         }
         if (!appId.isEmpty() && key == QLatin1String("presentation")) {
@@ -231,6 +244,8 @@ QString DesktopConfig::serialize() const
     out << "version = " << CurrentVersion << "\n\n";
     out << "[presentation]\n";
     out << "default = " << quote(m_defaultPresentation) << "\n";
+    for (const QString &extra : m_presentationExtra)
+        out << extra << "\n";
     QStringList ids = m_apps.keys();
     ids.sort();
     for (const QString &id : ids) {
@@ -254,6 +269,31 @@ QString DesktopConfig::serialize() const
 QString DesktopConfig::describe() const
 {
     return serialize();
+}
+
+QStringList DesktopConfig::applications() const
+{
+    QStringList ids = m_apps.keys();
+    ids.sort();
+    return ids;
+}
+
+void DesktopConfig::clearApplication(const QString &appId)
+{
+    const QString id = applicationId(appId);
+    if (id.isEmpty() || !m_apps.contains(id))
+        return;
+    m_apps.remove(id);
+    save();
+    emit changed();
+}
+
+void DesktopConfig::restoreDefaults()
+{
+    m_defaultPresentation = QStringLiteral("preview");
+    m_apps.clear();
+    save();
+    emit changed();
 }
 
 bool DesktopConfig::save()

@@ -54,7 +54,7 @@ The desktop runtime packages from [packages.json](../../provisioning/ubuntu-26.0
 sudo apt install --no-install-recommends \
   g++ cmake \
   qt6-base-dev qt6-declarative-dev \
-  libkpipewire-dev libkf6config-dev libkf6kcmutils-dev \
+  libkpipewire-dev libpipewire-0.3-dev libkf6config-dev libkf6kcmutils-dev \
   qml-qt6
 ```
 
@@ -133,6 +133,12 @@ tools/build.py shell tests
 tools/build.py monitor workloads
 ```
 
+Compilation is limited to four concurrent jobs by default, because this Yoga has 15 GiB of RAM and an unrestricted `cmake --build --parallel` can start enough `cc1plus` processes to exhaust memory. Set `CMAKE_BUILD_PARALLEL_LEVEL` to a positive integer to override that limit. Invalid values are rejected. The resolved job count is passed explicitly to `cmake --build --parallel`. Independent builds take an exclusive lock in `build/.build.lock` so two compilations cannot overlap. Desktop test runners and historical experiment scripts use the same helper. The Ubuntu virtual machine keeps its own two-job guest rebuild, which is stricter than the host default.
+
+```sh
+CMAKE_BUILD_PARALLEL_LEVEL=2 tools/build.py shell tests
+```
+
 `capture` needs only a C++20 compiler. `shell` needs Qt 6, KPipeWire and KConfig. `--if-changed` skips a build whose sources are unchanged, which provisioning uses. The historical experiments are built with `harness`, `native` and `enlightenment`.
 
 ## Tests
@@ -152,10 +158,12 @@ tests/desktop/m32.py build
 tests/desktop/m32.py test --headless
 tests/desktop/m32.py run
 tests/desktop/m33.py test --headless
+tests/desktop/m36.py test --headless
+tests/desktop/m36.py providers --headless
 tests/desktop/m33.py run --demo --debug
 ```
 
-`m342.py regression`, which forwards to `m341.py regression`, runs the unit tests, the boundary checks and every desktop suite headless at 1280x720 and 1920x1080, and confirms that each check named in the [desktop specification](../specification.md) passed. It also reports how many of those checks are portable and how many test the current platform. Results go to `build/regression` or `--results`. Each suite accepts `--size`. The System Settings checks need the KCMUtils development files to build `kcm_apply`. Full regression also needs the monitor and workload builds.
+`m342.py regression`, which forwards to `m341.py regression`, runs the unit tests, the boundary checks and every desktop suite headless at 1280x720 and 1920x1080, including the tray suites, and confirms that each check named in the [desktop specification](../specification.md) passed. It also reports how many of those checks are portable and how many test the current platform. Results go to `build/regression` or `--results`. Each suite accepts `--size`. The System Settings checks need the KCMUtils development files to build `kcm_apply`. Full regression also needs the monitor and workload builds.
 
 The unit tests need no display. The integration checks run inside the sandbox. `m341.py run`, `m33.py run` and `m32.py run` open visible nested sessions. `m342.py run` and `m341.py run` forward to `m33.py run`. `m33.py run` rebuilds only the shell binary when needed, and `--no-build` skips that.
 

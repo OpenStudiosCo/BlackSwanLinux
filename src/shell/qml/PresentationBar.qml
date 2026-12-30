@@ -97,6 +97,30 @@ ScheduledBar {
             if (!config) return { ok: false, error: "config unavailable" }
             if (id === "reload") config.reload()
             return { ok: !!config.loaded, path: config.path, error: config.error, text: config.describe() }
+        case "tray":
+            if (!bar.servicesHost || !bar.servicesHost.trayState) return { ok: false, error: "tray unavailable" }
+            if (id === "quick") bar.servicesHost.setQuickOpen(arg !== "0")
+            else if (id === "config") bar.servicesHost.setConfigOpen(arg !== "0")
+            else if (id === "audio") {
+                var audio = arg.split(",")
+                bar.servicesHost.session.testAudio(parseFloat(audio[0]), audio[1] === "1", audio[2] || "")
+            } else if (id === "network") {
+                var net = arg.split(",")
+                bar.servicesHost.session.testNetwork(net[0] === "1", net[1] === "1", net[2] || "", net[3] || "", parseInt(net[4] || "-1"))
+            } else if (id === "power") {
+                var power = arg.split(",")
+                bar.servicesHost.session.testPower(power[0] === "1", power[1] === "1", power[2] === "1", parseInt(power[3] || "-1"), parseInt(power[4] || "-1"))
+            } else if (id === "add") bar.servicesHost.session.testTrayAdd(arg.split(",")[0], arg.split(",")[1] || arg, arg.split(",")[2] || "Active")
+            else if (id === "remove") bar.servicesHost.session.testTrayRemove(arg)
+            else if (id === "restart") bar.servicesHost.session.testRestart()
+            else if (id === "clock") bar.servicesHost.session.refreshClock()
+            else if (id === "activate") bar.servicesHost.session.tray.activate(arg)
+            else if (id === "secondary") bar.servicesHost.session.tray.secondaryActivate(arg)
+            else if (id === "menu") bar.servicesHost.openTrayMenu(arg)
+            else if (id === "pick") bar.servicesHost.session.tray.triggerMenu(bar.servicesHost.trayMenuId, parseInt(arg))
+            var tray = bar.servicesHost.trayState()
+            tray.action = bar.servicesHost.session.testTrayAction()
+            return tray
         case "activate":
         case "restore":
         case "minimize":

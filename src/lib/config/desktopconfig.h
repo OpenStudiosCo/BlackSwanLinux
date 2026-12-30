@@ -36,6 +36,9 @@ public:
     Q_INVOKABLE bool reload();
     Q_INVOKABLE bool save();
     Q_INVOKABLE QString describe() const;
+    Q_INVOKABLE QStringList applications() const;
+    Q_INVOKABLE void clearApplication(const QString &appId);
+    Q_INVOKABLE void restoreDefaults();
 
     // Tests point the store at a temporary file.
     void setPath(const QString &path);
@@ -59,6 +62,7 @@ private:
     int m_version = CurrentVersion;
     QString m_defaultPresentation = QStringLiteral("preview");
     QHash<QString, AppPrefs> m_apps;
+    QStringList m_presentationExtra;
     QStringList m_unknown;
     bool m_loaded = false;
     QString m_error;

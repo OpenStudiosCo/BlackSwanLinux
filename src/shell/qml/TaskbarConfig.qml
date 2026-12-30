@@ -1,0 +1,143 @@
+import QtQuick
+import QtQuick.Controls
+import "../../platform/kde/theme"
+
+// Taskbar presentation preferences. Suitable for later Control Panel hosting.
+Rectangle {
+    id: panel
+
+    required property var config
+    property var applications: []
+    signal dismissed()
+
+    implicitWidth: Math.min(Screen.width - 24, Math.max(340, Theme.size(340)))
+    implicitHeight: Math.min(limit > 0 ? limit : 420, column.implicitHeight + 16)
+    width: implicitWidth
+    height: implicitHeight
+    property real limit: 0
+    radius: 6
+    color: Theme.surface
+    border.width: 1
+    border.color: Theme.separator
+    clip: true
+    focus: true
+
+    function state() {
+        var at = panel.mapToItem(null, 0, 0)
+        return {
+            open: panel.visible,
+            rect: [at.x, at.y, panel.width, panel.height],
+            defaultPresentation: config ? config.defaultPresentation : "",
+            applications: config ? config.applications() : []
+        }
+    }
+
+    Keys.onPressed: function(event) {
+        if (event.key === Qt.Key_Escape) {
+            panel.dismissed()
+            event.accepted = true
+        }
+    }
+
+    Flickable {
+        anchors.fill: parent
+        anchors.margins: 8
+        contentWidth: width
+        contentHeight: column.height
+        boundsBehavior: Flickable.StopAtBounds
+        clip: true
+
+        Column {
+            id: column
+            width: parent.width
+            spacing: 8
+
+            Text {
+                text: "Taskbar"
+                color: Theme.text
+                font: Theme.text13
+            }
+
+            Text {
+                text: "Default presentation"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            ComboBox {
+                id: defaultBox
+                width: parent.width
+                model: ["preview", "icon", "hidden"]
+                currentIndex: Math.max(0, model.indexOf(config ? config.defaultPresentation : "preview"))
+                onActivated: if (config) config.defaultPresentation = currentText
+            }
+
+            Text {
+                text: "Applications"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            Repeater {
+                model: panel.applications
+                Column {
+                    required property string modelData
+                    width: parent.width
+                    spacing: 4
+                    Text {
+                        text: modelData
+                        color: Theme.text
+                        font: Theme.text11
+                    }
+                    ComboBox {
+                        width: parent.width
+                        model: ["preview", "icon", "hidden"]
+                        currentIndex: Math.max(0, model.indexOf(config ? config.presentation(modelData) : "preview"))
+                        onActivated: if (config) config.setPresentation(modelData, currentText)
+                    }
+                    ComboBox {
+                        width: parent.width
+                        model: ["default", "scale", "reflow"]
+                        currentIndex: Math.max(0, model.indexOf(config ? config.preview(modelData) : "default"))
+                        onActivated: if (config) config.setPreview(modelData, currentText)
+                    }
+                    Rectangle {
+                        width: 120
+                        height: 26
+                        radius: 4
+                        color: Theme.control
+                        Text {
+                            anchors.centerIn: parent
+                            text: "Use default"
+                            color: Theme.controlText
+                            font: Theme.text10
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: if (config) config.clearApplication(modelData)
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+                width: 160
+                height: 28
+                radius: 4
+                color: restorePointer.containsMouse ? Theme.controlHover : Theme.control
+                Text {
+                    anchors.centerIn: parent
+                    text: "Restore defaults"
+                    color: Theme.controlText
+                    font: Theme.text10
+                }
+                MouseArea {
+                    id: restorePointer
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: if (config) config.restoreDefaults()
+                }
+            }
+        }
+    }
+
+    Component.onCompleted: defaultBox.forceActiveFocus()
+}

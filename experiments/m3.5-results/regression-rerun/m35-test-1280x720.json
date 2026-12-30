@@ -1,0 +1,1035 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "controls_hidden_until_hover": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [],
+        "focused": false,
+        "menu": [],
+        "shown": false
+      }
+    },
+    "overflow_absent_when_cells_fit": {
+      "ok": true,
+      "overflow": {
+        "active": false,
+        "area": [
+          426,
+          10,
+          312,
+          116
+        ],
+        "left": false,
+        "max": 0,
+        "right": false,
+        "viewport": 0
+      }
+    },
+    "hover_reveals_close": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          571,
+          17,
+          21,
+          21
+        ],
+        "focused": false,
+        "menu": [
+          433,
+          98,
+          21,
+          21
+        ],
+        "shown": true
+      }
+    },
+    "hover_controls_do_not_overlap": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          571,
+          17,
+          21,
+          21
+        ],
+        "focused": false,
+        "menu": [
+          433,
+          98,
+          21,
+          21
+        ],
+        "shown": true
+      }
+    },
+    "hover_controls_leave_preview_visible": {
+      "ok": true,
+      "close": [
+        571,
+        17,
+        21,
+        21
+      ],
+      "cell": [
+        430,
+        14,
+        165,
+        108
+      ]
+    },
+    "close_control_does_not_toggle_preview": {
+      "ok": true
+    },
+    "menu_control_opens_window_menu": {
+      "ok": true,
+      "items": [
+        "Minimize",
+        "Close",
+        "Preview",
+        "Icon",
+        "Hidden",
+        "Default",
+        "Scale",
+        "Reflow"
+      ]
+    },
+    "menu_control_does_not_toggle_preview": {
+      "ok": true
+    },
+    "keyboard_focus_reveals_controls": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          710,
+          17,
+          21,
+          21
+        ],
+        "focused": true,
+        "menu": [
+          572,
+          98,
+          21,
+          21
+        ],
+        "shown": true
+      }
+    },
+    "keyboard_moves_to_next_cell": {
+      "ok": true,
+      "focused": [
+        "{0a2f9770-d0c4-4f0b-bc22-fda7d1c8e06f}"
+      ]
+    },
+    "keyboard_space_minimizes_active": {
+      "ok": true
+    },
+    "keyboard_return_restores": {
+      "ok": true
+    },
+    "delete_does_not_close_window": {
+      "ok": true
+    },
+    "keyboard_menu_opens_window_menu": {
+      "ok": true
+    },
+    "menu_close_closes_window": {
+      "ok": true
+    },
+    "new_window_control_shown_when_supported": {
+      "ok": true,
+      "controls": {
+        "add": [
+          654,
+          98,
+          21,
+          21
+        ],
+        "can_new": true,
+        "close": [
+          654,
+          17,
+          21,
+          21
+        ],
+        "focused": false,
+        "menu": [
+          489,
+          98,
+          21,
+          21
+        ],
+        "shown": true
+      },
+      "app_id": "org.kde.konsole.desktop",
+      "title": "repo : sh \u2014 Konsole"
+    },
+    "new_window_opens_another_instance": {
+      "ok": true,
+      "windows": [
+        "{b8a86b4c-b19c-4f86-9b03-6ace33d77b3c}",
+        "{c6fe335b-c06f-4463-91c1-48f02d409d2d}"
+      ]
+    },
+    "new_window_does_not_toggle_preview": {
+      "ok": true
+    },
+    "window_controls_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/window-controls-1280x720.png"
+    },
+    "application_identity_ignores_window_ids": {
+      "ok": true,
+      "application_id": "org.kde.konsole",
+      "window": "{b8a86b4c-b19c-4f86-9b03-6ace33d77b3c}",
+      "pid": 188
+    },
+    "preview_is_default_representation": {
+      "ok": true,
+      "representation": "preview"
+    },
+    "representation_menu_lists_preview_icon_hidden": {
+      "ok": true,
+      "items": [
+        "Open",
+        "New Window",
+        "Close",
+        "Preview",
+        "Icon",
+        "Hidden",
+        "Default",
+        "Scale",
+        "Reflow"
+      ]
+    },
+    "icon_representation_compacts_the_cell": {
+      "ok": true,
+      "cell": [
+        472,
+        14,
+        108,
+        108
+      ],
+      "look": {
+        "badge": false,
+        "color": [
+          37,
+          43,
+          51
+        ],
+        "icon": true,
+        "label": "",
+        "label_rect": [],
+        "opacity": 1,
+        "placeholder": "",
+        "placeholder_rect": []
+      }
+    },
+    "icon_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/taskbar-icon-1280x720.png"
+    },
+    "hidden_removes_application_from_taskbar": {
+      "ok": true,
+      "hidden": {
+        "active": false,
+        "app_id": "org.kde.konsole.desktop",
+        "application_id": "org.kde.konsole",
+        "cell": [
+          582,
+          14,
+          192,
+          108
+        ],
+        "controls": {
+          "add": [],
+          "can_new": true,
+          "close": [],
+          "focused": false,
+          "menu": [],
+          "shown": false
+        },
+        "elsewhere": false,
+        "fullscreen": false,
+        "geometry": [
+          184,
+          44,
+          911,
+          496
+        ],
+        "hidden": true,
+        "id": "{b8a86b4c-b19c-4f86-9b03-6ace33d77b3c}",
+        "look": {
+          "badge": false,
+          "color": [
+            37,
+            43,
+            51
+          ],
+          "icon": false,
+          "label": "",
+          "label_rect": [],
+          "opacity": 1,
+          "placeholder": "",
+          "placeholder_rect": []
+        },
+        "maximized": false,
+        "minimized": false,
+        "pid": 188,
+        "presentation": {
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "busy": false,
+          "choice": "default",
+          "fallback": false,
+          "frame": [
+            0,
+            0
+          ],
+          "hidden_at": 0,
+          "in_flight": false,
+          "known": true,
+          "max": [
+            0,
+            0
+          ],
+          "min": [
+            176,
+            150
+          ],
+          "mode": "scale",
+          "original": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "published": "0,0,0,0",
+          "publishes": false,
+          "reason": "default",
+          "reflowed": false,
+          "refresh": "",
+          "refresh_ms": -1,
+          "requested": [
+            0,
+            0
+          ],
+          "resizable": true,
+          "restore_ms": 0,
+          "restored": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "settle_ms": 0,
+          "shown_at": 0,
+          "target": [
+            911,
+            496
+          ],
+          "wake": false
+        },
+        "preview": {
+          "cached": false,
+          "captured": 11,
+          "content": "none",
+          "discarded": 1,
+          "drawn": [
+            586.1653225806451,
+            18,
+            183.66935483870967,
+            100
+          ],
+          "eligible": false,
+          "failures": 0,
+          "fps": 30,
+          "generation": 2,
+          "mode": "suspended",
+          "negotiation_ms": 16,
+          "path": "none",
+          "period_ms": 0,
+          "ready": false,
+          "reason": "excluded from capture",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 11,
+          "source": [
+            911,
+            496
+          ],
+          "stale_refreshes": 0,
+          "state": "idle",
+          "stream": false,
+          "stream_active": false,
+          "streams": 1,
+          "wakeup_ms": -1
+        },
+        "representation": "hidden",
+        "title": "repo : sh \u2014 Konsole",
+        "workspace": 0
+      },
+      "visible": []
+    },
+    "hidden_windows_remain_reachable_from_services": {
+      "ok": true,
+      "hidden": [
+        {
+          "application": "org.kde.konsole",
+          "icon": "",
+          "id": "{b8a86b4c-b19c-4f86-9b03-6ace33d77b3c}",
+          "name": "repo : sh \u2014 Konsole"
+        },
+        {
+          "application": "org.kde.konsole",
+          "icon": "",
+          "id": "{c6fe335b-c06f-4463-91c1-48f02d409d2d}",
+          "name": "repo : sh \u2014 Konsole"
+        }
+      ]
+    },
+    "services_activates_hidden_window": {
+      "ok": true
+    },
+    "services_can_restore_hidden_application": {
+      "ok": true,
+      "representation": "preview"
+    },
+    "presentation_preferences_written_to_toml": {
+      "ok": true,
+      "path": "/home/blackswan/.config/blackswan/desktop.toml",
+      "text": "version = 1\n\n[presentation]\ndefault = \"preview\"\n\n[apps.\"org.kde.konsole\"]\npresentation = \"icon\"\n"
+    },
+    "presentation_preferences_survive_shell_restart": {
+      "ok": true,
+      "window": {
+        "active": false,
+        "app_id": "org.kde.konsole.desktop",
+        "application_id": "org.kde.konsole",
+        "cell": [
+          472,
+          14,
+          108,
+          108
+        ],
+        "controls": {
+          "add": [],
+          "can_new": true,
+          "close": [],
+          "focused": false,
+          "menu": [],
+          "shown": false
+        },
+        "elsewhere": false,
+        "fullscreen": false,
+        "geometry": [
+          184,
+          44,
+          911,
+          496
+        ],
+        "hidden": false,
+        "id": "{b8a86b4c-b19c-4f86-9b03-6ace33d77b3c}",
+        "look": {
+          "badge": false,
+          "color": [
+            37,
+            43,
+            51
+          ],
+          "icon": true,
+          "label": "",
+          "label_rect": [],
+          "opacity": 1,
+          "placeholder": "",
+          "placeholder_rect": []
+        },
+        "maximized": false,
+        "minimized": false,
+        "pid": 188,
+        "presentation": {
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "busy": false,
+          "choice": "default",
+          "fallback": false,
+          "frame": [
+            0,
+            0
+          ],
+          "hidden_at": 0,
+          "in_flight": false,
+          "known": true,
+          "max": [
+            0,
+            0
+          ],
+          "min": [
+            176,
+            150
+          ],
+          "mode": "scale",
+          "original": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "published": "0,0,0,0",
+          "publishes": false,
+          "reason": "default",
+          "reflowed": false,
+          "refresh": "",
+          "refresh_ms": -1,
+          "requested": [
+            0,
+            0
+          ],
+          "resizable": true,
+          "restore_ms": 0,
+          "restored": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "settle_ms": 0,
+          "shown_at": 0,
+          "target": [
+            911,
+            496
+          ],
+          "wake": false
+        },
+        "preview": {
+          "cached": false,
+          "captured": 0,
+          "content": "none",
+          "discarded": 0,
+          "drawn": [
+            476,
+            18,
+            0,
+            0
+          ],
+          "eligible": false,
+          "failures": 0,
+          "fps": 0,
+          "generation": 0,
+          "mode": "suspended",
+          "negotiation_ms": -1,
+          "path": "none",
+          "period_ms": 0,
+          "ready": false,
+          "reason": "excluded from capture",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 0,
+          "source": [
+            0,
+            0
+          ],
+          "stale_refreshes": 0,
+          "state": "idle",
+          "stream": false,
+          "stream_active": false,
+          "streams": 0,
+          "wakeup_ms": -1
+        },
+        "representation": "icon",
+        "title": "repo : sh \u2014 Konsole",
+        "workspace": 0
+      }
+    },
+    "closing_does_not_change_presentation_preferences": {
+      "ok": true,
+      "remaining": {
+        "active": false,
+        "app_id": "org.kde.konsole.desktop",
+        "application_id": "org.kde.konsole",
+        "cell": [
+          528,
+          14,
+          108,
+          108
+        ],
+        "controls": {
+          "add": [],
+          "can_new": true,
+          "close": [],
+          "focused": false,
+          "menu": [],
+          "shown": false
+        },
+        "elsewhere": false,
+        "fullscreen": false,
+        "geometry": [
+          211,
+          56,
+          911,
+          496
+        ],
+        "hidden": false,
+        "id": "{c6fe335b-c06f-4463-91c1-48f02d409d2d}",
+        "look": {
+          "badge": false,
+          "color": [
+            37,
+            43,
+            51
+          ],
+          "icon": true,
+          "label": "",
+          "label_rect": [],
+          "opacity": 1,
+          "placeholder": "",
+          "placeholder_rect": []
+        },
+        "maximized": false,
+        "minimized": false,
+        "pid": 208,
+        "presentation": {
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "busy": false,
+          "choice": "default",
+          "fallback": false,
+          "frame": [
+            0,
+            0
+          ],
+          "hidden_at": 0,
+          "in_flight": false,
+          "known": true,
+          "max": [
+            0,
+            0
+          ],
+          "min": [
+            176,
+            150
+          ],
+          "mode": "scale",
+          "original": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "published": "0,0,0,0",
+          "publishes": false,
+          "reason": "default",
+          "reflowed": false,
+          "refresh": "",
+          "refresh_ms": -1,
+          "requested": [
+            0,
+            0
+          ],
+          "resizable": true,
+          "restore_ms": 0,
+          "restored": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "settle_ms": 0,
+          "shown_at": 0,
+          "target": [
+            911.0000000000001,
+            495.99999999999994
+          ],
+          "wake": false
+        },
+        "preview": {
+          "cached": false,
+          "captured": 0,
+          "content": "none",
+          "discarded": 0,
+          "drawn": [
+            532,
+            18,
+            0,
+            0
+          ],
+          "eligible": false,
+          "failures": 0,
+          "fps": 0,
+          "generation": 0,
+          "mode": "suspended",
+          "negotiation_ms": -1,
+          "path": "none",
+          "period_ms": 0,
+          "ready": false,
+          "reason": "excluded from capture",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 0,
+          "source": [
+            0,
+            0
+          ],
+          "stale_refreshes": 0,
+          "state": "idle",
+          "stream": false,
+          "stream_active": false,
+          "streams": 0,
+          "wakeup_ms": -1
+        },
+        "representation": "icon",
+        "title": "repo : sh \u2014 Konsole",
+        "workspace": 0
+      },
+      "text": "version = 1\n\n[presentation]\ndefault = \"preview\"\n\n\n[apps.\"org.kde.konsole\"]\npresentation = \"icon\"\n\n"
+    },
+    "new_window_omitted_when_unsupported": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          742,
+          17,
+          21,
+          21
+        ],
+        "focused": false,
+        "menu": [
+          597,
+          98,
+          21,
+          21
+        ],
+        "shown": true
+      }
+    },
+    "narrow_cell_keeps_close_control": {
+      "ok": true,
+      "cell": [
+        1040.8888888888887,
+        14,
+        53.111111111111114,
+        108
+      ],
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          1073.9999999999998,
+          17,
+          17,
+          17
+        ],
+        "focused": false,
+        "menu": [
+          1043.8888888888887,
+          102,
+          17,
+          17
+        ],
+        "shown": true
+      }
+    },
+    "narrow_cell_controls_do_not_overlap": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          1073.9999999999998,
+          17,
+          17,
+          17
+        ],
+        "focused": false,
+        "menu": [
+          1043.8888888888887,
+          102,
+          17,
+          17
+        ],
+        "shown": true
+      }
+    },
+    "narrow_cell_menu_keeps_secondary_actions": {
+      "ok": true,
+      "menu": [
+        1043.8888888888887,
+        102,
+        17,
+        17
+      ]
+    },
+    "overflow_starts_when_cells_exceed_bar": {
+      "ok": true,
+      "overflow": {
+        "active": true,
+        "area": [
+          64,
+          10,
+          1036,
+          116
+        ],
+        "left": false,
+        "max": 112,
+        "right": true,
+        "viewport": 0
+      },
+      "last": [
+        1160,
+        14,
+        48,
+        108
+      ]
+    },
+    "overflow_keeps_services_visible": {
+      "ok": true,
+      "button": [
+        8,
+        44,
+        48,
+        48
+      ]
+    },
+    "overflow_wheel_reveals_later_cells": {
+      "ok": true,
+      "overflow": {
+        "active": true,
+        "area": [
+          64,
+          10,
+          1036,
+          116
+        ],
+        "left": true,
+        "max": 112,
+        "right": false,
+        "viewport": 112
+      },
+      "cell": [
+        1048,
+        14,
+        48,
+        108
+      ]
+    },
+    "overflow_drag_scrolls": {
+      "ok": true,
+      "overflow": {
+        "active": true,
+        "area": [
+          64,
+          10,
+          1036,
+          116
+        ],
+        "left": true,
+        "max": 112,
+        "right": false,
+        "viewport": 112
+      }
+    },
+    "overflow_keyboard_reveals_focused_cell": {
+      "ok": true,
+      "overflow": {
+        "active": true,
+        "area": [
+          64,
+          10,
+          1036,
+          116
+        ],
+        "left": true,
+        "max": 112,
+        "right": false,
+        "viewport": 112
+      },
+      "cell": [
+        1048,
+        14,
+        48,
+        108
+      ]
+    },
+    "overflow_clamps_at_ends": {
+      "ok": true,
+      "end": {
+        "active": true,
+        "area": [
+          64,
+          10,
+          1036,
+          116
+        ],
+        "left": true,
+        "max": 112,
+        "right": false,
+        "viewport": 112
+      },
+      "start": {
+        "active": true,
+        "area": [
+          64,
+          10,
+          1036,
+          116
+        ],
+        "left": false,
+        "max": 112,
+        "right": true,
+        "viewport": 0
+      }
+    },
+    "overflow_screenshot": {
+      "ok": true,
+      "path": "/run/blackswan/taskbar-overflow-1280x720.png"
+    },
+    "touch_controls_follow_hover_capability": {
+      "ok": true,
+      "hover": true,
+      "note": "coarse pointers keep controls visible through Qt.styleHints.useHoverEffects"
+    },
+    "kate_unsaved_document_opens": {
+      "ok": true,
+      "title": "Untitled * \u2014 Kate"
+    },
+    "kate_close_prompts_for_unsaved_document": {
+      "ok": true,
+      "dialogs": [
+        {
+          "id": "{f5219339-8404-4444-bdc3-ea87d7cddcf8}",
+          "title": "Close Document \u2014 Kate"
+        }
+      ]
+    },
+    "kate_unsaved_close_can_be_cancelled": {
+      "ok": true,
+      "windows": [
+        {
+          "id": "{c6fe335b-c06f-4463-91c1-48f02d409d2d}",
+          "title": "repo : sh \u2014 Konsole"
+        },
+        {
+          "id": "{96e75ad1-fcfb-4b0d-9a88-8f29cc0997d8}",
+          "title": "BlackSwanProbe 2"
+        },
+        {
+          "id": "{a825bb3e-9675-4a27-8503-06f2adeff4de}",
+          "title": "BlackSwanProbe 30"
+        },
+        {
+          "id": "{93d62065-a395-417a-8f30-6ef2c42ccf14}",
+          "title": "BlackSwanProbe 31"
+        },
+        {
+          "id": "{31030781-8e63-494e-a660-c8c0bbc41c4d}",
+          "title": "BlackSwanProbe 32"
+        },
+        {
+          "id": "{ed8e8e61-131e-48f6-bc90-7913b2713db9}",
+          "title": "BlackSwanProbe 33"
+        },
+        {
+          "id": "{2f15f7b5-bd62-4e2d-ba5d-7994b52d7724}",
+          "title": "BlackSwanProbe 34"
+        },
+        {
+          "id": "{c7d3eded-3f17-429d-ac8b-f078ec67c4ed}",
+          "title": "BlackSwanProbe 35"
+        },
+        {
+          "id": "{160bb997-9264-46b9-8320-f92b775edc22}",
+          "title": "BlackSwanProbe 36"
+        },
+        {
+          "id": "{77f31e34-f8d5-4796-bb32-617439054fe4}",
+          "title": "BlackSwanProbe 37"
+        },
+        {
+          "id": "{f779feac-9a7c-464c-a04e-e288b781603d}",
+          "title": "BlackSwanProbe 38"
+        },
+        {
+          "id": "{1544500f-54f5-44d6-a94e-8905e18dd47e}",
+          "title": "BlackSwanProbe 39"
+        },
+        {
+          "id": "{0b70c6c2-d264-4814-bcbc-b89ee33b0194}",
+          "title": "BlackSwanProbe 40"
+        },
+        {
+          "id": "{9985f196-3883-4961-9755-8d3e55051ba7}",
+          "title": "BlackSwanProbe 41"
+        },
+        {
+          "id": "{a4f98437-2b88-466e-816d-d929ac3e3ff9}",
+          "title": "BlackSwanProbe 42"
+        },
+        {
+          "id": "{83b3db35-b7c5-4be1-82cf-8e5f130edb9f}",
+          "title": "BlackSwanProbe 43"
+        },
+        {
+          "id": "{d3beb265-102f-4e7d-a299-b357692cc3ef}",
+          "title": "BlackSwanProbe 44"
+        },
+        {
+          "id": "{e3d8a67f-35af-4c97-9ddb-b04cff3b321f}",
+          "title": "BlackSwanProbe 45"
+        },
+        {
+          "id": "{d8828f2f-4bb6-402f-8397-0143077b02aa}",
+          "title": "BlackSwanProbe 46"
+        },
+        {
+          "id": "{008d1085-6f4b-418b-8376-fa7ad0b32800}",
+          "title": "BlackSwanProbe 47"
+        },
+        {
+          "id": "{ee535110-1a20-4b71-8165-62330956f0f5}",
+          "title": "BlackSwanProbe 48"
+        },
+        {
+          "id": "{132f8a90-ee2b-4038-859d-9d26c81fbee1}",
+          "title": "BlackSwanProbe 49"
+        },
+        {
+          "id": "{9624b78a-a56a-4ddd-8802-07ded8021b9b}",
+          "title": "Untitled * \u2014 Kate"
+        }
+      ]
+    },
+    "controls_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

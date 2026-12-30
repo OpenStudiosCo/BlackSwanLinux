@@ -1,0 +1,345 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "dark_identity": {
+      "ok": true
+    },
+    "dark_has_breeze_roles": {
+      "ok": true,
+      "missing": []
+    },
+    "dark_contrast": {
+      "ok": true,
+      "lowest": 5.85,
+      "low": {}
+    },
+    "light_identity": {
+      "ok": true
+    },
+    "light_has_breeze_roles": {
+      "ok": true,
+      "missing": []
+    },
+    "light_contrast": {
+      "ok": true,
+      "lowest": 5.11,
+      "low": {}
+    },
+    "dark_is_default": {
+      "ok": true,
+      "theme": {
+        "applying": false,
+        "colors": {
+          "accent": [
+            255,
+            127,
+            102
+          ],
+          "accent_text": [
+            28,
+            18,
+            16
+          ],
+          "control": [
+            35,
+            41,
+            48
+          ],
+          "desktop": [
+            47,
+            51,
+            57
+          ],
+          "focus": [
+            255,
+            127,
+            102
+          ],
+          "muted": [
+            163,
+            173,
+            184
+          ],
+          "raised": [
+            37,
+            43,
+            51
+          ],
+          "secondary": [
+            92,
+            200,
+            188
+          ],
+          "sunken": [
+            19,
+            22,
+            26
+          ],
+          "surface": [
+            26,
+            30,
+            36
+          ],
+          "text": [
+            238,
+            240,
+            242
+          ]
+        },
+        "fixed_font": "Hack",
+        "font": "Noto Sans",
+        "font_points": 10,
+        "icon_revision": 1,
+        "icons": "breeze",
+        "scheme": "BlackSwanDark",
+        "small_points": 8
+      }
+    },
+    "review_panel_absent": {
+      "ok": true
+    },
+    "menu_fits_above_taskbar": {
+      "ok": false,
+      "height": 258
+    },
+    "runtime_switch_to_light": {
+      "ok": true,
+      "colors": {
+        "accent": [
+          179,
+          48,
+          26
+        ],
+        "accent_text": [
+          255,
+          255,
+          255
+        ],
+        "control": [
+          250,
+          249,
+          245
+        ],
+        "desktop": [
+          222,
+          221,
+          216
+        ],
+        "focus": [
+          179,
+          48,
+          26
+        ],
+        "muted": [
+          85,
+          94,
+          104
+        ],
+        "raised": [
+          230,
+          227,
+          219
+        ],
+        "secondary": [
+          14,
+          107,
+          102
+        ],
+        "sunken": [
+          251,
+          250,
+          247
+        ],
+        "surface": [
+          243,
+          241,
+          235
+        ],
+        "text": [
+          30,
+          37,
+          45
+        ]
+      }
+    },
+    "capture_survives_switch": {
+      "ok": true
+    },
+    "services_open_in_light": {
+      "ok": true
+    },
+    "third_party_scheme": {
+      "ok": true,
+      "theme": {
+        "applying": false,
+        "colors": {
+          "accent": [
+            255,
+            127,
+            102
+          ],
+          "accent_text": [
+            28,
+            18,
+            16
+          ],
+          "control": [
+            35,
+            41,
+            48
+          ],
+          "desktop": [
+            60,
+            42,
+            78
+          ],
+          "focus": [
+            255,
+            127,
+            102
+          ],
+          "muted": [
+            163,
+            173,
+            184
+          ],
+          "raised": [
+            37,
+            43,
+            51
+          ],
+          "secondary": [
+            92,
+            200,
+            188
+          ],
+          "sunken": [
+            19,
+            22,
+            26
+          ],
+          "surface": [
+            40,
+            20,
+            60
+          ],
+          "text": [
+            238,
+            240,
+            242
+          ]
+        },
+        "fixed_font": "Hack",
+        "font": "Noto Sans",
+        "font_points": 10,
+        "icon_revision": 1,
+        "icons": "breeze",
+        "scheme": "ThirdParty",
+        "small_points": 8
+      }
+    },
+    "user_accent_colour": {
+      "ok": true,
+      "colors": {
+        "accent": [
+          47,
+          104,
+          168
+        ],
+        "accent_text": [
+          255,
+          255,
+          255
+        ],
+        "control": [
+          35,
+          41,
+          48
+        ],
+        "desktop": [
+          47,
+          51,
+          57
+        ],
+        "focus": [
+          60,
+          140,
+          230
+        ],
+        "muted": [
+          163,
+          173,
+          184
+        ],
+        "raised": [
+          37,
+          43,
+          51
+        ],
+        "secondary": [
+          92,
+          200,
+          188
+        ],
+        "sunken": [
+          19,
+          22,
+          26
+        ],
+        "surface": [
+          26,
+          30,
+          36
+        ],
+        "text": [
+          238,
+          240,
+          242
+        ]
+      }
+    },
+    "accent_restored": {
+      "ok": true
+    },
+    "runtime_font_change": {
+      "ok": true,
+      "font": "DejaVu Sans",
+      "points": 12
+    },
+    "services_follow_font_scale": {
+      "ok": true,
+      "row": [
+        423,
+        10,
+        290,
+        43
+      ]
+    },
+    "small_font_preference": {
+      "ok": true,
+      "points": 9
+    },
+    "runtime_icon_theme_change": {
+      "ok": true,
+      "icons": "breeze-dark"
+    },
+    "icon_theme_restored": {
+      "ok": true
+    },
+    "unknown_choices_refused": {
+      "ok": true
+    },
+    "minimize_in_light": {
+      "ok": true
+    },
+    "restore_in_light": {
+      "ok": true
+    },
+    "no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

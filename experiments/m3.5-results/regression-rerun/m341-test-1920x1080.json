@@ -1,0 +1,671 @@
+{
+  "mode": "test",
+  "size": "1920x1080",
+  "session": "headless",
+  "checks": {
+    "prototype_preserved": {
+      "ok": true
+    },
+    "desktop_fills_output": {
+      "ok": true,
+      "desktop": [
+        1920,
+        1080
+      ]
+    },
+    "taskbar_centred_at_bottom": {
+      "ok": true,
+      "chrome": [
+        834,
+        6,
+        228,
+        124
+      ]
+    },
+    "taskbar_closed_height": {
+      "ok": true,
+      "height": 136
+    },
+    "services_click_opens": {
+      "ok": true
+    },
+    "services_escape_closes": {
+      "ok": true
+    },
+    "services_outside_click_closes": {
+      "ok": true
+    },
+    "services_click_toggles_closed": {
+      "ok": true
+    },
+    "services_row_click_launches": {
+      "ok": true,
+      "app": "konsole"
+    },
+    "active_cell_highlighted": {
+      "ok": true,
+      "active": {
+        "badge": false,
+        "color": [
+          255,
+          127,
+          102
+        ],
+        "icon": true,
+        "label": "",
+        "label_rect": [],
+        "opacity": 1,
+        "placeholder": "",
+        "placeholder_rect": []
+      },
+      "inactive": {
+        "badge": false,
+        "color": [
+          37,
+          43,
+          51
+        ],
+        "icon": true,
+        "label": "",
+        "label_rect": [],
+        "opacity": 1,
+        "placeholder": "",
+        "placeholder_rect": []
+      }
+    },
+    "taskbar_grows_with_cells": {
+      "ok": true,
+      "chrome": [
+        636,
+        6,
+        624,
+        124
+      ],
+      "cells": [
+        [
+          704,
+          14,
+          196,
+          108
+        ],
+        [
+          904,
+          14,
+          196,
+          108
+        ]
+      ]
+    },
+    "cell_click_activates": {
+      "ok": true
+    },
+    "active_cell_click_minimizes": {
+      "ok": true
+    },
+    "minimized_cell_marked": {
+      "ok": true
+    },
+    "periodic_preview_labelled": {
+      "ok": true,
+      "look": {
+        "badge": false,
+        "color": [
+          19,
+          22,
+          26
+        ],
+        "icon": true,
+        "label": "periodic",
+        "label_rect": [
+          147.96875,
+          88,
+          44.03125,
+          16
+        ],
+        "opacity": 1,
+        "placeholder": "",
+        "placeholder_rect": []
+      }
+    },
+    "minimized_cell_click_restores": {
+      "ok": true
+    },
+    "cell_right_click_opens_menu": {
+      "ok": true
+    },
+    "menu_click_selects_choice": {
+      "ok": true,
+      "items": [
+        {
+          "checked": false,
+          "text": "Open"
+        },
+        {
+          "checked": false,
+          "text": "Close"
+        },
+        {
+          "checked": true,
+          "text": "Preview"
+        },
+        {
+          "checked": false,
+          "text": "Icon"
+        },
+        {
+          "checked": false,
+          "text": "Hidden"
+        },
+        {
+          "checked": false,
+          "text": "Default"
+        },
+        {
+          "checked": false,
+          "text": "Scale"
+        },
+        {
+          "checked": true,
+          "text": "Reflow"
+        }
+      ]
+    },
+    "menu_outside_click_closes": {
+      "ok": true
+    },
+    "menu_escape_closes": {
+      "ok": true
+    },
+    "taskbar_returns_after_menu": {
+      "ok": true
+    },
+    "current_workspace_unmarked": {
+      "ok": true
+    },
+    "other_workspace_marked": {
+      "ok": true,
+      "workspace": 1
+    },
+    "other_workspace_is_intermittent": {
+      "ok": true
+    },
+    "other_workspace_click_switches": {
+      "ok": true,
+      "workspace": 1
+    },
+    "workspace_mark_cleared": {
+      "ok": true
+    },
+    "maximized_respects_taskbar": {
+      "ok": true,
+      "geometry": [
+        0,
+        0,
+        1920,
+        944
+      ]
+    },
+    "excluded_cell_placeholder": {
+      "ok": true
+    },
+    "cached_preview_dimmed": {
+      "ok": true,
+      "look": {
+        "badge": false,
+        "color": [
+          37,
+          43,
+          51
+        ],
+        "icon": true,
+        "label": "cached",
+        "label_rect": [
+          152.859375,
+          88,
+          39.140625,
+          16
+        ],
+        "opacity": 0.6,
+        "placeholder": "",
+        "placeholder_rect": []
+      }
+    },
+    "suspended_cell_placeholder": {
+      "ok": true
+    },
+    "cell_middle_click_closes": {
+      "ok": true
+    },
+    "menu_fits_at_6pt": {
+      "ok": true,
+      "rect": [
+        902,
+        18,
+        152,
+        202
+      ],
+      "window": [
+        1896,
+        346
+      ],
+      "scrollable": false
+    },
+    "services_fit_at_6pt": {
+      "ok": true,
+      "drawer": [
+        736,
+        6,
+        248,
+        260
+      ],
+      "height": 404
+    },
+    "menu_fits_at_8pt": {
+      "ok": true,
+      "rect": [
+        902,
+        18,
+        152,
+        234
+      ],
+      "window": [
+        1896,
+        378
+      ],
+      "scrollable": false
+    },
+    "services_fit_at_8pt": {
+      "ok": true,
+      "drawer": [
+        736,
+        6,
+        248,
+        260
+      ],
+      "height": 404
+    },
+    "menu_fits_at_10pt": {
+      "ok": true,
+      "rect": [
+        902,
+        18,
+        152,
+        258
+      ],
+      "window": [
+        1896,
+        402
+      ],
+      "scrollable": false
+    },
+    "services_fit_at_10pt": {
+      "ok": true,
+      "drawer": [
+        736,
+        6,
+        248,
+        260
+      ],
+      "height": 404
+    },
+    "menu_fits_at_14pt": {
+      "ok": true,
+      "rect": [
+        896,
+        18,
+        152,
+        322
+      ],
+      "window": [
+        1896,
+        466
+      ],
+      "scrollable": false
+    },
+    "services_fit_at_14pt": {
+      "ok": true,
+      "drawer": [
+        730,
+        6,
+        347,
+        358
+      ],
+      "height": 502
+    },
+    "menu_fits_at_20pt": {
+      "ok": true,
+      "rect": [
+        881,
+        18,
+        196,
+        410
+      ],
+      "window": [
+        1896,
+        554
+      ],
+      "scrollable": false
+    },
+    "services_fit_at_20pt": {
+      "ok": true,
+      "drawer": [
+        715,
+        6,
+        496,
+        512
+      ],
+      "height": 656
+    },
+    "menu_fits_at_26pt": {
+      "ok": true,
+      "rect": [
+        867,
+        18,
+        249,
+        498
+      ],
+      "window": [
+        1896,
+        642
+      ],
+      "scrollable": false
+    },
+    "services_fit_at_26pt": {
+      "ok": true,
+      "drawer": [
+        701,
+        6,
+        645,
+        666
+      ],
+      "height": 810
+    },
+    "menu_fits_at_32pt": {
+      "ok": true,
+      "rect": [
+        852,
+        18,
+        302,
+        586
+      ],
+      "window": [
+        1896,
+        730
+      ],
+      "scrollable": false
+    },
+    "services_fit_at_32pt": {
+      "ok": true,
+      "drawer": [
+        686,
+        6,
+        794,
+        813
+      ],
+      "height": 957
+    },
+    "menu_sizes": {
+      "ok": true,
+      "sizes": {
+        "6": {
+          "height": 202,
+          "window": 346,
+          "scrollable": false
+        },
+        "8": {
+          "height": 234,
+          "window": 378,
+          "scrollable": false
+        },
+        "10": {
+          "height": 258,
+          "window": 402,
+          "scrollable": false
+        },
+        "14": {
+          "height": 322,
+          "window": 466,
+          "scrollable": false
+        },
+        "20": {
+          "height": 410,
+          "window": 554,
+          "scrollable": false
+        },
+        "26": {
+          "height": 498,
+          "window": 642,
+          "scrollable": false
+        },
+        "32": {
+          "height": 586,
+          "window": 730,
+          "scrollable": false
+        }
+      }
+    },
+    "menu_keyboard_reaches_last_entry": {
+      "ok": true,
+      "current": 7,
+      "offset": 0
+    },
+    "menu_keyboard_selects": {
+      "ok": true
+    },
+    "menu_scrolls_when_constrained": {
+      "ok": true,
+      "layout": {
+        "rect": [
+          852,
+          452,
+          302,
+          120
+        ],
+        "content": 546,
+        "interactive": true
+      }
+    },
+    "menu_scrolls_to_last_entry": {
+      "ok": true,
+      "offset": 466
+    },
+    "menu_fits_at_right_edge": {
+      "ok": true,
+      "rect": [
+        1594,
+        18,
+        302,
+        586
+      ],
+      "cell": [
+        1545.985294117647,
+        14,
+        88.24908088235294,
+        108
+      ]
+    },
+    "settings_without_review_window": {
+      "ok": true
+    },
+    "settings_colour_scheme": {
+      "ok": true,
+      "theme": {
+        "applying": false,
+        "colors": {
+          "accent": [
+            179,
+            48,
+            26
+          ],
+          "accent_text": [
+            255,
+            255,
+            255
+          ],
+          "control": [
+            250,
+            249,
+            245
+          ],
+          "desktop": [
+            222,
+            221,
+            216
+          ],
+          "focus": [
+            179,
+            48,
+            26
+          ],
+          "muted": [
+            85,
+            94,
+            104
+          ],
+          "raised": [
+            230,
+            227,
+            219
+          ],
+          "secondary": [
+            14,
+            107,
+            102
+          ],
+          "sunken": [
+            251,
+            250,
+            247
+          ],
+          "surface": [
+            243,
+            241,
+            235
+          ],
+          "text": [
+            30,
+            37,
+            45
+          ]
+        },
+        "fixed_font": "Hack",
+        "font": "Noto Sans",
+        "font_points": 10,
+        "icon_revision": 1,
+        "icons": "breeze",
+        "scheme": "BlackSwanLight",
+        "small_points": 8
+      }
+    },
+    "settings_accent_colour": {
+      "ok": true,
+      "colors": {
+        "accent": [
+          47,
+          104,
+          168
+        ],
+        "accent_text": [
+          255,
+          255,
+          255
+        ],
+        "control": [
+          35,
+          41,
+          48
+        ],
+        "desktop": [
+          47,
+          51,
+          57
+        ],
+        "focus": [
+          60,
+          140,
+          230
+        ],
+        "muted": [
+          163,
+          173,
+          184
+        ],
+        "raised": [
+          37,
+          43,
+          51
+        ],
+        "secondary": [
+          92,
+          200,
+          188
+        ],
+        "sunken": [
+          19,
+          22,
+          26
+        ],
+        "surface": [
+          26,
+          30,
+          36
+        ],
+        "text": [
+          238,
+          240,
+          242
+        ]
+      }
+    },
+    "settings_icon_theme": {
+      "ok": true,
+      "icons": "breeze-dark"
+    },
+    "settings_fonts": {
+      "ok": true,
+      "theme": {
+        "font": "DejaVu Sans",
+        "font_points": 12,
+        "small_points": 10,
+        "fixed_font": "DejaVu Sans Mono"
+      }
+    },
+    "capture_after_settings": {
+      "ok": true
+    },
+    "no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    },
+    "debug_badges_and_controls": {
+      "ok": true
+    },
+    "debug_default_mode_toggle": {
+      "ok": true
+    },
+    "debug_animations_toggle": {
+      "ok": true
+    },
+    "debug_slow_motion_toggle": {
+      "ok": true,
+      "settings": {
+        "animations": false,
+        "connected": true,
+        "debug": true,
+        "default": "reflow",
+        "duration": 2000,
+        "effect": false,
+        "factor": 1,
+        "flight": 0,
+        "target": [
+          480,
+          320
+        ]
+      }
+    },
+    "no_debug_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

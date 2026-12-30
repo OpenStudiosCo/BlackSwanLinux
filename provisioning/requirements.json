@@ -43,6 +43,7 @@
         "python": "Python interpreter",
         "qt-development": "Qt and Qt Quick development files",
         "capture-development": "Capture library development files",
+        "pipewire-development": "PipeWire development files for audio control",
         "config-development": "Desktop configuration development files"
       }
     },

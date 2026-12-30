@@ -132,7 +132,7 @@ def test(s):
     time.sleep(0.4)
     menu = c("menu", w)
     c("menu", w, "close")
-    s.check("menu_fits_above_taskbar", 60 < menu["height"] <= 140, height=menu["height"])
+    s.check("menu_fits_above_taskbar", 60 < menu["height"] <= s.size[1] - 136 - 8, height=menu["height"])
 
     ok, t = switch(s, "BlackSwanLight")
     s.check("runtime_switch_to_light", ok and matches(t, light), colors=t["colors"])

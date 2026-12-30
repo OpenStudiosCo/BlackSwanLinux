@@ -109,14 +109,15 @@ def build_tests(vm):
     vm.ssh("for i in $(seq 60); do pgrep -x blackswan-shell >/dev/null && break; sleep 1; done; sleep 10",
            capture=True, timeout=120)
     vm.ssh(f"cd {vm.REPO} && cmake -S src -B build/custom-shell -DBLACKSWAN_TESTS=ON "
-           "&& cmake --build build/custom-shell --parallel 2", capture=True, timeout=900)
+           "&& CMAKE_BUILD_PARALLEL_LEVEL=2 cmake --build build/custom-shell --parallel 2",
+           capture=True, timeout=900)
 
 
 def integration(vm):
     out = {}
     build_tests(vm)
     steps = {
-        "unit-tests": "tools/build.py tests",
+        "unit-tests": "CMAKE_BUILD_PARALLEL_LEVEL=2 tools/build.py tests",
         "benchmark-tests": "python3 -m unittest discover benchmarks/tests",
         "scenario-minimize": "tools/scenario.py kwin minimize --headless --name vm-minimize",
         "m32-test": "tests/desktop/m32.py test --headless --no-build --results /tmp/vm-results",
