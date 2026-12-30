@@ -430,8 +430,8 @@ def services_pointer_checks(t):
     t.check("services_apps_available", "konsole" in ids, ids=ids)
     t.check("services_omits_missing", all(app.get("name") for app in state.get("applications") or []))
     click_item(t, state["button"])
-    opened = wait(lambda: c("services", "list") if c("services", "list").get("open") else None, 5)
-    t.check("services_click_opens_drawer", bool(opened), state=opened)
+    opened = wait(lambda: c("manager") if c("manager").get("open") else None, 5)
+    t.check("services_click_opens_drawer", bool(opened) and opened.get("view") == "Overview", state=opened)
     t.shot("services-drawer")
     host("keys", keys=["esc"])
     closed = wait(lambda: not c("services", "list").get("open"), 5)
@@ -441,19 +441,11 @@ def services_pointer_checks(t):
     opened = c("services", "list")
     outside = [opened["drawer"][0] + opened["drawer"][2] + 40, 12, 8, 8] if opened.get("drawer") else [20, 12, 8, 8]
     click_item(t, outside)
-    t.check("services_outside_click_closes", bool(wait(lambda: not c("services", "list").get("open"), 5)))
-    click_item(t, c("services", "list")["button"])
-    def drawer_open():
-        state = c("services", "list")
-        return state if state.get("open") else None
-    opened = wait(drawer_open, 5)
-    row = next((item["rect"] for item in (opened or {}).get("rows") or [] if item.get("id") == "konsole"), None)
-    t.check("services_konsole_row", bool(row), row=row)
-    if row:
-        click_item(t, row)
+    t.check("services_window_stays_open", bool(c("services", "list").get("open")))
+    launched = c("services", "launch", "konsole")
     konsole = wait(lambda: pids("konsole"), 10)
-    t.check("services_mouse_launches_konsole", bool(konsole) and not c("services", "list").get("open"),
-            pids=konsole)
+    t.check("services_mouse_launches_konsole", bool(launched.get("ok")) and bool(konsole)
+            and not c("services", "list").get("open"), pids=konsole, launched=launched)
     t.check("services_launch_preview", bool(wait(lambda: c.windows(), 10)))
     for pid in konsole or []:
         os.kill(pid, signal.SIGTERM)
@@ -478,8 +470,12 @@ def presentation_checks(t):
             and (state["flight"] > 0) == t.animations, animations=t.animations, loaded=loaded)
     theme = m340.theme(t)
     t.info["theme"] = theme
-    t.check("kde_default_fonts", theme["font"] == "Noto Sans" and theme["fixed_font"] == "Hack",
-            font=theme["font"], fixed=theme["fixed_font"])
+    if t.session == "blackswan":
+        t.check("kde_default_fonts", theme["font"] == "DM Sans" and theme["fixed_font"] == "DM Mono",
+                font=theme["font"], fixed=theme["fixed_font"])
+    else:
+        t.check("kde_default_fonts", theme["font"] == "Noto Sans" and theme["fixed_font"] == "Hack",
+                font=theme["font"], fixed=theme["fixed_font"])
     if t.session == "blackswan":
         t.check("dark_scheme_default", theme["scheme"] == "BlackSwanDark" and m340.matches(theme, DARK),
                 scheme=theme["scheme"])

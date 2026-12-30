@@ -46,15 +46,15 @@ Public product screenshots in `docs/screenshots/` still show the previously appr
 
 ## Services
 
-Both authoritative prototypes open the Services manager directly. Production currently opens a compact launcher first. That is a production alignment issue for subsequent review. Production behaviour is unchanged in this documentation work.
+Both authoritative prototypes open the Services manager directly. PresentationShell now opens the manager directly on Overview, with search immediately available. The historical `ScheduledShell` still uses the compact launcher.
 
 | Surface | Cygnet v0.1 | Cygnet v0.2 | Production |
 | --- | --- | --- | --- |
-| First Services surface | Opens the manager directly | Opens the manager directly | Compact launcher first. Search is immediate. Open Services enters the manager |
+| First Services surface | Opens the manager directly | Opens the manager directly | Opens the manager directly on Overview. Search is immediate. |
 | Manager views | Overview, Programs, Settings, System units, Startup, Performance, App history, Users, Details | The same nine sections | Overview, Programs, Settings, System units, Startup, Performance, Users, Details |
 | Data | Simulated processes | Simulated processes, same model as v0.1 | Live desktop entries, processes and `/proc` measurements where available |
 
-v0.1 `/`, Ctrl+Shift+K and the Services entry call the manager. Cygnet v0.2 keeps that contract. Production keeps the compact launcher because M3.5 increment 5 recorded that interaction choice after implementation and review.
+v0.1 `/`, Ctrl+Shift+K and the Services entry call the manager. Cygnet v0.2 keeps that contract. Production PresentationShell follows that contract. Search in the manager can launch a matching installed program. Hidden applications remain restorable from Services.
 
 ## Other meaningful differences
 
@@ -62,9 +62,9 @@ v0.1 `/`, Ctrl+Shift+K and the Services entry call the manager. Cygnet v0.2 keep
 | --- | --- | --- | --- |
 | Canvas | Responsive page | Responsive page, same functional model | Real output sizes, including 1280×720 and 1920×1080 |
 | Appearance | Light presentation in the current file; earlier dark tokens remain in the source | Dark and Light selected treatments, plus Original comparison | KDE light and dark schemes, plus evaluation treatments in `Look.qml` |
-| Display type | Bodoni Moda | Bodoni Moda for section headings | User KDE font, currently Noto Sans by default |
-| Everyday type | DM Sans | DM Sans | User KDE font |
-| Technical type | System monospace labels | DM Mono | Hack or the user’s fixed font |
+| Display type | Bodoni Moda | Bodoni Moda for section headings | Bodoni Moda for Services headings when the interface font is DM Sans; otherwise the user font |
+| Everyday type | DM Sans | DM Sans | DM Sans for a fresh nested configuration; a user font still overrides |
+| Technical type | System monospace labels | DM Mono | DM Mono for a fresh nested configuration; a user fixed font still overrides |
 | Wallpaper | One Unsplash cygnet photograph | Perth at dusk or river sky by appearance; Original keeps the Unsplash photograph | Repository collection, `DSC_0080.JPG` recommended default |
 | Applications | Simulated catalogue including browser and terminal | Same simulated catalogue | Real installed applications |
 | Taskbar previews | Scaled DOM clones | Scaled DOM clones of prototype windows | PipeWire captures of real windows |
@@ -81,6 +81,7 @@ v0.1 `/`, Ctrl+Shift+K and the Services entry call the manager. Cygnet v0.2 keep
 - Final launcher artwork, to be drawn by hand by Open Studios.
 - Photographer and redistribution record for the repository photographs used as wallpapers.
 - Whether production App history should follow the nine-section prototype manager.
-- Whether production display type should follow the selected Bodoni Moda role or the user’s chosen font.
-- Whether public production screenshots should later show the selected v0.2 language after it has been implemented and reviewed.
-- Production alignment of Services: both prototypes open the manager directly, while production currently opens a compact launcher first. That review is outstanding. It is not a disagreement between the prototypes.
+- Whether public production screenshots should be replaced after the M3.6 appearance has been reviewed.
+- Native KDE window decorations, palettes and menus remain on third-party applications. A Qt widget style, GTK theme and KWin decoration are still later work.
+- Production keeps the 136 px taskbar so live previews remain readable. The prototype taskbar is shorter because its previews are simulated.
+- Light production appearance keeps the current wallpaper rather than switching automatically to the prototype river-sky photograph.

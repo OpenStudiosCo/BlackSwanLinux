@@ -1,6 +1,6 @@
 # Theming
 
-M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. Layout, presentation, animation and capture are unchanged from [M3.3.1](framework-integration.md). The current production schemes still follow that integration. [Cygnet v0.2](../../prototypes/desktop/Cygnet-v0.2.html) is now the visual design reference for later work; it has not replaced these schemes. See [design](../design/README.md) and [implementation considerations](../design/implementation.md). Results and screenshots are in [m3.4.0-results](../../experiments/m3.4.0-results/README.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration).
+M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. M3.6 maps those schemes and the shell chrome onto the Cygnet v0.2 Dark and Light tokens. See [design](../design/README.md) and [implementation](../design/implementation.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration).
 
 ```sh
 tests/desktop/m340.py run                         # interactive review
@@ -58,7 +58,7 @@ None of these need plasmashell. They read `kdeglobals` and listen on the session
 
 `controlHover`, `rowHover` and `desktop` are fixed mixes of those roles. Any KDE colour scheme therefore works, including third-party ones.
 
-The presentation menu now uses the platform Qt Quick Controls style. The KDE style settles its height after opening, so the menu keeps itself anchored above its cell. The Services button and drawer take an optional `theme`, which leaves the M3.2 `ScheduledShell` unchanged.
+The presentation menu now uses the platform Qt Quick Controls style. The KDE style settles its height after opening, so the menu keeps itself anchored above its cell. The Services button takes an optional `theme`. The historical `ScheduledShell` still uses the compact drawer.
 
 ## Configuration
 
@@ -86,21 +86,20 @@ Both are standard `.colors` files in [theme/color-schemes](../../src/platform/kd
 
 | Role | Dark | Light |
 | --- | --- | --- |
-| Window | `#1a1e24` | `#f3f1eb` |
-| Window alternate | `#252b33` | `#e6e3db` |
-| View | `#13161a` | `#fbfaf7` |
-| Button | `#232930` | `#faf9f5` |
-| Text | `#eef0f2` | `#1e252d` |
-| Muted text | `#a3adb8` | `#555e68` |
-| Accent | `#ff7f66` | `#b3301a` |
-| Text on accent | `#1c1210` | `#ffffff` |
+| Window | `#202427` | `#faf9f5` |
+| Window alternate | `#353b3e` | `#e0e4df` |
+| View | `#191e21` | `#eeeee9` |
+| Button | `#16191c` | `#fffef9` |
+| Text | `#f7f3ea` | `#1c2627` |
+| Muted text | `#b7bdbd` | `#505c5c` |
+| Accent | `#ff7967` | `#b32719` |
 | Secondary | `#5cc8bc` | `#0e6b66` |
 
-Every foreground role has at least 4.5:1 contrast against its background. The lowest is 5.85:1 in Dark and 5.11:1 in Light. The accent is limited to the active window, focus and selection. The secondary colour marks windows on other workspaces.
+Every foreground role is checked for at least 4.5:1 contrast against its background. The lowest measured ratios after the M3.6 mapping are 6.02:1 in Dark and 5.44:1 in Light. The accent is limited to the active window, focus and selection. The secondary colour marks windows on other workspaces.
 
 ## Typography
 
-Noto Sans 10 pt and Hack 10 pt, the KDE defaults, remain selected. The shell scales its text from the user's `General/font`, so a larger font enlarges labels and the Services rows. High-DPI output is left to Qt's device pixel ratio.
+A fresh nested or installed Black Swan configuration selects DM Sans 10 pt and DM Mono 10 pt. Bodoni Moda is used for Services section headings while the interface font remains DM Sans. If the user chooses another interface font, that face is used for everyday text, headings and fallbacks. The shell still scales from the user's `General/font`. High-DPI output is left to Qt's device pixel ratio. Bundled fonts live in [`src/platform/fonts`](../../src/platform/fonts) and are loaded by the shell. Nested setup copies them into the session font directory; provisioning installs them in `/usr/share/blackswan/fonts` and the session script copies them into the user font directory. They do not change the host Plasma desktop.
 
 | Font | Ubuntu 26.04 package | Licence | Notes |
 | --- | --- | --- | --- |
@@ -113,7 +112,7 @@ Noto Sans 10 pt and Hack 10 pt, the KDE defaults, remain selected. The shell sca
 | Hack | `fonts-hack` | MIT and Bitstream Vera | KDE default monospace |
 | JetBrains Mono | `fonts-jetbrains-mono` | Apache-2.0 in the Ubuntu package | Monospace alternative |
 
-DM Sans, used by Cygnet v0.1 and by the selected Cygnet v0.2 synthesis, is not packaged in Ubuntu 26.04. Cygnet v0.2 also uses Bodoni Moda for section headings and embeds DM Mono. Historical study faces remain only in Cygnet Studies. `fonts-noto-core` and `fonts-hack` are installed by the Ubuntu provisioning, and `fonts-noto-color-emoji` since M3.4.2. Font notices and redistribution notes are in [design/assets.md](../design/assets.md).
+DM Sans, Bodoni Moda and DM Mono are bundled from the existing SIL OFL sources rather than depending on Ubuntu packages or a network font service. `fonts-dm-mono` exists in Ubuntu 26.04 but is not required. If the bundled faces are missing, the shell falls back to the user's KDE font. Historical study faces remain only in Cygnet Studies. `fonts-noto-core` and `fonts-hack` remain installed by Ubuntu provisioning as platform fallbacks, and `fonts-noto-color-emoji` since M3.4.2. Font notices are in [`src/platform/fonts`](../../src/platform/fonts) and [design/assets.md](../design/assets.md).
 
 ## Icons
 
@@ -180,11 +179,11 @@ The presentation menu is a Qt Quick Controls `Menu` in the platform style. The t
 
 When the menu is taller than the space above the taskbar, its height is limited and the style's own `ListView` becomes interactive and clipped, so the entries scroll. The Breeze style enables that only when the content exceeds the whole window, which is why the shell turns it on for this case. At 32 pt the menu is 221 px tall and fits without scrolling at 1280x720.
 
-The Services drawer is limited in the same way to the output and scrolls its rows in its `Flickable`.
+The Services manager is limited to the output. PresentationShell opens that manager directly.
 
 ## M3.4.2 integration
 
-The presentation menu is now a [ThemeMenu](../../src/platform/kde/theme/ThemeMenu.qml), which holds the Kirigami colour settings, and the Services drawer draws its icons with `ThemeIcon`. `PresentationCell.qml` no longer imports Kirigami.
+The presentation menu is a [ThemeMenu](../../src/platform/kde/theme/ThemeMenu.qml), which holds the Kirigami colour settings. `PresentationCell.qml` no longer imports Kirigami.
 
 Cell labels and placeholders are limited to the cell and elided. The menu is no wider than the taskbar window. At the default 10 pt the appearance is unchanged.
 
@@ -203,8 +202,16 @@ Costs are recorded in [m3.4.2-results](../../experiments/m3.4.2-results/README.m
 
 Verified on KWin 6.8.4, Qt 6.12.1 and KDE Frameworks 6.33, and in the [Ubuntu 26.04 virtual machine](../development/ubuntu-26.04.md#m341-session) with KWin 6.6.7, Qt 6.10.2 and KDE Frameworks 6.24. The shell itself needs no new build dependency.
 
-- Menu and drawer layout are verified for fonts from 6 to 72 pt. System Settings allows sizes up to 999 pt, which are untested.
+- Menu and Services manager layout are verified for fonts from 6 to 72 pt. System Settings allows sizes up to 999 pt, which are untested.
 - The taskbar height is fixed, so labels on cells grow with the font inside a cell of constant height.
 - Konsole's terminal colours come from its own profile and stay dark in Light.
 - GTK applications follow the scheme only where the GTK integration is installed.
 - Without `qqc2-breeze-style`, Qt Quick Controls fall back to another style.
+
+## Preference interaction
+
+Fresh nested configurations receive the Black Swan defaults: `BlackSwanDark`, the swan treatment, opacity 0.94, DM Sans and DM Mono. An existing `desktop.toml`, colour scheme, accent, icon theme, font, wallpaper, taskbar geometry or accessibility setting is left as the user stored it.
+
+KDE colour schemes still apply at runtime, including third-party schemes. A custom accent replaces the Black Swan signal colour. User fonts disable the Bodoni Moda and DM Mono role switch so headings and readings follow the chosen face. Display scaling and reduced-motion settings continue to come from the session.
+
+The host Plasma desktop is not modified.

@@ -2,7 +2,7 @@
 
 Black Swan’s visual identity is represented by [Cygnet v0.2](../../prototypes/desktop/Cygnet-v0.2.html), the selected synthesis of Study 04. Interaction behaviour remains grounded in [Cygnet v0.1](<../../prototypes/desktop/Cygnet v0.1.html>). The historical Still Water, Metropolis and Afterglow explorations are recorded in [Cygnet Studies](../../prototypes/desktop/Cygnet-Studies.html). The production desktop is documented independently in the [desktop specification](../specification.md).
 
-This section records design methodology, visual language, assets and the relationship among the prototypes and the running shell. It does not change production appearance. The current nested desktop still uses the M3.5 treatments until a later visual implementation milestone.
+This section records design methodology, visual language, assets and the relationship among the prototypes and the running shell. M3.6 applies the Cygnet v0.2 language to the production desktop. Public screenshots remain the previously approved set until that appearance has been reviewed.
 
 The central philosophy remains:
 
@@ -27,7 +27,7 @@ Where a prototype and production disagree, record the discrepancy for review. Do
 - [Visual language](visual-language.md) — observed Cygnet v0.2 values, proposed production roles and accessibility notes
 - [Assets and licensing](assets.md) — sourcing policy, temporary launcher artwork and the asset register
 - [Prototypes and discrepancies](prototypes.md) — authority, behaviour differences and outstanding design decisions
-- [Production implementation](implementation.md) — considerations for a later Qt/QML visual milestone
+- [Production implementation](implementation.md) — how M3.6 maps Cygnet v0.2 onto the Qt/QML desktop
 - [Prototype gallery](gallery.md) — genuine browser captures of Cygnet v0.2, with historical study captures identified separately
 
 The [interactive Cygnet v0.2 desktop](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet-v0.2.html) can be opened in a browser without installing the repository. The reproducible source and licence notices are in [`prototypes/desktop/cygnet-v0.2/`](../../prototypes/desktop/cygnet-v0.2/README.md).

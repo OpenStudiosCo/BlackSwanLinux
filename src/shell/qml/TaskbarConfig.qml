@@ -16,10 +16,19 @@ Rectangle {
     width: implicitWidth
     height: implicitHeight
     property real limit: 0
-    radius: look ? look.radius : 6
-    color: look ? look.panel : Theme.surface
-    border.width: look ? look.border : 1
+    radius: look && look.swan ? 0 : look ? look.radius : 6
+    color: look && look.swan ? "transparent" : look ? look.panel : Theme.surface
+    border.width: look && look.swan ? 0 : look ? look.border : 1
     border.color: look ? look.line : Theme.separator
+    SwanSurface {
+        anchors.fill: parent
+        visible: !!(panel.look && panel.look.swan)
+        silhouette: true
+        fill: panel.look ? panel.look.panel : Theme.surface
+        stroke: panel.look ? panel.look.edge : Theme.separator
+        strokeWidth: 1
+        z: -1
+    }
     clip: true
     focus: true
 

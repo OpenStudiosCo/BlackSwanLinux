@@ -1,0 +1,860 @@
+{
+  "size": "1280x720",
+  "label": "before",
+  "runs": [
+    {
+      "run": 1,
+      "idle_closed": {
+        "shell_pid": 51,
+        "shell_pss_mib": 93.44,
+        "session_pss_mib": 212.26,
+        "idle_shell_cpu_percent": 0.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.45
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.42
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 81.9
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.29
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.96
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 93.44
+          }
+        ],
+        "runtime": null
+      },
+      "open_programs_s": 0.553,
+      "programs_open": {
+        "shell_pid": 51,
+        "shell_pss_mib": 113.84,
+        "session_pss_mib": 236.26,
+        "idle_shell_cpu_percent": 29.0,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.73
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.42
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 85.28
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.25
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.96
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 113.83
+          }
+        ],
+        "runtime": null
+      },
+      "open_overview_s": 0.175,
+      "overview_open": {
+        "shell_pid": 51,
+        "shell_pss_mib": 115.88,
+        "session_pss_mib": 239.02,
+        "idle_shell_cpu_percent": 21.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.73
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.42
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 86.06
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.37
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.96
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 115.69
+          }
+        ],
+        "runtime": null
+      },
+      "performance_open": {
+        "shell_pid": 51,
+        "shell_pss_mib": 116.24,
+        "session_pss_mib": 239.3,
+        "idle_shell_cpu_percent": 21.0,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.73
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.42
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 86.06
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.1
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.96
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 116.23
+          }
+        ],
+        "runtime": null
+      },
+      "closed_again": {
+        "shell_pid": 51,
+        "shell_pss_mib": 112.56,
+        "session_pss_mib": 232.17,
+        "idle_shell_cpu_percent": 1.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.62
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.42
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 82.48
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.34
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.97
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 112.56
+          }
+        ],
+        "runtime": null
+      },
+      "reopen_s": 0.216
+    },
+    {
+      "run": 2,
+      "idle_closed": {
+        "shell_pid": 51,
+        "shell_pss_mib": 112.85,
+        "session_pss_mib": 233.4,
+        "idle_shell_cpu_percent": 1.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.56
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.42
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.56
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.25
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.97
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 112.85
+          }
+        ],
+        "runtime": null
+      },
+      "open_programs_s": 0.187,
+      "programs_open": {
+        "shell_pid": 51,
+        "shell_pss_mib": 113.39,
+        "session_pss_mib": 234.67,
+        "idle_shell_cpu_percent": 31.0,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 3.11
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.43
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.62
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.37
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.97
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 113.38
+          }
+        ],
+        "runtime": null
+      },
+      "open_overview_s": 0.185,
+      "overview_open": {
+        "shell_pid": 51,
+        "shell_pss_mib": 114.45,
+        "session_pss_mib": 235.44,
+        "idle_shell_cpu_percent": 21.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 3.11
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.43
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.62
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.25
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.97
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 114.28
+          }
+        ],
+        "runtime": null
+      },
+      "performance_open": {
+        "shell_pid": 51,
+        "shell_pss_mib": 114.15,
+        "session_pss_mib": 236.07,
+        "idle_shell_cpu_percent": 22.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 3.11
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.43
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.6
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.37
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.98
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 114.79
+          }
+        ],
+        "runtime": null
+      },
+      "closed_again": {
+        "shell_pid": 51,
+        "shell_pss_mib": 113.32,
+        "session_pss_mib": 233.21,
+        "idle_shell_cpu_percent": 0.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.23
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.6
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.02
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.43
+          },
+          {
+            "pid": 33,
+            "comm": "kwin_wayland",
+            "pss_mib": 82.85
+          },
+          {
+            "pid": 47,
+            "comm": "sleep",
+            "pss_mib": 3.25
+          },
+          {
+            "pid": 49,
+            "comm": "python3",
+            "pss_mib": 12.98
+          },
+          {
+            "pid": 51,
+            "comm": "blackswan-shell",
+            "pss_mib": 113.32
+          }
+        ],
+        "runtime": null
+      },
+      "reopen_s": 0.226
+    }
+  ],
+  "startup_s": 1.448,
+  "solid_background": {
+    "shell_pid": 51,
+    "shell_pss_mib": 113.34,
+    "session_pss_mib": 233.38,
+    "idle_shell_cpu_percent": 1.0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.23
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.6
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.02
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.45
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 83.04
+      },
+      {
+        "pid": 47,
+        "comm": "sleep",
+        "pss_mib": 3.18
+      },
+      {
+        "pid": 49,
+        "comm": "python3",
+        "pss_mib": 12.98
+      },
+      {
+        "pid": 51,
+        "comm": "blackswan-shell",
+        "pss_mib": 113.34
+      }
+    ],
+    "runtime": null
+  },
+  "wallpaper_restored": {
+    "shell_pid": 51,
+    "shell_pss_mib": 117.83,
+    "session_pss_mib": 238.06,
+    "idle_shell_cpu_percent": 1.0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.23
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.6
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.02
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.45
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 83.04
+      },
+      {
+        "pid": 47,
+        "comm": "sleep",
+        "pss_mib": 3.37
+      },
+      {
+        "pid": 49,
+        "comm": "python3",
+        "pss_mib": 12.98
+      },
+      {
+        "pid": 51,
+        "comm": "blackswan-shell",
+        "pss_mib": 117.83
+      }
+    ],
+    "runtime": null
+  },
+  "gpu": {
+    "available": false,
+    "busy": null
+  },
+  "qml": [],
+  "idle_closed": {
+    "shell_pid": 51,
+    "shell_pss_mib": 93.44,
+    "session_pss_mib": 212.26,
+    "idle_shell_cpu_percent": 0.5,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.23
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.45
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.02
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.42
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 81.9
+      },
+      {
+        "pid": 47,
+        "comm": "sleep",
+        "pss_mib": 3.29
+      },
+      {
+        "pid": 49,
+        "comm": "python3",
+        "pss_mib": 12.96
+      },
+      {
+        "pid": 51,
+        "comm": "blackswan-shell",
+        "pss_mib": 93.44
+      }
+    ],
+    "runtime": null
+  },
+  "open_programs_s": 0.553,
+  "programs_open": {
+    "shell_pid": 51,
+    "shell_pss_mib": 113.84,
+    "session_pss_mib": 236.26,
+    "idle_shell_cpu_percent": 29.0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.23
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.73
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.02
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.42
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 85.28
+      },
+      {
+        "pid": 47,
+        "comm": "sleep",
+        "pss_mib": 3.25
+      },
+      {
+        "pid": 49,
+        "comm": "python3",
+        "pss_mib": 12.96
+      },
+      {
+        "pid": 51,
+        "comm": "blackswan-shell",
+        "pss_mib": 113.83
+      }
+    ],
+    "runtime": null
+  },
+  "open_overview_s": 0.175,
+  "overview_open": {
+    "shell_pid": 51,
+    "shell_pss_mib": 115.88,
+    "session_pss_mib": 239.02,
+    "idle_shell_cpu_percent": 21.5,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.23
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.73
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.02
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.42
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 86.06
+      },
+      {
+        "pid": 47,
+        "comm": "sleep",
+        "pss_mib": 3.37
+      },
+      {
+        "pid": 49,
+        "comm": "python3",
+        "pss_mib": 12.96
+      },
+      {
+        "pid": 51,
+        "comm": "blackswan-shell",
+        "pss_mib": 115.69
+      }
+    ],
+    "runtime": null
+  },
+  "performance_open": {
+    "shell_pid": 51,
+    "shell_pss_mib": 116.24,
+    "session_pss_mib": 239.3,
+    "idle_shell_cpu_percent": 21.0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.23
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.73
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.02
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.42
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 86.06
+      },
+      {
+        "pid": 47,
+        "comm": "sleep",
+        "pss_mib": 3.1
+      },
+      {
+        "pid": 49,
+        "comm": "python3",
+        "pss_mib": 12.96
+      },
+      {
+        "pid": 51,
+        "comm": "blackswan-shell",
+        "pss_mib": 116.23
+      }
+    ],
+    "runtime": null
+  },
+  "closed_again": {
+    "shell_pid": 51,
+    "shell_pss_mib": 112.56,
+    "session_pss_mib": 232.17,
+    "idle_shell_cpu_percent": 1.5,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.23
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.62
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.02
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.42
+      },
+      {
+        "pid": 33,
+        "comm": "kwin_wayland",
+        "pss_mib": 82.48
+      },
+      {
+        "pid": 47,
+        "comm": "sleep",
+        "pss_mib": 3.34
+      },
+      {
+        "pid": 49,
+        "comm": "python3",
+        "pss_mib": 12.97
+      },
+      {
+        "pid": 51,
+        "comm": "blackswan-shell",
+        "pss_mib": 112.56
+      }
+    ],
+    "runtime": null
+  },
+  "reopen_s": 0.216
+}

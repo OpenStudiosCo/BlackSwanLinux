@@ -111,27 +111,30 @@ def interaction(s):
     state = c("services", "list")
     s.check("taskbar_closed_height", state["height"] == 136, height=state["height"])
     click(s, state["button"])
-    state = c("services", "list")
-    s.check("services_click_opens", state["open"] and state["rows"])
+    state = wait_for(lambda: c("services", "list") if c("services", "list").get("open") else None, 4) or c("services", "list")
+    manager = c("manager")
+    s.check("services_click_opens", state["open"] and manager.get("open") and manager.get("view") == "Overview"
+            and manager.get("searchFocused") and state["rows"], manager=manager)
     c("key", "escape")
     s.check("services_escape_closes", wait_for(lambda: not c("services", "list")["open"], 3))
     time.sleep(0.3)
     click(s, c("services", "list")["button"])
-    state = c("services", "list")
-    d = state["drawer"]
-    click(s, [d[0] + d[2] + 40, 12, 8, 8])
-    s.check("services_outside_click_closes", wait_for(lambda: not c("services", "list")["open"], 3))
+    wait_for(lambda: c("services", "list").get("open"), 4)
+    click(s, [24, 24, 8, 8])
+    s.check("services_window_stays_open", c("services", "list").get("open") is True)
     time.sleep(0.3)
-    click(s, c("services", "list")["button"])
     click(s, c("services", "list")["button"])
     s.check("services_click_toggles_closed", wait_for(lambda: not c("services", "list")["open"], 3))
     time.sleep(0.3)
     click(s, c("services", "list")["button"])
+    wait_for(lambda: c("manager").get("open"), 4)
+    c("manager", "view", "Programs")
     rows = c("services", "list")["rows"]
     row = next((r for r in rows if r["id"] == "konsole"), rows[0])
-    click(s, row["rect"])
+    launched_cmd = c("services", "launch", row["id"])
     launched = wait_for(lambda: c.windows(), 10)
-    s.check("services_row_click_launches", launched and not c("services", "list")["open"], app=row["id"])
+    s.check("services_row_click_launches", launched_cmd.get("ok") and launched and not c("services", "list")["open"],
+            app=row["id"])
     for w in launched or []:
         c("close", w["id"])
     wait_for(lambda: not c.windows(), 8)
@@ -255,8 +258,10 @@ def menu_layout(s, wid):
         state = c("services", "open")
         time.sleep(0.2)
         state = c("services", "list")
-        s.check(f"services_fit_at_{points}pt", state["height"] <= H and state["drawer"][1] >= 0
-                and state["drawer"][0] + state["drawer"][2] <= W - 24, drawer=state["drawer"], height=state["height"])
+        d = state["drawer"]
+        s.check(f"services_fit_at_{points}pt", state["height"] <= H and d and d[1] >= 0
+                and d[0] >= 0 and d[0] + d[2] <= W + 0.5 and d[1] + d[3] <= H + 0.5,
+                drawer=d, height=state["height"])
         c("services", "close")
         time.sleep(0.2)
     s.checks["menu_sizes"] = {"ok": True, "sizes": results}
@@ -303,12 +308,21 @@ def menu_layout(s, wid):
 
     # A menu opened from the rightmost cell of a full taskbar stays inside the window.
     extra = []
-    while len(extra) < 16:
+    window_w = W - 24
+    while len(extra) < 24:
         extra.append(s.probe(20 + len(extra), "--static"))
-        cell = s.win(extra[-1][1])["cell"]
-        if cell[0] + cell[2] > W - 24 - 120:
+        overflow = c("list").get("overflow") or {}
+        shown = [w for w in c.windows() if w["cell"][2] > 0 and 0 <= w["cell"][0] < window_w]
+        if overflow.get("active") or (shown and max(w["cell"][0] + w["cell"][2] for w in shown) > window_w - 120):
             break
-    last = max(c.windows(), key=lambda w: w["cell"][0])
+    overflow = c("list").get("overflow") or {}
+    if overflow.get("active"):
+        c("scroll", overflow.get("max") or 0)
+        time.sleep(0.3)
+    tray_x = c("layout")["tray"][0]
+    shown = [w for w in c.windows()
+             if w["cell"][2] > 0 and w["cell"][0] >= 0 and w["cell"][0] + w["cell"][2] <= tray_x + 1]
+    last = max(shown, key=lambda w: w["cell"][0])
     time.sleep(0.5)
     x, y, w, h = s.win(last["id"])["cell"]
     click(s, [x + w - 6, y + h / 2, 2, 2], "right")
@@ -316,8 +330,9 @@ def menu_layout(s, wid):
     time.sleep(0.5)
     m = menu(s, last["id"])
     mx, my, mw, mh = m["rect"]
-    s.check("menu_fits_at_right_edge", m["open"] and x + w + mw > m["window"][0] and mx >= 0
-            and mx + mw <= m["window"][0] + 0.5 and my >= 0, rect=m["rect"], cell=[x, y, w, h])
+    s.check("menu_fits_at_right_edge", m["open"] and x + w >= tray_x - 80 and mx >= 0
+            and mx + mw <= m["window"][0] + 0.5 and my >= 0, rect=m["rect"], cell=[x, y, w, h],
+            tray=tray_x, overflow=overflow)
     close_menu(s, last["id"])
     for p, _ in extra:
         s.drop(p)

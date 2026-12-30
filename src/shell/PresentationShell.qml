@@ -35,8 +35,7 @@ Window {
     Screen.onWidthChanged: widthRetries = 0
     // Room above the taskbar for the presentation menu, which grows with the font.
     readonly property real menuRoom: Math.min(Screen.height - closedHeight, Math.max(140, Math.ceil(bar.menuHeight) + 8))
-    height: servicesOpen ? closedHeight + drawer.height + 8
-            : bar.menuOpen ? closedHeight + menuRoom
+    height: bar.menuOpen ? closedHeight + menuRoom
             : quickOpen ? closedHeight + quick.height + 8
             : configOpen ? closedHeight + taskbarConfig.height + 8
             : trayMenu.visible ? closedHeight + trayMenu.height + 8
@@ -78,22 +77,21 @@ Window {
     readonly property var desktopConfig: DesktopConfig
 
     function setServicesOpen(open) {
-        servicesOpen = open
-        if (open) {
-            catalog.refresh()
-            shell.requestActivate()
-            keyCatcher.forceActiveFocus()
-        }
+        if (open)
+            openManager("Overview")
+        else
+            closeManager()
     }
 
     function launchApplication(id) {
         var ok = launcher.launch(id)
-        setServicesOpen(false)
+        closeManager()
         return ok
     }
 
     function openManager(section) {
         managerOpen = true
+        servicesOpen = true
         manager.open(section || "Overview")
     }
 
@@ -105,6 +103,7 @@ Window {
     function closeManager() {
         manager.visible = false
         managerOpen = false
+        servicesOpen = false
         monitor.sampling = false
     }
 
@@ -267,21 +266,22 @@ Window {
         var buttonAt = servicesButton.mapToItem(null, 0, 0)
         var rows = []
         var hidden = hiddenWindows()
-        if (servicesOpen) {
+        if (manager.visible) {
             for (var i = 0; i < catalog.applications.length; i++) {
                 var app = catalog.applications[i]
-                rows.push({ id: app.id, name: app.name, rect: drawer.rowRect(app.id) })
+                rows.push({ id: app.id, name: app.name, rect: [] })
             }
             for (var j = 0; j < hidden.length; j++)
-                rows.push({ id: hidden[j].id, name: hidden[j].name, rect: drawer.rowRect(hidden[j].id), hidden: true })
+                rows.push({ id: hidden[j].id, name: hidden[j].name, rect: [], hidden: true })
         }
+        var managerAt = manager.visible ? [manager.x, manager.y, manager.width, manager.height] : []
         return {
             ok: true,
-            open: servicesOpen,
+            open: manager.visible,
             applications: catalog.applications,
             hidden: hidden,
             button: [buttonAt.x, buttonAt.y, servicesButton.width, servicesButton.height],
-            drawer: servicesOpen ? [drawer.x, drawer.y, drawer.width, drawer.height] : [],
+            drawer: managerAt,
             rows: rows,
             height: shell.height
         }
@@ -296,7 +296,7 @@ Window {
             treatment: desktopConfig.treatment,
             taskbar: [shell.width, shell.height],
             chrome: [chrome.x, chrome.y, chrome.width, chrome.height],
-            chrome_color: Theme.rgb(Theme.surface),
+            chrome_color: Theme.rgb(look.chromeBase),
             tray: tray.state().rect,
             controls: debugControls.active ? [debugControls.x + chrome.x, debugControls.y + chrome.y,
                                               debugControls.width, debugControls.height] : []
@@ -390,12 +390,18 @@ Window {
         onActivateWindow: function(id) { shell.activateWindow(id) }
         onShowApplication: function(id) { shell.showApplication(id) }
         onLaunchCatalog: function(id) { shell.launchApplication(id) }
-        onClosedByUser: shell.managerOpen = false
+        onClosedByUser: {
+            shell.managerOpen = false
+            shell.servicesOpen = false
+        }
         onVisibleChanged: {
             shell.managerOpen = visible
+            shell.servicesOpen = visible
             if (visible) {
                 windows = shell.windowRows()
                 hiddenWindows = shell.hiddenWindows()
+            } else {
+                shell.requestActivate()
             }
         }
     }
@@ -407,9 +413,8 @@ Window {
 
     MouseArea {
         anchors.fill: parent
-        visible: shell.servicesOpen || shell.quickOpen || shell.configOpen || trayMenu.visible
+        visible: shell.quickOpen || shell.configOpen || trayMenu.visible
         onClicked: {
-            if (shell.servicesOpen) shell.setServicesOpen(false)
             if (shell.quickOpen) shell.setQuickOpen(false)
             if (shell.configOpen) shell.setConfigOpen(false)
             if (trayMenu.visible) shell.closeTrayMenu()
@@ -418,46 +423,14 @@ Window {
 
     Item {
         id: keyCatcher
-        focus: shell.servicesOpen || shell.quickOpen || shell.configOpen
+        focus: shell.quickOpen || shell.configOpen || manager.visible
         Keys.onPressed: function(event) {
             if (event.key !== Qt.Key_Escape) return
-            if (shell.servicesOpen) shell.setServicesOpen(false)
+            if (manager.visible) shell.closeManager()
             if (shell.quickOpen) shell.setQuickOpen(false)
             if (shell.configOpen) shell.setConfigOpen(false)
             if (trayMenu.visible) shell.closeTrayMenu()
             event.accepted = true
-        }
-    }
-
-    ServicesDrawer {
-        id: drawer
-        visible: shell.servicesOpen
-        applications: catalog.applications
-        inventory: inventory
-        windows: shell.hiddenWindows()
-        theme: Theme
-        look: look
-        iconComponent: ThemeIcon {}
-        limit: shell.Screen.height - shell.closedHeight - 8
-        x: Math.max(0, Math.min(chrome.x, shell.width - width))
-        y: chrome.y - height - 8
-        z: 2
-        onChosen: function(id) {
-            if (catalog.application(id).id)
-                shell.launchApplication(id)
-            else {
-                var program = inventory.program(id)
-                if (program.path) {
-                    launcher.launchFile(program.path)
-                    shell.setServicesOpen(false)
-                }
-            }
-        }
-        onWindowChosen: function(id) { shell.activateWindow(id) }
-        onWindowShown: function(id) { shell.showApplication(id) }
-        onManageRequested: {
-            shell.setServicesOpen(false)
-            shell.openManager("Programs")
         }
     }
 
@@ -479,10 +452,19 @@ Window {
         visible: false
         width: 180
         height: Math.max(8, trayMenuColumn.height + 8)
-        radius: look.radius
-        color: look.panel
-        border.width: look.border
+        radius: look.swan ? 0 : look.radius
+        color: look.swan ? "transparent" : look.panel
+        border.width: look.swan ? 0 : look.border
         border.color: look.line
+        SwanSurface {
+            anchors.fill: parent
+            visible: look.swan
+            silhouette: true
+            fill: look.panel
+            stroke: look.edge
+            strokeWidth: look.border
+            z: -1
+        }
         x: Math.max(0, Math.min(chrome.x + chrome.width - width, shell.width - width))
         y: chrome.y - height - 8
         z: 4
@@ -544,10 +526,20 @@ Window {
         readonly property real trayWidth: tray.implicitWidth
         width: Math.min(shell.width, Math.max(64, servicesButton.width + bar.implicitWidth + trayWidth + 28 + debugWidth))
         height: chromeHeight
-        radius: look.chromeRadius
-        color: look.chrome
-        border.width: look.border
+        radius: look.swan ? 0 : look.chromeRadius
+        color: look.swan ? "transparent" : look.chrome
+        border.width: look.swan ? 0 : look.border
         border.color: look.line
+        clip: look.swan
+
+        SwanSurface {
+            anchors.fill: parent
+            visible: look.swan
+            silhouette: true
+            fill: look.chrome
+            stroke: look.edge
+            strokeWidth: look.border
+        }
         visible: bar.taskbarShown
         z: 1
 
@@ -555,9 +547,10 @@ Window {
             id: servicesButton
             x: 8
             anchors.verticalCenter: parent.verticalCenter
-            open: shell.servicesOpen
+            open: manager.visible
             theme: Theme
-            onToggled: shell.setServicesOpen(!shell.servicesOpen)
+            look: look
+            onToggled: shell.setServicesOpen(!manager.visible)
         }
 
         PresentationBar {

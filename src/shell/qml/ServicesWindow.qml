@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
 import BlackSwan.Theme 1.0
 import "../../platform/kde/theme"
 
@@ -40,11 +41,25 @@ Window {
 
     readonly property var views: ["Overview", "Programs", "Settings", "System units", "Startup",
                                   "Performance", "Users", "Details"]
+
+    function navIcon(name) {
+        var files = {
+            "Overview": "layout-dashboard.svg",
+            "Programs": "blocks.svg",
+            "Settings": "settings-2.svg",
+            "System units": "list-tree.svg",
+            "Startup": "power.svg",
+            "Performance": "activity.svg",
+            "Users": "users-round.svg",
+            "Details": "cpu.svg"
+        }
+        return Qt.resolvedUrl("../icons/" + (files[name] || "blocks.svg"))
+    }
     readonly property bool liveView: visible && (view === "Overview" || view === "Performance"
                                                  || view === "Users" || view === "Details")
 
-    width: 920
-    height: 580
+    width: Math.min(920, Screen.width - 48)
+    height: Math.min(580, Screen.height - 168)
     minimumWidth: 640
     minimumHeight: 420
     title: "Services"
@@ -83,12 +98,21 @@ Window {
             programs: inventory.programs.length,
             processes: monitor.processes.length,
             systemd: monitor.systemdAvailable,
-            sampling: monitor.sampling
+            sampling: monitor.sampling,
+            searchFocused: searchField.activeFocus
         }
     }
 
     function matches(text) {
         return !query || String(text).toLowerCase().indexOf(query.toLowerCase()) >= 0
+    }
+
+    function launchSearch() {
+        var rows = inventory.search(query)
+        if (!rows.length)
+            return
+        launcher.launchFile(rows[0].path)
+        manager.dismiss()
     }
 
     readonly property var programRows: {
@@ -273,35 +297,35 @@ Window {
 
         Rectangle {
             width: parent.width
-            height: 44
+            height: look.swan ? 52 : 44
             color: look.panel
             border.width: 0
             Row {
                 anchors.fill: parent
                 anchors.margins: 8
-                spacing: 8
+                spacing: 10
                 Text {
+                    id: managerTitle
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Services"
                     color: Theme.text
-                    font: Theme.text13
+                    font: look.swan ? Qt.font({ family: Theme.displayFamily, italic: Theme.swanFonts, pixelSize: Theme.size(22) }) : Theme.text13
                 }
                 TextField {
                     id: searchField
-                    width: Math.min(280, manager.width - 280)
+                    width: Math.min(280, Math.max(140, manager.width - managerTitle.width - 180))
                     height: 28
+                    anchors.verticalCenter: parent.verticalCenter
                     placeholderText: view === "Programs" ? "Search installed programs"
                                      : view === "Settings" ? "Search settings"
                                      : "Find a program, process, PID or user"
                     text: manager.query
                     onTextChanged: manager.query = text
-                    Keys.onReturnPressed: {
-                        if (view === "Programs" && inventory.search(query).length)
-                            launcher.launchFile(inventory.search(query)[0].path)
-                    }
+                    Keys.onReturnPressed: manager.launchSearch()
                 }
-                Item { width: Math.max(0, parent.width - 520); height: 1 }
+                Item { width: Math.max(0, parent.width - managerTitle.width - searchField.width - 160); height: 1 }
                 Button {
+                    anchors.verticalCenter: parent.verticalCenter
                     text: "Refresh"
                     onClicked: {
                         inventory.refresh()
@@ -319,12 +343,12 @@ Window {
 
         Row {
             width: parent.width
-            height: parent.height - 44
+            height: parent.height - (look.swan ? 52 : 44)
 
             Rectangle {
                 width: manager.width < 760 ? parent.width : look.navWidth
                 height: manager.width < 760 ? 36 : parent.height
-                color: Theme.surfaceRaised
+                color: look.swan ? look.rail : Theme.surfaceRaised
                 visible: manager.width >= 760
                 Column {
                     anchors.fill: parent
@@ -335,12 +359,28 @@ Window {
                         Rectangle {
                             required property string modelData
                             width: parent.width
-                            height: 28
-                            radius: Math.max(0, look.radius - 4)
-                            color: manager.view === modelData ? Theme.control : (navPointer.containsMouse ? Theme.rowHover : "transparent")
+                            height: look.swan ? 32 : 28
+                            radius: look.swan ? 3 : Math.max(0, look.radius - 4)
+                            color: manager.view === modelData ? Theme.rowHover : (navPointer.containsMouse ? Theme.rowHover : "transparent")
+                            Rectangle {
+                                visible: look.swan && manager.view === modelData
+                                width: 3
+                                height: parent.height
+                                color: Theme.accent
+                            }
+                            Kirigami.Icon {
+                                visible: look.swan
+                                anchors.verticalCenter: parent.verticalCenter
+                                x: 10
+                                width: look.icon
+                                height: look.icon
+                                source: manager.navIcon(modelData)
+                                isMask: true
+                                color: manager.view === modelData ? Theme.accent : Theme.textMuted
+                            }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                x: 8
+                                x: look.swan ? 36 : 8
                                 text: modelData
                                 color: Theme.text
                                 font: Theme.text11
@@ -417,9 +457,12 @@ Window {
                             spacing: 6
 
                             Text {
-                                text: view === "Settings" && panel ? panel : view === "Overview" ? "Running software" : view
+                                text: view === "Settings" && panel ? panel
+                                      : view === "Overview" ? "Running software"
+                                      : view === "Programs" ? "Installed programs"
+                                      : view
                                 color: Theme.text
-                                font: Theme.text13
+                                font: look.swan ? Qt.font({ family: Theme.displayFamily, italic: Theme.swanFonts, pixelSize: Theme.size(22) }) : Theme.text13
                             }
 
                             // Overview
@@ -508,21 +551,21 @@ Window {
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: modelData.header ? "" : String(modelData.pid)
                                                 color: Theme.textMuted
-                                                font: Theme.text10
+                                                font: look.swan ? Theme.monoSmall : Theme.text10
                                             }
                                             Text {
                                                 width: 64
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: modelData.header ? "" : Number(modelData.cpu).toFixed(1) + "%"
                                                 color: Theme.text
-                                                font: Theme.text10
+                                                font: look.swan ? Theme.monoSmall : Theme.text10
                                             }
                                             Text {
                                                 width: 72
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: modelData.header ? "" : modelData.rss + " kB"
                                                 color: Theme.text
-                                                font: Theme.text10
+                                                font: look.swan ? Theme.monoSmall : Theme.text10
                                             }
                                             Text {
                                                 anchors.verticalCenter: parent.verticalCenter
@@ -592,7 +635,7 @@ Window {
                                             height: visible ? 56 : 0
                                             visible: manager.matches(modelData.id + " " + modelData.description)
                                                      && (!modelData.module || manager.moduleAvailable(modelData.module))
-                                            radius: look.radius
+                                            radius: look.swan ? look.chromeRadius : look.radius
                                             color: Theme.surfaceRaised
                                             border.width: look.border
                                             border.color: look.line
@@ -683,7 +726,7 @@ Window {
                                     Row {
                                         spacing: 6
                                         Repeater {
-                                            model: ["#3d7eff", "#ffb481", "#72dfbf", "#bda2ff", "#d93419"]
+                                            model: ["#ff7967", "#b32719", "#3d7eff", "#72dfbf", "#d93419"]
                                             Rectangle {
                                                 required property string modelData
                                                 width: 22
@@ -716,7 +759,7 @@ Window {
                                     Text { text: "Visual treatment"; color: Theme.textMuted; font: Theme.text10 }
                                     ComboBox {
                                         width: 180
-                                        model: ["baseline", "cygnet", "glass", "classic"]
+                                        model: ["swan", "baseline", "cygnet", "glass", "classic"]
                                         currentIndex: Math.max(0, model.indexOf(config.treatment))
                                         onActivated: config.treatment = currentText
                                     }
@@ -980,14 +1023,14 @@ Window {
 
                         Text {
                             id: programsTitle
-                            text: "Programs"
+                            text: "Installed programs"
                             color: Theme.text
-                            font: Theme.text13
+                            font: look.swan ? Qt.font({ family: Theme.displayFamily, italic: Theme.swanFonts, pixelSize: Theme.size(22) }) : Theme.text13
                         }
                         Row {
                             id: programsFilters
                             anchors.top: programsTitle.bottom
-                            anchors.topMargin: 6
+                            anchors.topMargin: 10
                             spacing: 6
                             Repeater {
                                 model: ["All", "graphical", "terminal"]
@@ -1125,7 +1168,17 @@ Window {
 
     Shortcut {
         sequence: "Escape"
-        onActivated: desktopMenu.visible = false
+        onActivated: {
+            if (desktopMenu.visible)
+                desktopMenu.visible = false
+            else
+                manager.dismiss()
+        }
+    }
+
+    function dismiss() {
+        visible = false
+        closedByUser()
     }
     Shortcut {
         sequence: "Ctrl+F"
@@ -1142,10 +1195,6 @@ Window {
     Shortcut {
         sequence: "Return"
         enabled: view === "Programs"
-        onActivated: {
-            var rows = inventory.search(query)
-            if (rows.length)
-                launcher.launchFile(rows[0].path)
-        }
+        onActivated: manager.launchSearch()
     }
 }

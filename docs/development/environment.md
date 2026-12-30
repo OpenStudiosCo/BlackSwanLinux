@@ -94,7 +94,7 @@ Keep four kinds of image separate:
 
 Capture public and acceptance shots with `spectacle` inside the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The nested desktop now paints a wallpaper. Public screenshots still show the previously approved solid-colour desktop.
 
-Refresh `docs/screenshots/` when the approved default appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
+Refresh `docs/screenshots/` when the approved default appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. M3.6 acceptance captures are in `experiments/m3.6-results/` and do not replace the public files until review. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
 
 ## Portability issues
 
@@ -175,6 +175,8 @@ tests/desktop/m32.py run
 tests/desktop/m33.py test --headless
 tests/desktop/m36.py test --headless
 tests/desktop/m36.py providers --headless
+python3 tests/desktop/m36_capture.py --size 1280x720 --label after --no-build
+python3 tests/desktop/m36_measure.py --size 1280x720 --label after --no-build
 tests/desktop/m33.py run --demo --debug
 ```
 

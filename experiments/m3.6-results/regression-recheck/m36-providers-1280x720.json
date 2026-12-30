@@ -1,0 +1,92 @@
+{
+  "mode": "providers",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "production_clock_rendered": {
+      "ok": true,
+      "time": "1:01\u202fAM",
+      "date": "12/31/26"
+    },
+    "production_session_is_not_fake": {
+      "ok": true,
+      "fake": false
+    },
+    "nested_network_provider_unavailable": {
+      "ok": true,
+      "network": {
+        "available": false,
+        "connected": false,
+        "kind": "",
+        "name": "",
+        "strength": -1
+      }
+    },
+    "nested_power_provider_unavailable": {
+      "ok": true,
+      "power": {
+        "available": false,
+        "charging": false,
+        "low": false,
+        "percentage": -1,
+        "present": false
+      }
+    },
+    "status_notifier_watcher_available": {
+      "ok": true,
+      "tray": {
+        "available": true,
+        "items": [],
+        "overflow": 0
+      }
+    },
+    "production_quick_settings_open": {
+      "ok": true,
+      "quick": {
+        "audioAvailable": true,
+        "muted": false,
+        "networkAvailable": false,
+        "open": true,
+        "powerPresent": false,
+        "rect": [
+          422,
+          6,
+          320,
+          185
+        ],
+        "volume": 1
+      }
+    },
+    "production_quick_settings_escape": {
+      "ok": true
+    },
+    "hung_tray_item_registers": {
+      "ok": true,
+      "pid": 96,
+      "output": ""
+    },
+    "unresponsive_tray_item_does_not_freeze_shell": {
+      "ok": true,
+      "elapsed": 0.38478072699945187,
+      "quick": {
+        "audioAvailable": true,
+        "muted": false,
+        "networkAvailable": false,
+        "open": true,
+        "powerPresent": false,
+        "rect": [
+          422,
+          6,
+          320,
+          185
+        ],
+        "volume": 1
+      },
+      "listed": true
+    },
+    "providers_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

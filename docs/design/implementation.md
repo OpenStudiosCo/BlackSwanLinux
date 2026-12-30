@@ -1,42 +1,45 @@
-# Production implementation considerations
+# Production implementation
 
-This page describes how the Cygnet v0.2 visual language could later be applied to the existing production desktop. It is not an implementation plan for the current milestone. Production behaviour, tests and public screenshots stay as they are until a later visual milestone is approved.
+This page records how Cygnet v0.2 is applied to the production Qt/QML desktop. Production behaviour, tests and public screenshots remain independently documented. Public screenshots stay unchanged until the new appearance has been reviewed.
 
 ## Current foundation
 
-The running shell is Qt 6 and QML on KWin, with KDE appearance integration. Theme roles come from Kirigami and `kdeglobals`. Evaluation treatments live in [`Look.qml`](../../src/shell/qml/Look.qml): baseline, cygnet, glass and classic. Those treatments are not Cygnet v0.2.
+The running shell is Qt 6 and QML on KWin, with KDE appearance integration. Theme roles come from Kirigami and `kdeglobals`. [`Look.qml`](../../src/shell/qml/Look.qml) provides the swan treatment as the fresh default, and keeps baseline, cygnet, glass and classic as evaluation treatments.
 
-User-controlled appearance already includes colour scheme, accent, icons, fonts, wallpaper, taskbar geometry and animation. Native applications keep their own decorations and toolkits. Platform independence remains an ongoing requirement: portable presentation should not grow new KDE-only assumptions without an adapter.
+User-controlled appearance includes colour scheme, accent, icons, fonts, wallpaper, taskbar geometry and animation. Native applications keep their own decorations and toolkits. Platform independence remains an ongoing requirement.
 
-## Preferred approach
+## Approach
 
-Prefer lightweight, reusable visual primitives and shared styling. Tokens for colour, radius, spacing, type roles and elevation can extend the existing theme and `Look` path. A large new architecture, framework or abstraction layer should wait until the design has been validated in production.
+M3.6 extends the existing theme and `Look` path with shared tokens and [`SwanSurface.qml`](../../src/shell/qml/SwanSurface.qml). There is no separate theme framework.
 
-Keep KDE in charge of user fonts and colour schemes unless a later decision says otherwise. Black Swan identity should survive a user font change, a custom accent, a solid background and either light or dark appearance.
+KDE remains in charge of user fonts and colour schemes. Black Swan identity survives a user font change, a custom accent, a solid background and either light or dark appearance.
 
-The selected synthesis already provides Dark and Light token sets, DM Sans, Bodoni Moda, DM Mono, the raised-corner silhouette and a restrained red accent. Historical study faces and study-specific geometry are not the production target.
+The selected synthesis provides Dark and Light token sets, DM Sans, Bodoni Moda, DM Mono, the raised-corner silhouette and a restrained red accent. Historical study faces and study-specific geometry are not the production target.
 
-## Likely work, later
+## Implemented work
 
 - Map v0.2 roles onto existing theme tokens without copying every CSS pixel.
 - Restyle the taskbar, preview cells, overlay controls, Services surfaces, menus and quick settings.
-- Decide whether production bundles DM Sans, Bodoni Moda and DM Mono or keeps packaged equivalents beside the user’s KDE font.
-- Replace or hide the temporary swan only after Open Studios supplies the hand-drawn mark. Until then, production can keep its current Services icon.
-- Review the production compact Services launcher against the direct manager interaction established by both Cygnet v0.1 and Cygnet v0.2. Do not change that behaviour until the review decides it.
-- Recapture public production screenshots only after the new appearance is implemented, reviewed and approved.
+- Bundle DM Sans, Bodoni Moda Italic and DM Mono from the existing licensed sources, with OFL notices, and keep fallbacks.
+- Keep the licensed hamburger Services icon until Open Studios supplies the hand-drawn mark. The temporary swan is not copied into production branding.
+- Open the Services manager directly, matching both Cygnet prototypes.
 
-## Challenges and experiments
+## Remaining integration
 
-- **1280×720.** The Dell target has little vertical room. The selected Services window and nine-section rail need a native layout check.
-- **Integrated graphics and software rendering.** Shadows, translucency and live previews must stay economical on the Yoga workstation and the AMD laptop.
-- **Taskbar and Services performance.** Opening Services already adds a live preview of the manager. Visual restyling must not restart process sampling or capture work.
-- **Native applications.** Kate, Dolphin, Konsole and System Settings will not automatically adopt Black Swan window chrome. Identity has to survive mixed native windows.
-- **Accessibility.** Keyboard overlay controls, large fonts, 1.25 scale, reduced motion and coarse pointers are already specification concerns.
-- **Font packaging.** DM Sans, Bodoni Moda and DM Mono are not all packaged in Ubuntu 26.04. Bundling OFL fonts needs notices and a packaging decision.
-- **Blur and translucency.** Glass already showed that alpha is not the same as a measured blur. The v0.2 taskbar uses a translucent fill; production should measure the cost.
-- **Photography.** Production already paints wallpapers. A visual pass should keep missing-image fallback and decode limits.
-- **Beyond KDE and Ubuntu.** Any new visual token should remain expressible without Kirigami-only APIs where practical.
+- Native Kate, Dolphin, Konsole and System Settings windows keep Breeze decorations and palettes. Black Swan identity has to survive mixed native windows.
+- Public production screenshots still show the previously approved appearance.
+- App history, Inspect and the shared object model remain deferred.
+- The production taskbar stays 136 px tall because live window previews need that height.
 
-## Out of scope now
+## Challenges
 
-Do not implement the new visual language in production in this milestone. Do not rebuild the desktop, reprovision the VM, or expand into Inspect, history, shared object models or further platform engineering as part of this documentation work.
+- **1280×720.** The Dell target has little vertical room. The Services manager is capped to the output.
+- **Integrated graphics.** Swan surfaces use Shape fills and a 1 px edge. There is no mandatory compositor blur.
+- **Taskbar and Services performance.** Opening Services still adds a live preview of the manager. Sampling stays on-demand.
+- **Accessibility.** Keyboard overlay controls, large fonts, 1.25 scale, reduced motion and coarse pointers remain specification concerns.
+- **Font packaging.** Fonts are bundled with the shell and copied into the nested session. Ubuntu package mappings stay separate.
+- **Photography.** Production keeps missing-image fallback and decode limits. Light does not auto-switch wallpaper.
+
+## Out of scope
+
+Do not implement App history, Inspect, a shared object model, a complete Qt widget style, a GTK theme or a KWin decoration plugin as part of this visual milestone.

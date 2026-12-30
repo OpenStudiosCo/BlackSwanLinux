@@ -35,10 +35,13 @@ Rectangle {
     radius: cell.config && cell.config.treatment === "classic" ? 0
             : cell.config && cell.config.treatment === "glass" ? 8
             : cell.config && cell.config.treatment === "cygnet" ? 5
+            : cell.config && cell.config.treatment === "swan" ? 4
             : 3
     visible: handle.isWindow && representation !== "hidden"
     color: presentation.inFlight ? Theme.surfaceSunken : handle.active ? Theme.accent
            : handle.minimized ? Theme.surfaceSunken : Theme.surfaceRaised
+    border.width: cell.config && cell.config.treatment === "swan" ? 1 : 0
+    border.color: handle.active ? Theme.accent : Theme.separator
 
     PreviewCapture {
         id: capture

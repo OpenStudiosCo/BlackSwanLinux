@@ -87,16 +87,16 @@ def test(s):
 
     state = c("services", "list")
     click(s, state["button"])
-    drawer = wait_for(lambda: c("services", "list") if c("services", "list").get("open") else None, 3) or c("services", "list")
-    s.check("launcher_still_opens", drawer.get("open") and drawer.get("rows"),
-            open=drawer.get("open"), rows=len(drawer.get("rows") or []), drawer=drawer.get("drawer"))
+    opened = wait_for(lambda: c("manager") if c("manager").get("open") else None, 4) or c("manager")
+    s.check("launcher_still_opens", opened.get("open") and opened.get("view") == "Overview",
+            open=opened.get("open"), view=opened.get("view"), manager=opened)
     c("key", "escape")
     s.check("launcher_escape_closes", wait_for(lambda: not c("services", "list")["open"], 3))
 
     treatment = c("desktop", "treatment", "glass")
     s.check("glass_treatment_applies", treatment.get("treatment") == "glass", treatment=treatment)
-    c("desktop", "treatment", "baseline")
-    s.check("baseline_treatment_restored", c("layout").get("treatment") == "baseline", treatment=c("layout").get("treatment"))
+    c("desktop", "treatment", "swan")
+    s.check("baseline_treatment_restored", c("layout").get("treatment") == "swan", treatment=c("layout").get("treatment"))
     taller = c("desktop", "height", "148")
     grown = wait_for(lambda: c("services", "list").get("height") == 148, 3)
     s.check("taskbar_height_updates_closed_geometry", bool(grown) and taller.get("height") == 148,

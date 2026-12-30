@@ -1,6 +1,6 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.5 increment 5. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 does not change the production behaviour specified here.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.6. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference.
 
 Every behaviour names the regression checks that protect it. `tests/desktop/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
@@ -37,7 +37,7 @@ Checks describe portable behaviour that any platform should provide, except thos
 | --- | --- |
 | The desktop surface fills the output. It shows the selected wallpaper, or the theme desktop colour when no image is available. | `desktop:desktop_fills_output` `experience:wallpaper_resolves_default` `vm:desktop_surface` `vm:desktop_rendered` |
 | Taskbar height changes update the closed taskbar surface and restore to 136 px. | `experience:taskbar_height_updates_closed_geometry` `experience:taskbar_height_restores_default` |
-| One taskbar sits centred at the bottom edge. Its layer surface is 136 px tall and 24 px narrower than the output. | `desktop:taskbar_centred_at_bottom` `desktop:taskbar_closed_height` `vm:taskbar_surface` `vm:taskbar_at_bottom` |
+| One taskbar sits centred at the bottom edge. Its layer surface is 136 px tall and 24 px narrower than the output. The Black Swan treatment keeps that height so live previews remain readable. | `desktop:taskbar_centred_at_bottom` `desktop:taskbar_closed_height` `vm:taskbar_surface` `vm:taskbar_at_bottom` |
 | The taskbar stays visible on an empty desktop. | `capture:empty_taskbar_visible` `vm:empty_taskbar_visible` |
 | The taskbar grows to hold its cells, and each cell keeps the aspect ratio of its window. | `desktop:taskbar_grows_with_cells` |
 | Maximized windows end above the taskbar. | `desktop:maximized_respects_taskbar` `vm:maximized_respects_exclusion_zone` |
@@ -83,17 +83,17 @@ Checks describe portable behaviour that any platform should provide, except thos
 | Behaviour | Checks |
 | --- | --- |
 | Services lists the curated applications that are installed and omits the others. | `capture:services_lists_available_apps` `capture:unavailable_apps_omitted` `unit:services` |
-| Clicking the Services button opens the drawer above the taskbar. | `desktop:services_click_opens` `vm:services_click_opens_drawer` |
-| Escape, a click outside the drawer or a second click on the button closes it. | `desktop:services_escape_closes` `desktop:services_outside_click_closes` `desktop:services_click_toggles_closed` |
-| Clicking a row launches the application and closes the drawer. | `desktop:services_row_click_launches` `capture:services_launch_opens_window` `capture:services_launch_closes_drawer` `vm:services_mouse_launches_konsole` |
-| The drawer follows the user's font size and stays on screen from 6 to 32 pt. Rows beyond its height scroll. | `theme:services_follow_font_scale` `desktop:services_fit_at_*` |
-| The launcher remains the first Services surface. Search filters the curated list, and Open Services opens the manager. | `experience:launcher_still_opens` `experience:launcher_escape_closes` |
+| Clicking the Services button opens the Services manager on Overview with search focused. | `desktop:services_click_opens` `vm:services_click_opens_drawer` |
+| Escape or a second click on the button closes the manager. A click on the desktop does not dismiss the manager window. | `desktop:services_escape_closes` `desktop:services_window_stays_open` `desktop:services_click_toggles_closed` |
+| Launching from Services opens the application and closes the manager. | `desktop:services_row_click_launches` `capture:services_launch_opens_window` `capture:services_launch_closes_drawer` `vm:services_mouse_launches_konsole` |
+| The manager follows the user's font size and stays on screen from 6 to 32 pt. | `theme:services_follow_font_scale` `desktop:services_fit_at_*` |
+| The taskbar Services button opens the manager directly. Escape closes it. | `experience:launcher_still_opens` `experience:launcher_escape_closes` |
 | The Services manager is one conventional window. Reopening it raises the same instance. | `experience:services_window_is_listed` `experience:services_reopens_without_second_instance` `experience:services_manager_closes` |
 | Programs lists installed desktop entries. Overview reads live processes and samples only while a live view is open. Sampling stays idle until a live view is shown. | `experience:programs_catalogue_lists_entries` `experience:overview_reads_processes` `experience:overview_samples_while_visible` `experience:sampling_stops_when_closed` `experience:sampling_idle_before_manager` |
 | Settings opens Appearance as a panel inside the manager. | `experience:settings_view_opens` `experience:appearance_panel_opens` |
 | Nested sessions report systemd as unavailable rather than touching host services. | `experience:system_units_view_opens` `experience:nested_systemd_does_not_invent_availability` |
 
-Production currently opens a compact Services launcher first. Cygnet v0.1 and Cygnet v0.2 both open the manager directly. That production alignment issue is recorded for subsequent review in [design/prototypes.md](design/prototypes.md#services). It does not change the production behaviour above.
+The historical `ScheduledShell` still uses the compact launcher. PresentationShell now matches Cygnet v0.1 and Cygnet v0.2 by opening the manager directly.
 
 ## Wallpaper and desktop menu
 
@@ -159,24 +159,25 @@ Production currently opens a compact Services launcher first. Cygnet v0.1 and Cy
 
 | Behaviour | Checks |
 | --- | --- |
-| The desktop, taskbar, menu and Services drawer fit the output. | `display:display_layout` `display:display_maximized_above_taskbar` `display:display_menu_and_drawer_fit` |
+| The desktop, taskbar, menu and Services manager fit the output. | `display:display_layout` `display:display_maximized_above_taskbar` `display:display_menu_and_drawer_fit` |
 | Cell labels and placeholders stay inside their cells. | `display:display_labels_inside_cell` |
-| From 40 to 72 pt the menu and Services drawer stay on screen, every menu entry is reachable and cell text stays inside its cell. | `display:large_font_*_contained` |
-| At output scales of 1.25, 1.5 and 2 the taskbar, menu and drawer fit the logical output. | `display:scale_*_layout` `display:scale_restored` |
+| From 40 to 72 pt the menu and Services manager stay on screen, every menu entry is reachable and cell text stays inside its cell. | `display:large_font_*_contained` |
+| At output scales of 1.25, 1.5 and 2 the taskbar, menu and Services manager fit the logical output. | `display:scale_*_layout` `display:scale_restored` |
 | Reflow uses the output's scale and matches the resized frame at fractional scales. | `display:scale_*_reported` `display:scale_*_reflow` |
 
 ## Appearance
 
 | Behaviour | Checks |
 | --- | --- |
-| Dark is the default colour scheme for a new user. | `theme:dark_is_default` `vm:dark_scheme_default` |
+| Dark is the default colour scheme for a new user. Fresh configurations use the Black Swan swan treatment. | `theme:dark_is_default` `vm:dark_scheme_default` |
+| Nested fresh configurations use DM Sans, Bodoni Moda and DM Mono when those bundled fonts are available. A user font choice still overrides the interface face. | `theme:default_fonts` `theme:runtime_font_change` |
 | Dark and Light are complete KDE colour schemes with at least 4.5:1 contrast. | `theme:dark_identity` `theme:light_identity` `theme:dark_has_breeze_roles` `theme:light_has_breeze_roles` `theme:dark_contrast` `theme:light_contrast` |
 | The shell follows any KDE colour scheme while running. | `theme:runtime_switch_to_light` `theme:third_party_scheme` `theme:capture_survives_switch` |
 | A user accent colour replaces the accent and focus colours and leaves the secondary colour alone. | `theme:user_accent_colour` `theme:accent_restored` |
 | The shell follows the KDE fonts and icon theme while running. | `theme:runtime_font_change` `theme:small_font_preference` `theme:runtime_icon_theme_change` `theme:icon_theme_restored` |
 | Changes applied in KDE System Settings reach the running shell without the theme review window. | `desktop:settings_without_review_window` `desktop:settings_colour_scheme` `desktop:settings_accent_colour` `desktop:settings_icon_theme` `desktop:settings_fonts` `desktop:capture_after_settings` |
 | Appearance settings persist across session and shell restarts. | `persist:settings_written` `persist:persisted_*` |
-| Noto Sans and Hack are the default fonts of the installed session. | `vm:kde_fonts_installed` `vm:kde_default_fonts` |
+| Noto Sans and Hack remain installed as fallbacks. A freshly provisioned Black Swan session uses DM Sans and DM Mono; the Plasma reference session keeps Noto Sans and Hack. | `vm:kde_fonts_installed` `vm:kde_default_fonts` |
 | The installed session has a colour emoji font. | `vm:emoji_font_installed` |
 | Presentation works in either scheme. | `theme:minimize_in_light` `theme:restore_in_light` `theme:services_open_in_light` |
 

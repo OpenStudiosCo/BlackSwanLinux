@@ -111,11 +111,11 @@ private:
     QString m_wallpaperImage;
     QString m_wallpaperMode = QStringLiteral("fill");
     QString m_backgroundColor;
-    QString m_treatment = QStringLiteral("baseline");
+    QString m_treatment = QStringLiteral("swan");
     bool m_animations = true;
     int m_taskbarHeight = 136;
     int m_taskbarRadius = 6;
-    qreal m_taskbarOpacity = 1.0;
+    qreal m_taskbarOpacity = 0.94;
     int m_taskbarMargin = 6;
     bool m_taskbarFloating = true;
     bool m_overlayControls = true;

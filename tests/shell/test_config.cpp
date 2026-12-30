@@ -168,7 +168,7 @@ private Q_SLOTS:
         again.restoreAppearance();
         QCOMPARE(again.wallpaperMode(), QStringLiteral("fill"));
         QCOMPARE(again.taskbarHeight(), 136);
-        QCOMPARE(again.treatment(), QStringLiteral("baseline"));
+        QCOMPARE(again.treatment(), QStringLiteral("swan"));
     }
 };
 

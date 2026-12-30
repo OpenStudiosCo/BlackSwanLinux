@@ -1,0 +1,44 @@
+{
+  "mode": "boundaries",
+  "checks": {
+    "window_handle_boundary": {
+      "ok": true,
+      "leaks": []
+    },
+    "cell_theme_boundary": {
+      "ok": true
+    },
+    "controller_boundary": {
+      "ok": true
+    },
+    "capture_boundary": {
+      "ok": true
+    },
+    "tray_presentation_boundary": {
+      "ok": true,
+      "leaks": []
+    },
+    "requirements_mapped": {
+      "ok": true,
+      "missing": [],
+      "unused": []
+    },
+    "single_package_installer": {
+      "ok": true,
+      "installers": [
+        "provisioning/roles/packages/tasks/main.yml"
+      ]
+    },
+    "animations_not_forced": {
+      "ok": true,
+      "files": []
+    },
+    "vm_settings_opt_in": {
+      "ok": true
+    },
+    "build_parallelism_bounded": {
+      "ok": true,
+      "unbounded": []
+    }
+  }
+}

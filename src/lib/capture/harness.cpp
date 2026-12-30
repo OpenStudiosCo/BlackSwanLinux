@@ -3,6 +3,7 @@
 #include <QDateTime>
 #include <QDir>
 #include <QCoreApplication>
+#include <QGuiApplication>
 #include <QImage>
 #include <QKeyEvent>
 #include <QMouseEvent>
@@ -13,6 +14,7 @@
 #include <QQuickWindow>
 #include <QSGRendererInterface>
 #include <QSaveFile>
+#include <QWindow>
 
 namespace {
 
@@ -188,10 +190,17 @@ void ScheduledHarness::poll()
             : id == QLatin1String("f10") ? Qt::Key_F10 : 0;
         const Qt::KeyboardModifiers modifiers = rest == QLatin1String("shift") ? Qt::ShiftModifier : Qt::NoModifier;
         if (key) {
+            // Deliver keys to the focused window so Services can take Escape
+            // after it becomes a separate manager window.
+            QQuickWindow *target = window;
+            if (QWindow *focused = QGuiApplication::focusWindow()) {
+                if (auto *quick = qobject_cast<QQuickWindow *>(focused))
+                    target = quick;
+            }
             QKeyEvent press(QEvent::KeyPress, key, modifiers);
             QKeyEvent release(QEvent::KeyRelease, key, modifiers);
-            QCoreApplication::sendEvent(window, &press);
-            QCoreApplication::sendEvent(window, &release);
+            QCoreApplication::sendEvent(target, &press);
+            QCoreApplication::sendEvent(target, &release);
         }
         return reply(seq, {{QStringLiteral("ok"), key != 0}});
     }

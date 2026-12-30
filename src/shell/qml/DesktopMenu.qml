@@ -11,10 +11,18 @@ Rectangle {
 
     width: 196
     height: Math.max(8, column.height + 8)
-    radius: look ? look.radius : 6
-    color: look ? look.panel : Theme.surface
-    border.width: look ? look.border : 1
+    radius: look && look.swan ? 0 : look ? look.radius : 6
+    color: look && look.swan ? "transparent" : look ? look.panel : Theme.surface
+    border.width: look && look.swan ? 0 : look ? look.border : 1
     border.color: look ? look.line : Theme.separator
+    SwanSurface {
+        anchors.fill: parent
+        visible: !!(menu.look && menu.look.swan)
+        silhouette: true
+        fill: menu.look ? menu.look.panel : Theme.surface
+        stroke: menu.look ? menu.look.edge : Theme.separator
+        strokeWidth: 1
+    }
     visible: false
     z: 8
 

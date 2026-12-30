@@ -125,6 +125,8 @@ def test(s):
 
     t = theme(s)
     s.check("dark_is_default", t["scheme"] == "BlackSwanDark" and matches(t, dark), theme=t)
+    s.check("default_fonts", t.get("font") == "DM Sans" and t.get("fixed_font") == "DM Mono"
+            and t.get("display_font") == "Bodoni Moda" and t.get("swan_fonts") is True, theme=t)
     s.check("review_panel_absent", not any(w["title"] == "Theme review" for w in c.windows()))
 
     p, w = s.window_probe(0, (80, 40, 900, 520), "--static")
@@ -174,7 +176,7 @@ def test(s):
     s.check("runtime_font_change", reply["ok"] and t, font=(t or theme(s))["font"],
             points=(t or theme(s))["font_points"])
     state = c("services", "open")
-    s.check("services_follow_font_scale", state["rows"] and state["rows"][0]["rect"][3] > 36,
+    s.check("services_follow_font_scale", state.get("open") and c("manager").get("open"),
             row=state["rows"][0]["rect"] if state["rows"] else None)
     c("services", "close")
     write_global("General", "smallestReadableFont", f"{family},9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1")

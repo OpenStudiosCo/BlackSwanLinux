@@ -63,7 +63,8 @@ private Q_SLOTS:
                                  "qml/ServicesButton.qml", "qml/ServicesDrawer.qml", "PresentationShell.qml",
                                  "qml/PresentationBar.qml", "qml/PresentationCell.qml",
                                  "qml/PresentationControls.qml", "qml/WindowControl.qml",
-                                 "qml/SystemTray.qml", "qml/QuickSettings.qml", "qml/TaskbarConfig.qml"})
+                                 "qml/SystemTray.qml", "qml/QuickSettings.qml", "qml/TaskbarConfig.qml",
+                                 "qml/SwanSurface.qml", "qml/Look.qml"})
             QTest::newRow(name) << Shell + QLatin1Char('/') + QLatin1String(name);
         for (const char *name : {"ThemeIcon.qml", "ThemeMenu.qml", "ThemeReview.qml"})
             QTest::newRow(name) << Theme + QLatin1Char('/') + QLatin1String(name);

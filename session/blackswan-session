@@ -11,12 +11,31 @@ export QT_WAYLAND_RECONNECT=1
 dbus-update-activation-environment --systemd XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE \
   XDG_MENU_PREFIX KDE_FULL_SESSION KDE_SESSION_VERSION QT_WAYLAND_RECONNECT
 
-# Select Dark for a user who has not chosen a colour scheme.
+# Select Dark and the bundled faces for a user who has not chosen otherwise.
 config="${XDG_CONFIG_HOME:-$HOME/.config}"
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+mkdir -p "$data/fonts" "$config/blackswan"
+if [ -d /usr/share/blackswan/fonts ]; then
+  cp /usr/share/blackswan/fonts/*.ttf "$data/fonts/" 2>/dev/null || true
+fi
 if [ -z "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)" ] \
    && ! grep -qs '^\[Colors:Window\]' "$config/kdeglobals"; then
   QT_QPA_PLATFORM=offscreen plasma-apply-colorscheme BlackSwanDark >/dev/null 2>&1 || true
 fi
+font=$(kreadconfig6 --file kdeglobals --group General --key font)
+fixed=$(kreadconfig6 --file kdeglobals --group General --key fixed)
+stamp="$config/blackswan/fonts-defaulted"
+fresh=0
+if [ ! -f "$config/blackswan/desktop.toml" ] && [ ! -f "$stamp" ]; then
+  fresh=1
+fi
+if [ -z "$font" ] || { [ "$fresh" = 1 ] && printf '%s' "$font" | grep -q '^Noto Sans'; }; then
+  kwriteconfig6 --file kdeglobals --group General --key font "DM Sans,10,-1,5,50,0,0,0,0,0"
+fi
+if [ -z "$fixed" ] || { [ "$fresh" = 1 ] && printf '%s' "$fixed" | grep -Eq '^(Noto Sans Mono|Hack|DejaVu Sans Mono)'; }; then
+  kwriteconfig6 --file kdeglobals --group General --key fixed "DM Mono,10,-1,5,50,0,0,0,0,0"
+fi
+touch "$stamp"
 
 # shellcheck disable=SC2086
 kwin_wayland_wrapper --xwayland ${BLACKSWAN_KWIN_ARGS:-} --exit-with-session /usr/local/lib/blackswan/bin/session &

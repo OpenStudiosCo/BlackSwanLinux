@@ -4,7 +4,7 @@ This page distinguishes three kinds of statement:
 
 - **Established principles** — design intent for Black Swan.
 - **Observed HTML values** — measurements and tokens taken from [Cygnet v0.2](../../prototypes/desktop/Cygnet-v0.2.html) and its [source](../../prototypes/desktop/cygnet-v0.2/README.md).
-- **Proposed production specification** — roles to consider in a later Qt/QML milestone.
+- **Production implementation** — how M3.6 maps those roles onto the Qt/QML desktop.
 
 Cygnet v0.2 is a visual reference. Its CSS values are not automatically mandatory Qt/QML values.
 
@@ -24,7 +24,7 @@ Observed type roles in Cygnet v0.2:
 | Expressive display | Bodoni Moda (`bd`) | Services section headings |
 | Technical information | DM Mono | Labels, clock, metrics, notes |
 
-User-selected fonts, colour schemes, accents, scaling and accessibility preferences should coexist with this identity. Production already follows KDE fonts and colour schemes. A later visual milestone should restyle Black Swan chrome without preventing a user from choosing another interface font, a custom accent or a larger size.
+User-selected fonts, colour schemes, accents, scaling and accessibility preferences coexist with this identity. Production follows KDE fonts and colour schemes. A user can still choose another interface font, a custom accent or a larger size.
 
 ## Canvas and scale
 
@@ -152,7 +152,7 @@ Clicking the swan opens the Services manager directly on Overview. The manager k
 
 ## Settings and contextual surfaces
 
-Quick settings, window menus and the desktop menu keep the v0.1 interaction and take the selected paper, radius and type roles. There is no compact Services launcher in Cygnet v0.2. Production already has native equivalents for several of these surfaces; their behaviour should stay aligned with the specification until a visual pass restyles them. The compact launcher remains a production alignment issue.
+Quick settings, window menus and the desktop menu keep the established interaction and take the selected paper, silhouette and type roles. There is no compact Services launcher in Cygnet v0.2 or in PresentationShell. The historical `ScheduledShell` still uses the compact launcher.
 
 ## Accessibility
 

@@ -1,0 +1,346 @@
+{
+  "mode": "test",
+  "size": "1920x1080",
+  "session": "headless",
+  "checks": {
+    "dark_identity": {
+      "ok": true
+    },
+    "dark_has_breeze_roles": {
+      "ok": true,
+      "missing": []
+    },
+    "dark_contrast": {
+      "ok": true,
+      "lowest": 6.02,
+      "low": {}
+    },
+    "light_identity": {
+      "ok": true
+    },
+    "light_has_breeze_roles": {
+      "ok": true,
+      "missing": []
+    },
+    "light_contrast": {
+      "ok": true,
+      "lowest": 5.44,
+      "low": {}
+    },
+    "dark_is_default": {
+      "ok": true,
+      "theme": {
+        "applying": false,
+        "colors": {
+          "accent": [
+            255,
+            121,
+            103
+          ],
+          "accent_text": [
+            22,
+            25,
+            28
+          ],
+          "control": [
+            22,
+            25,
+            28
+          ],
+          "desktop": [
+            54,
+            57,
+            59
+          ],
+          "focus": [
+            255,
+            121,
+            103
+          ],
+          "muted": [
+            183,
+            189,
+            189
+          ],
+          "raised": [
+            53,
+            59,
+            62
+          ],
+          "secondary": [
+            92,
+            200,
+            188
+          ],
+          "sunken": [
+            25,
+            30,
+            33
+          ],
+          "surface": [
+            32,
+            36,
+            39
+          ],
+          "text": [
+            247,
+            243,
+            234
+          ]
+        },
+        "display_font": "Bodoni Moda",
+        "fixed_font": "DM Mono",
+        "font": "DM Sans",
+        "font_points": 10,
+        "icon_revision": 1,
+        "icons": "breeze",
+        "mono_font": "DM Mono",
+        "scheme": "BlackSwanDark",
+        "small_points": 8,
+        "swan_fonts": true
+      }
+    },
+    "review_panel_absent": {
+      "ok": true
+    },
+    "menu_fits_above_taskbar": {
+      "ok": true,
+      "height": 250
+    },
+    "runtime_switch_to_light": {
+      "ok": true,
+      "colors": {
+        "accent": [
+          179,
+          39,
+          25
+        ],
+        "accent_text": [
+          255,
+          254,
+          249
+        ],
+        "control": [
+          255,
+          254,
+          249
+        ],
+        "desktop": [
+          228,
+          228,
+          224
+        ],
+        "focus": [
+          179,
+          39,
+          25
+        ],
+        "muted": [
+          80,
+          92,
+          92
+        ],
+        "raised": [
+          224,
+          228,
+          223
+        ],
+        "secondary": [
+          14,
+          107,
+          102
+        ],
+        "sunken": [
+          238,
+          238,
+          233
+        ],
+        "surface": [
+          250,
+          249,
+          245
+        ],
+        "text": [
+          28,
+          38,
+          39
+        ]
+      }
+    },
+    "capture_survives_switch": {
+      "ok": true
+    },
+    "services_open_in_light": {
+      "ok": true
+    },
+    "third_party_scheme": {
+      "ok": true,
+      "theme": {
+        "applying": false,
+        "colors": {
+          "accent": [
+            255,
+            121,
+            103
+          ],
+          "accent_text": [
+            22,
+            25,
+            28
+          ],
+          "control": [
+            22,
+            25,
+            28
+          ],
+          "desktop": [
+            61,
+            42,
+            77
+          ],
+          "focus": [
+            255,
+            121,
+            103
+          ],
+          "muted": [
+            183,
+            189,
+            189
+          ],
+          "raised": [
+            53,
+            59,
+            62
+          ],
+          "secondary": [
+            92,
+            200,
+            188
+          ],
+          "sunken": [
+            25,
+            30,
+            33
+          ],
+          "surface": [
+            40,
+            20,
+            60
+          ],
+          "text": [
+            247,
+            243,
+            234
+          ]
+        },
+        "display_font": "Bodoni Moda",
+        "fixed_font": "DM Mono",
+        "font": "DM Sans",
+        "font_points": 10,
+        "icon_revision": 1,
+        "icons": "breeze",
+        "mono_font": "DM Mono",
+        "scheme": "ThirdParty",
+        "small_points": 8,
+        "swan_fonts": true
+      }
+    },
+    "user_accent_colour": {
+      "ok": true,
+      "colors": {
+        "accent": [
+          49,
+          107,
+          170
+        ],
+        "accent_text": [
+          255,
+          255,
+          255
+        ],
+        "control": [
+          22,
+          25,
+          28
+        ],
+        "desktop": [
+          54,
+          57,
+          59
+        ],
+        "focus": [
+          60,
+          140,
+          230
+        ],
+        "muted": [
+          183,
+          189,
+          189
+        ],
+        "raised": [
+          53,
+          59,
+          62
+        ],
+        "secondary": [
+          92,
+          200,
+          188
+        ],
+        "sunken": [
+          25,
+          30,
+          33
+        ],
+        "surface": [
+          32,
+          36,
+          39
+        ],
+        "text": [
+          247,
+          243,
+          234
+        ]
+      }
+    },
+    "accent_restored": {
+      "ok": true
+    },
+    "runtime_font_change": {
+      "ok": true,
+      "font": "DejaVu Sans",
+      "points": 12
+    },
+    "services_follow_font_scale": {
+      "ok": true,
+      "row": []
+    },
+    "small_font_preference": {
+      "ok": true,
+      "points": 9
+    },
+    "runtime_icon_theme_change": {
+      "ok": true,
+      "icons": "breeze-dark"
+    },
+    "icon_theme_restored": {
+      "ok": true
+    },
+    "unknown_choices_refused": {
+      "ok": true
+    },
+    "minimize_in_light": {
+      "ok": true
+    },
+    "restore_in_light": {
+      "ok": true
+    },
+    "no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

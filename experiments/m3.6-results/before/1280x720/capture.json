@@ -1,0 +1,141 @@
+{
+  "size": "1280x720",
+  "label": "before",
+  "shots": [
+    "/run/blackswan/m36-capture/empty-dark.png",
+    "/run/blackswan/m36-capture/desktop-context-menu.png",
+    "/run/blackswan/m36-capture/populated-dark.png",
+    "/run/blackswan/m36-capture/active-window-preview.png",
+    "/run/blackswan/m36-capture/hovered-preview.png",
+    "/run/blackswan/m36-capture/window-context-menu.png",
+    "/run/blackswan/m36-capture/direct-services.png",
+    "/run/blackswan/m36-capture/services-overview.png",
+    "/run/blackswan/m36-capture/programs.png",
+    "/run/blackswan/m36-capture/settings.png",
+    "/run/blackswan/m36-capture/performance.png",
+    "/run/blackswan/m36-capture/appearance.png",
+    "/run/blackswan/m36-capture/taskbar-settings.png",
+    "/run/blackswan/m36-capture/quick-settings.png",
+    "/run/blackswan/m36-capture/icon-presentation.png",
+    "/run/blackswan/m36-capture/taskbar-overflow.png",
+    "/run/blackswan/m36-capture/populated-light.png",
+    "/run/blackswan/m36-capture/services-overview-light.png",
+    "/run/blackswan/m36-capture/empty-light.png",
+    "/run/blackswan/m36-capture/solid-background.png",
+    "/run/blackswan/m36-capture/large-font.png"
+  ],
+  "error": null,
+  "windows": {
+    "kate": "{9a7fccdc-ef1d-4483-8478-50efb6694c8c}",
+    "konsole": "{c491ac49-fa7e-4949-a3e8-06132c82af6e}",
+    "dolphin": "{5d1fa42c-66d4-44d0-8d90-7c5309443563}",
+    "settings": "{b272702a-6975-45b8-b86f-d0c9ffe51605}"
+  },
+  "qml": [],
+  "layout": {
+    "chrome": [
+      513,
+      6,
+      229.390625,
+      124
+    ],
+    "chrome_color": [
+      26,
+      30,
+      36
+    ],
+    "controls": [],
+    "desktop": [
+      1280,
+      720
+    ],
+    "desktop_color": [
+      47,
+      51,
+      57
+    ],
+    "ok": true,
+    "taskbar": [
+      1256,
+      136
+    ],
+    "tray": [
+      589,
+      10,
+      145.390625,
+      116
+    ],
+    "treatment": "baseline",
+    "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+  },
+  "theme": {
+    "ok": true,
+    "theme": {
+      "applying": false,
+      "colors": {
+        "accent": [
+          255,
+          127,
+          102
+        ],
+        "accent_text": [
+          28,
+          18,
+          16
+        ],
+        "control": [
+          35,
+          41,
+          48
+        ],
+        "desktop": [
+          47,
+          51,
+          57
+        ],
+        "focus": [
+          255,
+          127,
+          102
+        ],
+        "muted": [
+          163,
+          173,
+          184
+        ],
+        "raised": [
+          37,
+          43,
+          51
+        ],
+        "secondary": [
+          92,
+          200,
+          188
+        ],
+        "sunken": [
+          19,
+          22,
+          26
+        ],
+        "surface": [
+          26,
+          30,
+          36
+        ],
+        "text": [
+          238,
+          240,
+          242
+        ]
+      },
+      "fixed_font": "Hack",
+      "font": "Noto Sans",
+      "font_points": 10,
+      "icon_revision": 1,
+      "icons": "breeze",
+      "scheme": "BlackSwanDark",
+      "small_points": 8
+    }
+  }
+}

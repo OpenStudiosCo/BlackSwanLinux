@@ -12,9 +12,9 @@ Rectangle {
     width: 21
     height: 21
     radius: 3
-    color: pointer.containsMouse || control.activeFocus ? Theme.control : Theme.overlay
-    border.width: control.activeFocus ? 1 : 0
-    border.color: Theme.focusRing
+    color: pointer.containsMouse || control.activeFocus ? Theme.control : Theme.surface
+    border.width: 1
+    border.color: control.activeFocus ? Theme.focusRing : Theme.separator
 
     ThemeIcon {
         anchors.centerIn: parent

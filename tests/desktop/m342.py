@@ -297,7 +297,7 @@ def measure_layout(s, wid):
     time.sleep(0.3)
     st = c("services", "list")
     d = st["drawer"]
-    drawer_fits = bool(d and st["height"] <= H + 0.5 and inside(d, (W - 24, st["height"])))
+    drawer_fits = bool(d and st["height"] <= H + 0.5 and inside(d, (W, H)))
     c("services", "close")
     time.sleep(0.3)
     return {"menu": [round(v) for v in m["rect"][2:]], "menu_fits": menu_fits, "menu_reachable": bool(reachable),

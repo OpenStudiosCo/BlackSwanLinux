@@ -50,7 +50,7 @@ Package management, service management and display configuration have no shell c
 
 | Layer | Portable | Platform-specific |
 | --- | --- | --- |
-| Cygnet visual presentation | `src/shell/qml/PresentationCell.qml`, `src/shell/qml/PresentationBar.qml`, `src/shell/qml/PresentationControls.qml`, `src/shell/qml/ServicesButton.qml`, `src/shell/qml/SystemTray.qml`, `src/shell/qml/QuickSettings.qml`, `src/shell/qml/TaskbarConfig.qml` | `src/shell/PresentationShell.qml` hosts the surfaces. Cygnet v0.2 is a visual reference only; see [design/implementation.md](../design/implementation.md) |
+| Cygnet visual presentation | `src/shell/qml/Look.qml`, `src/shell/qml/SwanSurface.qml`, `src/shell/qml/PresentationCell.qml`, `src/shell/qml/PresentationBar.qml`, `src/shell/qml/PresentationControls.qml`, `src/shell/qml/ServicesButton.qml`, `src/shell/qml/SystemTray.qml`, `src/shell/qml/QuickSettings.qml`, `src/shell/qml/TaskbarConfig.qml` | `src/shell/PresentationShell.qml` hosts the surfaces. Colour roles still come from the KDE theme adapter. See [design/implementation.md](../design/implementation.md) |
 | Desktop behaviour and state | `src/lib/presentation/policy.cpp`, `src/lib/presentation/controller.cpp`, `src/lib/capture/scheduler.cpp`, `src/lib/capture/capture.cpp`, `src/lib/capture/lockstate.cpp` | |
 | Window management | The handle contract | `src/platform/kwin/qml/BlackSwan/KWinAdapter.qml`, `KWinWindow.qml`, `src/lib/presentation/geometry.cpp`, `src/platform/kwin/geometry.js` |
 | Compositor effects and capture | `src/shell/qml/CaptureView.qml`, `src/lib/capture/runtime.cpp` | `src/lib/presentation/animation.cpp`, `src/platform/kwin/effects/blackswan-flight`, `src/shell/qml/CaptureStream.qml`, `src/lib/capture/pipewirebridge.cpp` |
@@ -85,7 +85,7 @@ flowchart TD
 | Geometry control | `GeometryBridge` | Sends inspect, reflow and restore commands and receives window facts. |
 | Compositor animation | `CompositorAnimation` | `factor()`, `loaded()`, `apply(duration)`, `animating()` and `verify()`. |
 | Capture | `CaptureStream.qml` | Reports frames to `PreviewCapture` and exposes `source`, `streamSize` and `transport`. |
-| Theme | `theme/` | Colour, font and icon roles, `ThemeIcon` and `ThemeMenu`. |
+| Theme | `theme/` | Colour, font and icon roles, `ThemeIcon` and `ThemeMenu`. Bundled DM Sans, Bodoni Moda and DM Mono are loaded by the shell and copied into the session; they are not Ubuntu packages. |
 | Applications | `services/` | A list of installed applications that can be launched. |
 | Provisioning | `provisioning/requirements.json` | Named requirements per group, mapped to packages by each distribution. |
 | Test driver | `tools/compositor.py` | Named compositor actions for the M3.4.2 suites. |

@@ -9,9 +9,11 @@
     - shell/qml
     - platform/kde/theme
     - platform/kwin
+    - shell/icons
     - imports
     - imports/BlackSwan
     - /usr/share/color-schemes
+    - /usr/share/blackswan/fonts
     - /usr/share/kwin/effects/blackswan-flight/contents/code
     - /usr/share/kwin/effects/blackswan-flight/contents/config
 
@@ -68,6 +70,40 @@
     remote_src: true
     mode: "0644"
   loop: [BlackSwanDark, BlackSwanLight]
+
+- name: Find bundled fonts and licence notices
+  ansible.builtin.find:
+    paths:
+      - "{{ source_dir }}/src/platform/fonts"
+    patterns: ["*.ttf", "*OFL.txt"]
+  register: blackswan_fonts
+
+- name: Install bundled fonts
+  ansible.builtin.copy:
+    src: "{{ item.path }}"
+    dest: "/usr/share/blackswan/fonts/{{ item.path | basename }}"
+    remote_src: true
+    mode: "0644"
+  loop: "{{ blackswan_fonts.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+
+- name: Find Services sidebar icons and notices
+  ansible.builtin.find:
+    paths:
+      - "{{ source_dir }}/src/shell/icons"
+    patterns: ["*.svg", "*LICENSE.txt"]
+  register: blackswan_icons
+
+- name: Install Services sidebar icons
+  ansible.builtin.copy:
+    src: "{{ item.path }}"
+    dest: "{{ blackswan_prefix }}/shell/icons/{{ item.path | basename }}"
+    remote_src: true
+    mode: "0644"
+  loop: "{{ blackswan_icons.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
 
 - name: Install the shell desktop entry
   ansible.builtin.template:

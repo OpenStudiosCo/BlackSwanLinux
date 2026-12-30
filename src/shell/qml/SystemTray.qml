@@ -234,13 +234,13 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: session.timeText
                     color: Theme.text
-                    font: Theme.text13
+                    font: tray.look && tray.look.swan ? Theme.monoFont : Theme.text13
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: session.dateText
                     color: Theme.textMuted
-                    font: Theme.text10
+                    font: tray.look && tray.look.swan ? Theme.monoSmall : Theme.text10
                 }
             }
             MouseArea {

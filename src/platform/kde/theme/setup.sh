@@ -3,14 +3,34 @@
 # user has already chosen a scheme. Run before KWin starts.
 set -eu
 here=$(dirname "$0")
-mkdir -p "$XDG_DATA_HOME/color-schemes" "$XDG_CONFIG_HOME"
+mkdir -p "$XDG_DATA_HOME/color-schemes" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME/fonts"
 cp "$here"/color-schemes/*.colors "$XDG_DATA_HOME/color-schemes/"
+if [ -n "${BLACKSWAN_REPO:-}" ] && [ -d "$BLACKSWAN_REPO/src/platform/fonts" ]; then
+  cp "$BLACKSWAN_REPO"/src/platform/fonts/*.ttf "$XDG_DATA_HOME/fonts/"
+elif [ -d /usr/share/blackswan/fonts ]; then
+  cp /usr/share/blackswan/fonts/*.ttf "$XDG_DATA_HOME/fonts/"
+fi
 
 globals="$XDG_CONFIG_HOME/kdeglobals"
 if [ -z "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)" ] \
    && ! grep -qs '^\[Colors:Window\]' "$globals"; then
   QT_QPA_PLATFORM=offscreen plasma-apply-colorscheme "${BLACKSWAN_COLOR_SCHEME:-BlackSwanDark}" >/dev/null
 fi
+font=$(kreadconfig6 --file kdeglobals --group General --key font)
+fixed=$(kreadconfig6 --file kdeglobals --group General --key fixed)
+stamp="$XDG_CONFIG_HOME/blackswan/fonts-defaulted"
+fresh=0
+if [ ! -f "$XDG_CONFIG_HOME/blackswan/desktop.toml" ] && [ ! -f "$stamp" ]; then
+  fresh=1
+fi
+if [ -z "$font" ] || { [ "$fresh" = 1 ] && printf '%s' "$font" | grep -q '^Noto Sans'; }; then
+  kwriteconfig6 --file kdeglobals --group General --key font "DM Sans,10,-1,5,50,0,0,0,0,0"
+fi
+if [ -z "$fixed" ] || { [ "$fresh" = 1 ] && printf '%s' "$fixed" | grep -Eq '^(Noto Sans Mono|Hack|DejaVu Sans Mono)'; }; then
+  kwriteconfig6 --file kdeglobals --group General --key fixed "DM Mono,10,-1,5,50,0,0,0,0,0"
+fi
+mkdir -p "$XDG_CONFIG_HOME/blackswan"
+touch "$stamp"
 if [ -n "${BLACKSWAN_ICON_THEME:-}" ]; then
   kwriteconfig6 --file kdeglobals --group Icons --key Theme "$BLACKSWAN_ICON_THEME"
 fi

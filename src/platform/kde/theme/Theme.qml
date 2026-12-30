@@ -43,6 +43,12 @@ QtObject {
     readonly property font font: Kirigami.Theme.defaultFont
     readonly property font smallFont: Kirigami.Theme.smallFont
     readonly property font fixedFont: Kirigami.Theme.fixedWidthFont
+    readonly property bool swanFonts: font.family === "DM Sans"
+    readonly property string uiFamily: font.family
+    readonly property string displayFamily: swanFonts && Qt.font({ family: "Bodoni Moda" }).family === "Bodoni Moda"
+                                           ? "Bodoni Moda" : font.family
+    readonly property string monoFamily: swanFonts && Qt.font({ family: "DM Mono" }).family === "DM Mono"
+                                        ? "DM Mono" : (fixedFont.family || font.family)
     // 1 at the KDE default of 10 points.
     readonly property real fontScale: font.pointSize > 0 ? font.pointSize / 10
                                       : font.pixelSize > 0 ? font.pixelSize / 13.333 : 1
@@ -51,6 +57,20 @@ QtObject {
     readonly property font text10: sized(10)
     readonly property font text11: sized(11)
     readonly property font text13: sized(13)
+    readonly property font titleFont: Qt.font({
+        family: displayFamily,
+        italic: swanFonts,
+        weight: Font.Medium,
+        pixelSize: size(22)
+    })
+    readonly property font monoFont: Qt.font({
+        family: monoFamily,
+        pixelSize: size(12)
+    })
+    readonly property font monoSmall: Qt.font({
+        family: monoFamily,
+        pixelSize: size(11)
+    })
 
     readonly property var session: ThemeSession
 
@@ -81,6 +101,9 @@ QtObject {
             font_points: font.pointSize,
             small_points: smallFont.pointSize,
             fixed_font: fixedFont.family,
+            display_font: displayFamily,
+            mono_font: monoFamily,
+            swan_fonts: swanFonts,
             colors: {
                 surface: rgb(surface), raised: rgb(surfaceRaised), sunken: rgb(surfaceSunken),
                 control: rgb(control), text: rgb(text), muted: rgb(textMuted), accent: rgb(accent),

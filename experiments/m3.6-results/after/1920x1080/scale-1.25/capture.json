@@ -1,0 +1,149 @@
+{
+  "size": "1920x1080",
+  "label": "after",
+  "scale": 1.25,
+  "shots": [
+    "/run/blackswan/m36-capture/empty-dark.png",
+    "/run/blackswan/m36-capture/desktop-context-menu.png",
+    "/run/blackswan/m36-capture/populated-dark.png",
+    "/run/blackswan/m36-capture/active-window-preview.png",
+    "/run/blackswan/m36-capture/hovered-preview.png",
+    "/run/blackswan/m36-capture/window-context-menu.png",
+    "/run/blackswan/m36-capture/direct-services.png",
+    "/run/blackswan/m36-capture/services-overview.png",
+    "/run/blackswan/m36-capture/programs.png",
+    "/run/blackswan/m36-capture/settings.png",
+    "/run/blackswan/m36-capture/performance.png",
+    "/run/blackswan/m36-capture/appearance.png",
+    "/run/blackswan/m36-capture/taskbar-settings.png",
+    "/run/blackswan/m36-capture/quick-settings.png",
+    "/run/blackswan/m36-capture/icon-presentation.png",
+    "/run/blackswan/m36-capture/taskbar-overflow.png",
+    "/run/blackswan/m36-capture/populated-light.png",
+    "/run/blackswan/m36-capture/services-overview-light.png",
+    "/run/blackswan/m36-capture/empty-light.png",
+    "/run/blackswan/m36-capture/solid-background.png",
+    "/run/blackswan/m36-capture/large-font.png"
+  ],
+  "error": null,
+  "logical": [
+    1536,
+    864
+  ],
+  "windows": {
+    "kate": "{e26a6c3e-6fa1-4771-a104-3712e0a7f383}",
+    "konsole": "{bc303d5f-5699-4900-8bb8-cedb03be483f}",
+    "dolphin": "{0a7b0944-62b8-45f8-a5f7-f1faa73c9e58}",
+    "settings": "{be7e9b8b-5018-47a9-a8f2-cbacda6fc88b}"
+  },
+  "layout": {
+    "chrome": [
+      642,
+      6,
+      228,
+      124
+    ],
+    "chrome_color": [
+      32,
+      36,
+      39
+    ],
+    "controls": [],
+    "desktop": [
+      1536,
+      864
+    ],
+    "desktop_color": [
+      54,
+      57,
+      59
+    ],
+    "ok": true,
+    "taskbar": [
+      1512,
+      136
+    ],
+    "tray": [
+      718,
+      10,
+      144,
+      116
+    ],
+    "treatment": "swan",
+    "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+  },
+  "theme": {
+    "ok": true,
+    "theme": {
+      "applying": false,
+      "colors": {
+        "accent": [
+          255,
+          121,
+          103
+        ],
+        "accent_text": [
+          22,
+          25,
+          28
+        ],
+        "control": [
+          22,
+          25,
+          28
+        ],
+        "desktop": [
+          54,
+          57,
+          59
+        ],
+        "focus": [
+          255,
+          121,
+          103
+        ],
+        "muted": [
+          183,
+          189,
+          189
+        ],
+        "raised": [
+          53,
+          59,
+          62
+        ],
+        "secondary": [
+          92,
+          200,
+          188
+        ],
+        "sunken": [
+          25,
+          30,
+          33
+        ],
+        "surface": [
+          32,
+          36,
+          39
+        ],
+        "text": [
+          247,
+          243,
+          234
+        ]
+      },
+      "display_font": "Bodoni Moda",
+      "fixed_font": "DM Mono",
+      "font": "DM Sans",
+      "font_points": 10,
+      "icon_revision": 1,
+      "icons": "breeze",
+      "mono_font": "DM Mono",
+      "scheme": "BlackSwanDark",
+      "small_points": 8,
+      "swan_fonts": true
+    }
+  },
+  "qml": []
+}

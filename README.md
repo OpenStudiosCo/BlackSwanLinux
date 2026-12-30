@@ -1,7 +1,7 @@
 # BlackSwanLinux
 A Linux distribution for experienced users who still want computers to be exciting.
 
-Black Swan Linux is an experimental desktop Linux distribution. It changes the desktop experience and reuses mature upstream infrastructure everywhere else. The current desktop has one floating taskbar whose entries are live miniatures of application windows, overlay window controls, Scale and Reflow presentation, a system tray, and Services for launching applications. See the [vision](docs/vision.md).
+Black Swan Linux is an experimental desktop Linux distribution. It changes the desktop experience and reuses mature upstream infrastructure everywhere else. The current desktop has one floating taskbar whose entries are live miniatures of application windows, overlay window controls, Scale and Reflow presentation, a system tray, and a Services manager. See the [vision](docs/vision.md).
 
 ## Interactive design prototype
 
@@ -39,7 +39,7 @@ The swan graphic on the Services launcher is a temporary placeholder, not the ap
 - Taskbar configuration and per-application presentation preferences persist in `~/.config/blackswan/desktop.toml`.
 - Light and dark Black Swan colour schemes follow KDE appearance settings.
 
-The nested desktop now shows a wallpaper and a Services manager. Public production screenshots still show the previously approved solid-colour desktop. Cygnet v0.2 is the visual design reference for later production work; it has not been implemented in the shell. Inspect, Widget/MPRIS controls and a full object model remain later work. [Cygnet v0.1](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference. Both prototypes open the Services manager directly. Production currently opens a compact launcher first.
+The nested desktop uses the Cygnet v0.2 Black Swan appearance: Dark and Light schemes, DM Sans, Bodoni Moda, DM Mono, the raised-corner taskbar silhouette and a restrained red accent. Public production screenshots still show the previously approved set until the new appearance has been reviewed. Inspect, Widget/MPRIS controls and a full object model remain later work. [Cygnet v0.1](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference. Both prototypes and production open the Services manager directly.
 
 ![Live previews of Kate, Dolphin, Konsole and System Settings in the floating taskbar](docs/screenshots/live-previews.png)
 
@@ -59,7 +59,7 @@ Quick settings show live audio and report nested network and power as unavailabl
 
 ![Quick settings with nested audio and unavailable network](docs/screenshots/quick-settings.png)
 
-Services launches installed applications from the taskbar drawer. Hidden windows remain reachable there. Open Services enters the manager for programs, running software, settings and live measurements.
+Services opens the manager directly. Search can launch an installed application. Hidden windows remain reachable there. The manager shows programs, running software, settings and live measurements.
 
 ![Services drawer listing installed applications](docs/screenshots/services.png)
 
@@ -69,7 +69,7 @@ The design borrows responsive layout from the web, spatial rendering and budgeti
 
 ## Status
 
-This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. Increments 0–4 of M3.5 established window controls, presentation preferences, overflow and the system tray. Increment 5 added wallpaper, a desktop menu and the Services manager. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public production screenshots remain the previously approved set; see [screenshot maintenance](docs/development/environment.md#screenshots). Design methodology, the historical studies and the selected Cygnet v0.2 visual reference are in [docs/design](docs/design/README.md).
+This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. M3.5 established window controls, presentation preferences, overflow, the system tray, wallpaper, a desktop menu and the Services manager. M3.6 applies the Cygnet v0.2 visual identity to that desktop. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public production screenshots remain the previously approved set; see [screenshot maintenance](docs/development/environment.md#screenshots). Design methodology, the historical studies and the selected Cygnet v0.2 visual reference are in [docs/design](docs/design/README.md).
 
 ## Architecture
 
@@ -98,7 +98,7 @@ tests/desktop/m342.py run --demo --debug           # presentation badges and con
 tests/desktop/m342.py run --no-animations
 ```
 
-The current desktop is [PresentationShell.qml](src/shell/PresentationShell.qml). Click Services at the left of the taskbar to launch an installed application, or open the Services manager from that drawer. Right-click the desktop for wallpaper, appearance, display, taskbar, terminal, file manager and Services. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. Hover a preview for close, menu and new-window controls. The tray clock opens quick settings. Appearance in the Services manager changes wallpaper and Black Swan presentation preferences; KDE modules still own colours, fonts and icons.
+The current desktop is [PresentationShell.qml](src/shell/PresentationShell.qml). Click Services at the left of the taskbar to open the manager on Overview, with search immediately available. Right-click the desktop for wallpaper, appearance, display, taskbar, terminal, file manager and Services. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. Hover a preview for close, menu and new-window controls. The tray clock opens quick settings. Appearance in the Services manager changes wallpaper and Black Swan presentation preferences; KDE modules still own colours, fonts and icons. Switch Dark and Light from Appearance or from KDE System Settings.
 
 The same desktop runs in the [Ubuntu 26.04 virtual machine](docs/development/ubuntu-26.04.md#ubuntu-virtual-machine):
 

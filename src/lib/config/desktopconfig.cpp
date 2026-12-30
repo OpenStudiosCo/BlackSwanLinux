@@ -93,8 +93,8 @@ QString DesktopConfig::normalizeWallpaperMode(const QString &value)
 QString DesktopConfig::normalizeTreatment(const QString &value)
 {
     const QString name = value.trimmed().toLower();
-    if (name == QLatin1String("baseline") || name == QLatin1String("cygnet") || name == QLatin1String("glass")
-        || name == QLatin1String("classic"))
+    if (name == QLatin1String("swan") || name == QLatin1String("baseline") || name == QLatin1String("cygnet")
+        || name == QLatin1String("glass") || name == QLatin1String("classic"))
         return name;
     return {};
 }
@@ -300,11 +300,11 @@ void DesktopConfig::resetAppearance()
     m_wallpaperImage.clear();
     m_wallpaperMode = QStringLiteral("fill");
     m_backgroundColor.clear();
-    m_treatment = QStringLiteral("baseline");
+    m_treatment = QStringLiteral("swan");
     m_animations = true;
     m_taskbarHeight = 136;
     m_taskbarRadius = 6;
-    m_taskbarOpacity = 1.0;
+    m_taskbarOpacity = 0.94;
     m_taskbarMargin = 6;
     m_taskbarFloating = true;
     m_overlayControls = true;
