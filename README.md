@@ -32,14 +32,14 @@ The provisional production architecture is a standalone Qt Quick shell on KWin, 
 The desktop needs bubblewrap, KWin and Qt 6. The [development environment](docs/development/environment.md) lists the details. Nothing is installed and the host desktop is left alone.
 
 ```sh
-experiments/custom-shell/m342.py run                          # empty desktop
-experiments/custom-shell/m342.py run --demo                   # representative applications
-experiments/custom-shell/m342.py run --demo --size 1920x1080
-experiments/custom-shell/m342.py run --demo --debug           # presentation badges and controls
-experiments/custom-shell/m342.py run --no-animations
+tests/desktop/m342.py run                          # empty desktop
+tests/desktop/m342.py run --demo                   # representative applications
+tests/desktop/m342.py run --demo --size 1920x1080
+tests/desktop/m342.py run --demo --debug           # presentation badges and controls
+tests/desktop/m342.py run --no-animations
 ```
 
-The current desktop is [PresentationShell.qml](experiments/custom-shell/PresentationShell.qml). Click Services at the left of the taskbar to launch an installed application. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. System Settings in the Services drawer changes the colours, fonts and icons.
+The current desktop is [PresentationShell.qml](src/shell/PresentationShell.qml). Click Services at the left of the taskbar to launch an installed application. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. System Settings in the Services drawer changes the colours, fonts and icons.
 
 The same desktop runs in the [Ubuntu 26.04 virtual machine](docs/development/ubuntu-26.04.md#ubuntu-virtual-machine):
 
@@ -53,21 +53,21 @@ provisioning/ubuntu-26.04/vm.py stop
 Earlier experiments remain available for reference:
 
 ```sh
-experiments/shared/sandbox.py kwin        # bare nested KWin
-experiments/shared/m3.py run shell        # original preview shell
-experiments/custom-shell/m32.py run       # M3.2 scheduled shell
-experiments/custom-shell/m340.py run      # M3.4.0 theme review window
+tools/sandbox.py kwin        # bare nested KWin
+tools/m3.py run shell        # original preview shell
+tests/desktop/m32.py run       # M3.2 scheduled shell
+tests/desktop/m340.py run      # M3.4.0 theme review window
 ```
 
 ## Testing
 
 ```sh
-experiments/custom-shell/m342.py regression                   # every suite at 1280x720 and 1920x1080
-experiments/custom-shell/m342.py scripts --headless
-experiments/custom-shell/m342.py animations --headless
-experiments/custom-shell/m342.py display --headless
-experiments/custom-shell/m342.py survey                       # display checks across resolutions
-experiments/custom-shell/m342.py boundaries
+tests/desktop/m342.py regression                   # every suite at 1280x720 and 1920x1080
+tests/desktop/m342.py scripts --headless
+tests/desktop/m342.py animations --headless
+tests/desktop/m342.py display --headless
+tests/desktop/m342.py survey                       # display checks across resolutions
+tests/desktop/m342.py boundaries
 provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle,desktop-suites
 ```
 

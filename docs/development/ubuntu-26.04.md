@@ -24,7 +24,7 @@ provisioning/ubuntu-26.04/buildenv.py clean
 - `setup` downloads `ubuntu-base-26.04.1-base-amd64.tar.gz` from `cdimage.ubuntu.com` and checks it against the published `SHA256SUMS` and the digest pinned in [packages.json](../../provisioning/ubuntu-26.04/packages.json).
 - Packages come from the official archive configured in that image and are installed with `--no-install-recommends`. Package versions follow the archive, so a later setup may install newer updates. The installed versions are written to `build/ubuntu-26.04/installed.json`.
 - `setup` installs the groups listed in `build_environment` in `packages.json`.
-- `build` runs [experiments/shared/build.py](../../experiments/shared/build.py) inside the environment as an unprivileged user without network access. It accepts component names and defaults to `capture shell tests monitor workloads`.
+- `build` runs [tools/build.py](../../tools/build.py) inside the environment as an unprivileged user without network access. It accepts component names and defaults to `capture shell tests monitor workloads`.
 - The repository is mounted read-only at `/home/repo`. Build output goes to `build/ubuntu-26.04/out`, mounted at `/home/repo/build`, so host build products are untouched.
 - `test` runs the unit tests, the benchmark tests, the KPipeWire stream lookup against a private PipeWire and the QML component check.
 
@@ -101,7 +101,7 @@ The shell, the capture controller and `PipeWireBridge` needed no changes. `PipeW
 
 ### QML component check
 
-[test_qml.cpp](../../experiments/custom-shell/tests/test_qml.cpp) loads every QML component of the scheduled and presentation shells on Qt's offscreen platform. It creates the shell and a capture stream and confirms that `TasksModel` offers the roles and methods the shell uses. On 6.6 `TasksModel` reports no roles without a window backend, so the check reads the `AbstractTasksModel` role enumeration.
+[test_qml.cpp](../../tests/shell/test_qml.cpp) loads every QML component of the scheduled and presentation shells on Qt's offscreen platform. It creates the shell and a capture stream and confirms that `TasksModel` offers the roles and methods the shell uses. On 6.6 `TasksModel` reports no roles without a window backend, so the check reads the `AbstractTasksModel` role enumeration.
 
 This check has no compositor. Layer shell surfaces, window listing and capture are not exercised.
 
@@ -227,7 +227,7 @@ M3.4.2 reprovisioned the virtual machine again. Results are in [m3.4.2-results](
 
 ### M3.2.3 test results
 
-[experiments/vm/session_test.py](../../experiments/vm/session_test.py) runs in the guest. [run_tests.py](../../experiments/vm/run_tests.py) drives it from the host and supplies QMP screenshots and input. Results are in [experiments/m3.2.3-results](../../experiments/m3.2.3-results).
+[tests/vm/session_test.py](../../tests/vm/session_test.py) runs in the guest. [run_tests.py](../../tests/vm/run_tests.py) drives it from the host and supplies QMP screenshots and input. Results are in [experiments/m3.2.3-results](../../experiments/m3.2.3-results).
 
 | Phase | Checks | Result |
 | --- | --- | --- |
@@ -285,7 +285,7 @@ These are single exploratory measurements taken 20 seconds after login.
 
 ### Compatibility changes
 
-[sandbox.py](../../experiments/shared/sandbox.py) needed four changes to run inside the guest:
+[sandbox.py](../../tools/sandbox.py) needed four changes to run inside the guest:
 
 - It forwards `KWIN_COMPOSE` from the calling environment.
 - It makes `/sys/kernel/security/apparmor/.access` writable, which D-Bus clients need on AppArmor systems.

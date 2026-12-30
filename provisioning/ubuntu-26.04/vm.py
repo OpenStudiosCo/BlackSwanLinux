@@ -344,7 +344,7 @@ def main():
             sys.exit("no VM is running")
         os.execvp("ssh", ["ssh", *ssh_opts(), f"{USER}@127.0.0.1", *args.command])
     elif mode == "test":
-        sys.path.insert(0, str(ROOT / "experiments/vm"))
+        sys.path.insert(0, str(ROOT / "tests/vm"))
         import run_tests
         return run_tests.main(sys.modules[__name__], args.results, args.only)
     elif mode == "reset":

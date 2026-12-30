@@ -1,7 +1,7 @@
 # Rendering and video benchmarks
 
 Reusable regression workloads for Black Swan. They run inside the isolated
-[sandbox](../experiments/shared/sandbox.py) and drive the M3 and M3.1 preview
+[sandbox](../tools/sandbox.py) and drive the M3 and M3.1 preview
 implementations and the M3.2 scheduled shell through the same helpers.
 
 | Path | Contents |
@@ -34,7 +34,7 @@ benchmarks/scripts/bench.py glfinish --headless --workloads field-heavy --visibi
 benchmarks/scripts/bench.py inspect cube swarm-500 video-h264-1080p60
 ```
 
-`bench.py build` builds every component. A run builds only the components its candidates use, through [experiments/shared/build.py](../experiments/shared/build.py).
+`bench.py build` builds every component. A run builds only the components its candidates use, through [tools/build.py](../tools/build.py).
 
 `glfinish` measures KWin's screencast `glFinish` wait while a workload is previewed and compares it with a `glFlush` substitution. `--mpv-context` selects mpv's rendering backend. `bench.py --help` lists every option.
 

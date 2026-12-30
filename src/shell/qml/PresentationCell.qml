@@ -1,0 +1,584 @@
+import QtQuick
+import QtQuick.Controls
+import BlackSwan.Capture 1.0
+import BlackSwan.Presentation 1.0
+import "../../platform/kde/theme"
+
+// Taskbar cell with presentation modes and transition handoff.
+Rectangle {
+    id: cell
+
+    required property var handle
+    required property var bar
+    property string identityOverride: ""
+
+    readonly property alias capture: capture
+    readonly property alias presentation: presentation
+    readonly property alias view: preview
+    readonly property alias elsewhere: elsewhereMark.visible
+    readonly property var config: cell.bar.config
+    readonly property string applicationId: config ? config.applicationId(handle.appId) : ""
+    property int configRevision: 0
+    readonly property string representation: {
+        configRevision
+        return applicationId && config ? config.presentation(applicationId) : "preview"
+    }
+    readonly property size source: view.sourceSize.width > 0 ? view.sourceSize
+                                   : Qt.size(handle.geometry.width || 4, handle.geometry.height || 3)
+    readonly property real innerHeight: Math.max(1, height - 8)
+    readonly property bool onScreen: visible && x + width > bar.viewportX && x < bar.viewportX + bar.width
+
+    width: representation === "icon" ? height
+           : Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
+    height: bar.height - 8
+    y: 4
+    radius: 3
+    visible: handle.isWindow && representation !== "hidden"
+    color: presentation.inFlight ? Theme.surfaceSunken : handle.active ? Theme.accent
+           : handle.minimized ? Theme.surfaceSunken : Theme.surfaceRaised
+
+    PreviewCapture {
+        id: capture
+        runtime: cell.bar.runtime
+        excluded: !cell.handle.capturable || cell.representation !== "preview"
+        windowId: cell.handle.isWindow && cell.representation === "preview" ? (cell.identityOverride || cell.handle.id) : ""
+        hovered: (cell.bar.pointerHover && cell.hovered) || cell.bar.hoverOverride === cell.handle.id
+        // A pending resize refreshes capture so the hidden client draws.
+        refresh: presentation.wake
+        onRefreshFrame: function(width, height) { presentation.frame(width, height) }
+        focused: cell.handle.active
+        minimized: cell.handle.minimized
+        otherWorkspace: !cell.handle.onAllWorkspaces && cell.handle.workspace !== cell.bar.adapter.currentDesktop
+        fullscreen: cell.handle.fullscreen
+        output: cell.bar.outputOf(cell.handle.screenGeometry)
+        previewVisible: cell.onScreen && cell.representation === "preview"
+    }
+
+    PresentationWindow {
+        id: presentation
+        controller: cell.bar.presentation
+        windowId: cell.handle.isWindow ? cell.handle.id : ""
+        minimized: cell.handle.minimized
+        eligible: capture.eligible
+        // Only a running refresh keeps the hidden client drawing.
+        streaming: capture.refreshReady
+        hasContent: capture.content !== "none"
+        captureScale: cell.bar.scaleOf(cell.handle.screenGeometry)
+        available: cell.bar.taskbarShown && capture.mode !== "suspended" && cell.onScreen
+        onRestoreReady: cell.handle.activate()
+    }
+
+    CaptureView {
+        id: preview
+        anchors.fill: parent
+        anchors.margins: 4
+        capture: cell.capture
+        visible: cell.representation === "preview"
+        opacity: presentation.inFlight ? 0
+                        : cell.capture.content === "cached" || cell.capture.content === "stale" ? 0.6 : 1
+    }
+
+    Text {
+        id: placeholder
+        anchors.centerIn: parent
+        width: Math.min(implicitWidth, Math.max(0, cell.width - 8))
+        height: Math.min(implicitHeight, Math.max(0, cell.height - 8))
+        clip: implicitHeight > height
+        verticalAlignment: Text.AlignVCenter
+        elide: Text.ElideRight
+        visible: cell.representation === "preview" && cell.capture.content === "none" && !presentation.inFlight
+        text: !cell.capture.eligible ? "hidden" : cell.capture.state === "failed" ? "failed"
+              : cell.capture.mode === "suspended" ? "off" : "..."
+        color: cell.handle.active ? Theme.accentText : Theme.text
+        font: Theme.text13
+    }
+
+    Rectangle {
+        id: tag
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: 4
+        width: Math.min(label.implicitWidth + 6, Math.max(0, cell.width - 8))
+        height: Math.min(label.implicitHeight + 2, Math.max(0, cell.height - 8))
+        clip: label.implicitHeight + 2 > height
+        radius: 2
+        color: Theme.overlay
+        visible: cell.representation === "preview" && label.text !== "" && cell.width > 50 && !presentation.inFlight
+        Text {
+            id: label
+            anchors.centerIn: parent
+            width: Math.min(implicitWidth, Math.max(0, tag.width - 6))
+            elide: Text.ElideRight
+            text: ({ intermittent: "periodic", cached: "cached", stale: "stale" })[cell.capture.content] || ""
+            color: Theme.warning
+            font: Theme.text10
+        }
+    }
+
+    Loader {
+        id: debugBadge
+        active: cell.bar.presentation.debug
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        anchors.margins: 4
+        sourceComponent: Rectangle {
+            width: badge.implicitWidth + 6
+            height: badge.implicitHeight + 2
+            radius: 2
+            color: Theme.overlay
+            Text {
+                id: badge
+                anchors.centerIn: parent
+                text: presentation.fallback ? "fallback: " + presentation.reason
+                      : presentation.mode + (presentation.reflowed ? " *" : "")
+                color: presentation.fallback ? Theme.failure : presentation.mode === "reflow" ? Theme.success : Theme.overlayText
+                font: Theme.text10
+            }
+        }
+    }
+
+    ThemeIcon {
+        id: icon
+        x: cell.representation === "icon" ? (cell.width - width) / 2 : 4
+        y: cell.representation === "icon" ? (cell.height - height) / 2 : 4
+        width: cell.representation === "icon" ? Math.min(48, cell.height - 24) : 20
+        height: width
+        source: cell.handle.icon
+        visible: !presentation.inFlight
+    }
+
+    Rectangle {
+        id: elsewhereMark
+        anchors.bottom: parent.bottom
+        width: parent.width
+        height: 3
+        color: Theme.secondary
+        visible: !cell.handle.onAllWorkspaces && cell.handle.workspace !== cell.bar.adapter.currentDesktop
+    }
+
+    function controlRect(item) {
+        if (!item.visible) return []
+        var at = item.mapToItem(null, 0, 0)
+        return [at.x, at.y, item.width, item.height]
+    }
+
+    function controls() {
+        return { shown: controlsShown, focused: activeFocus, can_new: handle.canLaunchNewInstance,
+                 menu: controlRect(menuButton), close: controlRect(closeButton), add: controlRect(newButton) }
+    }
+
+    function look() {
+        return { color: Theme.rgb(color), opacity: preview.opacity,
+                 placeholder: placeholder.visible ? placeholder.text : "",
+                 label: tag.visible ? label.text : "", icon: icon.visible, badge: debugBadge.active,
+                 label_rect: tag.visible ? [tag.x, tag.y, tag.width, tag.height] : [],
+                 placeholder_rect: placeholder.visible ? [placeholder.x, placeholder.y, placeholder.width, placeholder.height] : [] }
+    }
+
+    function show() {
+        if (presentation.requestShow()) handle.activate()
+    }
+
+    function hide() {
+        presentation.cancelShow()
+        handle.minimize()
+    }
+
+    function toggle() {
+        if (cell.handle.active && !cell.handle.minimized) cell.hide()
+        else cell.show()
+    }
+
+    function setRepresentation(value) {
+        if (!applicationId || !config) return
+        config.setPresentation(applicationId, value)
+    }
+
+    function setPreviewChoice(value) {
+        presentation.choice = value
+        if (applicationId && config) config.setPreview(applicationId, value)
+    }
+
+    function applyStoredPreview() {
+        if (!applicationId || !config) return
+        if (!config.hasPreview(applicationId)) return
+        var stored = config.preview(applicationId)
+        if (stored && presentation.choice !== stored) presentation.choice = stored
+    }
+
+    readonly property bool coarsePointer: !Qt.styleHints.useHoverEffects
+    readonly property bool hovered: hover.hovered
+    readonly property bool controlsShown: !presentation.inFlight && (hovered || activeFocus || coarsePointer
+                                                                   || cell.bar.hoverOverride === cell.handle.id)
+    readonly property int controlSize: Math.max(14, Math.min(21, Math.floor(Math.min(width, height) / 3)))
+    readonly property bool roomForMenu: width >= controlSize * 2 + 10 && height >= controlSize * 2 + 10
+    readonly property bool roomForNew: roomForMenu && handle.canLaunchNewInstance
+    readonly property bool roomForClose: width >= controlSize + 6 && height >= controlSize + 6
+
+    HoverHandler { id: hover }
+
+    MouseArea {
+        id: pointer
+        anchors.fill: parent
+        hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
+        onClicked: function(mouse) {
+            cell.forceActiveFocus()
+            if (mouse.button === Qt.MiddleButton) cell.handle.close()
+            else if (mouse.button === Qt.RightButton) cell.openMenu(mouse.x)
+            else cell.toggle()
+        }
+    }
+
+    WindowControl {
+        id: menuButton
+        visible: cell.controlsShown && cell.roomForMenu
+        width: cell.controlSize
+        height: cell.controlSize
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        anchors.margins: 3
+        icon: "application-menu"
+        label: "Window menu"
+        onActivated: cell.openMenu()
+    }
+
+    WindowControl {
+        id: closeButton
+        visible: cell.controlsShown && cell.roomForClose
+        width: cell.controlSize
+        height: cell.controlSize
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.margins: 3
+        icon: "dialog-close"
+        label: "Close window"
+        onActivated: cell.handle.close()
+    }
+
+    WindowControl {
+        id: newButton
+        visible: cell.controlsShown && cell.roomForNew
+        width: cell.controlSize
+        height: cell.controlSize
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: 3
+        icon: "list-add"
+        label: "New window"
+        onActivated: cell.handle.newInstance()
+    }
+
+    onActiveFocusChanged: if (activeFocus) cell.bar.reveal(cell)
+    activeFocusOnTab: true
+    Keys.onPressed: function(event) {
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+            cell.toggle()
+            event.accepted = true
+        } else if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && event.modifiers & Qt.ShiftModifier)) {
+            cell.openMenu()
+            event.accepted = true
+        } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Right) {
+            cell.bar.moveFocus(cell, event.key === Qt.Key_Right ? 1 : -1)
+            event.accepted = true
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        radius: parent.radius
+        color: "transparent"
+        border.width: cell.activeFocus ? 2 : 0
+        border.color: Theme.focusRing
+        visible: cell.activeFocus
+    }
+
+    component Choice: MenuItem {
+        required property string choice
+        required property var target
+        checkable: true
+        checked: target.choice === choice
+        onTriggered: {
+            cell.setPreviewChoice(choice)
+            checked = Qt.binding(function() { return target.choice === choice })
+        }
+    }
+
+    component Representation: MenuItem {
+        required property string value
+        checkable: true
+        checked: cell.representation === value
+        onTriggered: {
+            cell.setRepresentation(value || text.toLowerCase())
+            checked = Qt.binding(function() { return cell.representation === value })
+        }
+    }
+
+    // The menu is created on first use.
+    property Menu menu: null
+    Component {
+        id: menuComponent
+        ThemeMenu {
+            parent: cell.bar.menuHost || cell
+            popupType: Popup.Item
+            // Keep the menu inside the taskbar window horizontally. The host
+            // has no height, so the vertical margins stay open.
+            margins: -1000
+            leftMargin: 0
+            rightMargin: 0
+            focus: true
+            closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+            title: cell.handle.title
+            id: popup
+            // The KDE style settles the menu height after opening.
+            property real anchorY: 0
+            property bool scrollable: false
+            width: cell.bar.menuHost && cell.bar.menuHost.width > 0 ? Math.min(implicitWidth, cell.bar.menuHost.width) : implicitWidth
+            function fitHeight() {
+                var nextScrollable = cell.bar.menuLimit > 0 && implicitHeight > cell.bar.menuLimit
+                var nextHeight = nextScrollable ? cell.bar.menuLimit : implicitHeight
+                if (scrollable !== nextScrollable) scrollable = nextScrollable
+                if (Math.abs(height - nextHeight) > 0.5) height = nextHeight
+                if (visible) {
+                    cell.bar.menuHeight = implicitHeight
+                    y = anchorY - height
+                }
+            }
+            onImplicitHeightChanged: fitHeight()
+            onHeightChanged: if (visible) y = anchorY - height
+            onOpened: fitHeight()
+            Component.onCompleted: fitHeight()
+            // The style's own ListView scrolls once the menu is shorter than its content.
+            Binding {
+                target: popup.contentItem
+                property: "interactive"
+                value: true
+                when: popup.scrollable
+                restoreMode: Binding.RestoreBindingOrValue
+            }
+            Binding {
+                target: popup.contentItem
+                property: "clip"
+                value: true
+                when: popup.scrollable
+                restoreMode: Binding.RestoreBindingOrValue
+            }
+            onAboutToShow: {
+                cell.syncNewWindowItem()
+                cell.syncRepresentationItems()
+                cell.bar.menuOpen = true
+                fitHeight()
+            }
+            Connections {
+                target: cell.bar
+                function onMenuLimitChanged() { popup.fitHeight() }
+            }
+            onClosed: cell.bar.menuOpen = false
+            MenuItem {
+                id: openItem
+                text: cell.handle.minimized || !cell.handle.active ? "Open" : "Minimize"
+                onTriggered: cell.toggle()
+            }
+            MenuItem {
+                text: "Close"
+                onTriggered: cell.handle.close()
+            }
+            MenuSeparator {}
+            Choice { text: "Default"; choice: "default"; target: presentation }
+            Choice { text: "Scale"; choice: "scale"; target: presentation }
+            Choice { text: "Reflow"; choice: "reflow"; target: presentation }
+        }
+    }
+
+    function ensureMenu() {
+        if (!menu) menu = menuComponent.createObject(cell, {})
+        syncNewWindowItem()
+        syncRepresentationItems()
+        return menu
+    }
+
+    function syncNewWindowItem() {
+        if (!menu) return
+        if (cell.handle.canLaunchNewInstance && !newWindowItem) {
+            newWindowItem = newWindowComponent.createObject(cell, {})
+            menu.insertItem(1, newWindowItem)
+        }
+        if (!cell.handle.canLaunchNewInstance && newWindowItem) {
+            menu.removeItem(newWindowItem)
+            newWindowItem.destroy()
+            newWindowItem = null
+        }
+    }
+
+    function listedMenuItem(item) {
+        if (!item || item.text === undefined || item.text === "") return false
+        if (item.text === "New Window") return cell.handle.canLaunchNewInstance
+        if (item.text === "Preview" || item.text === "Icon" || item.text === "Hidden")
+            return cell.applicationId !== ""
+        return true
+    }
+
+    property var representationItems: []
+    property MenuSeparator representationSeparator: null
+    Component {
+        id: representationComponent
+        Representation {}
+    }
+    Component {
+        id: representationSeparatorComponent
+        MenuSeparator {}
+    }
+
+    function syncRepresentationItems() {
+        if (!menu) return
+        if (cell.applicationId !== "" && representationItems.length === 0) {
+            var labels = [["Preview", "preview"], ["Icon", "icon"], ["Hidden", "hidden"]]
+            var at = 0
+            for (var i = 0; i < menu.count; i++)
+                if (menu.itemAt(i).text === "Default") { at = i; break }
+            for (var j = 0; j < labels.length; j++) {
+                var item = representationComponent.createObject(cell, { text: labels[j][0], value: labels[j][1] })
+                menu.insertItem(at + j, item)
+                representationItems.push(item)
+            }
+            representationSeparator = representationSeparatorComponent.createObject(cell, {})
+            menu.insertItem(at + labels.length, representationSeparator)
+        }
+        if (cell.applicationId === "" && representationItems.length) {
+            for (var k = 0; k < representationItems.length; k++) {
+                menu.removeItem(representationItems[k])
+                representationItems[k].destroy()
+            }
+            representationItems = []
+            if (representationSeparator) {
+                menu.removeItem(representationSeparator)
+                representationSeparator.destroy()
+                representationSeparator = null
+            }
+        }
+    }
+
+    function menuState() {
+        var m = ensureMenu()
+        var items = []
+        for (var i = 0; i < m.count; i++) {
+            var item = m.itemAt(i)
+            if (!listedMenuItem(item)) continue
+            items.push({ text: item.text, checked: !!item.checked })
+        }
+        return items
+    }
+
+    function menuLayout() {
+        var m = ensureMenu()
+        var w = cell.Window.window
+        var at = m.contentItem.mapToItem(null, -m.leftPadding, -m.topPadding)
+        var items = []
+        for (var i = 0; i < m.count; i++) {
+            var item = m.itemAt(i)
+            if (!listedMenuItem(item)) continue
+            var p = item.mapToItem(null, 0, 0)
+            items.push([p.x, p.y, item.width, item.height])
+        }
+        var current = -1
+        var visible = 0
+        for (var j = 0; j < m.count; j++) {
+            var entry = m.itemAt(j)
+            if (!listedMenuItem(entry)) continue
+            if (j === m.currentIndex) current = visible
+            visible++
+        }
+        return { open: m.visible, rect: [at.x, at.y, m.width, m.height], window: w ? [w.width, w.height] : [],
+                 items: items, current: current, offset: m.contentItem.contentY,
+                 scrollable: m.scrollable, interactive: m.contentItem.interactive, clipped: m.contentItem.clip,
+                 content: m.contentItem.contentHeight }
+    }
+
+    function pickMenu(text) {
+        var m = ensureMenu()
+        for (var i = 0; i < m.count; i++) {
+            var item = m.itemAt(i)
+            if (item.text === text) {
+                item.toggle()
+                item.triggered()
+                return true
+            }
+        }
+        return false
+    }
+
+    property MenuItem newWindowItem: null
+    Component {
+        id: newWindowComponent
+        MenuItem {
+            text: "New Window"
+            onTriggered: cell.handle.newInstance()
+        }
+    }
+
+    function openMenu(x) {
+        var m = ensureMenu()
+        cell.bar.menuOpen = true
+        var host = cell.bar.menuHost || cell
+        var at = cell.mapToItem(host, x === undefined ? width / 2 : x, 0)
+        m.anchorY = at.y - 4
+        cell.bar.menuHeight = m.implicitHeight
+        m.popup(host, at.x, m.anchorY - m.implicitHeight)
+    }
+    function closeMenu() { if (menu) menu.close() }
+
+    // TasksModel publishes the delegate item's own bounds, so this item
+    // covers exactly the drawn preview.
+    Item {
+        id: landing
+        x: preview.x + preview.drawnRect.x
+        y: preview.y + preview.drawnRect.y
+        width: presentation.publishesGeometry ? cell.view.drawnRect.width : 0
+        height: presentation.publishesGeometry ? cell.view.drawnRect.height : 0
+    }
+
+    // Tell KWin where this preview sits so the flight effect can land on it.
+    property string published: ""
+    function publish() {
+        var w = cell.Window.window
+        if (!w || !handle.isWindow) return
+        var d = view.drawnRect
+        var r = Qt.rect(0, 0, 0, 0)
+        if (presentation.publishesGeometry && d.width > 0 && d.height > 0) {
+            var at = view.mapToItem(null, d.x, d.y)
+            r = Qt.rect(Math.round(w.x + at.x), Math.round(w.y + at.y), Math.round(d.width), Math.round(d.height))
+        }
+        var key = [r.x, r.y, r.width, r.height].join(",")
+        if (key === published) return
+        published = key
+        handle.publishPreviewGeometry(r, landing)
+    }
+
+    onXChanged: if (bar) bar.publishLater()
+    onWidthChanged: if (bar) bar.publishLater()
+    Connections {
+        target: preview
+        function onDrawnRectChanged() { cell.bar.publishLater() }
+    }
+    Connections {
+        target: presentation
+        function onPublishesChanged() { cell.bar.publishLater() }
+    }
+
+    Component.onCompleted: {
+        presentation.observe()
+        applyStoredPreview()
+        bar.publishLater()
+    }
+    Connections {
+        target: cell.config
+        function onChanged() {
+            cell.configRevision++
+            cell.applyStoredPreview()
+        }
+    }
+    Component.onDestruction: {
+        if (menu && menu.visible) bar.menuOpen = false
+        capture.close()
+    }
+}

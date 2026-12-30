@@ -1,0 +1,97 @@
+// Checks the versioned desktop preference store without a compositor.
+#include "desktopconfig.h"
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QTemporaryDir>
+#include <QTest>
+
+class TestConfig : public QObject
+{
+    Q_OBJECT
+
+    QTemporaryDir m_dir;
+
+    QString path() const { return m_dir.filePath(QStringLiteral("blackswan/desktop.toml")); }
+
+    void write(const QString &text)
+    {
+        QDir().mkpath(QFileInfo(path()).absolutePath());
+        QFile file(path());
+        QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Text));
+        file.write(text.toUtf8());
+    }
+
+private Q_SLOTS:
+    void initTestCase()
+    {
+        QVERIFY(m_dir.isValid());
+    }
+
+    void missingFileUsesDefaults()
+    {
+        DesktopConfig config;
+        config.setPath(path());
+        QVERIFY(config.loaded());
+        QCOMPARE(config.defaultPresentation(), QStringLiteral("preview"));
+        QCOMPARE(config.presentation(QStringLiteral("org.kde.konsole.desktop")), QStringLiteral("preview"));
+        QCOMPARE(config.applicationId(QStringLiteral("org.kde.konsole.desktop")), QStringLiteral("org.kde.konsole"));
+    }
+
+    void persistsApplicationPreferences()
+    {
+        DesktopConfig config;
+        config.setPath(path());
+        config.setPresentation(QStringLiteral("org.kde.konsole.desktop"), QStringLiteral("icon"));
+        config.setPreview(QStringLiteral("org.kde.konsole"), QStringLiteral("reflow"));
+        QVERIFY(QFile::exists(path()));
+
+        DesktopConfig again;
+        again.setPath(path());
+        QCOMPARE(again.presentation(QStringLiteral("org.kde.konsole")), QStringLiteral("icon"));
+        QCOMPARE(again.preview(QStringLiteral("org.kde.konsole.desktop")), QStringLiteral("reflow"));
+        QVERIFY(!again.describe().contains(QStringLiteral("pid")));
+    }
+
+    void ignoresWindowIdentifiersAsKeys()
+    {
+        DesktopConfig config;
+        config.setPath(path());
+        config.setPresentation(QString(), QStringLiteral("hidden"));
+        QCOMPARE(config.presentation(QString()), QStringLiteral("preview"));
+        QVERIFY(!QFile::exists(path()) || !config.describe().contains(QStringLiteral("[apps.\"\"]")));
+    }
+
+    void invalidFileKeepsDefaultsAndDoesNotRewrite()
+    {
+        write(QStringLiteral("version = 1\n[presentation]\ndefault = \"broken\"\n"));
+        DesktopConfig config;
+        config.setPath(path());
+        QVERIFY(!config.loaded());
+        QCOMPARE(config.presentation(QStringLiteral("org.kde.kate")), QStringLiteral("preview"));
+        QVERIFY(!config.save());
+        QFile file(path());
+        QVERIFY(file.open(QIODevice::ReadOnly | QIODevice::Text));
+        QCOMPARE(QString::fromUtf8(file.readAll()), QStringLiteral("version = 1\n[presentation]\ndefault = \"broken\"\n"));
+    }
+
+    void preservesUnknownKeys()
+    {
+        write(QStringLiteral("version = 1\n\n[presentation]\ndefault = \"preview\"\n\n"
+                             "[apps.\"org.kde.kate\"]\npresentation = \"hidden\"\nnote = \"keep\"\n\n"
+                             "[future]\nflag = true\n"));
+        DesktopConfig config;
+        config.setPath(path());
+        QVERIFY(config.loaded());
+        QCOMPARE(config.presentation(QStringLiteral("org.kde.kate")), QStringLiteral("hidden"));
+        config.setPreview(QStringLiteral("org.kde.kate"), QStringLiteral("scale"));
+        const QString text = config.describe();
+        QVERIFY(text.contains(QStringLiteral("note = \"keep\"")));
+        QVERIFY(text.contains(QStringLiteral("[future]")));
+        QVERIFY(text.contains(QStringLiteral("flag = true")));
+    }
+};
+
+QTEST_GUILESS_MAIN(TestConfig)
+#include "test_config.moc"

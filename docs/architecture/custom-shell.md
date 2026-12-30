@@ -2,7 +2,7 @@
 
 An independent shell would own the wallpaper, taskbar and Services as a client of an existing compositor. Black Swan would write the shell and leave window management and compositing to upstream.
 
-Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md](enlightenment.md#verdict-legend). Package and activity data are in [upstream.json](../../experiments/shared/inventory/upstream.json).
+Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md](enlightenment.md#verdict-legend). Package and activity data are in [upstream.json](../../tools/inventory/upstream.json).
 
 ## Selection
 
@@ -39,7 +39,7 @@ A standalone Qt Quick process uses [`layer-shell-qt`](https://invent.kde.org/pla
 
 The M3 [standalone shell](../../experiments/custom-shell/Shell.qml) hosts the shared taskbar on a layer-shell surface and showed the same live preview behaviour as B on 6.8.4. Findings are in [live-previews.md](live-previews.md#standalone-shell-integration).
 
-On 6.6 and 6.7 the shell's executable must be referenced by an installed `.desktop` file declaring `X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,zkde_screencast_unstable_v1`. The generic `qml6` runtime is a poor identity for that. The M3 shell uses a dedicated [launcher binary](../../experiments/custom-shell/main.cpp) with that [.desktop entry](../../experiments/custom-shell/com.openstudiosco.blackswan.shell.desktop). The 6.6 permission check itself has not been run.
+On 6.6 and 6.7 the shell's executable must be referenced by an installed `.desktop` file declaring `X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,zkde_screencast_unstable_v1`. The generic `qml6` runtime is a poor identity for that. The M3 shell uses a dedicated [launcher binary](../../src/shell/main.cpp) with that [.desktop entry](../../src/shell/com.openstudiosco.blackswan.shell.desktop). The 6.6 permission check itself has not been run.
 
 C1 still depends on `plasma-workspace` for `libtaskmanager`, kpipewire and several KDE services. The saving over B is control of the shell process and the absence of `plasmashell`. M3 resource comparisons are in [live-previews.md](live-previews.md#performance).
 
@@ -170,7 +170,7 @@ None of these is carried forward.
 | Project | Ubuntu 26.04 | Reason |
 | --- | --- | --- |
 | COSMIC (Smithay) | Absent in 26.04, 26.10 and 27.04 | System76's desktop. [`cosmic-comp`](https://github.com/pop-os/cosmic-comp/blob/epoch-1.12.0/src/state.rs) supports toplevel capture, layer shell and its own toplevel protocols. Black Swan would have to package and track the compositor itself. |
-| niri (Smithay) | Absent | Scrolling layout. [Inventory](../../experiments/shared/inventory/niri.json) shows no per-window capture protocol. Mostly one maintainer. |
+| niri (Smithay) | Absent | Scrolling layout. [Inventory](../../tools/inventory/niri.json) shows no per-window capture protocol. Mostly one maintainer. |
 | Sway (wlroots) | 1.11 | Tiling. Per-window capture arrived with 1.12 and has the same handle-mapping issue as C2. |
 | GNOME Shell and Mutter | 50.1 in `main` | In-shell clones can show live windows, but extensions run inside gnome-shell and must follow each GNOME release. Mutter 51 exposes no layer shell, so an independent shell cannot dock on it. |
 | Mir | 2.25.2 in `main` | Canonical's compositor toolkit. [Extensions](https://github.com/canonical/mir/blob/v2.25.2/src/miral/wayland_extensions.cpp) cover layer shell but only output capture, and using it means building a shell or a Mir-based compositor. |
@@ -222,11 +222,11 @@ Unless inherited from upstream, a complete C route needs a wallpaper surface, ta
 
 ## Next experiments
 
-M3.2 adds capture lifecycle management and preview scheduling to C1 in [ScheduledShell.qml](../../experiments/custom-shell/ScheduledShell.qml). See [scheduling.md](scheduling.md).
+M3.2 adds capture lifecycle management and preview scheduling to C1 in [ScheduledShell.qml](../../src/shell/ScheduledShell.qml). See [scheduling.md](scheduling.md).
 
 M3.2.4 adds a minimal Services launcher to the same shell. Discovery, launching and presentation stay separate. The taskbar remains visible with no windows open, and a left-hand Services button opens a drawer of installed applications. Process management, search and settings panels are not included.
 
-M3.3 to M3.4.1 develop C1 as [PresentationShell.qml](../../experiments/custom-shell/PresentationShell.qml), which is now the desktop started by the [Ubuntu session](../development/ubuntu-26.04.md#black-swan-session). It combines [presentation](presentation.md), [framework integration](framework-integration.md) and [KDE theming](theming.md). Its behaviour is recorded in the [desktop specification](../specification.md). `ScheduledShell.qml` is kept as a historical reference.
+M3.3 to M3.4.1 develop C1 as [PresentationShell.qml](../../src/shell/PresentationShell.qml), which is now the desktop started by the [Ubuntu session](../development/ubuntu-26.04.md#black-swan-session). It combines [presentation](presentation.md), [framework integration](framework-integration.md) and [KDE theming](theming.md). Its behaviour is recorded in the [desktop specification](../specification.md). `ScheduledShell.qml` is kept as a historical reference.
 
 M3.4.2 stabilises that shell and documents its platform boundaries in [platform-independence.md](platform-independence.md).
 

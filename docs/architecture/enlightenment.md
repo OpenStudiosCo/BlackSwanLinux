@@ -2,7 +2,7 @@
 
 Enlightenment is a complete stacking desktop that runs window management, compositing and shell components in one process. Black Swan would be a native C module inside that process, reusing its in-compositor window mirrors.
 
-Researched on 29 December 2026. Screening findings come from source, packaging and nested runs of the shared [sandbox](../../experiments/shared/README.md). The M3 preview module in [`experiments/enlightenment`](../../experiments/enlightenment) was run on 0.28.0; results are in [live-previews.md](live-previews.md).
+Researched on 29 December 2026. Screening findings come from source, packaging and nested runs of the shared [sandbox](../../tools/README.md). The M3 preview module in [`experiments/enlightenment`](../../experiments/enlightenment) was run on 0.28.0; results are in [live-previews.md](live-previews.md).
 
 ## Verdict legend
 
@@ -21,7 +21,7 @@ Used in all three candidate documents.
 | 0.28.0 | October 2026 | 27.04 development; installed on the workstation | 0.28.0 needs 1.29.0 |
 | master `51e52699` (0.28.99) | Unreleased, 23 December 2026 | None | Needs unreleased EFL 1.29.99 or later |
 
-Ubuntu 26.04 ships `enlightenment`, `enlightenment-data` and `enlightenment-dev`. The binary package includes the Wayland backends `wl_drm`, `wl_wl` and `wl_buffer`, `xwayland`, and the modules `tasks`, `ibox`, `music-control`, `everything`, `procstats`, `systray`, `notification`, `polkit` and `msgbus`. Releases arrive about yearly or slower, and Ubuntu lagged 0.28.0 through 26.10. The package and activity data are in [upstream.json](../../experiments/shared/inventory/upstream.json).
+Ubuntu 26.04 ships `enlightenment`, `enlightenment-data` and `enlightenment-dev`. The binary package includes the Wayland backends `wl_drm`, `wl_wl` and `wl_buffer`, `xwayland`, and the modules `tasks`, `ibox`, `music-control`, `everything`, `procstats`, `systray`, `notification`, `polkit` and `msgbus`. Releases arrive about yearly or slower, and Ubuntu lagged 0.28.0 through 26.10. The package and activity data are in [upstream.json](../../tools/inventory/upstream.json).
 
 ## Project health
 
@@ -85,7 +85,7 @@ Master improves OBS capture, screen sharing, scaling and minimized previews. Non
 | Buffer sharing | `zwp_linux_dmabuf_v1` | `zwp_linux_dmabuf_v1` version 4 |
 | Explicit sync, tearing control, tablets, colour management, layer shell | Absent | Still absent |
 
-Sources: [0.28.0 inventory](../../experiments/shared/inventory/enlightenment.json), [GL inventory](../../experiments/shared/inventory/enlightenment-gl.json) and [master protocols](https://github.com/Enlightenment/enlightenment/blob/51e526993e28d14238869c3b6d5ca1359fc7fa69/src/bin/generated/meson.build). The observed nested 0.28.0 session did not advertise `linux-dmabuf`; the code for it is built, so it is probably backend dependent.
+Sources: [0.28.0 inventory](../../tools/inventory/enlightenment.json), [GL inventory](../../tools/inventory/enlightenment-gl.json) and [master protocols](https://github.com/Enlightenment/enlightenment/blob/51e526993e28d14238869c3b6d5ca1359fc7fa69/src/bin/generated/meson.build). The observed nested 0.28.0 session did not advertise `linux-dmabuf`; the code for it is built, so it is probably backend dependent.
 
 Upstream still calls Wayland experimental for 0.27.1 and master. Master is 255 commits ahead of 0.28.0, and much of that work targets Wayland. The new capture code has [only been run on the headless backend](https://github.com/Enlightenment/enlightenment/blob/51e526993e28d14238869c3b6d5ca1359fc7fa69/src/tests/wayland/README-capture-drm.md). Hardware overlay planes are off by default (`E_USE_HARDWARE_PLANES`) and leave holes in output capture when enabled.
 

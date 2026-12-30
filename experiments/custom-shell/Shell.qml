@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.layershell 1.0 as LayerShell
 import BlackSwan 1.0
+import BlackSwanApplet 1.0
 
 // Standalone taskbar drawn on one layer-shell surface.
 Window {

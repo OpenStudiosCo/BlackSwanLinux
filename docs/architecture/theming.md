@@ -3,11 +3,11 @@
 M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. Layout, presentation, animation and capture are unchanged from [M3.3.1](framework-integration.md). The visual direction comes from [Cygnet v0.1](../../prototypes/desktop/Cygnet%20v0.1.html). Results and screenshots are in [m3.4.0-results](../../experiments/m3.4.0-results/README.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration).
 
 ```sh
-experiments/custom-shell/m340.py run                         # interactive review
-experiments/custom-shell/m340.py run --scheme BlackSwanLight --size 1920x1080
-experiments/custom-shell/m340.py test --headless             # regression checks
-experiments/custom-shell/m340.py shots --headless            # screenshots
-experiments/custom-shell/m340.py candidates                  # optional extra icon themes and fonts
+tests/desktop/m340.py run                         # interactive review
+tests/desktop/m340.py run --scheme BlackSwanLight --size 1920x1080
+tests/desktop/m340.py test --headless             # regression checks
+tests/desktop/m340.py shots --headless            # screenshots
+tests/desktop/m340.py candidates                  # optional extra icon themes and fonts
 ```
 
 `run` opens a Theme review window beside Konsole, Dolphin, Kate and Firefox. The window switches the colour scheme, icon theme and interface font for the whole session. Ordinary `m341.py run` and `m33.py run` launches use the same theme without that window.
@@ -34,11 +34,11 @@ None of these need plasmashell. They read `kdeglobals` and listen on the session
 
 | File | Purpose |
 | --- | --- |
-| [theme/Theme.qml](../../experiments/custom-shell/theme/Theme.qml) | Names the KDE roles the shell uses |
-| [theme/ThemeIcon.qml](../../experiments/custom-shell/theme/ThemeIcon.qml) | `Kirigami.Icon` that reloads on icon theme changes |
-| [theme/themesession.cpp](../../experiments/custom-shell/theme/themesession.cpp) | Reports the selected scheme and icon theme and forwards changes |
-| [theme/ThemeReview.qml](../../experiments/custom-shell/theme/ThemeReview.qml) | Review window, loaded only with `--theme-review` |
-| [theme/setup.sh](../../experiments/custom-shell/theme/setup.sh) | Installs the schemes into the session and selects Dark for a new user |
+| [theme/Theme.qml](../../src/platform/kde/theme/Theme.qml) | Names the KDE roles the shell uses |
+| [theme/ThemeIcon.qml](../../src/platform/kde/theme/ThemeIcon.qml) | `Kirigami.Icon` that reloads on icon theme changes |
+| [theme/themesession.cpp](../../src/platform/kde/theme/themesession.cpp) | Reports the selected scheme and icon theme and forwards changes |
+| [theme/ThemeReview.qml](../../src/platform/kde/theme/ThemeReview.qml) | Review window, loaded only with `--theme-review` |
+| [theme/setup.sh](../../src/platform/kde/theme/setup.sh) | Installs the schemes into the session and selects Dark for a new user |
 
 `Theme.qml` holds no palette of its own. It attaches `Kirigami.Theme` to plain `QtObject`s for the Window, View, Button and Tooltip colour sets. On an `Item`, Kirigami stops updating while the item is hidden and uses the inactive group while the window is unfocused, which the taskbar usually is.
 
@@ -82,7 +82,7 @@ A user accent colour replaces `ForegroundActive`, `ForegroundLink`, `DecorationF
 | Dark | `BlackSwanDark` | [Breeze Dark](https://invent.kde.org/plasma/breeze/-/blob/v6.6.7/colors/BreezeDark.colors) |
 | Light | `BlackSwanLight` | [Breeze Light](https://invent.kde.org/plasma/breeze/-/blob/v6.6.7/colors/BreezeLight.colors) |
 
-Both are standard `.colors` files in [theme/color-schemes](../../experiments/custom-shell/theme/color-schemes). They keep Breeze's structure and effects, its copyright notices and the LGPL-2.0-or-later licence, whose text is in [theme/LICENSES](../../experiments/custom-shell/theme/LICENSES).
+Both are standard `.colors` files in [theme/color-schemes](../../src/platform/kde/theme/color-schemes). They keep Breeze's structure and effects, its copyright notices and the LGPL-2.0-or-later licence, whose text is in [theme/LICENSES](../../src/platform/kde/theme/LICENSES).
 
 | Role | Dark | Light |
 | --- | --- | --- |
@@ -134,8 +134,8 @@ Papirus is the strongest alternative. Oxygen is the most detailed but its contro
 ## M3.4.1 integration
 
 ```sh
-experiments/custom-shell/m341.py test --headless       # menu layout and System Settings
-experiments/custom-shell/m341.py persist --headless    # settings across a session restart
+tests/desktop/m341.py test --headless       # menu layout and System Settings
+tests/desktop/m341.py persist --headless    # settings across a session restart
 ```
 
 Results are in [m3.4.1-results](../../experiments/m3.4.1-results/README.md).
@@ -168,7 +168,7 @@ Provisioning copies both colour schemes to `/usr/share/color-schemes`. Before st
 
 ### System Settings
 
-[tests/kcm_apply.cpp](../../experiments/custom-shell/tests/kcm_apply.cpp) loads `kcm_colors`, `kcm_icons` and `kcm_fonts` with `KQuickConfigModuleLoader`, creates each module's page, changes the properties that page binds to and calls the module's `save`, as Apply does. The shell runs without the theme review window and picks up the colour scheme, accent colour, icon theme and the general, small and fixed fonts.
+[tests/kcm_apply.cpp](../../tests/shell/kcm_apply.cpp) loads `kcm_colors`, `kcm_icons` and `kcm_fonts` with `KQuickConfigModuleLoader`, creates each module's page, changes the properties that page binds to and calls the module's `save`, as Apply does. The shell runs without the theme review window and picks up the colour scheme, accent colour, icon theme and the general, small and fixed fonts.
 
 The nested sessions of `m33.py`, `m331.py`, `m340.py` and `m341.py` also set `KDE_FULL_SESSION=true`, so System Settings behaves there as it does in the installed session.
 
@@ -184,7 +184,7 @@ The Services drawer is limited in the same way to the output and scrolls its row
 
 ## M3.4.2 integration
 
-The presentation menu is now a [ThemeMenu](../../experiments/custom-shell/theme/ThemeMenu.qml), which holds the Kirigami colour settings, and the Services drawer draws its icons with `ThemeIcon`. `PresentationCell.qml` no longer imports Kirigami.
+The presentation menu is now a [ThemeMenu](../../src/platform/kde/theme/ThemeMenu.qml), which holds the Kirigami colour settings, and the Services drawer draws its icons with `ThemeIcon`. `PresentationCell.qml` no longer imports Kirigami.
 
 Cell labels and placeholders are limited to the cell and elided. The menu is no wider than the taskbar window. At the default 10 pt the appearance is unchanged.
 

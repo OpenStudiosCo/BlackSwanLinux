@@ -7,8 +7,8 @@
     - bin
     - shell
     - shell/qml
-    - shell/theme
-    - shell/kwin
+    - platform/kde/theme
+    - platform/kwin
     - imports
     - imports/BlackSwan
     - /usr/share/color-schemes
@@ -25,10 +25,10 @@
 - name: Find shell QML files
   ansible.builtin.find:
     paths:
-      - "{{ source_dir }}/experiments/custom-shell"
-      - "{{ source_dir }}/experiments/kwin/qml/BlackSwan"
+      - "{{ source_dir }}/src/shell"
+      - "{{ source_dir }}/src/platform/kde/theme"
+      - "{{ source_dir }}/src/platform/kwin/qml/BlackSwan"
     patterns: ["*.qml", qmldir]
-    excludes: [FakeAdapter.qml]
     recurse: true
   register: blackswan_qml
 
@@ -37,8 +37,9 @@
     src: "{{ item.path }}"
     dest: >-
       {{ blackswan_prefix }}/{{ item.path
-        | replace(source_dir ~ '/experiments/custom-shell/', 'shell/')
-        | replace(source_dir ~ '/experiments/kwin/qml/', 'imports/') }}
+        | replace(source_dir ~ '/src/shell/', 'shell/')
+        | replace(source_dir ~ '/src/platform/kde/theme/', 'platform/kde/theme/')
+        | replace(source_dir ~ '/src/platform/kwin/qml/', 'imports/') }}
     remote_src: true
     mode: "0644"
   loop: "{{ blackswan_qml.files }}"
@@ -47,14 +48,14 @@
 
 - name: Install the KWin geometry script
   ansible.builtin.copy:
-    src: "{{ source_dir }}/experiments/custom-shell/kwin/geometry.js"
-    dest: "{{ blackswan_prefix }}/shell/kwin/geometry.js"
+    src: "{{ source_dir }}/src/platform/kwin/geometry.js"
+    dest: "{{ blackswan_prefix }}/platform/kwin/geometry.js"
     remote_src: true
     mode: "0644"
 
 - name: Install the flight effect
   ansible.builtin.copy:
-    src: "{{ source_dir }}/experiments/custom-shell/kwin/effects/blackswan-flight/{{ item }}"
+    src: "{{ source_dir }}/src/platform/kwin/effects/blackswan-flight/{{ item }}"
     dest: "/usr/share/kwin/effects/blackswan-flight/{{ item }}"
     remote_src: true
     mode: "0644"
@@ -62,7 +63,7 @@
 
 - name: Install the colour schemes
   ansible.builtin.copy:
-    src: "{{ source_dir }}/experiments/custom-shell/theme/color-schemes/{{ item }}.colors"
+    src: "{{ source_dir }}/src/platform/kde/theme/color-schemes/{{ item }}.colors"
     dest: "/usr/share/color-schemes/{{ item }}.colors"
     remote_src: true
     mode: "0644"

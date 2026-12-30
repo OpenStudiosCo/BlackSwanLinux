@@ -28,8 +28,9 @@
   ansible.builtin.copy:
     src: "{{ item.src }}"
     dest: "{{ item.dest }}"
+    remote_src: true
     mode: "{{ item.mode }}"
   loop:
-    - {src: blackswan-session, dest: /usr/local/bin/blackswan-session, mode: "0755"}
-    - {src: session, dest: "{{ blackswan_prefix }}/bin/session", mode: "0755"}
-    - {src: blackswan.desktop, dest: /usr/share/wayland-sessions/blackswan.desktop, mode: "0644"}
+    - {src: "{{ source_dir }}/session/blackswan-session", dest: /usr/local/bin/blackswan-session, mode: "0755"}
+    - {src: "{{ source_dir }}/session/session", dest: "{{ blackswan_prefix }}/bin/session", mode: "0755"}
+    - {src: "{{ source_dir }}/session/blackswan.desktop", dest: /usr/share/wayland-sessions/blackswan.desktop, mode: "0644"}

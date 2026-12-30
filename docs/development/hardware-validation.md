@@ -62,8 +62,8 @@ ansible-playbook -i laptop, -u "$USER_ON_LAPTOP" --ask-become-pass ubuntu-26.04/
 Run the desktop suites headless on the laptop:
 
 ```sh
-experiments/shared/build.py tests monitor workloads
-experiments/custom-shell/m342.py regression --no-build
+tools/build.py tests monitor workloads
+tests/desktop/m342.py regression --no-build
 ```
 
 Then exercise the installed session by hand: log in through SDDM, launch applications from Services, change appearance in System Settings, lock and unlock, log out and reboot.

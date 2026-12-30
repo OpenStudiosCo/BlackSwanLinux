@@ -1,0 +1,82 @@
+cmake_minimum_required(VERSION 3.20)
+project(blackswan_shell LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+
+option(BLACKSWAN_SHELL "Build the Qt Quick shell" ON)
+option(BLACKSWAN_TESTS "Build the unit tests" ON)
+
+add_library(blackswan_capture STATIC lib/capture/scheduler.cpp lib/capture/capture.cpp lib/capture/lockstate.cpp)
+add_library(blackswan_presentation STATIC lib/presentation/policy.cpp)
+
+if(NOT BLACKSWAN_SHELL)
+  return()
+endif()
+
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Quick Gui Qml DBus)
+find_package(KPipeWire REQUIRED)
+find_package(KF6Config REQUIRED)
+
+add_executable(blackswan-shell shell/main.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
+               lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
+               lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
+               lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp)
+target_include_directories(blackswan-shell PRIVATE lib/capture lib/presentation lib/config services platform/kde/theme)
+target_link_libraries(blackswan-shell PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire KF6::ConfigCore)
+
+if(NOT BLACKSWAN_TESTS)
+  return()
+endif()
+
+find_package(Qt6 REQUIRED COMPONENTS Test)
+enable_testing()
+set(BLACKSWAN_TESTS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../tests/shell")
+
+add_executable(test_capture ${BLACKSWAN_TESTS_DIR}/test_capture.cpp)
+target_include_directories(test_capture PRIVATE lib/capture)
+target_link_libraries(test_capture PRIVATE blackswan_capture Qt6::Test)
+add_test(NAME capture COMMAND test_capture)
+
+add_executable(test_lock ${BLACKSWAN_TESTS_DIR}/test_lock.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp)
+target_include_directories(test_lock PRIVATE lib/capture)
+target_link_libraries(test_lock PRIVATE blackswan_capture Qt6::DBus Qt6::Test)
+add_test(NAME lock COMMAND test_lock)
+
+add_executable(test_kpipewire ${BLACKSWAN_TESTS_DIR}/test_kpipewire.cpp lib/capture/pipewirebridge.cpp)
+target_include_directories(test_kpipewire PRIVATE lib/capture)
+target_link_libraries(test_kpipewire PRIVATE Qt6::Quick Qt6::Test K::KPipeWire)
+add_test(NAME kpipewire COMMAND test_kpipewire)
+set_tests_properties(kpipewire PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_services ${BLACKSWAN_TESTS_DIR}/test_services.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp)
+target_include_directories(test_services PRIVATE services)
+target_link_libraries(test_services PRIVATE Qt6::Gui Qt6::Test)
+add_test(NAME services COMMAND test_services)
+
+add_executable(test_presentation ${BLACKSWAN_TESTS_DIR}/test_presentation.cpp)
+target_include_directories(test_presentation PRIVATE lib/presentation)
+target_link_libraries(test_presentation PRIVATE blackswan_presentation Qt6::Test)
+add_test(NAME presentation COMMAND test_presentation)
+
+add_executable(test_config ${BLACKSWAN_TESTS_DIR}/test_config.cpp lib/config/desktopconfig.cpp)
+target_include_directories(test_config PRIVATE lib/config)
+target_link_libraries(test_config PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME config COMMAND test_config)
+set_tests_properties(config PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# Needs the installed QML modules, so it is run on request.
+add_executable(test_qml ${BLACKSWAN_TESTS_DIR}/test_qml.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
+               lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
+               lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
+               lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp)
+target_include_directories(test_qml PRIVATE lib/capture lib/presentation lib/config services platform/kde/theme)
+target_compile_definitions(test_qml PRIVATE BLACKSWAN_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(test_qml PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire KF6::ConfigCore)
+
+# Drives the KDE System Settings modules for the appearance checks.
+find_package(KF6KCMUtils QUIET)
+find_package(Qt6 QUIET COMPONENTS Widgets)
+if(KF6KCMUtils_FOUND AND Qt6Widgets_FOUND)
+  add_executable(kcm_apply ${BLACKSWAN_TESTS_DIR}/kcm_apply.cpp)
+  target_link_libraries(kcm_apply PRIVATE KF6::KCMUtilsQuick Qt6::Widgets Qt6::Qml)
+endif()

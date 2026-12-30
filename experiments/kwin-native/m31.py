@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "experiments/shared"))
+sys.path.insert(0, str(ROOT / "tools"))
 import m3  # noqa: E402
 import results as result_files  # noqa: E402
 from m3_hosts import REPO, RUN, Host, kwin_script, load_kwin_script  # noqa: E402
@@ -642,8 +642,8 @@ def main():
     name = args.name or f"m31-{args.candidate}-{args.mode}-{time.strftime('%Y%m%d-%H%M%S')}"
     per = args.interval + 3
     timeout = 400 + per * (len(args.counts) + 3) * 2 * args.reps
-    cmd = [sys.executable, str(ROOT / "experiments/shared/sandbox.py"), "kwin", "--name", name,
-           "--setup", "experiments/custom-shell/setup.sh",
+    cmd = [sys.executable, str(ROOT / "tools/sandbox.py"), "kwin", "--name", name,
+           "--setup", "src/shell/setup.sh",
            "--env", "BLACKSWAN_M3_TEST=1", "--env", f"QT_PLUGIN_PATH={BUILT}/draw/plugins",
            "--timeout", str(int(timeout))]
     if args.headless:

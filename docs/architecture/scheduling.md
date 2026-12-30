@@ -2,12 +2,12 @@
 
 M3.2 gives the standalone shell control over when each window preview is captured. The shell decides whether capture is allowed, chooses a capture policy for every window within a shared frame budget and runs the capture lifecycle itself. The test harness only observes the result and sets policy inputs.
 
-The implementation is in [experiments/custom-shell](../../experiments/custom-shell). [ScheduledShell.qml](../../experiments/custom-shell/ScheduledShell.qml) is the scheduled taskbar. The original `Shell.qml` is unchanged and remains the baseline. The current [presentation shell](presentation.md) reuses the same scheduler and capture controller, and `m341.py capture` runs these checks on it. `ScheduledShell.qml` is kept as a historical reference.
+The implementation is in [src](../../src). [ScheduledShell.qml](../../src/shell/ScheduledShell.qml) is the scheduled taskbar. The original `Shell.qml` is unchanged and remains the baseline. The current [presentation shell](presentation.md) reuses the same scheduler and capture controller, and `m341.py capture` runs these checks on it. `ScheduledShell.qml` is kept as a historical reference.
 
 ```sh
-experiments/custom-shell/m32.py run
-experiments/custom-shell/m32.py test --headless
-experiments/custom-shell/m32.py suspension
+tests/desktop/m32.py run
+tests/desktop/m32.py test --headless
+tests/desktop/m32.py suspension
 ```
 
 `run` starts an empty scheduled session without the harness. Click Services at the left of the taskbar to launch an installed application.
@@ -28,19 +28,19 @@ flowchart LR
 
 | Component | Responsibility |
 | --- | --- |
-| [capture/scheduler.cpp](../../experiments/custom-shell/capture/scheduler.cpp) | Chooses one policy per window. Plain C++ |
-| [capture/capture.cpp](../../experiments/custom-shell/capture/capture.cpp) | Eligibility and the lifecycle of one capture. Plain C++ |
-| [capture/lockstate.cpp](../../experiments/custom-shell/capture/lockstate.cpp) | Session lock state. Plain C++ |
-| [capture/runtime.cpp](../../experiments/custom-shell/capture/runtime.cpp) | QML binding and the shared timer |
-| [capture/lockwatcher.cpp](../../experiments/custom-shell/capture/lockwatcher.cpp) | Follows the lock service on D-Bus |
-| [qml/CaptureStream.qml](../../experiments/custom-shell/qml/CaptureStream.qml) | One `ScreencastingRequest` and `PipeWireSourceItem` |
-| [capture/pipewirebridge.cpp](../../experiments/custom-shell/capture/pipewirebridge.cpp) | Rate, activity and frame events of the KPipeWire stream |
-| [qml/CaptureView.qml](../../experiments/custom-shell/qml/CaptureView.qml) | Shows the stream or the cached image |
-| [qml/ScheduledBar.qml](../../experiments/custom-shell/qml/ScheduledBar.qml), [qml/ScheduledCell.qml](../../experiments/custom-shell/qml/ScheduledCell.qml) | Experimental taskbar geometry and behaviour |
-| [services/catalog.cpp](../../experiments/custom-shell/services/catalog.cpp) | Discovers the curated application list and omits unavailable entries |
-| [services/launcher.cpp](../../experiments/custom-shell/services/launcher.cpp) | Starts a catalogued application |
-| [qml/ServicesButton.qml](../../experiments/custom-shell/qml/ServicesButton.qml), [qml/ServicesDrawer.qml](../../experiments/custom-shell/qml/ServicesDrawer.qml) | Services button and drawer |
-| [capture/harness.cpp](../../experiments/custom-shell/capture/harness.cpp) | Test-only command channel |
+| [capture/scheduler.cpp](../../src/lib/capture/scheduler.cpp) | Chooses one policy per window. Plain C++ |
+| [capture/capture.cpp](../../src/lib/capture/capture.cpp) | Eligibility and the lifecycle of one capture. Plain C++ |
+| [capture/lockstate.cpp](../../src/lib/capture/lockstate.cpp) | Session lock state. Plain C++ |
+| [capture/runtime.cpp](../../src/lib/capture/runtime.cpp) | QML binding and the shared timer |
+| [capture/lockwatcher.cpp](../../src/lib/capture/lockwatcher.cpp) | Follows the lock service on D-Bus |
+| [qml/CaptureStream.qml](../../src/shell/qml/CaptureStream.qml) | One `ScreencastingRequest` and `PipeWireSourceItem` |
+| [capture/pipewirebridge.cpp](../../src/lib/capture/pipewirebridge.cpp) | Rate, activity and frame events of the KPipeWire stream |
+| [qml/CaptureView.qml](../../src/shell/qml/CaptureView.qml) | Shows the stream or the cached image |
+| [qml/ScheduledBar.qml](../../src/shell/qml/ScheduledBar.qml), [qml/ScheduledCell.qml](../../src/shell/qml/ScheduledCell.qml) | Experimental taskbar geometry and behaviour |
+| [services/catalog.cpp](../../src/services/catalog.cpp) | Discovers the curated application list and omits unavailable entries |
+| [services/launcher.cpp](../../src/services/launcher.cpp) | Starts a catalogued application |
+| [qml/ServicesButton.qml](../../src/shell/qml/ServicesButton.qml), [qml/ServicesDrawer.qml](../../src/shell/qml/ServicesDrawer.qml) | Services button and drawer |
+| [capture/harness.cpp](../../src/lib/capture/harness.cpp) | Test-only command channel |
 
 The scheduler and capture controller are candidates for production code. The taskbar is experimental. Geometry and behaviour stay in the taskbar, and the controller only receives the observed state it needs.
 
@@ -52,7 +52,7 @@ Each stream has a generation number. Frames, snapshots and failures from an earl
 
 The lock state is `unknown`, `locked` or `unlocked`. It starts unknown, and capture waits until `org.freedesktop.ScreenSaver` on the session bus confirms an unlocked session. A missing bus, a missing service, a failed query or the loss of the service leaves the state unknown. When a service appears or restarts, the state returns to unknown until the new service answers. The runtime listens only to the current owner of the service, and an answer that arrives after a newer notification or a change of owner is ignored.
 
-The sandbox disables the lock screen. `ScheduledHost` in [m32.py](../../experiments/custom-shell/m32.py) sets `BLACKSWAN_SANDBOX_LOCK=absent`, which treats the absence of a lock service as unlocked. The shell honours this only inside the sandbox's environment, and a lock service that appears there is still followed. The tests use a stand-in service. Real locking still needs the [isolated validation](../development/environment.md#session-lock-validation).
+The sandbox disables the lock screen. `ScheduledHost` in [m32.py](../../tests/desktop/m32.py) sets `BLACKSWAN_SANDBOX_LOCK=absent`, which treats the absence of a lock service as unlocked. The shell honours this only inside the sandbox's environment, and a lock service that appears there is still followed. The tests use a stand-in service. Real locking still needs the [isolated validation](../development/environment.md#session-lock-validation).
 
 Exclusion relies on the shell honouring `IsExcludedFromCapture`. Enforcement inside KWin's window screencast remains an upstream request in [rendering.md](rendering.md#upstream-kwin-changes).
 
@@ -74,7 +74,7 @@ A request that is not answered within 1 second, a new or resumed stream that del
 
 ### KPipeWire dependency
 
-`PipeWireSourceItem` does not expose its frame-rate limit or its frames. `PipeWireBridge` finds the `PipeWireSourceStream` that KPipeWire creates as a child of the item. This is the only dependency on KPipeWire internals. If the child is missing, capture fails with an explicit error. [tests/test_kpipewire.cpp](../../experiments/custom-shell/tests/test_kpipewire.cpp) and the integration tests check the lookup. KPipeWire accepts no limit below 1 fps, so slower rates use intermittent capture.
+`PipeWireSourceItem` does not expose its frame-rate limit or its frames. `PipeWireBridge` finds the `PipeWireSourceStream` that KPipeWire creates as a child of the item. This is the only dependency on KPipeWire internals. If the child is missing, capture fails with an explicit error. [tests/test_kpipewire.cpp](../../tests/shell/test_kpipewire.cpp) and the integration tests check the lookup. KPipeWire accepts no limit below 1 fps, so slower rates use intermittent capture.
 
 ## Scheduler
 
@@ -169,9 +169,9 @@ Live content has no label. Intermittent content is labelled `periodic`. Cached a
 
 ## Tests
 
-- [test_capture.cpp](../../experiments/custom-shell/tests/test_capture.cpp) covers eligibility, the lifecycle and the scheduler with a fake backend and a manual clock.
-- [test_lock.cpp](../../experiments/custom-shell/tests/test_lock.cpp) covers lock-state tracking on a private D-Bus.
-- [test_kpipewire.cpp](../../experiments/custom-shell/tests/test_kpipewire.cpp) checks the stream lookup.
+- [test_capture.cpp](../../tests/shell/test_capture.cpp) covers eligibility, the lifecycle and the scheduler with a fake backend and a manual clock.
+- [test_lock.cpp](../../tests/shell/test_lock.cpp) covers lock-state tracking on a private D-Bus.
+- [test_kpipewire.cpp](../../tests/shell/test_kpipewire.cpp) checks the stream lookup.
 - [benchmarks/tests/test_bench.py](../../benchmarks/tests/test_bench.py) covers validation, window identity, accounting, schema compatibility and result protection.
 - `m32.py test` runs 52 checks with real windows. They cover exclusion while streaming and while cached, identity replacement, closure during negotiation, failure and recovery, simulated locking, fullscreen, taskbar visibility, off-screen previews, the budget, repeated suspension and repeated shell restarts. [scheduled-test.json](../../experiments/m3.2-results/scheduled-test.json) records the 45 checks of M3.2. The later checks cover an unknown lock state, restarting while locked, loss of the lock service and resuming a static window.
 

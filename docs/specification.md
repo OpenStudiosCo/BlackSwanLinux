@@ -1,8 +1,8 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../experiments/custom-shell/PresentationShell.qml) as of M3.4.2. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.5. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended.
 
-Every behaviour names the regression checks that protect it. `experiments/custom-shell/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
+Every behaviour names the regression checks that protect it. `tests/desktop/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
 | Prefix | Suite |
 | --- | --- |
@@ -15,8 +15,9 @@ Every behaviour names the regression checks that protect it. `experiments/custom
 | `scripts` | `m342.py scripts` |
 | `animations` | `m342.py animations` |
 | `display` | `m342.py display` |
+| `controls` | `m35.py test` |
 | `boundaries` | `m342.py boundaries` |
-| `unit` | Unit tests run by `experiments/shared/build.py tests` |
+| `unit` | Unit tests run by `tools/build.py tests` |
 | `vm` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle` |
 | `flight` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-flight`, with KWin animations forced on |
 | `monitor` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-monitor` |
@@ -46,10 +47,20 @@ Checks describe portable behaviour that any platform should provide, except thos
 | Clicking the active cell minimizes its window, and clicking a minimized cell restores it. | `desktop:active_cell_click_minimizes` `desktop:minimized_cell_click_restores` |
 | Clicking a cell on another workspace switches to that workspace and activates the window. | `desktop:other_workspace_click_switches` |
 | Middle-clicking a cell closes its window. | `desktop:cell_middle_click_closes` |
-| Right-clicking a cell opens the presentation menu with Default, Scale and Reflow. | `desktop:cell_right_click_opens_menu` `presentation:context_menu_entries` |
+| Right-clicking a cell opens the window menu with Open or Minimize, Close, and the presentation choices Default, Scale and Reflow. New Window appears when the application can launch another instance. | `desktop:cell_right_click_opens_menu` `presentation:context_menu_entries` `controls:menu_control_opens_window_menu` |
+| Hovering or focusing a preview reveals close, and when they fit, menu and new-window controls. The controls stay inside the cell and do not overlap. | `controls:hover_reveals_close` `controls:hover_controls_do_not_overlap` `controls:hover_controls_leave_preview_visible` `controls:keyboard_focus_reveals_controls` |
+| Clicking a hover control does not activate or minimize the preview underneath. | `controls:close_control_does_not_toggle_preview` `controls:menu_control_does_not_toggle_preview` `controls:new_window_does_not_toggle_preview` |
+| Close asks the application to close the window and leaves unsaved-document prompts to the application. | `controls:menu_close_closes_window` `controls:kate_close_prompts_for_unsaved_document` `controls:kate_unsaved_close_can_be_cancelled` |
+| New Window appears only when the window reports that another instance can be launched. | `controls:new_window_control_shown_when_supported` `controls:new_window_opens_another_instance` `controls:new_window_omitted_when_unsupported` |
+| Narrow cells keep a usable close control and leave secondary actions in the window menu. | `controls:narrow_cell_keeps_close_control` `controls:narrow_cell_controls_do_not_overlap` `controls:narrow_cell_menu_keeps_secondary_actions` |
+| Keyboard focus can move between cells. Enter or Space activates or minimizes. The Menu key opens the window menu. Delete does not close a window. | `controls:keyboard_moves_to_next_cell` `controls:keyboard_space_minimizes_active` `controls:keyboard_return_restores` `controls:keyboard_menu_opens_window_menu` `controls:delete_does_not_close_window` |
+| When more windows are open than the taskbar can show, the window area scrolls. Services stays reachable. Wheel, drag and keyboard focus reveal off-screen cells, and scrolling stops at the ends. | `controls:overflow_starts_when_cells_exceed_bar` `controls:overflow_keeps_services_visible` `controls:overflow_wheel_reveals_later_cells` `controls:overflow_drag_scrolls` `controls:overflow_keyboard_reveals_focused_cell` `controls:overflow_clamps_at_ends` `controls:overflow_absent_when_cells_fit` |
+| Preview is the default representation. Icon shows a compact icon cell. Hidden removes the application from the taskbar. Widget is omitted until an application exposes a genuine capability. | `controls:preview_is_default_representation` `controls:representation_menu_lists_preview_icon_hidden` `controls:icon_representation_compacts_the_cell` `controls:hidden_removes_application_from_taskbar` |
+| Hidden windows remain reachable from Services, which can activate them or restore the application to the taskbar. | `controls:hidden_windows_remain_reachable_from_services` `controls:services_activates_hidden_window` `controls:services_can_restore_hidden_application` |
+| Application presentation preferences use a desktop-entry identity and persist in `~/.config/blackswan/desktop.toml`. Closing a window does not change those preferences. | `controls:application_identity_ignores_window_ids` `controls:presentation_preferences_written_to_toml` `controls:presentation_preferences_survive_shell_restart` `controls:closing_does_not_change_presentation_preferences` `unit:config` |
 | Choosing an entry with the pointer or the keyboard applies it and closes the menu. | `desktop:menu_click_selects_choice` `desktop:menu_keyboard_reaches_last_entry` `desktop:menu_keyboard_selects` `presentation:context_menu_selects_reflow` |
 | Escape or a click outside dismisses the menu, and the taskbar returns to its closed height. | `desktop:menu_escape_closes` `desktop:menu_outside_click_closes` `desktop:taskbar_returns_after_menu` |
-| From 6 to 32 pt the menu opens fully visible above its cell. | `desktop:menu_fits_at_*` `theme:menu_fits_above_taskbar` `vm:presentation_menu_fits` |
+| From 6 to 32 pt the menu opens above its cell. When it cannot fit, it scrolls and remains reachable. | `desktop:menu_fits_at_*` `theme:menu_fits_above_taskbar` `vm:presentation_menu_fits` |
 | A menu opened near the right edge stays inside the taskbar window. | `desktop:menu_fits_at_right_edge` |
 | A menu taller than the space available scrolls, and keyboard navigation follows the current entry. | `desktop:menu_scrolls_when_constrained` `desktop:menu_scrolls_to_last_entry` |
 

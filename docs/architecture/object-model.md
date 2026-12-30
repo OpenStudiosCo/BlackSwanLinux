@@ -1,6 +1,6 @@
 # Object model
 
-This is a conceptual model of the things the Black Swan desktop observes and presents. It is descriptive. No code implements it before M4 needs it, and it avoids depending on a particular toolkit or compositor.
+This is a conceptual model of the things the Black Swan desktop observes and presents. Production code currently records the minimum application identity needed for persistent presentation preferences: a desktop-entry id, never a window title, process id or compositor window id. The rest of the graph is introduced as later features need it. The model avoids depending on a particular toolkit or compositor.
 
 The model is a small graph of observed objects with optional capabilities and one or more presentations.
 
@@ -24,7 +24,7 @@ An application is a launchable identity, usually a desktop entry id. It is assoc
 
 ### Window
 
-A window is compositor state: native surface, logical geometry, workspace, minimisation, focus and title. The existing [KWinWindow](../../experiments/kwin/qml/BlackSwan/KWinWindow.qml) handle is the experimental form of this record. The compositor owns the pixels, and the model holds only a reference.
+A window is compositor state: native surface, logical geometry, workspace, minimisation, focus and title. The existing [KWinWindow](../../src/platform/kwin/qml/BlackSwan/KWinWindow.qml) handle is the experimental form of this record. The compositor owns the pixels, and the model holds only a reference.
 
 ### Service
 

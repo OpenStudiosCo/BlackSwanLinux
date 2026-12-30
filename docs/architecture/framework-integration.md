@@ -7,11 +7,11 @@ Black Swan owns presentation policy. KWin owns window management and window anim
 ## Running
 
 ```sh
-experiments/custom-shell/m331.py run --demo            # interactive session
-experiments/custom-shell/m331.py run --demo --debug    # badges, slow motion and controls
-experiments/custom-shell/m331.py test --headless       # compositor lifecycle and visual checks
-experiments/custom-shell/m331.py perf --headless       # measurements
-experiments/custom-shell/m331.py perf --headless --baseline
+tests/desktop/m331.py run --demo            # interactive session
+tests/desktop/m331.py run --demo --debug    # badges, slow motion and controls
+tests/desktop/m331.py test --headless       # compositor lifecycle and visual checks
+tests/desktop/m331.py perf --headless       # measurements
+tests/desktop/m331.py perf --headless --baseline
 ```
 
 `run` forwards to `m33.py run`, which rebuilds only the shell and does not run tests.
@@ -36,7 +36,7 @@ experiments/custom-shell/m331.py perf --headless --baseline
 
 ## KWin flight effect
 
-[blackswan-flight](../../experiments/custom-shell/kwin/effects/blackswan-flight/contents/code/main.js) is a scripted effect in the style of upstream [squash](https://invent.kde.org/plasma/kwin/-/blob/v6.8.4/src/plugins/squash/package/contents/code/main.js) and [maximize](https://invent.kde.org/plasma/kwin/-/blob/v6.8.4/src/plugins/maximize/package/contents/code/main.js).
+[blackswan-flight](../../src/platform/kwin/effects/blackswan-flight/contents/code/main.js) is a scripted effect in the style of upstream [squash](https://invent.kde.org/plasma/kwin/-/blob/v6.8.4/src/plugins/squash/package/contents/code/main.js) and [maximize](https://invent.kde.org/plasma/kwin/-/blob/v6.8.4/src/plugins/maximize/package/contents/code/main.js).
 
 ### Lifecycle
 
@@ -173,24 +173,24 @@ Shell RSS was 236 MiB before and after ten further Reflow cycles, compared with 
 ## M3.4.2 stabilisation
 
 ```sh
-experiments/custom-shell/m342.py scripts --headless
-experiments/custom-shell/m342.py animations --headless
-experiments/custom-shell/m342.py display --headless
+tests/desktop/m342.py scripts --headless
+tests/desktop/m342.py animations --headless
+tests/desktop/m342.py display --headless
 ```
 
 Results are in [m3.4.2-results](../../experiments/m3.4.2-results/README.md).
 
 ### Geometry script lifecycle
 
-KWin 6.6.7 and 6.8.4 number a new script by the count of loaded scripts. After an earlier script is unloaded, that number can repeat one still in use, and `/Scripting/Script<id>.run` then reaches the wrong script. [GeometryBridge](../../experiments/custom-shell/presentation/geometry.cpp) now calls `org.kde.kwin.Scripting.start`, which runs every loaded script that is not yet running. It does so for a script left by an earlier shell as well.
+KWin 6.6.7 and 6.8.4 number a new script by the count of loaded scripts. After an earlier script is unloaded, that number can repeat one still in use, and `/Scripting/Script<id>.run` then reaches the wrong script. [GeometryBridge](../../src/lib/presentation/geometry.cpp) now calls `org.kde.kwin.Scripting.start`, which runs every loaded script that is not yet running. It does so for a script left by an earlier shell as well.
 
 Every 2 s the bridge checks that the script is still loaded. If the script is gone, or has not polled for 6 s, the bridge reports itself disconnected and loads a replacement. It gives up after three attempts. The controller then forgets the window facts it had, and windows fall back to Scale until the replacement reports them.
 
-The script stays loaded for the life of KWin, so geometry saved for a reflowed window survives a shell crash. It ends with the compositor. The test helpers in [m3_hosts.py](../../experiments/shared/m3_hosts.py) use the same start call, and each test script unloads itself after its body has run.
+The script stays loaded for the life of KWin, so geometry saved for a reflowed window survives a shell crash. It ends with the compositor. The test helpers in [m3_hosts.py](../../tools/m3_hosts.py) use the same start call, and each test script unloads itself after its body has run.
 
 ### Animation fallback
 
-[CompositorAnimation](../../experiments/custom-shell/presentation/animation.cpp) now owns the KWin effect calls and the `AnimationDurationFactor` lookup. Each flight checks that the effect is still loaded, and later transitions are immediate if it was unloaded from outside.
+[CompositorAnimation](../../src/lib/presentation/animation.cpp) now owns the KWin effect calls and the `AnimationDurationFactor` lookup. Each flight checks that the effect is still loaded, and later transitions are immediate if it was unloaded from outside.
 
 The speed chosen in `kcm_animations` reaches the shell. The minimize effect chosen there is not followed: the shell unloads squash and magiclamp and uses its own flight effect. Provisioning does not force animations on, so KWin's decision to disable them on software rendering is respected.
 

@@ -5,7 +5,7 @@ here=$(dirname "$(readlink -f "$0")")
 repo=$(dirname "$(dirname "$here")")
 out="$repo/build/kwin-native"
 inside=/home/repo
-"$repo/experiments/shared/build.py" native-harness native-draw
+"$repo/tools/build.py" native-harness native-draw
 for variant in native-qml native-qml-test; do
   harness=""
   [ "$variant" = native-qml-test ] && harness="file://$inside/build/kwin-native/harness/NativeHarness.qml"

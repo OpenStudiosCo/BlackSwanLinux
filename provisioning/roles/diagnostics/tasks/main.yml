@@ -6,7 +6,7 @@
 
 - name: Build the benchmark monitor and workloads
   ansible.builtin.command:
-    cmd: "{{ source_dir }}/experiments/shared/build.py --if-changed monitor workloads"
+    cmd: "{{ source_dir }}/tools/build.py --if-changed monitor workloads"
   register: diagnostics_build
   changed_when: diagnostics_build.stdout_lines[-1] == 'built'
   become: false

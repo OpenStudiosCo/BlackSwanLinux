@@ -178,13 +178,13 @@ Ubuntu 26.04 parity is covered in [ubuntu-26.04.md](../development/ubuntu-26.04.
 
 [M3.3.1](framework-integration.md) revised the transition lifecycle, synchronisation and capture refresh described here. [M3.4.0](theming.md) added KDE theming, and M3.4.1 made this shell the installed desktop. M3.4.2 [stabilised the script and effect lifecycle](framework-integration.md#m342-stabilisation). The [desktop specification](../specification.md) records its current behaviour.
 
-M3.3 prototyped Scale and Reflow and continuous transitions in a separate shell, [PresentationShell.qml](../../experiments/custom-shell/PresentationShell.qml). The M3.2 shell, scheduler and capture controller are unchanged, and the Services launcher is reused. Raw results and screenshots are in [m3.3-results](../../experiments/m3.3-results/README.md). All measurements come from headless KWin 6.8.4 sessions on the RTX 3080 workstation.
+M3.3 prototyped Scale and Reflow and continuous transitions in a separate shell, [PresentationShell.qml](../../src/shell/PresentationShell.qml). The M3.2 shell, scheduler and capture controller are unchanged, and the Services launcher is reused. Raw results and screenshots are in [m3.3-results](../../experiments/m3.3-results/README.md). All measurements come from headless KWin 6.8.4 sessions on the RTX 3080 workstation.
 
 ```sh
-experiments/custom-shell/m33.py run                    # empty desktop
-experiments/custom-shell/m33.py run --demo             # representative applications
-experiments/custom-shell/m33.py run --demo --debug     # badges, slow motion and controls
-experiments/custom-shell/m33.py run --no-animations
+tests/desktop/m33.py run                    # empty desktop
+tests/desktop/m33.py run --demo             # representative applications
+tests/desktop/m33.py run --demo --debug     # badges, slow motion and controls
+tests/desktop/m33.py run --no-animations
 ```
 
 Right-clicking a preview opens a menu with Default, Scale and Reflow. Default is Scale.
@@ -193,12 +193,12 @@ Right-clicking a preview opens a menu with Default, Scale and Reflow. Default is
 
 | Part | Role |
 | --- | --- |
-| [policy.cpp](../../experiments/custom-shell/presentation/policy.cpp) | Plain C++ choice of mode, fallback and target size, with a reason |
-| [controller.cpp](../../experiments/custom-shell/presentation/controller.cpp) | Per-window overrides and the resize and restore sequence |
-| [geometry.cpp](../../experiments/custom-shell/presentation/geometry.cpp) | D-Bus interface to the geometry script |
-| [animation.cpp](../../experiments/custom-shell/presentation/animation.cpp) | Flight effect loading and the system animation speed, since M3.4.2 |
-| [geometry.js](../../experiments/custom-shell/kwin/geometry.js) | KWin script that keeps and restores original geometry |
-| [blackswan-flight](../../experiments/custom-shell/kwin/effects/blackswan-flight/contents/code/main.js) | Scripted KWin effect that moves the window |
+| [policy.cpp](../../src/lib/presentation/policy.cpp) | Plain C++ choice of mode, fallback and target size, with a reason |
+| [controller.cpp](../../src/lib/presentation/controller.cpp) | Per-window overrides and the resize and restore sequence |
+| [geometry.cpp](../../src/lib/presentation/geometry.cpp) | D-Bus interface to the geometry script |
+| [animation.cpp](../../src/lib/presentation/animation.cpp) | Flight effect loading and the system animation speed, since M3.4.2 |
+| [geometry.js](../../src/platform/kwin/geometry.js) | KWin script that keeps and restores original geometry |
+| [blackswan-flight](../../src/platform/kwin/effects/blackswan-flight/contents/code/main.js) | Scripted KWin effect that moves the window |
 | `PresentationSurface.qml` | Transform container around the capture view, removed in M3.3.1 |
 
 ### Transitions

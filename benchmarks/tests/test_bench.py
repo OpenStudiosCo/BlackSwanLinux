@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "benchmarks/scripts"), str(ROOT / "experiments/shared")]
+sys.path[:0] = [str(ROOT / "benchmarks/scripts"), str(ROOT / "tools")]
 
 import measure  # noqa: E402
 import report  # noqa: E402

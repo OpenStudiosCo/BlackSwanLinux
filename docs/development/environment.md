@@ -70,13 +70,13 @@ sudo apt install --no-install-recommends \
 Build and test with the existing repository tools:
 
 ```sh
-experiments/shared/build.py capture
-experiments/shared/build.py shell tests
-experiments/shared/build.py monitor workloads
+tools/build.py capture
+tools/build.py shell tests
+tools/build.py monitor workloads
 QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml
-experiments/custom-shell/m342.py boundaries
-experiments/custom-shell/m342.py run --size 1280x720
-experiments/custom-shell/m342.py regression
+tests/desktop/m342.py boundaries
+tests/desktop/m342.py run --size 1280x720
+tests/desktop/m342.py regression
 ```
 
 On 30 December 2026 this Yoga host completed that baseline. Nested sessions composited with OpenGL on Mesa Intel Iris Xe, and live previews used `pipewire-dmabuf`. The second full regression matched the committed M3.4.2 suite counts at 1280x720 and 1920x1080. An earlier run of the same suite failed `lifecycle` concurrent reflow and `capture:repeated_suspend_resume` at 1280x720; both checks passed on an isolated rerun and on the second full run. Those first-run failures were not treated as assertion changes.
@@ -90,7 +90,7 @@ These Ubuntu host issues are recorded for later work. They were not fixed in thi
 
 ## Sandbox strategy
 
-1. **Nested sessions** are the default. See [experiments/shared/README.md](../../experiments/shared/README.md).
+1. **Nested sessions** are the default. See [tools/README.md](../../tools/README.md).
 2. **Ubuntu 26.04 QEMU VM** runs the Plasma reference session and the standalone Black Swan session. `provisioning/ubuntu-26.04/vm.py` provisions it with Ansible and boots copy-on-write overlays. See the [Ubuntu virtual machine](ubuntu-26.04.md#ubuntu-virtual-machine).
 3. **Rootless Ubuntu 26.04 build environment** checks compilation and the unit tests. See [ubuntu-26.04.md](ubuntu-26.04.md#build-environment). It currently expects an unprivileged `unshare` mapping that Ubuntu 26.04 restricts.
 4. **Native Ubuntu installation** is reserved for candidates that pass the preview and integration stages. The plan for the Dell convertible is in [hardware-validation.md](hardware-validation.md).
@@ -125,12 +125,12 @@ These are nested KWin 6.6.7 results on Intel Iris Xe, not native Black Swan sess
 
 ## Building
 
-[experiments/shared/build.py](../../experiments/shared/build.py) builds each component on its own into `build/`. `build.py --list` names them.
+[tools/build.py](../../tools/build.py) builds each component on its own into `build/`. `build.py --list` names them.
 
 ```sh
-experiments/shared/build.py capture
-experiments/shared/build.py shell tests
-experiments/shared/build.py monitor workloads
+tools/build.py capture
+tools/build.py shell tests
+tools/build.py monitor workloads
 ```
 
 `capture` needs only a C++20 compiler. `shell` needs Qt 6, KPipeWire and KConfig. `--if-changed` skips a build whose sources are unchanged, which provisioning uses. The historical experiments are built with `harness`, `native` and `enlightenment`.
@@ -138,30 +138,30 @@ experiments/shared/build.py monitor workloads
 ## Tests
 
 ```sh
-experiments/custom-shell/m342.py regression
-experiments/custom-shell/m342.py scripts --headless
-experiments/custom-shell/m342.py animations --headless
-experiments/custom-shell/m342.py display --headless
-experiments/custom-shell/m342.py survey
-experiments/custom-shell/m342.py boundaries
-experiments/custom-shell/m341.py test --headless --size 1920x1080
-experiments/custom-shell/m341.py persist --headless
-experiments/custom-shell/m341.py capture --headless
+tests/desktop/m342.py regression
+tests/desktop/m342.py scripts --headless
+tests/desktop/m342.py animations --headless
+tests/desktop/m342.py display --headless
+tests/desktop/m342.py survey
+tests/desktop/m342.py boundaries
+tests/desktop/m341.py test --headless --size 1920x1080
+tests/desktop/m341.py persist --headless
+tests/desktop/m341.py capture --headless
 python3 -m unittest discover benchmarks/tests
-experiments/custom-shell/m32.py build
-experiments/custom-shell/m32.py test --headless
-experiments/custom-shell/m32.py run
-experiments/custom-shell/m33.py test --headless
-experiments/custom-shell/m33.py run --demo --debug
+tests/desktop/m32.py build
+tests/desktop/m32.py test --headless
+tests/desktop/m32.py run
+tests/desktop/m33.py test --headless
+tests/desktop/m33.py run --demo --debug
 ```
 
 `m342.py regression`, which forwards to `m341.py regression`, runs the unit tests, the boundary checks and every desktop suite headless at 1280x720 and 1920x1080, and confirms that each check named in the [desktop specification](../specification.md) passed. It also reports how many of those checks are portable and how many test the current platform. Results go to `build/regression` or `--results`. Each suite accepts `--size`. The System Settings checks need the KCMUtils development files to build `kcm_apply`. Full regression also needs the monitor and workload builds.
 
 The unit tests need no display. The integration checks run inside the sandbox. `m341.py run`, `m33.py run` and `m32.py run` open visible nested sessions. `m342.py run` and `m341.py run` forward to `m33.py run`. `m33.py run` rebuilds only the shell binary when needed, and `--no-build` skips that.
 
-`QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml` loads the shell's QML components against the installed QML modules. It does not test a Wayland session. With [FakeAdapter.qml](../../experiments/custom-shell/tests/FakeAdapter.qml) it checks that the taskbar creates, activates, minimizes, closes and removes cells without KWin.
+`QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml` loads the shell's QML components against the installed QML modules. It does not test a Wayland session. With [FakeAdapter.qml](../../tests/shell/FakeAdapter.qml) it checks that the taskbar creates, activates, minimizes, closes and removes cells without KWin.
 
-New suites drive the compositor through [compositor.py](../../experiments/shared/compositor.py). `m342.py display` changes the output scale with `kscreen-doctor`. Setting `KWIN_EFFECTS_FORCE_ANIMATIONS=1` before a suite passes it into the sandbox, which lets software rendering exercise the flight effect.
+New suites drive the compositor through [compositor.py](../../tools/compositor.py). `m342.py display` changes the output scale with `kscreen-doctor`. Setting `KWIN_EFFECTS_FORCE_ANIMATIONS=1` before a suite passes it into the sandbox, which lets software rendering exercise the flight effect.
 
 ## Session lock validation
 

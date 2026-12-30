@@ -2,7 +2,7 @@
 
 KWin composites and manages windows. `plasmashell` hosts the desktop, panels and applets in a separate process. Black Swan would start as a QML Plasma applet in a floating panel and could grow into its own containments or a replacement `Plasma/Shell` package.
 
-Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md](enlightenment.md#verdict-legend). Findings come from source, packaging and single nested runs of the shared [sandbox](../../experiments/shared/README.md) on KWin 6.8.4. The M3 applet in [`experiments/kwin`](../../experiments/kwin) is assessed in [live-previews.md](live-previews.md).
+Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md](enlightenment.md#verdict-legend). Findings come from source, packaging and single nested runs of the shared [sandbox](../../tools/README.md) on KWin 6.8.4. The M3 applet in [`experiments/kwin`](../../experiments/kwin) is assessed in [live-previews.md](live-previews.md).
 
 ## Versions
 
@@ -14,7 +14,7 @@ Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md]
 | layer-shell-qt | 6.6.4 | 6.7.5 | 6.8.4 |
 | Qt 6 | 6.10.2 | 6.11.2 | 6.12.1 on the workstation |
 
-These packages are in `universe`. KWin 6.6.7 requires Qt 6.10.0 and KDE Frameworks 6.22.0 or later. [Plasma 6.6](https://kde.org/announcements/plasma/6/6.6.0/) shipped in February 2026, 6.7 in June and [6.8](https://kde.org/announcements/plasma/6/6.8.0/) in October. Plasma 6.8 retired the X11 session and keeps XWayland; 26.04 still offers a separate `kwin-x11` package. Data are in [upstream.json](../../experiments/shared/inventory/upstream.json).
+These packages are in `universe`. KWin 6.6.7 requires Qt 6.10.0 and KDE Frameworks 6.22.0 or later. [Plasma 6.6](https://kde.org/announcements/plasma/6/6.6.0/) shipped in February 2026, 6.7 in June and [6.8](https://kde.org/announcements/plasma/6/6.8.0/) in October. Plasma 6.8 retired the X11 session and keeps XWayland; 26.04 still offers a separate `kwin-x11` package. Data are in [upstream.json](../../tools/inventory/upstream.json).
 
 Differences between 26.04 and the workstation that matter here:
 
@@ -48,7 +48,7 @@ Ubuntu 26.04 / KWin 6.6.7 on Wayland.
 
 ## Wayland protocol coverage
 
-The [6.8.4 inventory](../../experiments/shared/inventory/kwin.json) lists 67 globals. The [6.6.7 source tree](https://invent.kde.org/plasma/kwin/-/tree/v6.6.7/src/wayland) already contains the ones this study depends on:
+The [6.8.4 inventory](../../tools/inventory/kwin.json) lists 67 globals. The [6.6.7 source tree](https://invent.kde.org/plasma/kwin/-/tree/v6.6.7/src/wayland) already contains the ones this study depends on:
 
 - Shell: `org_kde_plasma_window_management`, `org_kde_plasma_virtual_desktop_management`, `zwlr_layer_shell_v1`, `zkde_screencast_unstable_v1`.
 - Gaming and display: `wp_linux_drm_syncobj_v1`, `wp_tearing_control_v1`, `wp_fifo_v1`, `wp_presentation`, pointer constraints, relative pointer, pointer warp, fractional scaling and colour management.
@@ -70,7 +70,7 @@ PipeWire.PipeWireSourceItem {
 }
 ```
 
-[`ScreencastingRequest`](https://invent.kde.org/plasma/plasma-workspace/-/blob/v6.6.7/libtaskmanager/screencastingrequest.h) asks KWin for a window stream, and [`PipeWireSourceItem`](https://invent.kde.org/plasma/kpipewire/-/blob/v6.6.7/src/pipewiresourceitem.h) displays it. The M3 [`KWinPreview`](../../experiments/kwin/qml/BlackSwan/KWinPreview.qml) uses these types and received DMA-BUF frames. The preview mode is **live captured stream**. When a window has just appeared, KWin can briefly fail with "Could not find window id", so the adapter retries the request.
+[`ScreencastingRequest`](https://invent.kde.org/plasma/plasma-workspace/-/blob/v6.6.7/libtaskmanager/screencastingrequest.h) asks KWin for a window stream, and [`PipeWireSourceItem`](https://invent.kde.org/plasma/kpipewire/-/blob/v6.6.7/src/pipewiresourceitem.h) displays it. The M3 [`KWinPreview`](../../src/platform/kwin/qml/BlackSwan/KWinPreview.qml) uses these types and received DMA-BUF frames. The preview mode is **live captured stream**. When a window has just appeared, KWin can briefly fail with "Could not find window id", so the adapter retries the request.
 
 ### How KWin produces the stream
 

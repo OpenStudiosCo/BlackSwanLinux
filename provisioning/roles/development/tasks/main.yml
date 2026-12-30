@@ -6,7 +6,7 @@
 
 - name: Build the shell
   ansible.builtin.command:
-    cmd: "{{ source_dir }}/experiments/shared/build.py --if-changed shell"
+    cmd: "{{ source_dir }}/tools/build.py --if-changed shell"
   register: shell_build
   changed_when: shell_build.stdout_lines[-1] == 'built'
   become: false

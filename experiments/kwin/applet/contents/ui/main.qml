@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import BlackSwan 1.0
+import BlackSwanApplet 1.0
 
 PlasmoidItem {
     id: root

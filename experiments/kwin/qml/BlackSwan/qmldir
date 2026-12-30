@@ -1,6 +1,3 @@
-module BlackSwan
-KWinAdapter 1.0 KWinAdapter.qml
-KWinWindow 1.0 KWinWindow.qml
-KWinPreview 1.0 KWinPreview.qml
+module BlackSwanApplet
 TaskBar 1.0 TaskBar.qml
 TaskCell 1.0 TaskCell.qml

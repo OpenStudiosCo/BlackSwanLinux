@@ -106,7 +106,7 @@ Out-of-tree modules must be compiled with `-DHAVE_CONFIG_H=1`. Without it `E_Cli
 - **Independent restart:** yes. After the shell was stopped and started again, KWin and the client kept running, the minimized window was rediscovered and its preview was live. While the shell was gone that client dropped to 0 fps.
 - **Private protocols:** previews depend on `zkde_screencast_unstable_v1` and window control on `org_kde_plasma_window_management`, both through Plasma's wrappers.
 - **Portals:** xdg-desktop-portal-kde started. ScreenCast, Screenshot, FileChooser, RemoteDesktop and GlobalShortcuts interfaces answered, Settings returned a value and a ScreenCast session was created. An interactive capture flow was not run.
-- **Adapter:** yes. [`KWinAdapter`](../../experiments/kwin/qml/BlackSwan/KWinAdapter.qml), `KWinWindow` and `KWinPreview` total about 140 lines. [`TaskBar`](../../experiments/kwin/qml/BlackSwan/TaskBar.qml) and `TaskCell` use only that neutral interface, and B and C share both unchanged.
+- **Adapter:** yes. [`KWinAdapter`](../../src/platform/kwin/qml/BlackSwan/KWinAdapter.qml), `KWinWindow` and `KWinPreview` total about 140 lines. [`TaskBar`](../../experiments/kwin/qml/BlackSwan/TaskBar.qml) and `TaskCell` use only that neutral interface, and B and C share both unchanged.
 
 ## Performance
 

@@ -1,0 +1,4 @@
+module BlackSwan
+KWinAdapter 1.0 KWinAdapter.qml
+KWinWindow 1.0 KWinWindow.qml
+KWinPreview 1.0 KWinPreview.qml

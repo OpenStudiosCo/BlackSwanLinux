@@ -31,8 +31,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(ROOT / "experiments/shared"), str(ROOT / "experiments/kwin-native"),
-                str(ROOT / "experiments/custom-shell")]
+sys.path[:0] = [str(HERE), str(ROOT / "tools"), str(ROOT / "experiments/kwin-native"),
+                str(ROOT / "tests/desktop")]
 
 import workloads as wl  # noqa: E402
 import measure  # noqa: E402
@@ -799,8 +799,8 @@ def plan(args):
 
 def sandbox(args, candidate, argv, name, timeout):
     plugins = f"{m31.BUILT}/draw/plugins:/home/repo/build/workloads/monitor/plugins"
-    cmd = [sys.executable, str(ROOT / "experiments/shared/sandbox.py"), "kwin", "--name", name,
-           "--setup", "experiments/custom-shell/setup.sh", "--size", args.output, "--env", f"QT_PLUGIN_PATH={plugins}"]
+    cmd = [sys.executable, str(ROOT / "tools/sandbox.py"), "kwin", "--name", name,
+           "--setup", "src/shell/setup.sh", "--size", args.output, "--env", f"QT_PLUGIN_PATH={plugins}"]
     if args.headless:
         cmd.append("--headless")
     if args.mode != "inspect":

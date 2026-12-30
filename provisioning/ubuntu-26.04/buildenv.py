@@ -2,7 +2,7 @@
 """Disposable rootless Ubuntu 26.04 build environment.
 
   buildenv.py setup             download, verify and provision the environment
-  buildenv.py build [component] build components with experiments/shared/build.py
+  buildenv.py build [component] build components with tools/build.py
   buildenv.py test              run the unit tests and component checks
   buildenv.py shell             open a shell inside the environment
   buildenv.py clean             remove the environment
@@ -52,7 +52,7 @@ step() {
   echo "== $name"
   "$@" || { echo "FAILED $name"; status=1; }
 }
-step unit-tests python3 experiments/shared/build.py tests
+step unit-tests python3 tools/build.py tests
 step benchmark-tests python3 -m unittest discover benchmarks/tests
 pipewire > /tmp/pipewire.log 2>&1 &
 pw=$!
@@ -210,7 +210,7 @@ def main():
         if mode == "clean":
             return inside_clean()
         if mode == "build":
-            return inside_user(["python3", "experiments/shared/build.py", *(args.components or COMPONENTS)])
+            return inside_user(["python3", "tools/build.py", *(args.components or COMPONENTS)])
         if mode == "test":
             return inside_user(["/bin/sh", "-c", TEST])
         return inside_user(["/bin/bash"])

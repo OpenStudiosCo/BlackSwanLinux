@@ -4,7 +4,7 @@ Black Swan currently runs on Ubuntu 26.04 with KWin and KDE Frameworks. This doc
 
 The aim is to keep the desktop's behaviour and appearance separable from its host. Ubuntu and KWin remain the only supported platform. No other compositor or distribution is implemented, and Qt and QML are treated as the application framework.
 
-Paths below are relative to [experiments/custom-shell](../../experiments/custom-shell) unless stated otherwise.
+Paths below are relative to the repository root unless stated otherwise.
 
 ## Dependency map
 
@@ -47,15 +47,15 @@ Package management, service management and display configuration have no shell c
 
 | Layer | Portable | Platform-specific |
 | --- | --- | --- |
-| Cygnet visual presentation | `qml/PresentationCell.qml`, `qml/PresentationBar.qml`, `qml/PresentationControls.qml`, `qml/ServicesButton.qml` | `PresentationShell.qml` hosts the surfaces |
-| Desktop behaviour and state | `presentation/policy.cpp`, `presentation/controller.cpp`, `capture/scheduler.cpp`, `capture/capture.cpp`, `capture/lockstate.cpp` | |
-| Window management | The handle contract | `experiments/kwin/qml/BlackSwan/KWinAdapter.qml`, `KWinWindow.qml`, `presentation/geometry.cpp`, `kwin/geometry.js` |
-| Compositor effects and capture | `qml/CaptureView.qml`, `capture/runtime.cpp` | `presentation/animation.cpp`, `kwin/effects/blackswan-flight`, `qml/CaptureStream.qml`, `capture/pipewirebridge.cpp` |
-| Theme and settings | The roles exposed by `theme/Theme.qml` | `theme/Theme.qml`, `ThemeIcon.qml`, `ThemeMenu.qml`, `themesession.cpp` |
-| Application discovery | `services/desktopfile.cpp`, `services/launcher.cpp` | The catalogue in `services/catalog.cpp` |
-| Operating system services | `capture/lockwatcher.cpp` | `provisioning/roles/blackswan/files/blackswan-session` and `session` |
+| Cygnet visual presentation | `src/shell/qml/PresentationCell.qml`, `src/shell/qml/PresentationBar.qml`, `src/shell/qml/PresentationControls.qml`, `src/shell/qml/ServicesButton.qml` | `src/shell/PresentationShell.qml` hosts the surfaces |
+| Desktop behaviour and state | `src/lib/presentation/policy.cpp`, `src/lib/presentation/controller.cpp`, `src/lib/capture/scheduler.cpp`, `src/lib/capture/capture.cpp`, `src/lib/capture/lockstate.cpp` | |
+| Window management | The handle contract | `src/platform/kwin/qml/BlackSwan/KWinAdapter.qml`, `KWinWindow.qml`, `src/lib/presentation/geometry.cpp`, `src/platform/kwin/geometry.js` |
+| Compositor effects and capture | `src/shell/qml/CaptureView.qml`, `src/lib/capture/runtime.cpp` | `src/lib/presentation/animation.cpp`, `src/platform/kwin/effects/blackswan-flight`, `src/shell/qml/CaptureStream.qml`, `src/lib/capture/pipewirebridge.cpp` |
+| Theme and settings | The roles exposed by `src/platform/kde/theme/Theme.qml` | `src/platform/kde/theme/Theme.qml`, `ThemeIcon.qml`, `ThemeMenu.qml`, `themesession.cpp` |
+| Application discovery | `src/services/desktopfile.cpp`, `src/services/launcher.cpp` | The catalogue in `src/services/catalog.cpp` |
+| Operating system services | `src/lib/capture/lockwatcher.cpp` | `session/blackswan-session` and `session/session` |
 | Provisioning | `provisioning/requirements.json` | `provisioning/ubuntu-26.04/packages.json`, `provisioning/roles/packages` |
-| Tests | Unit tests for capture, lock and presentation policy, `tests/FakeAdapter.qml` | `experiments/shared/compositor.py`, `m3_hosts.py`, `tests/kcm_apply.cpp`, the KWin suites |
+| Tests | Unit tests for capture, lock and presentation policy, `tests/shell/FakeAdapter.qml` | `tools/compositor.py`, `tools/m3_hosts.py`, `tests/shell/kcm_apply.cpp`, the KWin suites |
 
 ## Boundaries and ownership
 
@@ -84,7 +84,7 @@ flowchart TD
 | Theme | `theme/` | Colour, font and icon roles, `ThemeIcon` and `ThemeMenu`. |
 | Applications | `services/` | A list of installed applications that can be launched. |
 | Provisioning | `provisioning/requirements.json` | Named requirements per group, mapped to packages by each distribution. |
-| Test driver | `experiments/shared/compositor.py` | Named compositor actions for the M3.4.2 suites. |
+| Test driver | `tools/compositor.py` | Named compositor actions for the M3.4.2 suites. |
 
 ## Capabilities and fallbacks
 
