@@ -1,6 +1,6 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.5 increment 5. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.5 increment 5. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 does not change the production behaviour specified here.
 
 Every behaviour names the regression checks that protect it. `tests/desktop/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
@@ -92,6 +92,8 @@ Checks describe portable behaviour that any platform should provide, except thos
 | Programs lists installed desktop entries. Overview reads live processes and samples only while a live view is open. Sampling stays idle until a live view is shown. | `experience:programs_catalogue_lists_entries` `experience:overview_reads_processes` `experience:overview_samples_while_visible` `experience:sampling_stops_when_closed` `experience:sampling_idle_before_manager` |
 | Settings opens Appearance as a panel inside the manager. | `experience:settings_view_opens` `experience:appearance_panel_opens` |
 | Nested sessions report systemd as unavailable rather than touching host services. | `experience:system_units_view_opens` `experience:nested_systemd_does_not_invent_availability` |
+
+Production currently opens a compact Services launcher first. Cygnet v0.1 and Cygnet v0.2 both open the manager directly. That production alignment issue is recorded for subsequent review in [design/prototypes.md](design/prototypes.md#services). It does not change the production behaviour above.
 
 ## Wallpaper and desktop menu
 

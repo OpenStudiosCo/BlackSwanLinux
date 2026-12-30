@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Swan — Cygnet 04</title>
+<!-- The swan graphic reused from Cygnet v0.1 is a TEMPORARY PLACEHOLDER. It is not the approved Black Swan logo and is not final launcher artwork. -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151c;color:#f7f9fb;display:flex;flex-direction:column;height:100dvh;font:13px system-ui;overflow:hidden}
+nav{background:#111720;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;flex:none;overflow:auto}
+strong{letter-spacing:2px;font:11px monospace;white-space:nowrap;margin-right:auto}button,select{background:transparent;color:inherit;border:0;font:inherit;padding:7px 12px;white-space:nowrap;cursor:pointer;border-radius:4px}button:hover,select:hover{background:#ffffff20}button[aria-pressed=true]{background:#e8eee9;color:#122031}
+option{background:#151b26;color:white}iframe{border:0;width:100%;flex:1;min-height:0}select{margin-left:auto;font-size:12px;color:#d3dce5}
+@media(max-width:860px){strong{display:none}nav{justify-content:flex-start}button,select{padding:6px;font-size:12px}}
+</style><nav aria-label="Compare visual studies"><strong>BLACK SWAN   /   04</strong><button>Dark</button><button>Light</button><button>Original</button><select aria-label="Study wallpaper"><option value="">Match appearance</option><option value="ink">Perth at dusk</option><option value="linen">River sky</option><option value="orig">Cygnet</option><option value="plain">Solid colour</option></select><button id="hide" title="Press F2 to restore the comparison bar">Hide · F2</button></nav>
+<iframe title="Original Cygnet prototype with optional visual treatments"></iframe>
+<script>
+const frame=document.querySelector('iframe'), picker=document.querySelector('select'), nav=document.querySelector('nav')
+const buttons=[...nav.querySelectorAll('button:not(#hide)')], looks=['ink','linen','']
+let i=0,focusBefore=null
+function render(){
+ const doc=frame.contentDocument,root=doc.documentElement
+ if(looks[i])root.dataset.look=looks[i];else delete root.dataset.look
+ const wallpaper=picker.value||looks[i]||'orig'
+ root.dataset.photo=wallpaper
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+ if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true})
+}
+function hide(){nav.style.display=nav.style.display==='none'?'':'none'}
+function key(e){
+ if(e.key==='F2'){e.preventDefault();hide();return}
+ if(e.target.closest('input,textarea,select,[contenteditable]')||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return
+}
+buttons.forEach((b,k)=>{b.onpointerdown=()=>focusBefore=frame.contentDocument.activeElement;b.onclick=()=>{i=k;render()}})
+picker.onchange=()=>{focusBefore=null;render()};document.querySelector('#hide').onclick=hide
+document.addEventListener('keydown',key)
+frame.onload=()=>{
+ const doc=frame.contentDocument
+ doc.addEventListener('keydown',key)
+ function syncAccent(){doc.documentElement.toggleAttribute('data-custom',!!frame.contentWindow.eval('prefs.accent'))}
+ doc.addEventListener('click',()=>queueMicrotask(syncAccent))
+ syncAccent();render()
+}
+frame.srcdoc=CONTENT
+</script></html>

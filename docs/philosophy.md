@@ -8,7 +8,7 @@ Black Swan reconsiders desktop behaviour using three disciplines together:
 - **Games** contribute spatial rendering and interaction. Objects persist in space, move continuously and spend rendering effort only where it matters.
 - **Unix** contributes composability and inspectability. Small parts cooperate through defined interfaces, and the user can look inside.
 
-The desktop should be understated, highly functional, visually expressive, computationally efficient and deeply customisable. Existing software should keep working without changes. Project goals and the Cygnet reference are in [vision.md](vision.md).
+The desktop should be understated, highly functional, visually expressive, computationally efficient and deeply customisable. Existing software should keep working without changes. Project goals and the Cygnet references are in [vision.md](vision.md). Visual methodology is in [design/methodology.md](design/methodology.md): minimalism and elegance on the surface, depth and sophistication beneath it. Cygnet v0.2 is the selected visual synthesis of that work.
 
 ## Precedence
 

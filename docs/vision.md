@@ -47,9 +47,11 @@ The [2023 concept article](https://paulbrzeski.com/2023/11/17/creating-the-next-
 
 The article's broader idea of mixing local, Windows and cloud applications in one desktop is out of scope for this study. Remote desktop and screen sharing compatibility remain in scope.
 
-## Cygnet prototype
+## Cygnet prototypes
 
 [Cygnet v0.1](<../prototypes/desktop/Cygnet v0.1.html>) is the interaction design reference. It is preserved unchanged (SHA-256 `5b92ef9cff97f870ec4cfb6ec53dae289440915798ea9130f86b625d1d7d3d6d`).
+
+[Cygnet v0.2](../prototypes/desktop/Cygnet-v0.2.html) is the selected visual synthesis and current visual design reference. It keeps the v0.1 interaction model. [Cygnet Studies](../prototypes/desktop/Cygnet-Studies.html) records the earlier Still Water, Metropolis and Afterglow explorations. The relationship, including the production Services launcher alignment issue, is recorded in [design/prototypes.md](design/prototypes.md). Production capabilities remain those in the [desktop specification](specification.md).
 
 Its previews are scaled DOM clones refreshed every 600 ms and after input. When a window is dismissed, the preview is rebuilt from prototype state. Its service list, processes and resource figures are simulated.
 
@@ -105,3 +107,5 @@ Workspaces, multiple displays, notifications, the lock screen, display configura
 ### Assets
 
 The wallpaper photo is credited to William Croucher on Unsplash and has its own licence. The embedded fonts are under the SIL Open Font License. Neither should be assumed to be covered by the repository's GPL-3.0 licence.
+
+Cygnet v0.2 embeds Perth photography, OFL fonts, Lucide sidebar icons and a temporary swan placeholder. The asset register is in [design/assets.md](design/assets.md).

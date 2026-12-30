@@ -85,15 +85,16 @@ On 30 December 2026 this Yoga host completed that baseline. Nested sessions comp
 
 Public product screenshots live in [`docs/screenshots/`](../screenshots/) under stable names: `desktop.png`, `live-previews.png`, `window-controls.png`, `reflow.png`, `presentation-preferences.png`, `quick-settings.png` and `services.png`. A milestone that changes the visible desktop must refresh the files that changed.
 
-Keep three kinds of image separate:
+Keep four kinds of image separate:
 
 - **Public product screenshots** in `docs/screenshots/` show the running nested desktop for the README.
+- **Prototype screenshots** in `docs/screenshots/prototypes/` show genuine browser captures of the selected Cygnet v0.2 synthesis. Historical study captures live in `docs/screenshots/prototypes/studies/`. They are design references, not production evidence.
 - **Acceptance evidence** in `experiments/m3.5-results/acceptance/` records a review of the current desktop.
 - **Regression screenshots** are taskbar or suite grabs written by the desktop tests.
 
 Capture public and acceptance shots with `spectacle` inside the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The nested desktop now paints a wallpaper. Public screenshots still show the previously approved solid-colour desktop.
 
-Refresh `docs/screenshots/` when the approved default appearance changes. Do not replace those public shots with unapproved visual treatments.
+Refresh `docs/screenshots/` when the approved default appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
 
 ## Portability issues
 

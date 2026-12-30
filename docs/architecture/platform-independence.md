@@ -50,7 +50,7 @@ Package management, service management and display configuration have no shell c
 
 | Layer | Portable | Platform-specific |
 | --- | --- | --- |
-| Cygnet visual presentation | `src/shell/qml/PresentationCell.qml`, `src/shell/qml/PresentationBar.qml`, `src/shell/qml/PresentationControls.qml`, `src/shell/qml/ServicesButton.qml`, `src/shell/qml/SystemTray.qml`, `src/shell/qml/QuickSettings.qml`, `src/shell/qml/TaskbarConfig.qml` | `src/shell/PresentationShell.qml` hosts the surfaces |
+| Cygnet visual presentation | `src/shell/qml/PresentationCell.qml`, `src/shell/qml/PresentationBar.qml`, `src/shell/qml/PresentationControls.qml`, `src/shell/qml/ServicesButton.qml`, `src/shell/qml/SystemTray.qml`, `src/shell/qml/QuickSettings.qml`, `src/shell/qml/TaskbarConfig.qml` | `src/shell/PresentationShell.qml` hosts the surfaces. Cygnet v0.2 is a visual reference only; see [design/implementation.md](../design/implementation.md) |
 | Desktop behaviour and state | `src/lib/presentation/policy.cpp`, `src/lib/presentation/controller.cpp`, `src/lib/capture/scheduler.cpp`, `src/lib/capture/capture.cpp`, `src/lib/capture/lockstate.cpp` | |
 | Window management | The handle contract | `src/platform/kwin/qml/BlackSwan/KWinAdapter.qml`, `KWinWindow.qml`, `src/lib/presentation/geometry.cpp`, `src/platform/kwin/geometry.js` |
 | Compositor effects and capture | `src/shell/qml/CaptureView.qml`, `src/lib/capture/runtime.cpp` | `src/lib/presentation/animation.cpp`, `src/platform/kwin/effects/blackswan-flight`, `src/shell/qml/CaptureStream.qml`, `src/lib/capture/pipewirebridge.cpp` |

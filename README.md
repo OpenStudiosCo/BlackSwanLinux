@@ -3,6 +3,29 @@ A Linux distribution for experienced users who still want computers to be exciti
 
 Black Swan Linux is an experimental desktop Linux distribution. It changes the desktop experience and reuses mature upstream infrastructure everywhere else. The current desktop has one floating taskbar whose entries are live miniatures of application windows, overlay window controls, Scale and Reflow presentation, a system tray, and Services for launching applications. See the [vision](docs/vision.md).
 
+## Interactive design prototype
+
+[Launch the interactive Cygnet v0.2 desktop](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet-v0.2.html)
+
+[![Dark Cygnet v0.2 desktop: Perth at dusk, overlapping windows, floating taskbar with live miniatures, and the temporary Services mark](docs/screenshots/prototypes/dark-desktop.png)](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet-v0.2.html)
+
+Cygnet v0.2 is the selected visual synthesis and current visual design reference. Open the link to try the HTML desktop in a browser. Nothing needs to be installed. Application content and system information in the prototype are simulated. The preview is served by the third-party renderer [raw.githack.com](https://raw.githack.com/). The first visit may ask you to confirm opening the page.
+
+The prototype opens on Dark. Use Dark, Light or Original to compare appearances. Match appearance restores the default photograph for each: Perth at dusk for Dark, river sky for Light, and the original cygnet photograph for Original. Click the swan at the left of the taskbar to open the Services manager. Press `F2` to hide or restore the comparison bar.
+
+- [Cygnet v0.2 source](https://github.com/OpenStudiosCo/BlackSwanLinux/blob/main/prototypes/desktop/Cygnet-v0.2.html) and the [rebuild sources](prototypes/desktop/cygnet-v0.2/README.md)
+- [Cygnet v0.1](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet%20v0.1.html), the original functional prototype
+- [Cygnet Studies](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet-Studies.html), the historical Still Water, Metropolis and Afterglow explorations
+- [Design notes](docs/design/README.md) and the [prototype gallery](docs/design/gallery.md)
+
+![Light Cygnet v0.2 desktop with river-sky photography](docs/screenshots/prototypes/light-desktop.png)
+
+![Dark Services Overview in Cygnet v0.2](docs/screenshots/prototypes/dark-services-overview.png)
+
+The swan graphic on the Services launcher is a temporary placeholder, not the approved Black Swan logo. Production screenshots below show the functioning nested desktop, not the HTML prototype.
+
+## Production desktop
+
 ![Black Swan desktop at 1920×1080 with Kate, Konsole, Dolphin and System Settings, and live window previews in the floating taskbar](docs/screenshots/desktop.png)
 
 ## What the desktop does today
@@ -16,7 +39,7 @@ Black Swan Linux is an experimental desktop Linux distribution. It changes the d
 - Taskbar configuration and per-application presentation preferences persist in `~/.config/blackswan/desktop.toml`.
 - Light and dark Black Swan colour schemes follow KDE appearance settings.
 
-The nested desktop now shows a wallpaper and a Services manager. Public screenshots still show the previously approved solid-colour desktop until a visual direction is chosen. Inspect, Widget/MPRIS controls and a full object model remain later work. The [Cygnet v0.1 prototype](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference.
+The nested desktop now shows a wallpaper and a Services manager. Public production screenshots still show the previously approved solid-colour desktop. Cygnet v0.2 is the visual design reference for later production work; it has not been implemented in the shell. Inspect, Widget/MPRIS controls and a full object model remain later work. [Cygnet v0.1](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference. Both prototypes open the Services manager directly. Production currently opens a compact launcher first.
 
 ![Live previews of Kate, Dolphin, Konsole and System Settings in the floating taskbar](docs/screenshots/live-previews.png)
 
@@ -46,7 +69,7 @@ The design borrows responsive layout from the web, spatial rendering and budgeti
 
 ## Status
 
-This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. Increments 0–4 of M3.5 established window controls, presentation preferences, overflow and the system tray. Increment 5 added wallpaper, a desktop menu and the Services manager. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public screenshots remain the previously approved set until a visual direction is chosen; see [screenshot maintenance](docs/development/environment.md#screenshots).
+This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. Increments 0–4 of M3.5 established window controls, presentation preferences, overflow and the system tray. Increment 5 added wallpaper, a desktop menu and the Services manager. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public production screenshots remain the previously approved set; see [screenshot maintenance](docs/development/environment.md#screenshots). Design methodology, the historical studies and the selected Cygnet v0.2 visual reference are in [docs/design](docs/design/README.md).
 
 ## Architecture
 

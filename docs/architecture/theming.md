@@ -1,6 +1,6 @@
 # Theming
 
-M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. Layout, presentation, animation and capture are unchanged from [M3.3.1](framework-integration.md). The visual direction comes from [Cygnet v0.1](../../prototypes/desktop/Cygnet%20v0.1.html). Results and screenshots are in [m3.4.0-results](../../experiments/m3.4.0-results/README.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration).
+M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. Layout, presentation, animation and capture are unchanged from [M3.3.1](framework-integration.md). The current production schemes still follow that integration. [Cygnet v0.2](../../prototypes/desktop/Cygnet-v0.2.html) is now the visual design reference for later work; it has not replaced these schemes. See [design](../design/README.md) and [implementation considerations](../design/implementation.md). Results and screenshots are in [m3.4.0-results](../../experiments/m3.4.0-results/README.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration).
 
 ```sh
 tests/desktop/m340.py run                         # interactive review
@@ -113,7 +113,7 @@ Noto Sans 10 pt and Hack 10 pt, the KDE defaults, remain selected. The shell sca
 | Hack | `fonts-hack` | MIT and Bitstream Vera | KDE default monospace |
 | JetBrains Mono | `fonts-jetbrains-mono` | Apache-2.0 in the Ubuntu package | Monospace alternative |
 
-DM Sans, used by Cygnet v0.1, is not packaged in Ubuntu 26.04. `fonts-noto-core` and `fonts-hack` are installed by the Ubuntu provisioning, and `fonts-noto-color-emoji` since M3.4.2.
+DM Sans, used by Cygnet v0.1 and by the selected Cygnet v0.2 synthesis, is not packaged in Ubuntu 26.04. Cygnet v0.2 also uses Bodoni Moda for section headings and embeds DM Mono. Historical study faces remain only in Cygnet Studies. `fonts-noto-core` and `fonts-hack` are installed by the Ubuntu provisioning, and `fonts-noto-color-emoji` since M3.4.2. Font notices and redistribution notes are in [design/assets.md](../design/assets.md).
 
 ## Icons
 
