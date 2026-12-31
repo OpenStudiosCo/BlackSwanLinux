@@ -85,10 +85,13 @@ def test(s):
     layout = c("layout")
     chrome = layout["chrome"]
     s.check("tray_closed_height", state["height"] == 136, height=state["height"])
+    shown = layout.get("show_desktop") or [0, 0, 0, 0]
     s.check("tray_on_the_right", state["rect"][0] > services_left(s)
-            and state["rect"][0] + state["rect"][2] >= chrome[0] + chrome[2] - 12
-            and inside(state["rect"], chrome),
-            tray=state["rect"], chrome=chrome)
+            and shown[2] >= 20
+            and state["rect"][0] + state["rect"][2] <= shown[0] + 1
+            and shown[0] + shown[2] >= chrome[0] + chrome[2] - 16
+            and inside(state["rect"], chrome) and inside(shown, chrome),
+            tray=state["rect"], chrome=chrome, show_desktop=shown)
     s.check("clock_and_date_rendered", bool(state["time"]) and bool(state["date"]) and bool(state["tooltip"]),
             time=state["time"], date=state["date"])
     s.check("clock_tooltip_includes_timezone", "\n" in state["tooltip"] and len(state["tooltip"].split("\n")[-1]) > 0,

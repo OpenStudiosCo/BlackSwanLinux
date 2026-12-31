@@ -1,0 +1,191 @@
+{
+  "size": "1280x720",
+  "initial": [
+    "{4cb21203-82e9-4392-b616-067a7bee6d7f}",
+    "{9c94d576-6e56-4f21-a9b5-2661cd406f82}",
+    "{7bcbd6ff-bb16-4f42-9dcd-c835a84fa621}",
+    "{2f3afe19-8cb6-408b-aed6-163c4b76d0b3}"
+  ],
+  "reordered": [
+    "{2f3afe19-8cb6-408b-aed6-163c4b76d0b3}",
+    "{4cb21203-82e9-4392-b616-067a7bee6d7f}",
+    "{9c94d576-6e56-4f21-a9b5-2661cd406f82}",
+    "{7bcbd6ff-bb16-4f42-9dcd-c835a84fa621}"
+  ],
+  "reorder_ok": true,
+  "group": {
+    "entries": [
+      {
+        "count": 2,
+        "id": "stack:1",
+        "stack": true,
+        "windows": [
+          "{2f3afe19-8cb6-408b-aed6-163c4b76d0b3}",
+          "{4cb21203-82e9-4392-b616-067a7bee6d7f}"
+        ]
+      },
+      {
+        "count": 1,
+        "id": "{9c94d576-6e56-4f21-a9b5-2661cd406f82}",
+        "stack": false,
+        "windows": [
+          "{9c94d576-6e56-4f21-a9b5-2661cd406f82}"
+        ]
+      },
+      {
+        "count": 1,
+        "id": "{7bcbd6ff-bb16-4f42-9dcd-c835a84fa621}",
+        "stack": false,
+        "windows": [
+          "{7bcbd6ff-bb16-4f42-9dcd-c835a84fa621}"
+        ]
+      }
+    ],
+    "ok": true,
+    "order": [
+      "{2f3afe19-8cb6-408b-aed6-163c4b76d0b3}",
+      "{4cb21203-82e9-4392-b616-067a7bee6d7f}",
+      "{9c94d576-6e56-4f21-a9b5-2661cd406f82}",
+      "{7bcbd6ff-bb16-4f42-9dcd-c835a84fa621}"
+    ]
+  },
+  "stacked": [
+    {
+      "id": "{4cb21203-82e9-4392-b616-067a7bee6d7f}",
+      "stack": "stack:1",
+      "count": 2,
+      "cell": [
+        497.5,
+        14,
+        146,
+        108
+      ]
+    },
+    {
+      "id": "{2f3afe19-8cb6-408b-aed6-163c4b76d0b3}",
+      "stack": "stack:1",
+      "count": 2,
+      "cell": [
+        347.5,
+        14,
+        146,
+        108
+      ]
+    }
+  ],
+  "showdesktop": {
+    "show": {
+      "active": true,
+      "available": true,
+      "ok": true
+    },
+    "restore": {
+      "active": false,
+      "available": true,
+      "ok": true
+    }
+  },
+  "menu": {
+    "clipped": false,
+    "content": 334,
+    "current": -1,
+    "interactive": false,
+    "items": [
+      [
+        721.5,
+        30,
+        144,
+        29
+      ],
+      [
+        721.5,
+        59,
+        144,
+        29
+      ],
+      [
+        721.5,
+        93,
+        144,
+        29
+      ],
+      [
+        721.5,
+        122,
+        144,
+        29
+      ],
+      [
+        721.5,
+        151,
+        144,
+        29
+      ],
+      [
+        721.5,
+        180,
+        144,
+        0
+      ],
+      [
+        721.5,
+        185,
+        144,
+        29
+      ],
+      [
+        721.5,
+        214,
+        144,
+        29
+      ],
+      [
+        721.5,
+        243,
+        144,
+        29
+      ],
+      [
+        721.5,
+        277,
+        144,
+        29
+      ],
+      [
+        721.5,
+        306,
+        144,
+        29
+      ],
+      [
+        721.5,
+        335,
+        144,
+        29
+      ]
+    ],
+    "offset": 0,
+    "open": true,
+    "output": [
+      1280,
+      720
+    ],
+    "rect": [
+      717.5,
+      26,
+      152,
+      342
+    ],
+    "screen": [
+      717.5,
+      26,
+      152,
+      342
+    ],
+    "scrollable": false,
+    "window": [
+      1256,
+      494
+    ]
+  }
+}

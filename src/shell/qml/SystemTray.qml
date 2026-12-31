@@ -41,6 +41,16 @@ Item {
     implicitHeight: parent ? Math.max(72, parent.height - 8) : 116
     width: implicitWidth
     height: implicitHeight
+    property string itemTip: ""
+    property var itemTipTarget: null
+    function showItemTip(text, target) {
+        itemTip = text || ""
+        itemTipTarget = target
+    }
+    function hideItemTip() {
+        itemTip = ""
+        itemTipTarget = null
+    }
 
     function rectOf(item) {
         if (!item) return []
@@ -149,8 +159,12 @@ Item {
                             else tray.itemActivated(parent.itemId)
                         }
                     }
-                    ToolTip.visible: itemPointer.containsMouse
-                    ToolTip.text: entry && entry.tooltip ? entry.tooltip : itemTitle
+                    HoverHandler {
+                        onHoveredChanged: {
+                            if (hovered) tray.showItemTip(parent.entry && parent.entry.tooltip ? parent.entry.tooltip : parent.itemTitle, parent)
+                            else tray.hideItemTip()
+                        }
+                    }
                     Keys.onPressed: function(event) {
                         if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
                             tray.itemActivated(itemId)
@@ -255,6 +269,29 @@ Item {
                     event.accepted = true
                 }
             }
+        }
+    }
+
+    Rectangle {
+        id: itemTipLabel
+        visible: tray.itemTip !== "" && tray.itemTipTarget
+        enabled: false
+        z: 20
+        readonly property point at: tray.itemTipTarget ? tray.itemTipTarget.mapToItem(tray, 0, 0) : Qt.point(0, 0)
+        width: itemTipText.implicitWidth + 12
+        height: itemTipText.implicitHeight + 8
+        x: Math.max(0, Math.min(tray.width - width, at.x + (tray.itemTipTarget ? tray.itemTipTarget.width / 2 : 0) - width / 2))
+        y: Math.max(0, at.y - height - 4)
+        radius: 4
+        color: Theme.surface
+        border.width: 1
+        border.color: Theme.separator
+        Text {
+            id: itemTipText
+            anchors.centerIn: parent
+            text: tray.itemTip
+            color: Theme.text
+            font: Theme.text10
         }
     }
 

@@ -1,0 +1,127 @@
+{
+  "cells": [
+    {
+      "id": "{0abd2398-1c30-45ba-b5ea-e8d82fc33113}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        303.5,
+        14,
+        173,
+        108
+      ]
+    },
+    {
+      "id": "{17113f83-4a09-4044-8dc4-bf6790840c30}",
+      "title": "repo \u2014 Dolphin",
+      "cell": [
+        480.5,
+        14,
+        158,
+        108
+      ]
+    },
+    {
+      "id": "{b43fbaf0-926d-454c-b423-ffda5b5c7e0a}",
+      "title": "README.md \u2014 Kate",
+      "cell": [
+        642.5,
+        14,
+        165,
+        108
+      ]
+    }
+  ],
+  "start": "390.0,68.0",
+  "insert": "488.5,68.0",
+  "hold": {
+    "ok": true
+  },
+  "layout_hold": {
+    "chrome": [
+      227,
+      6,
+      801.5,
+      124
+    ],
+    "chrome_color": [
+      32,
+      36,
+      39
+    ],
+    "controls": [],
+    "desktop": [
+      1280,
+      720
+    ],
+    "desktop_color": [
+      54,
+      57,
+      59
+    ],
+    "drag": "{0abd2398-1c30-45ba-b5ea-e8d82fc33113}",
+    "drag_grouping": false,
+    "drag_index": 1,
+    "drop_x": 175,
+    "expanded_stack": "",
+    "flyout": [],
+    "ok": true,
+    "origin": [
+      12,
+      584
+    ],
+    "show_desktop": [
+      988.5,
+      20,
+      28,
+      96
+    ],
+    "taskbar": [
+      1256,
+      136
+    ],
+    "tray": [
+      831,
+      10,
+      151.5,
+      116
+    ],
+    "treatment": "swan",
+    "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+  },
+  "window_grab": {
+    "ok": true
+  },
+  "spectacle": "/run/blackswan/shots/drag-hold-spectacle.png",
+  "after": [
+    {
+      "id": "{17113f83-4a09-4044-8dc4-bf6790840c30}",
+      "title": "repo \u2014 Dolphin",
+      "cell": [
+        303.5,
+        14,
+        158,
+        108
+      ]
+    },
+    {
+      "id": "{0abd2398-1c30-45ba-b5ea-e8d82fc33113}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        465.5,
+        14,
+        173,
+        108
+      ]
+    },
+    {
+      "id": "{b43fbaf0-926d-454c-b423-ffda5b5c7e0a}",
+      "title": "README.md \u2014 Kate",
+      "cell": [
+        642.5,
+        14,
+        165,
+        108
+      ]
+    }
+  ]
+}

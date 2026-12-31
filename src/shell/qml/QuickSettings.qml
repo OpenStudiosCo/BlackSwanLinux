@@ -123,7 +123,7 @@ Rectangle {
                         onMoved: if (audio) audio.setVolume(value)
                     }
                 }
-                ComboBox {
+                ThemeComboBox {
                     width: parent.width
                     visible: audio && audio.devices.length > 1
                     model: audio ? audio.devices : []

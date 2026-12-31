@@ -1,3 +1,4 @@
 singleton Theme 1.0 Theme.qml
 ThemeIcon 1.0 ThemeIcon.qml
 ThemeMenu 1.0 ThemeMenu.qml
+ThemeComboBox 1.0 ThemeComboBox.qml

@@ -1,0 +1,237 @@
+{
+  "unit": {
+    "ok": true,
+    "passed": 14,
+    "failed": []
+  },
+  "m342-boundaries": {
+    "ok": true,
+    "passed": 19,
+    "failed": [],
+    "error": null
+  },
+  "m32-test-1280x720": {
+    "ok": true,
+    "passed": 62,
+    "failed": [],
+    "error": null
+  },
+  "m33-test-1280x720": {
+    "ok": true,
+    "passed": 56,
+    "failed": [],
+    "error": null
+  },
+  "m331-test-1280x720": {
+    "ok": true,
+    "passed": 65,
+    "failed": [],
+    "error": null
+  },
+  "m340-test-1280x720": {
+    "ok": true,
+    "passed": 29,
+    "failed": [],
+    "error": null
+  },
+  "m341-capture-1280x720": {
+    "ok": true,
+    "passed": 63,
+    "failed": [],
+    "error": null
+  },
+  "m341-test-1280x720": {
+    "ok": true,
+    "passed": 63,
+    "failed": [],
+    "error": null
+  },
+  "m341-persist-1280x720": {
+    "ok": true,
+    "passed": 14,
+    "failed": [],
+    "error": null
+  },
+  "m342-scripts-1280x720": {
+    "ok": true,
+    "passed": 18,
+    "failed": [],
+    "error": null
+  },
+  "m342-animations-1280x720": {
+    "ok": true,
+    "passed": 40,
+    "failed": [],
+    "error": null
+  },
+  "m342-display-1280x720": {
+    "ok": true,
+    "passed": 22,
+    "failed": [],
+    "error": null
+  },
+  "m35-test-1280x720": {
+    "ok": true,
+    "passed": 51,
+    "failed": [],
+    "skipped": [
+      "touch_controls_follow_hover_capability"
+    ],
+    "error": null
+  },
+  "m36-test-1280x720": {
+    "ok": true,
+    "passed": 54,
+    "failed": [],
+    "error": null
+  },
+  "m36-providers-1280x720": {
+    "ok": true,
+    "passed": 10,
+    "failed": [],
+    "error": null
+  },
+  "m37-test-1280x720": {
+    "ok": true,
+    "passed": 30,
+    "failed": [],
+    "error": null
+  },
+  "m371-test-1280x720": {
+    "ok": true,
+    "passed": 14,
+    "failed": [],
+    "error": null
+  },
+  "m38-test-1280x720": {
+    "ok": true,
+    "passed": 23,
+    "failed": [],
+    "error": null
+  },
+  "m39-test-1280x720": {
+    "ok": true,
+    "passed": 56,
+    "failed": [],
+    "error": null
+  },
+  "specification-1280x720": {
+    "ok": true,
+    "passed": 428,
+    "failed": [],
+    "portable": 418,
+    "platform": 57
+  },
+  "m32-test-1920x1080": {
+    "ok": true,
+    "passed": 62,
+    "failed": [],
+    "error": null
+  },
+  "m33-test-1920x1080": {
+    "ok": true,
+    "passed": 56,
+    "failed": [],
+    "error": null
+  },
+  "m331-test-1920x1080": {
+    "ok": true,
+    "passed": 65,
+    "failed": [],
+    "error": null
+  },
+  "m340-test-1920x1080": {
+    "ok": true,
+    "passed": 29,
+    "failed": [],
+    "error": null
+  },
+  "m341-capture-1920x1080": {
+    "ok": true,
+    "passed": 63,
+    "failed": [],
+    "error": null
+  },
+  "m341-test-1920x1080": {
+    "ok": true,
+    "passed": 63,
+    "failed": [],
+    "error": null
+  },
+  "m341-persist-1920x1080": {
+    "ok": true,
+    "passed": 14,
+    "failed": [],
+    "error": null
+  },
+  "m342-scripts-1920x1080": {
+    "ok": true,
+    "passed": 18,
+    "failed": [],
+    "error": null
+  },
+  "m342-animations-1920x1080": {
+    "ok": true,
+    "passed": 40,
+    "failed": [],
+    "error": null
+  },
+  "m342-display-1920x1080": {
+    "ok": true,
+    "passed": 22,
+    "failed": [],
+    "error": null
+  },
+  "m35-test-1920x1080": {
+    "ok": true,
+    "passed": 51,
+    "failed": [],
+    "skipped": [
+      "touch_controls_follow_hover_capability"
+    ],
+    "error": null
+  },
+  "m36-test-1920x1080": {
+    "ok": true,
+    "passed": 54,
+    "failed": [],
+    "error": null
+  },
+  "m36-providers-1920x1080": {
+    "ok": true,
+    "passed": 10,
+    "failed": [],
+    "error": null
+  },
+  "m37-test-1920x1080": {
+    "ok": true,
+    "passed": 30,
+    "failed": [],
+    "error": null
+  },
+  "m371-test-1920x1080": {
+    "ok": true,
+    "passed": 14,
+    "failed": [],
+    "error": null
+  },
+  "m38-test-1920x1080": {
+    "ok": true,
+    "passed": 23,
+    "failed": [],
+    "error": null
+  },
+  "m39-test-1920x1080": {
+    "ok": true,
+    "passed": 56,
+    "failed": [],
+    "error": null
+  },
+  "specification-1920x1080": {
+    "ok": true,
+    "passed": 428,
+    "failed": [],
+    "portable": 418,
+    "platform": 57
+  }
+}

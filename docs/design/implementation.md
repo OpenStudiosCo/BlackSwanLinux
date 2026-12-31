@@ -16,6 +16,10 @@ KDE remains in charge of user fonts and colour schemes. Black Swan identity surv
 
 The selected synthesis provides Dark and Light token sets, DM Sans, Bodoni Moda, DM Mono, the raised-corner silhouette and a restrained red accent. Historical study faces and study-specific geometry are not the production target.
 
+## M3.9 interaction
+
+The taskbar remains a floating swan surface. Show Desktop is a narrow control at the far right, using the existing Breeze `dashboard-show` icon. Manual stacks keep the live-preview language and add a count badge. Expanded stacks reuse the same preview cells above the taskbar. Public screenshots stay unchanged until this appearance is reviewed.
+
 ## Implemented work
 
 - Map v0.2 roles onto existing theme tokens without copying every CSS pixel.

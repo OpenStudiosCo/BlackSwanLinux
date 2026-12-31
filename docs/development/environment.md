@@ -77,6 +77,7 @@ QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml
 tests/desktop/m342.py boundaries
 tests/desktop/m342.py run --size 1280x720
 tests/desktop/m342.py regression
+tests/desktop/m39.py test --size 1280x720
 ```
 
 On 30 December 2026 this Yoga host completed that baseline. Nested sessions composited with OpenGL on Mesa Intel Iris Xe, and live previews used `pipewire-dmabuf`. The second full regression matched the committed M3.4.2 suite counts at 1280x720 and 1920x1080. An earlier run of the same suite failed `lifecycle` concurrent reflow and `capture:repeated_suspend_resume` at 1280x720; both checks passed on an isolated rerun and on the second full run. Those first-run failures were not treated as assertion changes.
@@ -94,7 +95,7 @@ Keep four kinds of image separate:
 
 Capture public and acceptance shots with `spectacle` inside the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The nested desktop paints a wallpaper. Nested quick settings still report network and power as unavailable.
 
-Refresh `docs/screenshots/` when the approved default appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. M3.6 acceptance captures are in `experiments/m3.6-results/`. M3.6.1 acceptance captures are in `experiments/m3.6.1-results/`. The approved M3.6.1 public shots now live in `docs/screenshots/`. M3.6.2 reliability evidence is in `experiments/m3.6.2-results/`. M3.7 capability evidence is in `experiments/m3.7-results/`. M3.7.1 integration evidence is in `experiments/m3.7.1-results/`. M3.8 presentation and relationship evidence is in `experiments/m3.8-results/`. Public screenshots stay unchanged until the new appearance is reviewed. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
+Refresh `docs/screenshots/` when the approved default appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. M3.6 acceptance captures are in `experiments/m3.6-results/`. M3.6.1 acceptance captures are in `experiments/m3.6.1-results/`. The approved M3.6.1 public shots now live in `docs/screenshots/`. M3.6.2 reliability evidence is in `experiments/m3.6.2-results/`. M3.7 capability evidence is in `experiments/m3.7-results/`. M3.7.1 integration evidence is in `experiments/m3.7.1-results/`. M3.8 presentation and relationship evidence is in `experiments/m3.8-results/`. M3.9 organisation evidence is in `experiments/m3.9-results/`. Public screenshots stay unchanged until the new appearance is reviewed. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
 
 ## Portability issues
 
@@ -185,12 +186,17 @@ python3 tests/desktop/m362.py stress --size 1280x720 --cycles 20 --headless
 python3 tests/desktop/m362.py endurance --size 1280x720 --minutes 30 --headless
 tests/desktop/m371.py test --headless
 tests/desktop/m38.py test --headless
+tests/desktop/m39.py test --headless
 python3 tools/sandbox.py kwin --name m371-review-1280x720 --size 1280x720 \
   --env KDE_FULL_SESSION=true --setup src/platform/kwin/setup.sh \
   -- python3 /home/repo/experiments/m3.7.1-results/review_session.py
 python3 tools/sandbox.py kwin --name m38-review-1280x720 --size 1280x720 \
   --env KDE_FULL_SESSION=true --setup src/platform/kwin/setup.sh \
   -- python3 /home/repo/experiments/m3.8-results/review_session.py
+python3 tools/sandbox.py kwin --name m39-review-1280x720 --size 1280x720 \
+  --env KDE_FULL_SESSION=true --setup src/platform/kwin/setup.sh \
+  --env QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins \
+  -- python3 /home/repo/experiments/m3.9-results/review_session.py
 tests/desktop/m33.py run --demo --debug
 ```
 

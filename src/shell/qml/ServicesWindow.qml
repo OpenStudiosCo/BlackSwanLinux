@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import BlackSwan.Theme 1.0
+import BlackSwan.Presentation 1.0
 import "../../platform/kde/theme"
 
 // Conventional Services manager. Application launching stays immediate;
@@ -42,6 +43,29 @@ Window {
     signal showApplication(string id)
     signal launchCatalog(string id)
     signal closedByUser()
+
+    PopupPlacement {
+        id: popupPlacement
+    }
+
+    function placeContextMenu(item, mouse) {
+        var at = item.mapToItem(manager.contentItem, mouse.x, mouse.y)
+        var placed = popupPlacement.place(at.x, at.y, desktopMenu.width, desktopMenu.height,
+                                          manager.width, manager.height, 8, false,
+                                          Qt.application.layoutDirection === Qt.RightToLeft)
+        desktopMenu.x = placed.x
+        desktopMenu.y = placed.y
+        desktopMenu.visible = true
+        Qt.callLater(function() {
+            if (!desktopMenu.visible)
+                return
+            var again = popupPlacement.place(at.x, at.y, desktopMenu.width, desktopMenu.height,
+                                              manager.width, manager.height, 8, at.y > manager.height / 2,
+                                              Qt.application.layoutDirection === Qt.RightToLeft)
+            desktopMenu.x = again.x
+            desktopMenu.y = again.y
+        })
+    }
     Connections {
         target: manager.relations
         function onChanged() { manager.relationStamp++ }
@@ -463,7 +487,8 @@ Window {
         id: desktopMenu
         visible: false
         width: 180
-        height: menuColumn.height + 8
+        height: Math.max(8, Math.min(menuColumn.height + 8, parent ? Math.max(32, parent.height - 16) : menuColumn.height + 8))
+        clip: menuColumn.height + 8 > height
         radius: look.radius
         color: look.panel
         border.width: look.border
@@ -871,9 +896,7 @@ Window {
                                                     manager.menuActions.push({ label: "Details", run: function() { manager.view = "Details" } })
                                                     if (modelData.owned)
                                                         manager.menuActions.push({ label: "End task", run: function() { monitor.endProcess(modelData.pid) } })
-                                                    desktopMenu.x = 24
-                                                    desktopMenu.y = 80
-                                                    desktopMenu.visible = true
+                                                    manager.placeContextMenu(this, mouse)
                                                 } else if (modelData.application) {
                                                     manager.view = "Details"
                                                 } else if (modelData.windowId) {
@@ -978,7 +1001,7 @@ Window {
                                     spacing: 8
                                     Button { text: "Settings"; onClicked: panel = "" }
                                     Text { text: "Colour scheme"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         id: schemeBox
                                         width: 220
                                         model: Theme.session.colorSchemes
@@ -1019,7 +1042,7 @@ Window {
                                         }
                                     }
                                     Text { text: "Icon theme"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         width: 220
                                         model: Theme.session.iconThemes
                                         textRole: "name"
@@ -1032,7 +1055,7 @@ Window {
                                         onActivated: Theme.session.applyIconTheme(model[currentIndex].id)
                                     }
                                     Text { text: "Font"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         id: fontBox
                                         width: 220
                                         model: Theme.session.fonts
@@ -1040,7 +1063,7 @@ Window {
                                         onActivated: Theme.session.applyFont(currentText, Theme.font.pointSize > 0 ? Theme.font.pointSize : 10)
                                     }
                                     Text { text: "Fixed-width font"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         id: fixedFontBox
                                         width: 220
                                         model: Theme.session.fixedFonts
@@ -1053,7 +1076,7 @@ Window {
                                         onToggled: config.animations = checked
                                     }
                                     Text { text: "Visual treatment"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         width: 180
                                         model: ["swan", "baseline", "cygnet", "glass", "classic"]
                                         currentIndex: Math.max(0, model.indexOf(config.treatment))
@@ -1109,7 +1132,7 @@ Window {
                                         Button { text: "Solid colour"; onClicked: config.wallpaperImage = "none" }
                                         Button { text: "Restore defaults"; onClicked: config.restoreAppearance() }
                                     }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         width: 160
                                         model: ["fill", "fit", "stretch", "center", "tile"]
                                         currentIndex: Math.max(0, model.indexOf(config.wallpaperMode))
@@ -1140,14 +1163,14 @@ Window {
                                     CheckBox { text: "Floating taskbar"; checked: config.taskbarFloating; onToggled: config.taskbarFloating = checked }
                                     CheckBox { text: "Overlay window controls"; checked: config.overlayControls; onToggled: config.overlayControls = checked }
                                     Text { text: "Preview layout"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         width: 160
                                         model: ["Flat", "Stacked", "Angled"]
                                         currentIndex: config.taskbarLayout === "stacked" ? 1 : config.taskbarLayout === "angled" ? 2 : 0
                                         onActivated: config.taskbarLayout = currentText.toLowerCase()
                                     }
                                     Text { text: "Clock format"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         id: clockFormatBox
                                         width: 160
                                         textRole: "label"
@@ -1164,7 +1187,7 @@ Window {
                                         onActivated: config.clockFormat = model[currentIndex].id
                                     }
                                     Text { text: "Default presentation"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         width: 160
                                         model: ["preview", "icon", "hidden"]
                                         currentIndex: Math.max(0, model.indexOf(config.defaultPresentation))
@@ -1570,7 +1593,7 @@ Window {
                                         color: manager.runningProgram(modelData) ? Theme.text : Theme.textMuted
                                         font: Theme.text10
                                     }
-                                    ComboBox {
+                                    ThemeComboBox {
                                         Layout.preferredWidth: 96
                                         Layout.alignment: Qt.AlignVCenter
                                         model: ["preview", "icon", "hidden"]
@@ -1614,9 +1637,7 @@ Window {
                                             { label: "Icon", run: function() { config.setPresentation(modelData.id, "icon") } },
                                             { label: "Hidden", run: function() { config.setPresentation(modelData.id, "hidden") } }
                                         ]
-                                        desktopMenu.x = 40
-                                        desktopMenu.y = 80
-                                        desktopMenu.visible = true
+                                        manager.placeContextMenu(this, mouse)
                                     }
                                 }
                             }

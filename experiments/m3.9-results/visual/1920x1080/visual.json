@@ -1,0 +1,196 @@
+{
+  "size": "1920x1080",
+  "shots": {
+    "desktop": "/run/blackswan/shots/desktop.png",
+    "reordered": "/run/blackswan/shots/reordered.png",
+    "stack-collapsed": "/run/blackswan/shots/stack-collapsed.png",
+    "stack-expanded": "/run/blackswan/shots/stack-expanded.png",
+    "two-stacks": "/run/blackswan/shots/two-stacks.png",
+    "stacked-with-stacks": "/run/blackswan/shots/stacked-with-stacks.png",
+    "angled-with-stacks": "/run/blackswan/shots/angled-with-stacks.png",
+    "show-desktop": "/run/blackswan/shots/show-desktop.png",
+    "show-desktop-restored": "/run/blackswan/shots/show-desktop-restored.png",
+    "keyboard-focus": "/run/blackswan/shots/keyboard-focus.png",
+    "window-menu": "/run/blackswan/shots/window-menu.png",
+    "light": "/run/blackswan/shots/light.png"
+  },
+  "initial": [
+    "{0ef2a826-5cd2-4c2a-b13f-3cc9caab85f9}",
+    "{7302648a-91ec-484d-a402-a19c314f1bb2}",
+    "{79c932f5-0c22-48d6-86cd-4b001ef733c8}",
+    "{c3fc7589-e0e5-4b66-acfa-f1e5bce94de1}",
+    "{4ada78e0-615b-4695-a947-6b204be30510}",
+    "{cdb16d28-2094-4671-afe2-bc0f4ffedddc}"
+  ],
+  "collapsed": [
+    {
+      "id": "{cdb16d28-2094-4671-afe2-bc0f4ffedddc}",
+      "title": "Quick Settings \u2014 System Settings",
+      "cell": [
+        461.5,
+        14,
+        145,
+        108
+      ],
+      "stack": "stack:1",
+      "count": 2
+    },
+    {
+      "id": "{7302648a-91ec-484d-a402-a19c314f1bb2}",
+      "title": "repo \u2014 Dolphin",
+      "cell": [
+        610.5,
+        14,
+        139,
+        108
+      ],
+      "stack": "",
+      "count": 0
+    },
+    {
+      "id": "{79c932f5-0c22-48d6-86cd-4b001ef733c8}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        753.5,
+        14,
+        173,
+        108
+      ],
+      "stack": "",
+      "count": 0
+    },
+    {
+      "id": "{c3fc7589-e0e5-4b66-acfa-f1e5bce94de1}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "cell": [
+        930.5,
+        14,
+        178,
+        108
+      ],
+      "stack": "",
+      "count": 0
+    },
+    {
+      "id": "{4ada78e0-615b-4695-a947-6b204be30510}",
+      "title": "README.md \u2014 Kate",
+      "cell": [
+        1112.5,
+        14,
+        178,
+        108
+      ],
+      "stack": "",
+      "count": 0
+    }
+  ],
+  "flyout": [
+    394,
+    810,
+    304,
+    132
+  ],
+  "menu": {
+    "clipped": false,
+    "content": 363,
+    "current": -1,
+    "interactive": false,
+    "items": [
+      [
+        1116.5,
+        30,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        59,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        88,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        122,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        151,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        180,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        214,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        243,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        272,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        306,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        335,
+        144,
+        29
+      ],
+      [
+        1116.5,
+        364,
+        144,
+        29
+      ]
+    ],
+    "offset": 0,
+    "open": true,
+    "output": [
+      1920,
+      1080
+    ],
+    "rect": [
+      1112.5,
+      26,
+      152,
+      371
+    ],
+    "screen": [
+      1124.5,
+      583,
+      152,
+      371
+    ],
+    "scrollable": false,
+    "window": [
+      1896,
+      523
+    ]
+  }
+}

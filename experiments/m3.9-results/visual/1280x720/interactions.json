@@ -1,0 +1,124 @@
+{
+  "size": "1280x720",
+  "shots": {
+    "drag-insert": "/run/blackswan/shots/drag-insert.png",
+    "drag-insert-bar": "/run/blackswan/shots/drag-insert-bar.png",
+    "drag-group": "/run/blackswan/shots/drag-group.png",
+    "drag-group-bar": "/run/blackswan/shots/drag-group-bar.png",
+    "stack-after-drop": "/run/blackswan/shots/stack-after-drop.png",
+    "expanded-member": "/run/blackswan/shots/expanded-member.png",
+    "detached": "/run/blackswan/shots/detached.png",
+    "mixed-representations": "/run/blackswan/shots/mixed-representations.png",
+    "stack-moved": "/run/blackswan/shots/stack-moved.png"
+  },
+  "drag_insert": {
+    "chrome": [
+      57,
+      6,
+      1141.5,
+      124
+    ],
+    "chrome_color": [
+      32,
+      36,
+      39
+    ],
+    "controls": [],
+    "desktop": [
+      1280,
+      720
+    ],
+    "desktop_color": [
+      54,
+      57,
+      59
+    ],
+    "drag": "{dab319c8-9341-4cbd-9629-6b688934b9d8}",
+    "drag_grouping": false,
+    "drag_index": 1,
+    "drop_x": 175,
+    "expanded_stack": "",
+    "flyout": [],
+    "ok": true,
+    "origin": [
+      12,
+      584
+    ],
+    "show_desktop": [
+      1158.5,
+      20,
+      28,
+      96
+    ],
+    "taskbar": [
+      1256,
+      136
+    ],
+    "tray": [
+      1001,
+      10,
+      151.5,
+      116
+    ],
+    "treatment": "swan",
+    "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+  },
+  "drag_group": {
+    "chrome": [
+      57,
+      6,
+      1141.5,
+      124
+    ],
+    "chrome_color": [
+      32,
+      36,
+      39
+    ],
+    "controls": [],
+    "desktop": [
+      1280,
+      720
+    ],
+    "desktop_color": [
+      54,
+      57,
+      59
+    ],
+    "drag": "{8104e9ae-6877-4eed-8d0c-1668aa13ea0c}",
+    "drag_grouping": true,
+    "drag_index": 2,
+    "drop_x": 339,
+    "expanded_stack": "",
+    "flyout": [],
+    "ok": true,
+    "origin": [
+      12,
+      584
+    ],
+    "show_desktop": [
+      1158.5,
+      20,
+      28,
+      96
+    ],
+    "taskbar": [
+      1256,
+      136
+    ],
+    "tray": [
+      1001,
+      10,
+      151.5,
+      116
+    ],
+    "treatment": "swan",
+    "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+  },
+  "flyout": [
+    334,
+    450,
+    304,
+    132
+  ]
+}

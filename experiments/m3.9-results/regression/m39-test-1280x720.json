@@ -1,0 +1,2925 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "menu_first_opens": {
+      "ok": true,
+      "layout": {
+        "clipped": false,
+        "content": 334,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            269.5,
+            30,
+            144,
+            29
+          ],
+          [
+            269.5,
+            59,
+            144,
+            29
+          ],
+          [
+            269.5,
+            93,
+            144,
+            29
+          ],
+          [
+            269.5,
+            122,
+            144,
+            29
+          ],
+          [
+            269.5,
+            151,
+            144,
+            29
+          ],
+          [
+            269.5,
+            185,
+            144,
+            29
+          ],
+          [
+            269.5,
+            214,
+            144,
+            29
+          ],
+          [
+            269.5,
+            243,
+            144,
+            29
+          ],
+          [
+            269.5,
+            277,
+            144,
+            29
+          ],
+          [
+            269.5,
+            306,
+            144,
+            29
+          ],
+          [
+            269.5,
+            335,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "output": [
+          1280,
+          720
+        ],
+        "rect": [
+          265.5,
+          26,
+          152,
+          342
+        ],
+        "screen": [
+          277.5,
+          252,
+          152,
+          342
+        ],
+        "scrollable": false,
+        "window": [
+          1256,
+          494
+        ]
+      }
+    },
+    "menu_first_stays_on_output": {
+      "ok": true,
+      "screen": [
+        277.5,
+        252,
+        152,
+        342
+      ],
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "menu_first_items_reachable": {
+      "ok": true,
+      "items": [
+        [
+          269.5,
+          30,
+          144,
+          29
+        ],
+        [
+          269.5,
+          59,
+          144,
+          29
+        ],
+        [
+          269.5,
+          93,
+          144,
+          29
+        ],
+        [
+          269.5,
+          122,
+          144,
+          29
+        ],
+        [
+          269.5,
+          151,
+          144,
+          29
+        ],
+        [
+          269.5,
+          185,
+          144,
+          29
+        ],
+        [
+          269.5,
+          214,
+          144,
+          29
+        ],
+        [
+          269.5,
+          243,
+          144,
+          29
+        ],
+        [
+          269.5,
+          277,
+          144,
+          29
+        ],
+        [
+          269.5,
+          306,
+          144,
+          29
+        ],
+        [
+          269.5,
+          335,
+          144,
+          29
+        ]
+      ]
+    },
+    "menu_first_escape_closes": {
+      "ok": true
+    },
+    "menu_last_opens": {
+      "ok": true,
+      "layout": {
+        "clipped": false,
+        "content": 334,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            849.5,
+            30,
+            144,
+            29
+          ],
+          [
+            849.5,
+            59,
+            144,
+            29
+          ],
+          [
+            849.5,
+            93,
+            144,
+            29
+          ],
+          [
+            849.5,
+            122,
+            144,
+            29
+          ],
+          [
+            849.5,
+            151,
+            144,
+            29
+          ],
+          [
+            849.5,
+            185,
+            144,
+            29
+          ],
+          [
+            849.5,
+            214,
+            144,
+            29
+          ],
+          [
+            849.5,
+            243,
+            144,
+            29
+          ],
+          [
+            849.5,
+            277,
+            144,
+            29
+          ],
+          [
+            849.5,
+            306,
+            144,
+            29
+          ],
+          [
+            849.5,
+            335,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "output": [
+          1280,
+          720
+        ],
+        "rect": [
+          845.5,
+          26,
+          152,
+          342
+        ],
+        "screen": [
+          857.5,
+          252,
+          152,
+          342
+        ],
+        "scrollable": false,
+        "window": [
+          1256,
+          494
+        ]
+      }
+    },
+    "menu_last_stays_on_output": {
+      "ok": true,
+      "screen": [
+        857.5,
+        252,
+        152,
+        342
+      ],
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "menu_last_items_reachable": {
+      "ok": true,
+      "items": [
+        [
+          849.5,
+          30,
+          144,
+          29
+        ],
+        [
+          849.5,
+          59,
+          144,
+          29
+        ],
+        [
+          849.5,
+          93,
+          144,
+          29
+        ],
+        [
+          849.5,
+          122,
+          144,
+          29
+        ],
+        [
+          849.5,
+          151,
+          144,
+          29
+        ],
+        [
+          849.5,
+          185,
+          144,
+          29
+        ],
+        [
+          849.5,
+          214,
+          144,
+          29
+        ],
+        [
+          849.5,
+          243,
+          144,
+          29
+        ],
+        [
+          849.5,
+          277,
+          144,
+          29
+        ],
+        [
+          849.5,
+          306,
+          144,
+          29
+        ],
+        [
+          849.5,
+          335,
+          144,
+          29
+        ]
+      ]
+    },
+    "menu_last_escape_closes": {
+      "ok": true
+    },
+    "desktop_menu_tl_opens": {
+      "ok": true,
+      "state": {
+        "height": 136,
+        "menu": true,
+        "menu_screen": [
+          8,
+          12,
+          196,
+          232
+        ],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "desktop_menu_tl_stays_on_output": {
+      "ok": true,
+      "screen": [
+        8,
+        12,
+        196,
+        232
+      ],
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop_menu_tr_opens": {
+      "ok": true,
+      "state": {
+        "height": 136,
+        "menu": true,
+        "menu_screen": [
+          1076,
+          12,
+          196,
+          232
+        ],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "desktop_menu_tr_stays_on_output": {
+      "ok": true,
+      "screen": [
+        1076,
+        12,
+        196,
+        232
+      ],
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop_menu_bl_opens": {
+      "ok": true,
+      "state": {
+        "height": 136,
+        "menu": true,
+        "menu_screen": [
+          8,
+          334,
+          196,
+          232
+        ],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "desktop_menu_bl_stays_on_output": {
+      "ok": true,
+      "screen": [
+        8,
+        334,
+        196,
+        232
+      ],
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop_menu_br_opens": {
+      "ok": true,
+      "state": {
+        "height": 136,
+        "menu": true,
+        "menu_screen": [
+          1076,
+          334,
+          196,
+          232
+        ],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "desktop_menu_br_stays_on_output": {
+      "ok": true,
+      "screen": [
+        1076,
+        334,
+        196,
+        232
+      ],
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop_menu_escape_closes": {
+      "ok": true
+    },
+    "large_font_menu_stays_on_output": {
+      "ok": true,
+      "layout": {
+        "clipped": false,
+        "content": 554,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            820.5,
+            30,
+            264,
+            49
+          ],
+          [
+            820.5,
+            79,
+            264,
+            49
+          ],
+          [
+            820.5,
+            133,
+            264,
+            49
+          ],
+          [
+            820.5,
+            182,
+            264,
+            49
+          ],
+          [
+            820.5,
+            231,
+            264,
+            49
+          ],
+          [
+            820.5,
+            285,
+            264,
+            49
+          ],
+          [
+            820.5,
+            334,
+            264,
+            49
+          ],
+          [
+            820.5,
+            383,
+            264,
+            49
+          ],
+          [
+            820.5,
+            437,
+            264,
+            49
+          ],
+          [
+            820.5,
+            486,
+            264,
+            49
+          ],
+          [
+            820.5,
+            535,
+            264,
+            49
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "output": [
+          1280,
+          720
+        ],
+        "rect": [
+          816.5,
+          26,
+          272,
+          562
+        ],
+        "screen": [
+          828.5,
+          32,
+          272,
+          562
+        ],
+        "scrollable": false,
+        "window": [
+          1256,
+          714
+        ]
+      }
+    },
+    "large_font_menu_scrolls_or_fits": {
+      "ok": true,
+      "layout": {
+        "clipped": false,
+        "content": 554,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            820.5,
+            30,
+            264,
+            49
+          ],
+          [
+            820.5,
+            79,
+            264,
+            49
+          ],
+          [
+            820.5,
+            133,
+            264,
+            49
+          ],
+          [
+            820.5,
+            182,
+            264,
+            49
+          ],
+          [
+            820.5,
+            231,
+            264,
+            49
+          ],
+          [
+            820.5,
+            285,
+            264,
+            49
+          ],
+          [
+            820.5,
+            334,
+            264,
+            49
+          ],
+          [
+            820.5,
+            383,
+            264,
+            49
+          ],
+          [
+            820.5,
+            437,
+            264,
+            49
+          ],
+          [
+            820.5,
+            486,
+            264,
+            49
+          ],
+          [
+            820.5,
+            535,
+            264,
+            49
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "output": [
+          1280,
+          720
+        ],
+        "rect": [
+          816.5,
+          26,
+          272,
+          562
+        ],
+        "screen": [
+          828.5,
+          32,
+          272,
+          562
+        ],
+        "scrollable": false,
+        "window": [
+          1256,
+          714
+        ]
+      }
+    },
+    "show_desktop_control_is_reachable": {
+      "ok": true,
+      "rect": [
+        1034.5,
+        20,
+        28,
+        96
+      ],
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "show_desktop_activates": {
+      "ok": true,
+      "state": {
+        "active": true,
+        "available": true,
+        "ok": true
+      }
+    },
+    "show_desktop_restores": {
+      "ok": true,
+      "state": {
+        "active": false,
+        "available": true,
+        "ok": true
+      }
+    },
+    "show_desktop_preserves_window_set": {
+      "ok": true,
+      "after": {
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}": false,
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}": false,
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}": false,
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}": true,
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}": false
+      }
+    },
+    "show_desktop_preserves_previously_minimized": {
+      "ok": true,
+      "before": {
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}": false,
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}": false,
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}": false,
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}": true
+      },
+      "after": {
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}": false,
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}": false,
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}": false,
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}": true,
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}": false
+      }
+    },
+    "window_opened_during_show_desktop_remains": {
+      "ok": true
+    },
+    "external_show_desktop_updates_indicator": {
+      "ok": true,
+      "state": {
+        "active": true,
+        "available": true,
+        "ok": true
+      }
+    },
+    "external_show_desktop_restore_updates_indicator": {
+      "ok": true,
+      "state": {
+        "active": false,
+        "available": true,
+        "ok": true
+      }
+    },
+    "window_reorder_moves_last_to_front": {
+      "ok": true,
+      "before": [
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}"
+      ],
+      "after": [
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}"
+      ]
+    },
+    "pointer_drag_reorders": {
+      "ok": true,
+      "before": [
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}"
+      ],
+      "after": [
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}"
+      ]
+    },
+    "drag_cancellation_restores_order": {
+      "ok": true,
+      "before": [
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}"
+      ],
+      "after": [
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}"
+      ]
+    },
+    "ordinary_click_still_activates": {
+      "ok": true,
+      "window": "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}"
+    },
+    "manual_stack_creates_group": {
+      "ok": true,
+      "group": {
+        "ok": true
+      },
+      "stacked": [
+        {
+          "active": true,
+          "app_id": "qml6",
+          "application_id": "qml6",
+          "cell": [
+            257.5,
+            14,
+            146,
+            108
+          ],
+          "controls": {
+            "add": [],
+            "can_new": false,
+            "close": [
+              378.5,
+              17,
+              22,
+              22
+            ],
+            "coarse": false,
+            "focused": true,
+            "hover_effects": true,
+            "layout": "flat",
+            "menu": [
+              260.5,
+              97,
+              22,
+              22
+            ],
+            "more": [],
+            "shown": true,
+            "yaw": 0
+          },
+          "elsewhere": false,
+          "fullscreen": false,
+          "geometry": [
+            400,
+            118,
+            480,
+            348
+          ],
+          "hidden": false,
+          "id": "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+          "look": {
+            "accent": true,
+            "active": true,
+            "badge": false,
+            "border": [
+              255,
+              121,
+              103
+            ],
+            "color": [
+              32,
+              36,
+              39
+            ],
+            "icon": true,
+            "label": "",
+            "label_rect": [],
+            "opacity": 1,
+            "placeholder": "",
+            "placeholder_rect": []
+          },
+          "maximized": false,
+          "minimized": false,
+          "pid": 123,
+          "presentation": {
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "busy": false,
+            "choice": "default",
+            "fallback": false,
+            "frame": [
+              0,
+              0
+            ],
+            "hidden_at": 0,
+            "in_flight": false,
+            "known": true,
+            "max": [
+              0,
+              0
+            ],
+            "min": [
+              150,
+              150
+            ],
+            "mode": "scale",
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "published": "264,18,134,97",
+            "publishes": true,
+            "reason": "default",
+            "reflowed": false,
+            "refresh": "",
+            "refresh_ms": -1,
+            "requested": [
+              0,
+              0
+            ],
+            "resizable": true,
+            "restore_ms": 0,
+            "restored": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "settle_ms": 0,
+            "shown_at": 0,
+            "target": [
+              480,
+              348
+            ],
+            "wake": false
+          },
+          "preview": {
+            "age_kind": "measured",
+            "age_ms": 378,
+            "cached": false,
+            "captured": 13,
+            "content": "live",
+            "discarded": 0,
+            "drawn": [
+              263.6034482758621,
+              18,
+              133.79310344827587,
+              97
+            ],
+            "eligible": true,
+            "failures": 0,
+            "fps": 30,
+            "generation": 1,
+            "mode": "limited",
+            "negotiation_ms": 308,
+            "path": "pipewire-dmabuf",
+            "period_ms": 0,
+            "ready": true,
+            "reason": "focused",
+            "refreshes": 0,
+            "refreshing": false,
+            "shown": 12,
+            "source": [
+              480,
+              348
+            ],
+            "stale_refreshes": 0,
+            "state": "streaming",
+            "stream": true,
+            "stream_active": true,
+            "streams": 1,
+            "wakeup_ms": -1
+          },
+          "representation": "preview",
+          "stack": "stack:1",
+          "stack_count": 2,
+          "title": "BlackSwanProbe 0",
+          "workspace": 0
+        },
+        {
+          "active": false,
+          "app_id": "qml6",
+          "application_id": "qml6",
+          "cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "controls": {
+            "add": [],
+            "can_new": false,
+            "close": [],
+            "coarse": false,
+            "focused": false,
+            "hover_effects": true,
+            "layout": "flat",
+            "menu": [],
+            "more": [],
+            "shown": false,
+            "yaw": 0
+          },
+          "elsewhere": false,
+          "fullscreen": false,
+          "geometry": [
+            427,
+            130,
+            480,
+            348
+          ],
+          "hidden": false,
+          "id": "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+          "look": {
+            "accent": false,
+            "active": false,
+            "badge": false,
+            "border": [
+              75,
+              77,
+              78
+            ],
+            "color": [
+              53,
+              59,
+              62
+            ],
+            "icon": false,
+            "label": "",
+            "label_rect": [],
+            "opacity": 0.6,
+            "placeholder": "",
+            "placeholder_rect": []
+          },
+          "maximized": false,
+          "minimized": false,
+          "pid": 160,
+          "presentation": {
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "busy": false,
+            "choice": "default",
+            "fallback": false,
+            "frame": [
+              0,
+              0
+            ],
+            "hidden_at": 0,
+            "in_flight": false,
+            "known": true,
+            "max": [
+              0,
+              0
+            ],
+            "min": [
+              150,
+              150
+            ],
+            "mode": "scale",
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "published": "0,0,0,0",
+            "publishes": false,
+            "reason": "default",
+            "reflowed": false,
+            "refresh": "",
+            "refresh_ms": -1,
+            "requested": [
+              0,
+              0
+            ],
+            "resizable": true,
+            "restore_ms": 0,
+            "restored": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "settle_ms": 0,
+            "shown_at": 0,
+            "target": [
+              480.00000000000006,
+              348
+            ],
+            "wake": false
+          },
+          "preview": {
+            "age_kind": "estimated",
+            "age_ms": 1874,
+            "cached": true,
+            "captured": 8,
+            "content": "cached",
+            "discarded": 1,
+            "drawn": [
+              411.5344827586207,
+              18,
+              137.9310344827586,
+              100
+            ],
+            "eligible": true,
+            "failures": 0,
+            "fps": 0,
+            "generation": 2,
+            "mode": "cached",
+            "negotiation_ms": 258,
+            "path": "cached",
+            "period_ms": 0,
+            "ready": false,
+            "reason": "preview off screen",
+            "refreshes": 0,
+            "refreshing": false,
+            "shown": 9,
+            "source": [
+              480,
+              348
+            ],
+            "stale_refreshes": 0,
+            "state": "cached",
+            "stream": false,
+            "stream_active": false,
+            "streams": 1,
+            "wakeup_ms": -1
+          },
+          "representation": "preview",
+          "stack": "stack:1",
+          "stack_count": 2,
+          "title": "BlackSwanProbe 1",
+          "workspace": 0
+        }
+      ]
+    },
+    "manual_stack_hides_extra_member_cell": {
+      "ok": true,
+      "visible": 4,
+      "before": 5
+    },
+    "collapsed_stack_representative_keeps_preview_size": {
+      "ok": true,
+      "representative": {
+        "active": true,
+        "app_id": "qml6",
+        "application_id": "qml6",
+        "cell": [
+          257.5,
+          14,
+          146,
+          108
+        ],
+        "controls": {
+          "add": [],
+          "can_new": false,
+          "close": [
+            378.5,
+            17,
+            22,
+            22
+          ],
+          "coarse": false,
+          "focused": true,
+          "hover_effects": true,
+          "layout": "flat",
+          "menu": [
+            260.5,
+            97,
+            22,
+            22
+          ],
+          "more": [],
+          "shown": true,
+          "yaw": 0
+        },
+        "elsewhere": false,
+        "fullscreen": false,
+        "geometry": [
+          400,
+          118,
+          480,
+          348
+        ],
+        "hidden": false,
+        "id": "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "look": {
+          "accent": true,
+          "active": true,
+          "badge": false,
+          "border": [
+            255,
+            121,
+            103
+          ],
+          "color": [
+            32,
+            36,
+            39
+          ],
+          "icon": true,
+          "label": "",
+          "label_rect": [],
+          "opacity": 1,
+          "placeholder": "",
+          "placeholder_rect": []
+        },
+        "maximized": false,
+        "minimized": false,
+        "pid": 123,
+        "presentation": {
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "busy": false,
+          "choice": "default",
+          "fallback": false,
+          "frame": [
+            0,
+            0
+          ],
+          "hidden_at": 0,
+          "in_flight": false,
+          "known": true,
+          "max": [
+            0,
+            0
+          ],
+          "min": [
+            150,
+            150
+          ],
+          "mode": "scale",
+          "original": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "published": "264,18,134,97",
+          "publishes": true,
+          "reason": "default",
+          "reflowed": false,
+          "refresh": "",
+          "refresh_ms": -1,
+          "requested": [
+            0,
+            0
+          ],
+          "resizable": true,
+          "restore_ms": 0,
+          "restored": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "settle_ms": 0,
+          "shown_at": 0,
+          "target": [
+            480,
+            348
+          ],
+          "wake": false
+        },
+        "preview": {
+          "age_kind": "measured",
+          "age_ms": 398,
+          "cached": false,
+          "captured": 13,
+          "content": "live",
+          "discarded": 0,
+          "drawn": [
+            263.6034482758621,
+            18,
+            133.79310344827587,
+            97
+          ],
+          "eligible": true,
+          "failures": 0,
+          "fps": 30,
+          "generation": 1,
+          "mode": "limited",
+          "negotiation_ms": 308,
+          "path": "pipewire-dmabuf",
+          "period_ms": 0,
+          "ready": true,
+          "reason": "focused",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 12,
+          "source": [
+            480,
+            348
+          ],
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 1,
+          "wakeup_ms": -1
+        },
+        "representation": "preview",
+        "stack": "stack:1",
+        "stack_count": 2,
+        "title": "BlackSwanProbe 0",
+        "workspace": 0
+      }
+    },
+    "hidden_application_keeps_stack_membership": {
+      "ok": true,
+      "hidden": true,
+      "organisation": {
+        "entries": [
+          {
+            "count": 2,
+            "id": "stack:1",
+            "stack": true,
+            "windows": [
+              "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+              "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+            "stack": false,
+            "windows": [
+              "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+            "stack": false,
+            "windows": [
+              "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+            "stack": false,
+            "windows": [
+              "{f05ef06a-009a-43fd-818b-4adf95e71db5}"
+            ]
+          }
+        ],
+        "ok": true,
+        "order": [
+          "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+          "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+          "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+          "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+          "{f05ef06a-009a-43fd-818b-4adf95e71db5}"
+        ]
+      }
+    },
+    "restored_hidden_application_returns_stack": {
+      "ok": true,
+      "visible": [
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}"
+      ]
+    },
+    "window_can_be_added_to_stack": {
+      "ok": true,
+      "members": [
+        {
+          "active": true,
+          "app_id": "qml6",
+          "application_id": "qml6",
+          "cell": [
+            332.5,
+            14,
+            146,
+            108
+          ],
+          "controls": {
+            "add": [],
+            "can_new": false,
+            "close": [
+              453.5,
+              17,
+              22,
+              22
+            ],
+            "coarse": false,
+            "focused": true,
+            "hover_effects": true,
+            "layout": "flat",
+            "menu": [
+              335.5,
+              97,
+              22,
+              22
+            ],
+            "more": [],
+            "shown": true,
+            "yaw": 0
+          },
+          "elsewhere": false,
+          "fullscreen": false,
+          "geometry": [
+            400,
+            118,
+            480,
+            348
+          ],
+          "hidden": false,
+          "id": "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+          "look": {
+            "accent": true,
+            "active": true,
+            "badge": false,
+            "border": [
+              255,
+              121,
+              103
+            ],
+            "color": [
+              32,
+              36,
+              39
+            ],
+            "icon": true,
+            "label": "",
+            "label_rect": [],
+            "opacity": 1,
+            "placeholder": "",
+            "placeholder_rect": []
+          },
+          "maximized": false,
+          "minimized": false,
+          "pid": 123,
+          "presentation": {
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "busy": false,
+            "choice": "default",
+            "fallback": false,
+            "frame": [
+              0,
+              0
+            ],
+            "hidden_at": 0,
+            "in_flight": false,
+            "known": true,
+            "max": [
+              0,
+              0
+            ],
+            "min": [
+              150,
+              150
+            ],
+            "mode": "scale",
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "published": "339,18,134,97",
+            "publishes": true,
+            "reason": "default",
+            "reflowed": false,
+            "refresh": "",
+            "refresh_ms": -1,
+            "requested": [
+              0,
+              0
+            ],
+            "resizable": true,
+            "restore_ms": 0,
+            "restored": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "settle_ms": 0,
+            "shown_at": 0,
+            "target": [
+              480,
+              348
+            ],
+            "wake": false
+          },
+          "preview": {
+            "age_kind": "measured",
+            "age_ms": 377,
+            "cached": false,
+            "captured": 14,
+            "content": "live",
+            "discarded": 1,
+            "drawn": [
+              338.6034482758621,
+              18,
+              133.79310344827587,
+              97
+            ],
+            "eligible": true,
+            "failures": 0,
+            "fps": 30,
+            "generation": 3,
+            "mode": "limited",
+            "negotiation_ms": 21,
+            "path": "pipewire-dmabuf",
+            "period_ms": 0,
+            "ready": true,
+            "reason": "focused",
+            "refreshes": 0,
+            "refreshing": false,
+            "shown": 13,
+            "source": [
+              480,
+              348
+            ],
+            "stale_refreshes": 0,
+            "state": "streaming",
+            "stream": true,
+            "stream_active": true,
+            "streams": 2,
+            "wakeup_ms": -1
+          },
+          "representation": "preview",
+          "stack": "stack:1",
+          "stack_count": 3,
+          "title": "BlackSwanProbe 0",
+          "workspace": 0
+        },
+        {
+          "active": false,
+          "app_id": "qml6",
+          "application_id": "qml6",
+          "cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "controls": {
+            "add": [],
+            "can_new": false,
+            "close": [],
+            "coarse": false,
+            "focused": false,
+            "hover_effects": true,
+            "layout": "flat",
+            "menu": [],
+            "more": [],
+            "shown": false,
+            "yaw": 0
+          },
+          "elsewhere": false,
+          "fullscreen": false,
+          "geometry": [
+            427,
+            130,
+            480,
+            348
+          ],
+          "hidden": false,
+          "id": "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+          "look": {
+            "accent": false,
+            "active": false,
+            "badge": false,
+            "border": [
+              75,
+              77,
+              78
+            ],
+            "color": [
+              53,
+              59,
+              62
+            ],
+            "icon": false,
+            "label": "",
+            "label_rect": [],
+            "opacity": 1,
+            "placeholder": "",
+            "placeholder_rect": []
+          },
+          "maximized": false,
+          "minimized": false,
+          "pid": 160,
+          "presentation": {
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "busy": false,
+            "choice": "default",
+            "fallback": false,
+            "frame": [
+              0,
+              0
+            ],
+            "hidden_at": 0,
+            "in_flight": false,
+            "known": true,
+            "max": [
+              0,
+              0
+            ],
+            "min": [
+              150,
+              150
+            ],
+            "mode": "scale",
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "published": "0,0,0,0",
+            "publishes": false,
+            "reason": "default",
+            "reflowed": false,
+            "refresh": "",
+            "refresh_ms": -1,
+            "requested": [
+              0,
+              0
+            ],
+            "resizable": true,
+            "restore_ms": 0,
+            "restored": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "settle_ms": 0,
+            "shown_at": 0,
+            "target": [
+              480.00000000000006,
+              348
+            ],
+            "wake": false
+          },
+          "preview": {
+            "cached": false,
+            "captured": 8,
+            "content": "none",
+            "discarded": 1,
+            "drawn": [
+              486.5,
+              18,
+              0,
+              0
+            ],
+            "eligible": true,
+            "failures": 0,
+            "fps": 0,
+            "generation": 3,
+            "mode": "cached",
+            "negotiation_ms": 258,
+            "path": "none",
+            "period_ms": 0,
+            "ready": false,
+            "reason": "preview off screen",
+            "refreshes": 0,
+            "refreshing": false,
+            "shown": 9,
+            "source": [
+              0,
+              0
+            ],
+            "stale_refreshes": 0,
+            "state": "negotiating",
+            "stream": true,
+            "stream_active": true,
+            "streams": 2,
+            "wakeup_ms": -1
+          },
+          "representation": "preview",
+          "stack": "stack:1",
+          "stack_count": 3,
+          "title": "BlackSwanProbe 1",
+          "workspace": 0
+        },
+        {
+          "active": false,
+          "app_id": "qml6",
+          "application_id": "qml6",
+          "cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "controls": {
+            "add": [],
+            "can_new": false,
+            "close": [],
+            "coarse": false,
+            "focused": false,
+            "hover_effects": true,
+            "layout": "flat",
+            "menu": [],
+            "more": [],
+            "shown": false,
+            "yaw": 0
+          },
+          "elsewhere": false,
+          "fullscreen": false,
+          "geometry": [
+            453,
+            142,
+            480,
+            348
+          ],
+          "hidden": false,
+          "id": "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+          "look": {
+            "accent": false,
+            "active": false,
+            "badge": false,
+            "border": [
+              75,
+              77,
+              78
+            ],
+            "color": [
+              53,
+              59,
+              62
+            ],
+            "icon": false,
+            "label": "",
+            "label_rect": [],
+            "opacity": 0.6,
+            "placeholder": "",
+            "placeholder_rect": []
+          },
+          "maximized": false,
+          "minimized": false,
+          "pid": 189,
+          "presentation": {
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "busy": false,
+            "choice": "default",
+            "fallback": false,
+            "frame": [
+              0,
+              0
+            ],
+            "hidden_at": 0,
+            "in_flight": false,
+            "known": true,
+            "max": [
+              0,
+              0
+            ],
+            "min": [
+              150,
+              150
+            ],
+            "mode": "scale",
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "published": "0,0,0,0",
+            "publishes": false,
+            "reason": "default",
+            "reflowed": false,
+            "refresh": "",
+            "refresh_ms": -1,
+            "requested": [
+              0,
+              0
+            ],
+            "resizable": true,
+            "restore_ms": 0,
+            "restored": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "settle_ms": 0,
+            "shown_at": 0,
+            "target": [
+              480,
+              348
+            ],
+            "wake": false
+          },
+          "preview": {
+            "age_kind": "estimated",
+            "age_ms": 375,
+            "cached": true,
+            "captured": 21,
+            "content": "cached",
+            "discarded": 2,
+            "drawn": [
+              636.5344827586207,
+              18,
+              137.9310344827586,
+              100
+            ],
+            "eligible": true,
+            "failures": 0,
+            "fps": 0,
+            "generation": 4,
+            "mode": "cached",
+            "negotiation_ms": 22,
+            "path": "cached",
+            "period_ms": 0,
+            "ready": false,
+            "reason": "preview off screen",
+            "refreshes": 0,
+            "refreshing": false,
+            "shown": 22,
+            "source": [
+              480,
+              348
+            ],
+            "stale_refreshes": 0,
+            "state": "cached",
+            "stream": false,
+            "stream_active": false,
+            "streams": 2,
+            "wakeup_ms": -1
+          },
+          "representation": "preview",
+          "stack": "stack:1",
+          "stack_count": 3,
+          "title": "BlackSwanProbe 2",
+          "workspace": 0
+        }
+      ]
+    },
+    "member_can_be_removed_from_stack": {
+      "ok": true,
+      "remaining": [
+        {
+          "active": true,
+          "app_id": "qml6",
+          "application_id": "qml6",
+          "cell": [
+            257.5,
+            14,
+            146,
+            108
+          ],
+          "controls": {
+            "add": [],
+            "can_new": false,
+            "close": [
+              378.5,
+              17,
+              22,
+              22
+            ],
+            "coarse": false,
+            "focused": true,
+            "hover_effects": true,
+            "layout": "flat",
+            "menu": [
+              260.5,
+              97,
+              22,
+              22
+            ],
+            "more": [],
+            "shown": true,
+            "yaw": 0
+          },
+          "elsewhere": false,
+          "fullscreen": false,
+          "geometry": [
+            400,
+            118,
+            480,
+            348
+          ],
+          "hidden": false,
+          "id": "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+          "look": {
+            "accent": true,
+            "active": true,
+            "badge": false,
+            "border": [
+              255,
+              121,
+              103
+            ],
+            "color": [
+              32,
+              36,
+              39
+            ],
+            "icon": true,
+            "label": "",
+            "label_rect": [],
+            "opacity": 1,
+            "placeholder": "",
+            "placeholder_rect": []
+          },
+          "maximized": false,
+          "minimized": false,
+          "pid": 123,
+          "presentation": {
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "busy": false,
+            "choice": "default",
+            "fallback": false,
+            "frame": [
+              0,
+              0
+            ],
+            "hidden_at": 0,
+            "in_flight": false,
+            "known": true,
+            "max": [
+              0,
+              0
+            ],
+            "min": [
+              150,
+              150
+            ],
+            "mode": "scale",
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "published": "264,18,134,97",
+            "publishes": true,
+            "reason": "default",
+            "reflowed": false,
+            "refresh": "",
+            "refresh_ms": -1,
+            "requested": [
+              0,
+              0
+            ],
+            "resizable": true,
+            "restore_ms": 0,
+            "restored": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "settle_ms": 0,
+            "shown_at": 0,
+            "target": [
+              480,
+              348
+            ],
+            "wake": false
+          },
+          "preview": {
+            "age_kind": "measured",
+            "age_ms": 717,
+            "cached": false,
+            "captured": 14,
+            "content": "live",
+            "discarded": 1,
+            "drawn": [
+              263.6034482758621,
+              18,
+              133.79310344827587,
+              97
+            ],
+            "eligible": true,
+            "failures": 0,
+            "fps": 30,
+            "generation": 3,
+            "mode": "limited",
+            "negotiation_ms": 21,
+            "path": "pipewire-dmabuf",
+            "period_ms": 0,
+            "ready": true,
+            "reason": "focused",
+            "refreshes": 0,
+            "refreshing": false,
+            "shown": 13,
+            "source": [
+              480,
+              348
+            ],
+            "stale_refreshes": 0,
+            "state": "streaming",
+            "stream": true,
+            "stream_active": true,
+            "streams": 2,
+            "wakeup_ms": -1
+          },
+          "representation": "preview",
+          "stack": "stack:1",
+          "stack_count": 2,
+          "title": "BlackSwanProbe 0",
+          "workspace": 0
+        },
+        {
+          "active": false,
+          "app_id": "qml6",
+          "application_id": "qml6",
+          "cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "controls": {
+            "add": [],
+            "can_new": false,
+            "close": [],
+            "coarse": false,
+            "focused": false,
+            "hover_effects": true,
+            "layout": "flat",
+            "menu": [],
+            "more": [],
+            "shown": false,
+            "yaw": 0
+          },
+          "elsewhere": false,
+          "fullscreen": false,
+          "geometry": [
+            427,
+            130,
+            480,
+            348
+          ],
+          "hidden": false,
+          "id": "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+          "look": {
+            "accent": false,
+            "active": false,
+            "badge": false,
+            "border": [
+              75,
+              77,
+              78
+            ],
+            "color": [
+              53,
+              59,
+              62
+            ],
+            "icon": false,
+            "label": "",
+            "label_rect": [],
+            "opacity": 1,
+            "placeholder": "",
+            "placeholder_rect": []
+          },
+          "maximized": false,
+          "minimized": false,
+          "pid": 160,
+          "presentation": {
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "busy": false,
+            "choice": "default",
+            "fallback": false,
+            "frame": [
+              0,
+              0
+            ],
+            "hidden_at": 0,
+            "in_flight": false,
+            "known": true,
+            "max": [
+              0,
+              0
+            ],
+            "min": [
+              150,
+              150
+            ],
+            "mode": "scale",
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "published": "0,0,0,0",
+            "publishes": false,
+            "reason": "default",
+            "reflowed": false,
+            "refresh": "",
+            "refresh_ms": -1,
+            "requested": [
+              0,
+              0
+            ],
+            "resizable": true,
+            "restore_ms": 0,
+            "restored": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "settle_ms": 0,
+            "shown_at": 0,
+            "target": [
+              480.00000000000006,
+              348
+            ],
+            "wake": false
+          },
+          "preview": {
+            "cached": false,
+            "captured": 8,
+            "content": "none",
+            "discarded": 1,
+            "drawn": [
+              411.5,
+              18,
+              0,
+              0
+            ],
+            "eligible": true,
+            "failures": 0,
+            "fps": 0,
+            "generation": 3,
+            "mode": "cached",
+            "negotiation_ms": 258,
+            "path": "none",
+            "period_ms": 0,
+            "ready": false,
+            "reason": "preview off screen",
+            "refreshes": 0,
+            "refreshing": false,
+            "shown": 9,
+            "source": [
+              0,
+              0
+            ],
+            "stale_refreshes": 0,
+            "state": "negotiating",
+            "stream": true,
+            "stream_active": true,
+            "streams": 2,
+            "wakeup_ms": -1
+          },
+          "representation": "preview",
+          "stack": "stack:1",
+          "stack_count": 2,
+          "title": "BlackSwanProbe 1",
+          "workspace": 0
+        }
+      ]
+    },
+    "stack_expands": {
+      "ok": true,
+      "taskbar": [
+        1256,
+        284
+      ]
+    },
+    "show_desktop_collapses_expanded_stack": {
+      "ok": true,
+      "show": {
+        "active": true,
+        "available": true,
+        "ok": true
+      },
+      "layout": {
+        "chrome": [
+          181,
+          6,
+          893.5,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 150,
+        "expanded_stack": "",
+        "flyout": [],
+        "ok": true,
+        "origin": [
+          12,
+          584
+        ],
+        "show_desktop": [
+          1034.5,
+          20,
+          28,
+          96
+        ],
+        "taskbar": [
+          1256,
+          136
+        ],
+        "tray": [
+          877,
+          10,
+          151.5,
+          116
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "expanded_stack_flyout_stays_on_output": {
+      "ok": true,
+      "flyout": [
+        190.5,
+        450,
+        304,
+        132
+      ],
+      "taskbar": [
+        1256,
+        284
+      ]
+    },
+    "expanded_stack_reuses_capture_streams": {
+      "ok": true,
+      "before": 5,
+      "after": 5,
+      "members": 2
+    },
+    "expanded_stack_member_activates": {
+      "ok": true,
+      "window": "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}"
+    },
+    "expanded_member_click_keeps_stack": {
+      "ok": true,
+      "members": [
+        {
+          "active": false,
+          "app_id": "qml6",
+          "application_id": "qml6",
+          "cell": [
+            334.5,
+            22,
+            140,
+            108
+          ],
+          "controls": {
+            "add": [],
+            "can_new": false,
+            "close": [],
+            "coarse": false,
+            "focused": false,
+            "hover_effects": true,
+            "layout": "flat",
+            "menu": [],
+            "more": [],
+            "shown": false,
+            "yaw": 0
+          },
+          "elsewhere": false,
+          "fullscreen": false,
+          "geometry": [
+            400,
+            118,
+            480,
+            348
+          ],
+          "hidden": false,
+          "id": "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+          "look": {
+            "accent": false,
+            "active": false,
+            "badge": false,
+            "border": [
+              75,
+              77,
+              78
+            ],
+            "color": [
+              53,
+              59,
+              62
+            ],
+            "icon": true,
+            "label": "",
+            "label_rect": [],
+            "opacity": 1,
+            "placeholder": "",
+            "placeholder_rect": []
+          },
+          "maximized": false,
+          "minimized": false,
+          "pid": 123,
+          "presentation": {
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "busy": false,
+            "choice": "default",
+            "fallback": false,
+            "frame": [
+              0,
+              0
+            ],
+            "hidden_at": 0,
+            "in_flight": false,
+            "known": true,
+            "max": [
+              0,
+              0
+            ],
+            "min": [
+              150,
+              150
+            ],
+            "mode": "scale",
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "published": "339,28,132,96",
+            "publishes": true,
+            "reason": "default",
+            "reflowed": false,
+            "refresh": "",
+            "refresh_ms": -1,
+            "requested": [
+              0,
+              0
+            ],
+            "resizable": true,
+            "restore_ms": 0,
+            "restored": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "settle_ms": 0,
+            "shown_at": 0,
+            "target": [
+              480,
+              348
+            ],
+            "wake": false
+          },
+          "preview": {
+            "age_kind": "measured",
+            "age_ms": 53,
+            "cached": false,
+            "captured": 17,
+            "content": "live",
+            "discarded": 1,
+            "drawn": [
+              338.5,
+              28.15,
+              132,
+              95.7
+            ],
+            "eligible": true,
+            "failures": 0,
+            "fps": 15,
+            "generation": 3,
+            "mode": "limited",
+            "negotiation_ms": 21,
+            "path": "pipewire-dmabuf",
+            "period_ms": 0,
+            "ready": true,
+            "reason": "recent activity",
+            "refreshes": 0,
+            "refreshing": false,
+            "shown": 15,
+            "source": [
+              480,
+              348
+            ],
+            "stale_refreshes": 0,
+            "state": "streaming",
+            "stream": true,
+            "stream_active": true,
+            "streams": 2,
+            "wakeup_ms": -1
+          },
+          "representation": "preview",
+          "stack": "stack:1",
+          "stack_count": 2,
+          "title": "BlackSwanProbe 0",
+          "workspace": 0
+        },
+        {
+          "active": true,
+          "app_id": "qml6",
+          "application_id": "qml6",
+          "cell": [
+            186.5,
+            22,
+            140,
+            108
+          ],
+          "controls": {
+            "add": [],
+            "can_new": false,
+            "close": [
+              301.5,
+              25,
+              22,
+              22
+            ],
+            "coarse": false,
+            "focused": true,
+            "hover_effects": true,
+            "layout": "flat",
+            "menu": [
+              189.5,
+              105,
+              22,
+              22
+            ],
+            "more": [],
+            "shown": true,
+            "yaw": 0
+          },
+          "elsewhere": false,
+          "fullscreen": false,
+          "geometry": [
+            427,
+            130,
+            480,
+            348
+          ],
+          "hidden": false,
+          "id": "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+          "look": {
+            "accent": true,
+            "active": true,
+            "badge": false,
+            "border": [
+              255,
+              121,
+              103
+            ],
+            "color": [
+              32,
+              36,
+              39
+            ],
+            "icon": true,
+            "label": "",
+            "label_rect": [],
+            "opacity": 1,
+            "placeholder": "",
+            "placeholder_rect": []
+          },
+          "maximized": false,
+          "minimized": false,
+          "pid": 160,
+          "presentation": {
+            "accepted": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "busy": false,
+            "choice": "default",
+            "fallback": false,
+            "frame": [
+              0,
+              0
+            ],
+            "hidden_at": 0,
+            "in_flight": false,
+            "known": true,
+            "max": [
+              0,
+              0
+            ],
+            "min": [
+              150,
+              150
+            ],
+            "mode": "scale",
+            "original": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "published": "191,27,132,96",
+            "publishes": true,
+            "reason": "default",
+            "reflowed": false,
+            "refresh": "",
+            "refresh_ms": -1,
+            "requested": [
+              0,
+              0
+            ],
+            "resizable": true,
+            "restore_ms": 0,
+            "restored": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "settle_ms": 0,
+            "shown_at": 0,
+            "target": [
+              480.00000000000006,
+              348
+            ],
+            "wake": false
+          },
+          "preview": {
+            "age_kind": "measured",
+            "age_ms": 57,
+            "cached": false,
+            "captured": 11,
+            "content": "live",
+            "discarded": 2,
+            "drawn": [
+              190.5,
+              26.65,
+              132,
+              95.7
+            ],
+            "eligible": true,
+            "failures": 0,
+            "fps": 10,
+            "generation": 5,
+            "mode": "limited",
+            "negotiation_ms": 17,
+            "path": "pipewire-dmabuf",
+            "period_ms": 0,
+            "ready": true,
+            "reason": "visible",
+            "refreshes": 0,
+            "refreshing": false,
+            "shown": 13,
+            "source": [
+              480,
+              348
+            ],
+            "stale_refreshes": 0,
+            "state": "streaming",
+            "stream": true,
+            "stream_active": true,
+            "streams": 3,
+            "wakeup_ms": -1
+          },
+          "representation": "preview",
+          "stack": "stack:1",
+          "stack_count": 2,
+          "title": "BlackSwanProbe 1",
+          "workspace": 0
+        }
+      ]
+    },
+    "escape_collapses_expanded_stack": {
+      "ok": true,
+      "taskbar": [
+        1256,
+        136
+      ]
+    },
+    "stack_moves_as_one_entry": {
+      "ok": true,
+      "before": [
+        "stack:1",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}"
+      ],
+      "after": [
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+        "stack:1"
+      ],
+      "entries": [
+        {
+          "count": 1,
+          "id": "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+          "stack": false,
+          "windows": [
+            "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}"
+          ]
+        },
+        {
+          "count": 1,
+          "id": "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+          "stack": false,
+          "windows": [
+            "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}"
+          ]
+        },
+        {
+          "count": 1,
+          "id": "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+          "stack": false,
+          "windows": [
+            "{f05ef06a-009a-43fd-818b-4adf95e71db5}"
+          ]
+        },
+        {
+          "count": 2,
+          "id": "stack:1",
+          "stack": true,
+          "windows": [
+            "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+            "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}"
+          ]
+        }
+      ]
+    },
+    "detach_collapses_single_member_stack": {
+      "ok": true
+    },
+    "ungroup_restores_independent_windows": {
+      "ok": true
+    },
+    "stack_survives_presentation_change": {
+      "ok": true
+    },
+    "mixed_icon_and_preview_can_reorder": {
+      "ok": true,
+      "before": [
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}"
+      ],
+      "after": [
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}"
+      ]
+    },
+    "keyboard_alternative_nudges_order": {
+      "ok": true,
+      "before": [
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}"
+      ],
+      "after": [
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}"
+      ]
+    },
+    "overflow_starts_for_reorder_check": {
+      "ok": true,
+      "overflow": {
+        "active": true,
+        "area": [
+          69,
+          10,
+          973.5,
+          116
+        ],
+        "left": false,
+        "max": 18.5,
+        "right": true,
+        "viewport": 0
+      },
+      "visible": 19
+    },
+    "overflow_drag_reorders_visible_cells": {
+      "ok": true,
+      "before": [
+        "{27df728c-58c4-4ef5-b0ea-75a532dcbfcd}",
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{866b8c24-577e-4116-bbe3-8df211bd90f7}",
+        "{c9c0fbfc-85a7-4683-bd3b-9a73549a5c97}",
+        "{0e499498-2fb9-4abe-9a17-8c7d5029c36b}",
+        "{807a21d7-6cf8-4f48-bcbd-1fb476cb0b14}",
+        "{cfdb88a9-10f2-4aee-98e9-08e865c2c682}",
+        "{0d5db2e6-baf1-46a1-8c6d-8115f3039e9d}",
+        "{3d1c6afb-b94f-4424-af40-5abc6a3e4396}",
+        "{864f3826-2dff-4fed-96aa-2b256a6ebbf6}",
+        "{bf4aafa5-c041-423d-87a2-57181e36ed86}",
+        "{0e8dd28c-4de3-41b6-b316-4f25dc0f3ae2}",
+        "{6739fe43-c5b9-4744-a08c-f52f9227fc59}",
+        "{a7fae7e0-9754-4d81-bf4e-3be5273d34e2}",
+        "{5be50642-784a-4aac-acb9-faf307d3c54b}",
+        "{481a4e4b-fefd-4e14-865b-ac4672112148}"
+      ],
+      "after": [
+        "{cf7ded6b-e19f-4bc4-8864-57b828f9c205}",
+        "{f05ef06a-009a-43fd-818b-4adf95e71db5}",
+        "{6f9918f2-8f8c-40ef-b090-a18884d2cf35}",
+        "{0cea1487-028d-4c36-bfe7-ca51a5c3e802}",
+        "{866b8c24-577e-4116-bbe3-8df211bd90f7}",
+        "{c9c0fbfc-85a7-4683-bd3b-9a73549a5c97}",
+        "{0e499498-2fb9-4abe-9a17-8c7d5029c36b}",
+        "{807a21d7-6cf8-4f48-bcbd-1fb476cb0b14}",
+        "{cfdb88a9-10f2-4aee-98e9-08e865c2c682}",
+        "{0d5db2e6-baf1-46a1-8c6d-8115f3039e9d}",
+        "{3d1c6afb-b94f-4424-af40-5abc6a3e4396}",
+        "{864f3826-2dff-4fed-96aa-2b256a6ebbf6}",
+        "{bf4aafa5-c041-423d-87a2-57181e36ed86}",
+        "{0e8dd28c-4de3-41b6-b316-4f25dc0f3ae2}",
+        "{6739fe43-c5b9-4744-a08c-f52f9227fc59}",
+        "{a7fae7e0-9754-4d81-bf4e-3be5273d34e2}",
+        "{5be50642-784a-4aac-acb9-faf307d3c54b}",
+        "{481a4e4b-fefd-4e14-865b-ac4672112148}"
+      ],
+      "overflow": {
+        "active": true,
+        "area": [
+          69,
+          10,
+          973.5,
+          116
+        ],
+        "left": false,
+        "max": 18.5,
+        "right": true,
+        "viewport": 0
+      }
+    },
+    "closing_member_collapses_single_member_stack": {
+      "ok": true
+    },
+    "fractional_scale_menu_stays_on_output": {
+      "ok": true,
+      "layout": {
+        "clipped": false,
+        "content": 345,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            833,
+            30,
+            144,
+            30
+          ],
+          [
+            833,
+            60,
+            144,
+            30
+          ],
+          [
+            833,
+            95,
+            144,
+            30
+          ],
+          [
+            833,
+            125,
+            144,
+            30
+          ],
+          [
+            833,
+            155,
+            144,
+            30
+          ],
+          [
+            833,
+            190,
+            144,
+            30
+          ],
+          [
+            833,
+            220,
+            144,
+            30
+          ],
+          [
+            833,
+            250,
+            144,
+            30
+          ],
+          [
+            833,
+            285,
+            144,
+            30
+          ],
+          [
+            833,
+            315,
+            144,
+            30
+          ],
+          [
+            833,
+            345,
+            144,
+            30
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "output": [
+          1024,
+          576
+        ],
+        "rect": [
+          829,
+          26,
+          152,
+          353
+        ],
+        "screen": [
+          841,
+          97,
+          152,
+          353
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          505
+        ]
+      },
+      "logical": [
+        1024,
+        576
+      ]
+    },
+    "m39_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

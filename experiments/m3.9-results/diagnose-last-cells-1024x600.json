@@ -1,0 +1,490 @@
+{
+  "size": "1024x600",
+  "cases": [
+    {
+      "label": "stacked-last-centre",
+      "click": [
+        647.7999877929688,
+        68.0
+      ],
+      "target": "{bba9a3f3-f26f-46a2-b638-1e080910a946}",
+      "open": true,
+      "opened": [
+        "{bba9a3f3-f26f-46a2-b638-1e080910a946}"
+      ],
+      "layout": {
+        "chrome": [
+          74,
+          272,
+          851.3000000000001,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "controls": [],
+        "desktop": [
+          1024,
+          600
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "ok": true,
+        "taskbar": [
+          1000,
+          402
+        ],
+        "tray": [
+          765.8000000000001,
+          276,
+          151.5,
+          116
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    {
+      "label": "stacked-last-left",
+      "click": [
+        552.2999877929688,
+        68.0
+      ],
+      "target": "{bba9a3f3-f26f-46a2-b638-1e080910a946}",
+      "open": true,
+      "opened": [
+        "{bba9a3f3-f26f-46a2-b638-1e080910a946}"
+      ],
+      "layout": {
+        "chrome": [
+          74,
+          272,
+          851.3000000000001,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "controls": [],
+        "desktop": [
+          1024,
+          600
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "ok": true,
+        "taskbar": [
+          1000,
+          402
+        ],
+        "tray": [
+          765.8000000000001,
+          276,
+          151.5,
+          116
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    {
+      "label": "stacked-last-right",
+      "click": [
+        747.2999877929688,
+        68.0
+      ],
+      "target": "{bba9a3f3-f26f-46a2-b638-1e080910a946}",
+      "open": true,
+      "opened": [
+        "{bba9a3f3-f26f-46a2-b638-1e080910a946}"
+      ],
+      "layout": {
+        "chrome": [
+          74,
+          272,
+          851.3000000000001,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "controls": [],
+        "desktop": [
+          1024,
+          600
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "ok": true,
+        "taskbar": [
+          1000,
+          402
+        ],
+        "tray": [
+          765.8000000000001,
+          276,
+          151.5,
+          116
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    {
+      "label": "stacked-last-command",
+      "reply_open": true,
+      "layout": {
+        "clipped": false,
+        "content": 242,
+        "current": 1,
+        "interactive": false,
+        "items": [
+          [
+            651.7999877929688,
+            30,
+            144,
+            29
+          ],
+          [
+            651.7999877929688,
+            59,
+            144,
+            29
+          ],
+          [
+            651.7999877929688,
+            93,
+            144,
+            29
+          ],
+          [
+            651.7999877929688,
+            122,
+            144,
+            29
+          ],
+          [
+            651.7999877929688,
+            151,
+            144,
+            29
+          ],
+          [
+            651.7999877929688,
+            185,
+            144,
+            29
+          ],
+          [
+            651.7999877929688,
+            214,
+            144,
+            29
+          ],
+          [
+            651.7999877929688,
+            243,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "output": [
+          1024,
+          600
+        ],
+        "rect": [
+          647.7999877929688,
+          26,
+          152,
+          250
+        ],
+        "screen": [
+          647.7999877929688,
+          26,
+          152,
+          250
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          402
+        ]
+      }
+    },
+    {
+      "label": "overflow-first-centre",
+      "click": [
+        76.5,
+        68.0
+      ],
+      "target": "{8242c3f3-4278-432e-bc82-c2b7d8252192}",
+      "open": true,
+      "opened": [
+        "{8242c3f3-4278-432e-bc82-c2b7d8252192}"
+      ],
+      "layout": {
+        "chrome": [
+          0,
+          301,
+          1000,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "controls": [],
+        "desktop": [
+          1024,
+          600
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "ok": true,
+        "taskbar": [
+          1000,
+          431
+        ],
+        "tray": [
+          840.5,
+          305,
+          151.5,
+          116
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    {
+      "label": "overflow-first-left",
+      "click": [
+        56.5,
+        68.0
+      ],
+      "target": "{8242c3f3-4278-432e-bc82-c2b7d8252192}",
+      "open": false,
+      "opened": [],
+      "layout": {
+        "chrome": [
+          0,
+          6,
+          1000,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "controls": [],
+        "desktop": [
+          1024,
+          600
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "ok": true,
+        "taskbar": [
+          1000,
+          136
+        ],
+        "tray": [
+          840.5,
+          10,
+          151.5,
+          116
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    {
+      "label": "overflow-first-command",
+      "reply_open": true,
+      "layout": {
+        "clipped": false,
+        "content": 271,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            101,
+            30,
+            144,
+            29
+          ],
+          [
+            101,
+            59,
+            144,
+            29
+          ],
+          [
+            101,
+            88,
+            144,
+            29
+          ],
+          [
+            101,
+            122,
+            144,
+            29
+          ],
+          [
+            101,
+            151,
+            144,
+            29
+          ],
+          [
+            101,
+            180,
+            144,
+            29
+          ],
+          [
+            101,
+            214,
+            144,
+            29
+          ],
+          [
+            101,
+            243,
+            144,
+            29
+          ],
+          [
+            101,
+            272,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "output": [
+          1024,
+          600
+        ],
+        "rect": [
+          97,
+          26,
+          152,
+          279
+        ],
+        "screen": [
+          97,
+          26,
+          152,
+          279
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          431
+        ]
+      }
+    }
+  ],
+  "stacked_cells": [
+    {
+      "id": "{8242c3f3-4278-432e-bc82-c2b7d8252192}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        149.5,
+        14,
+        204,
+        108
+      ]
+    },
+    {
+      "id": "{feb27209-b2cd-413e-822f-0325536f90cf}",
+      "title": "repo \u2014 Dolphin",
+      "cell": [
+        263.739990234375,
+        14,
+        167,
+        108
+      ]
+    },
+    {
+      "id": "{1ed9efeb-6af0-446d-b7f5-3834220d863e}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "cell": [
+        357.260009765625,
+        14,
+        167,
+        108
+      ]
+    },
+    {
+      "id": "{bfea97bc-6169-4a33-8051-0120451822ee}",
+      "title": "README.md \u2014 Kate",
+      "cell": [
+        450.7799987792969,
+        14,
+        167,
+        108
+      ]
+    },
+    {
+      "id": "{bba9a3f3-f26f-46a2-b638-1e080910a946}",
+      "title": "Quick Settings \u2014 System Settings",
+      "cell": [
+        544.2999877929688,
+        14,
+        207,
+        108
+      ]
+    }
+  ],
+  "overflow": {
+    "active": true,
+    "area": [
+      69,
+      10,
+      763.5,
+      116
+    ],
+    "left": false,
+    "max": 20.5,
+    "right": true,
+    "viewport": 0
+  },
+  "overflow_first": {
+    "id": "{8242c3f3-4278-432e-bc82-c2b7d8252192}",
+    "title": "repo : bash \u2014 Konsole",
+    "cell": [
+      52.5,
+      14,
+      48,
+      108
+    ]
+  }
+}

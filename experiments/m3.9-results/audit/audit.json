@@ -1,0 +1,370 @@
+{
+  "size": "1280x720",
+  "capabilities": {
+    "windows_listed": {
+      "classification": "Working and verified",
+      "notes": "Kate, Konsole and Dolphin appeared in the nested taskbar.",
+      "count": 3
+    },
+    "activation": {
+      "classification": "Working and verified",
+      "notes": "Clicking an inactive preview activates that window.",
+      "window": "{2ed06fb8-1f7b-4920-9850-428a968fc065}"
+    },
+    "minimisation": {
+      "classification": "Working and verified",
+      "notes": "Clicking the active preview minimises the window."
+    },
+    "restore": {
+      "classification": "Working and verified",
+      "notes": "Clicking a minimised preview restores the window."
+    },
+    "maximisation": {
+      "classification": "Working and verified",
+      "notes": "KWin maximise respects the taskbar exclusion zone.",
+      "geometry": [
+        0,
+        0,
+        1280,
+        584
+      ]
+    },
+    "move_resize": {
+      "classification": "Provided natively but not currently integrated as shell chrome",
+      "notes": "KWin owns interactive move and resize. Nested tests can place a window through the compositor.",
+      "before": [
+        184,
+        16,
+        911,
+        552
+      ],
+      "after": [
+        96,
+        72,
+        520,
+        360
+      ]
+    },
+    "fullscreen": {
+      "classification": "Provided natively",
+      "notes": "Fullscreen is compositor behaviour. The shell reports the compositor state.",
+      "fullscreen": true
+    },
+    "always_on_top": {
+      "classification": "Provided natively but not currently integrated",
+      "notes": "KWin keepAbove is available through the compositor. Black Swan does not add a separate always-on-top control.",
+      "window": {
+        "active": true,
+        "client": [
+          96,
+          100,
+          520,
+          332
+        ],
+        "damage": 149,
+        "elevated": false,
+        "fullscreen": false,
+        "geometry": [
+          96,
+          72,
+          520,
+          360
+        ],
+        "icon": [
+          332,
+          602,
+          140,
+          97
+        ],
+        "id": "{2ed06fb8-1f7b-4920-9850-428a968fc065}",
+        "minimized": false,
+        "offscreen": true,
+        "painted": true,
+        "pid": 122,
+        "title": "repo : bash \u2014 Konsole",
+        "workspace": 0
+      }
+    },
+    "workspaces": {
+      "classification": "Working and verified",
+      "notes": "Nested KWin can create a second workspace, move a window, and switch. Taskbar marks other-workspace windows.",
+      "switched": true,
+      "window": {
+        "active": false,
+        "app_id": "org.kde.konsole.desktop",
+        "application_id": "org.kde.konsole",
+        "cell": [
+          314.5,
+          14,
+          152,
+          108
+        ],
+        "controls": {
+          "add": [
+            441.5,
+            97,
+            22,
+            22
+          ],
+          "can_new": true,
+          "close": [
+            441.5,
+            17,
+            22,
+            22
+          ],
+          "coarse": false,
+          "focused": true,
+          "hover_effects": true,
+          "layout": "flat",
+          "menu": [
+            317.5,
+            97,
+            22,
+            22
+          ],
+          "more": [],
+          "shown": true,
+          "yaw": 0
+        },
+        "elsewhere": true,
+        "fullscreen": false,
+        "geometry": [
+          96,
+          72,
+          520,
+          360
+        ],
+        "hidden": false,
+        "id": "{2ed06fb8-1f7b-4920-9850-428a968fc065}",
+        "look": {
+          "accent": false,
+          "active": false,
+          "badge": false,
+          "border": [
+            129,
+            129,
+            127
+          ],
+          "color": [
+            53,
+            59,
+            62
+          ],
+          "icon": true,
+          "label": "",
+          "label_rect": [],
+          "opacity": 1,
+          "placeholder": "",
+          "placeholder_rect": []
+        },
+        "maximized": false,
+        "minimized": false,
+        "pid": 122,
+        "presentation": {
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "busy": false,
+          "choice": "default",
+          "fallback": false,
+          "frame": [
+            0,
+            0
+          ],
+          "hidden_at": 1798734267385,
+          "in_flight": false,
+          "known": true,
+          "max": [
+            0,
+            0
+          ],
+          "min": [
+            176,
+            150
+          ],
+          "mode": "scale",
+          "original": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "published": "320,18,140,97",
+          "publishes": true,
+          "reason": "default",
+          "reflowed": false,
+          "refresh": "",
+          "refresh_ms": -1,
+          "requested": [
+            0,
+            0
+          ],
+          "resizable": true,
+          "restore_ms": 0,
+          "restored": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "settle_ms": 0,
+          "shown_at": 1798734267543,
+          "target": [
+            520,
+            360
+          ],
+          "wake": false
+        },
+        "preview": {
+          "age_kind": "measured",
+          "age_ms": 5,
+          "cached": false,
+          "captured": 12,
+          "content": "live",
+          "discarded": 1,
+          "drawn": [
+            318.5,
+            18.153846153846153,
+            144,
+            99.6923076923077
+          ],
+          "eligible": true,
+          "failures": 0,
+          "fps": 30,
+          "generation": 3,
+          "mode": "limited",
+          "negotiation_ms": 13,
+          "path": "pipewire-dmabuf",
+          "period_ms": 0,
+          "ready": true,
+          "reason": "focused",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 11,
+          "source": [
+            520,
+            360
+          ],
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 2,
+          "wakeup_ms": -1
+        },
+        "representation": "preview",
+        "stack": "",
+        "stack_count": 0,
+        "title": "repo : bash \u2014 Konsole",
+        "workspace": 1
+      }
+    },
+    "show_desktop_control": {
+      "classification": "Implemented by Black Swan",
+      "notes": "The taskbar exposes a Show Desktop control.",
+      "rect": [
+        978.5,
+        20,
+        28,
+        96
+      ]
+    },
+    "show_desktop": {
+      "classification": "Implemented by Black Swan",
+      "notes": "Show Desktop uses org.kde.KWin.showDesktop and restores compositor state.",
+      "show": {
+        "active": true,
+        "available": true,
+        "ok": true
+      },
+      "restore": {
+        "active": false,
+        "available": true,
+        "ok": true
+      }
+    },
+    "desktop_context_menu": {
+      "classification": "Implemented by Black Swan",
+      "notes": "The desktop menu includes wallpaper, preferred terminal, files, Services and Show desktop.",
+      "state": {
+        "height": 136,
+        "menu": true,
+        "menu_screen": [
+          24,
+          28,
+          196,
+          8
+        ],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "services": {
+      "classification": "Working and verified",
+      "notes": "Services opens Overview directly from the taskbar."
+    },
+    "application_tab_transfer_apis": {
+      "classification": "Missing",
+      "notes": "Nested introspection looks for a documented detach/attach tab interface. Command-line reopen and layout restore are recorded separately.",
+      "konsole": [
+        ":1.12",
+        "org.kde.konsole-122"
+      ],
+      "dolphin": [
+        ":1.14",
+        "org.freedesktop.FileManager1",
+        "org.kde.dolphin-123"
+      ],
+      "kate": [
+        ":1.13",
+        "org.kde.kate-125"
+      ],
+      "konsole_introspect": {
+        "ok": true,
+        "xml": "node / {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node MainApplication {\n  };\n  node Sessions {\n  };\n  node Windows {\n  };\n  node konsole {\n  };\n  node org {\n  };\n};\n"
+      },
+      "dolphin_introspect": {
+        "ok": true,
+        "xml": "node / {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node FileUndoManager {\n  };\n  node MainApplication {\n  };\n  node dolphin {\n  };\n  node org {\n  };\n};\n"
+      }
+    },
+    "show_desktop_shortcut": {
+      "classification": "Provided natively but nested global shortcuts are disabled",
+      "notes": "Nested KWin starts with --no-global-shortcuts. Installed sessions should keep the existing KWin Show Desktop binding. Host shortcuts were not modified.",
+      "nested_config": "Meta+D,Meta+D,Peek at Desktop"
+    },
+    "alt_tab": {
+      "classification": "Provided natively but nested global shortcuts are disabled",
+      "notes": "Alt+Tab is a KWin action. Nested sessions disable global shortcuts."
+    },
+    "alt_f4": {
+      "classification": "Provided natively",
+      "notes": "Alt+F4 remains an application or compositor close action. Nested global shortcuts are disabled, so this was not exercised through the keyboard."
+    },
+    "window_snapping_tiling": {
+      "classification": "Provided natively but not currently integrated as shell chrome",
+      "notes": "KWin continues to own tiling, snapping and screen-edge behaviour. Black Swan does not replace that compositor functionality."
+    },
+    "clipboard_and_application_dnd": {
+      "classification": "Provided natively",
+      "notes": "Clipboard and drag-and-drop between native applications remain toolkit and compositor behaviour. The shell does not intercept them."
+    },
+    "lock_logout_shutdown": {
+      "classification": "Deliberately deferred",
+      "notes": "Host logout, restart, shutdown and suspend were not triggered. Nested sessions often pass --no-lockscreen."
+    },
+    "session_restore_organisation": {
+      "classification": "Partially implemented",
+      "notes": "Taskbar order and stacks persist in the runtime directory for the current compositor session."
+    },
+    "multi_output": {
+      "classification": "Deliberately deferred",
+      "notes": "Popup placement uses the current output size. A complete multi-monitor redesign is outside this milestone."
+    }
+  }
+}

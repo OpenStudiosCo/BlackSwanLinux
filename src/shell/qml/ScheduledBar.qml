@@ -24,7 +24,15 @@ Item {
     // Optional hooks for shells that extend this bar.
     property var describeCell: null
     property var extendCommand: null
+    property var organisation: null
+    property string expandedStack: ""
+    property var dragCell: null
+    property int dragIndex: -1
+    property bool dragGrouping: false
+    property var dropTarget: null
+    property real dropX: 0
     readonly property alias runtime: runtime
+    readonly property alias stage: stage
     property var config: null
     property string layoutMode: config && config.taskbarLayout ? config.taskbarLayout : "flat"
     property var hoverCell: null
@@ -59,7 +67,7 @@ Item {
     readonly property real cellMax: {
         var n = 0
         for (var i = 0; i < cells.length; i++)
-            if (cells[i].visible) n++
+            if (cells[i].visible && !cells[i].flyoutMember) n++
         n = Math.max(1, n)
         var room = availableWidth > 0 ? availableWidth : width
         if (layoutMode !== "flat")
@@ -132,14 +140,210 @@ Item {
             x: bar.overflowing ? 4 : Math.max(4, (flick.width - width) / 2)
             height: flick.height
             width: 0
+            Rectangle {
+                visible: bar.dragCell !== null && !bar.dragGrouping
+                x: bar.dropX
+                y: 6
+                width: 4
+                height: Math.max(28, parent.height - 12)
+                radius: 2
+                color: Theme.accent
+                z: 20
+            }
+        }
+    }
+
+    MouseArea {
+        id: overflowScroll
+        anchors.left: flick.left
+        anchors.right: flick.right
+        anchors.bottom: flick.bottom
+        height: 12
+        visible: bar.overflowing
+        enabled: bar.overflowing && !bar.dragCell
+        z: 30
+        property real pressX: 0
+        property real pressViewport: 0
+        onPressed: function(mouse) {
+            pressX = mouse.x
+            pressViewport = bar.viewportX
+        }
+        onPositionChanged: function(mouse) {
+            if (pressed)
+                bar.clampViewport(pressViewport - (mouse.x - pressX))
+        }
+    }
+
+    function liveWindowIds() {
+        var ids = []
+        for (var i = 0; i < cells.length; i++)
+            if (cells[i].handle && cells[i].handle.isWindow) ids.push(cells[i].handle.id)
+        return ids
+    }
+
+    function syncOrganisation() {
+        if (!organisation) return
+        organisation.sync(liveWindowIds())
+        applyOrganisation()
+        if (bar.servicesHost && bar.servicesHost.saveOrganisation)
+            bar.servicesHost.saveOrganisation()
+    }
+
+    function cellShownOnTaskbar(cell) {
+        return !!(cell && cell.handle && cell.handle.isWindow && cell.representation !== "hidden")
+    }
+
+    function representativeId(entryId) {
+        if (!organisation) return entryId
+        var members = organisation.members(entryId)
+        if (!members.length) return entryId
+        var fallback = ""
+        for (var i = 0; i < members.length; i++) {
+            var cell = find(members[i])
+            if (!cellShownOnTaskbar(cell))
+                continue
+            if (cell.handle.active)
+                return members[i]
+            if (!fallback)
+                fallback = members[i]
+        }
+        return fallback || members[0]
+    }
+
+    function applyOrganisation() {
+        if (!organisation) return
+        for (var i = 0; i < cells.length; i++) {
+            var cell = cells[i]
+            if (!cell.handle || !cell.handle.isWindow) continue
+            var entry = organisation.entryForWindow(cell.handle.id)
+            var stacked = organisation.isStack(entry)
+            var expanded = expandedStack !== "" && entry === expandedStack
+            var representative = representativeId(entry)
+            cell.stackId = stacked ? entry : ""
+            cell.stackCount = stacked ? organisation.members(entry).length : 0
+            cell.organisationHidden = stacked && !expanded && (cell.handle.id !== representative
+                                                               || cell.representation === "hidden")
+            if (!expanded) {
+                cell.flyoutMember = false
+                if (cell.parent !== stage)
+                    cell.parent = stage
+            }
         }
     }
 
     function visibleCells() {
         var list = []
+        if (organisation) {
+            var rows = organisation.entries
+            for (var r = 0; r < rows.length; r++) {
+                if (expandedStack !== "" && rows[r].id === expandedStack)
+                    continue
+                var id = representativeId(rows[r].id)
+                var cell = find(id)
+                if (cell && cell.visible) list.push(cell)
+            }
+            return list
+        }
         for (var i = 0; i < cells.length; i++)
             if (cells[i].visible) list.push(cells[i])
         return list
+    }
+
+    function entryIdForCell(cell) {
+        if (!cell || !cell.handle) return ""
+        return organisation ? organisation.entryForWindow(cell.handle.id) : cell.handle.id
+    }
+
+    function beginDrag(cell) {
+        dragCell = cell
+        dragIndex = organisation ? organisation.indexOf(entryIdForCell(cell)) : -1
+        dragGrouping = false
+        dropTarget = null
+        flick.interactive = false
+        if (cell) cell.forceActiveFocus()
+    }
+
+    function updateDrag(cell, globalX) {
+        if (!organisation || !cell) return
+        var visible = visibleCells()
+        var insert = visible.length
+        dragGrouping = false
+        dropTarget = null
+        dropX = 4
+        for (var i = 0; i < visible.length; i++) {
+            var other = visible[i]
+            if (other === cell) continue
+            var at = other.mapToItem(null, 0, 0)
+            var mid = at.x + other.width / 2
+            var zone = Math.max(18, other.width * 0.28)
+            if (globalX >= mid - zone && globalX <= mid + zone) {
+                dragIndex = organisation.indexOf(entryIdForCell(other))
+                dragGrouping = true
+                dropTarget = other
+                dropX = other.mapToItem(stage, 0, 0).x
+                return
+            }
+            if (globalX < mid) {
+                insert = organisation.indexOf(entryIdForCell(other))
+                dropX = other.mapToItem(stage, 0, 0).x - 2
+                break
+            }
+            dropX = other.mapToItem(stage, other.width, 0).x + 2
+        }
+        dragIndex = insert
+        if (globalX < flick.mapToItem(null, 24, 0).x)
+            clampViewport(viewportX - 16)
+        else if (globalX > flick.mapToItem(null, flick.width - 24, 0).x)
+            clampViewport(viewportX + 16)
+    }
+
+    function mergeInto(sourceEntry, targetId, targetWindow) {
+        if (!organisation || !sourceEntry || sourceEntry === targetId)
+            return
+        var members = organisation.members(sourceEntry).slice()
+        if (!organisation.isStack(sourceEntry)) {
+            if (organisation.isStack(targetId))
+                organisation.addToStack(members[0], targetId)
+            else
+                organisation.group(members[0], targetWindow)
+            return
+        }
+        var stackId = organisation.isStack(targetId) ? targetId : organisation.group(members[0], targetWindow)
+        var start = organisation.isStack(targetId) ? 0 : 1
+        for (var i = start; i < members.length; i++)
+            organisation.addToStack(members[i], stackId)
+    }
+
+    function endDrag(cell, cancelled) {
+        flick.interactive = overflowing
+        if (!cell || !organisation || cancelled) {
+            dragCell = null
+            dragIndex = -1
+            dragGrouping = false
+            dropTarget = null
+            relayout()
+            return
+        }
+        var sourceEntry = entryIdForCell(cell)
+        if (dragGrouping && dragIndex >= 0) {
+            var target = organisation.entries[dragIndex]
+            if (target)
+                mergeInto(sourceEntry, target.id, representativeId(target.id))
+        } else if (dragIndex >= 0) {
+            organisation.move(sourceEntry, dragIndex)
+        }
+        dragCell = null
+        dragIndex = -1
+        dragGrouping = false
+        dropTarget = null
+        applyOrganisation()
+        relayout()
+        if (bar.servicesHost && bar.servicesHost.saveOrganisation)
+            bar.servicesHost.saveOrganisation()
+    }
+
+    function cancelDrag() {
+        if (dragCell) endDrag(dragCell, true)
     }
 
     function focusIndex(visible) {
@@ -209,6 +413,7 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 18
+        enabled: false
         visible: bar.canScrollLeft
         gradient: Gradient {
             orientation: Gradient.Horizontal
@@ -221,6 +426,7 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 18
+        enabled: false
         visible: bar.canScrollRight
         gradient: Gradient {
             orientation: Gradient.Horizontal
@@ -234,6 +440,15 @@ Item {
         ScheduledCell {}
     }
 
+    Connections {
+        target: bar.config
+        function onChanged() {
+            if (!bar.organisation) return
+            bar.applyOrganisation()
+            bar.relayout()
+        }
+    }
+
     Instantiator {
         model: bar.adapter.windows
         delegate: bar.adapter.windowHandle
@@ -241,6 +456,7 @@ Item {
             handle.adapter = bar.adapter
             bar.cells.push((bar.cellDelegate || cellComponent).createObject(stage, { handle: handle, bar: bar }))
             bar.cellsChanged()
+            bar.syncOrganisation()
             bar.relayout()
         }
         onObjectRemoved: function(index, handle) {
@@ -253,6 +469,7 @@ Item {
                 }
             }
             bar.cellsChanged()
+            bar.syncOrganisation()
             bar.relayout()
         }
     }
@@ -287,9 +504,11 @@ Item {
                 id: h.id, title: h.title, app_id: h.appId, pid: h.pid, active: h.active,
                 minimized: h.minimized, workspace: h.workspace, fullscreen: h.fullscreen,
                 geometry: [h.geometry.x, h.geometry.y, h.geometry.width, h.geometry.height],
-                cell: [o.x, o.y, c.width, c.height], preview: p
+                cell: c.visible ? [o.x, o.y, c.width, c.height] : [0, 0, 0, 0], preview: p
             })
             if (describeCell) describeCell(c, list[list.length - 1])
+            list[list.length - 1].stack = c.stackId || ""
+            list[list.length - 1].stack_count = c.stackCount || 0
         }
         return list
     }

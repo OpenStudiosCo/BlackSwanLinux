@@ -27,7 +27,8 @@ Rectangle {
                                    : Qt.size(handle.geometry.width || 4, handle.geometry.height || 3)
     readonly property real innerHeight: Math.max(1, height - 8)
     property real yaw: 0
-    readonly property bool onScreen: visible && x + width > bar.viewportX && x < bar.viewportX + bar.width
+    readonly property bool onScreen: visible && (flyoutMember
+                                                || (x + width > bar.viewportX && x < bar.viewportX + bar.width))
     transform: Rotation {
         origin.x: cell.width / 2
         origin.y: cell.height / 2
@@ -36,22 +37,32 @@ Rectangle {
         Behavior on angle { enabled: !cell.config || cell.config.animations; NumberAnimation { duration: 90 } }
     }
 
-    width: representation === "icon" ? height
+    property bool flyoutMember: false
+    width: flyoutMember ? 140
+           : representation === "icon" ? height
            : Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
-    height: bar.height - 8
-    y: 4
+    height: flyoutMember ? 108 : bar.height - 8
+    y: flyoutMember ? 0 : 4
     radius: cell.config && cell.config.treatment === "classic" ? 0
             : cell.config && cell.config.treatment === "glass" ? 8
             : cell.config && cell.config.treatment === "cygnet" ? 5
             : cell.config && cell.config.treatment === "swan" ? 4
             : 3
-    visible: handle.isWindow && representation !== "hidden"
+    property bool organisationHidden: false
+    property string stackId: ""
+    property int stackCount: 0
+    property bool dragMoved: false
+    property real dragOrigin: 0
+    visible: handle.isWindow && representation !== "hidden" && !organisationHidden
     color: presentation.inFlight ? Theme.surfaceSunken
            : handle.minimized ? Theme.surfaceSunken
            : handle.active ? Theme.surface
            : Theme.surfaceRaised
-    border.width: cell.config && cell.config.treatment === "swan" ? 1 : (handle.active ? 1 : 0)
-    border.color: handle.active ? Theme.accent
+    opacity: cell.bar.dragCell === cell ? 0.5 : 1
+    border.width: cell.bar.dropTarget === cell ? 3
+                  : cell.config && cell.config.treatment === "swan" ? 1 : (handle.active ? 1 : 0)
+    border.color: cell.bar.dropTarget === cell ? Theme.accent
+                  : handle.active ? Theme.accent
                   : hovered && !handle.active ? Theme.mix(Theme.surface, Theme.text, 0.45)
                   : Theme.separator
 
@@ -132,6 +143,25 @@ Rectangle {
             elide: Text.ElideRight
             text: ({ intermittent: "periodic", cached: "cached", stale: "stale" })[cell.capture.content] || ""
             color: Theme.warning
+            font: Theme.text10
+        }
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.margins: 4
+        width: Math.max(18, stackLabel.implicitWidth + 10)
+        height: 18
+        radius: 9
+        z: 6
+        color: Theme.accent
+        visible: cell.stackCount > 1 && cell.bar.expandedStack !== cell.stackId
+        Text {
+            id: stackLabel
+            anchors.centerIn: parent
+            text: cell.stackCount
+            color: Theme.accentText || Theme.text
             font: Theme.text10
         }
     }
@@ -264,10 +294,38 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
+        onPressed: function(mouse) {
+            cell.dragMoved = false
+            cell.dragOrigin = mouse.x
+            cell.forceActiveFocus()
+        }
+        onPositionChanged: function(mouse) {
+            if (!pressed || !(mouse.buttons & Qt.LeftButton))
+                return
+            var threshold = Qt.styleHints.startDragDistance || 10
+            if (!cell.dragMoved && Math.abs(mouse.x - cell.dragOrigin) < threshold)
+                return
+            cell.dragMoved = true
+            if (cell.bar.beginDrag && !cell.bar.dragCell)
+                cell.bar.beginDrag(cell)
+            var global = cell.mapToItem(null, mouse.x, mouse.y)
+            if (cell.bar.updateDrag)
+                cell.bar.updateDrag(cell, global.x)
+        }
+        onReleased: function(mouse) {
+            if (cell.dragMoved && cell.bar.dragCell === cell && cell.bar.endDrag)
+                cell.bar.endDrag(cell, false)
+        }
         onClicked: function(mouse) {
+            if (cell.dragMoved) {
+                cell.dragMoved = false
+                return
+            }
             cell.forceActiveFocus()
             if (mouse.button === Qt.MiddleButton) cell.handle.close()
             else if (mouse.button === Qt.RightButton) cell.openMenu(mouse.x)
+            else if (cell.stackId && cell.bar.expandedStack === cell.stackId) cell.toggle()
+            else if (cell.stackId && cell.bar.toggleStack) cell.bar.toggleStack(cell.stackId)
             else cell.toggle()
         }
     }
@@ -336,8 +394,17 @@ Rectangle {
         } else if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && event.modifiers & Qt.ShiftModifier)) {
             cell.openMenu()
             event.accepted = true
+        } else if ((event.key === Qt.Key_Left || event.key === Qt.Key_Right) && (event.modifiers & Qt.ControlModifier)) {
+            if (cell.bar.nudgeCell)
+                cell.bar.nudgeCell(cell, event.key === Qt.Key_Right ? 1 : -1)
+            event.accepted = true
         } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Right) {
             cell.bar.moveFocus(cell, event.key === Qt.Key_Right ? 1 : -1)
+            event.accepted = true
+        } else if (event.key === Qt.Key_Escape) {
+            if (cell.bar.cancelDrag) cell.bar.cancelDrag()
+            if (cell.bar.expandedStack && cell.bar.toggleStack)
+                cell.bar.toggleStack(cell.bar.expandedStack)
             event.accepted = true
         }
     }
@@ -379,31 +446,41 @@ Rectangle {
         ThemeMenu {
             parent: cell.bar.menuHost || cell
             popupType: Popup.Item
-            // Keep the menu inside the taskbar window horizontally. The host
-            // has no height, so the vertical margins stay open.
-            margins: -1000
-            leftMargin: 0
-            rightMargin: 0
+            margins: 8
             focus: true
-            closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+            closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
             title: cell.handle.title
             id: popup
             // The KDE style settles the menu height after opening.
+            property real anchorX: 0
             property real anchorY: 0
             property bool scrollable: false
-            width: cell.bar.menuHost && cell.bar.menuHost.width > 0 ? Math.min(implicitWidth, cell.bar.menuHost.width) : implicitWidth
+            width: cell.bar.menuHost && cell.bar.menuHost.width > 0 ? Math.min(implicitWidth, cell.bar.menuHost.width - 16) : implicitWidth
             function fitHeight() {
-                var nextScrollable = cell.bar.menuLimit > 0 && implicitHeight > cell.bar.menuLimit
-                var nextHeight = nextScrollable ? cell.bar.menuLimit : implicitHeight
+                var host = cell.bar.menuHost || cell
+                var limit = cell.bar.menuLimit > 0 ? cell.bar.menuLimit : Math.max(1, host.height - 16)
+                var nextScrollable = implicitHeight > limit
+                var nextHeight = nextScrollable ? limit : implicitHeight
                 if (scrollable !== nextScrollable) scrollable = nextScrollable
                 if (Math.abs(height - nextHeight) > 0.5) height = nextHeight
-                if (visible) {
-                    cell.bar.menuHeight = implicitHeight
-                    y = anchorY - height
-                }
+                if (visible)
+                    popup.place()
+            }
+            function place() {
+                var host = cell.bar.menuHost || cell
+                if (!cell.bar.placement || host.width <= 0 || host.height <= 0)
+                    return
+                var placed = cell.bar.placement.place(popup.anchorX, popup.anchorY, popup.width, popup.height,
+                                                      host.width, host.height, 8, true,
+                                                      Qt.application.layoutDirection === Qt.RightToLeft)
+                popup.x = placed.x
+                popup.y = placed.y
+                if (placed.scroll && Math.abs(popup.height - placed.height) > 0.5)
+                    popup.height = placed.height
+                cell.bar.menuHeight = implicitHeight
             }
             onImplicitHeightChanged: fitHeight()
-            onHeightChanged: if (visible) y = anchorY - height
+            onHeightChanged: if (visible) place()
             onOpened: fitHeight()
             Component.onCompleted: fitHeight()
             // The style's own ListView scrolls once the menu is shorter than its content.
@@ -431,6 +508,11 @@ Rectangle {
                 target: cell.bar
                 function onMenuLimitChanged() { popup.fitHeight() }
             }
+            Connections {
+                target: cell.Window.window
+                function onHeightChanged() { if (popup.visible) popup.place() }
+                function onWidthChanged() { if (popup.visible) popup.place() }
+            }
             onClosed: cell.bar.menuOpen = false
             MenuItem {
                 id: openItem
@@ -440,6 +522,24 @@ Rectangle {
             MenuItem {
                 text: "Close"
                 onTriggered: cell.handle.close()
+            }
+            MenuSeparator {}
+            MenuItem {
+                text: "Move left"
+                onTriggered: if (cell.bar.nudgeCell) cell.bar.nudgeCell(cell, -1)
+            }
+            MenuItem {
+                text: "Move right"
+                onTriggered: if (cell.bar.nudgeCell) cell.bar.nudgeCell(cell, 1)
+            }
+            MenuItem {
+                text: cell.stackId ? "Remove from stack" : "Stack with next"
+                onTriggered: if (cell.bar.stackAction) cell.bar.stackAction(cell)
+            }
+            MenuItem {
+                text: "Ungroup stack"
+                visible: cell.stackId !== ""
+                onTriggered: if (cell.bar.ungroupStack) cell.bar.ungroupStack(cell.stackId)
             }
             MenuSeparator {}
             Choice { text: "Default"; choice: "default"; target: presentation }
@@ -473,6 +573,10 @@ Rectangle {
         if (item.text === "New Window") return cell.handle.canLaunchNewInstance
         if (item.text === "Preview" || item.text === "Icon" || item.text === "Hidden")
             return cell.applicationId !== ""
+        if (item.text === "Ungroup stack" || item.text === "Remove from stack")
+            return cell.stackId !== ""
+        if (item.text === "Stack with next")
+            return cell.stackId === ""
         return true
     }
 
@@ -546,7 +650,13 @@ Rectangle {
             if (j === m.currentIndex) current = visible
             visible++
         }
+        // Layer-shell windows report x/y as 0. Convert the window-local menu
+        // rectangle to output coordinates from the current output and surface size.
+        var originX = w ? Math.max(0, (cell.Screen.width - w.width) / 2) : 0
+        var originY = w ? Math.max(0, cell.Screen.height - w.height) : 0
         return { open: m.visible, rect: [at.x, at.y, m.width, m.height], window: w ? [w.width, w.height] : [],
+                 screen: [originX + at.x, originY + at.y, m.width, m.height],
+                 output: [cell.Screen.width, cell.Screen.height],
                  items: items, current: current, offset: m.contentItem.contentY,
                  scrollable: m.scrollable, interactive: m.contentItem.interactive, clipped: m.contentItem.clip,
                  content: m.contentItem.contentHeight }
@@ -578,10 +688,24 @@ Rectangle {
         var m = ensureMenu()
         cell.bar.menuOpen = true
         var host = cell.bar.menuHost || cell
-        var at = cell.mapToItem(host, x === undefined ? width / 2 : x, 0)
-        m.anchorY = at.y - 4
+        var invoke = x === undefined ? width / 2 : x
+        var at = cell.mapToItem(host, invoke, 0)
+        m.anchorX = at.x
+        m.anchorY = at.y
         cell.bar.menuHeight = m.implicitHeight
-        m.popup(host, at.x, m.anchorY - m.implicitHeight)
+        m.fitHeight()
+        m.popup(host, m.anchorX, m.anchorY)
+        m.place()
+        Qt.callLater(function() {
+            if (!m)
+                return
+            var laterHost = cell.bar.menuHost || cell
+            var later = cell.mapToItem(laterHost, invoke, 0)
+            m.anchorX = later.x
+            m.anchorY = later.y
+            m.fitHeight()
+            m.place()
+        })
     }
     function closeMenu() { if (menu) menu.close() }
 

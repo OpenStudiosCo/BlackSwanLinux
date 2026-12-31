@@ -14,6 +14,9 @@
 #include "desktopconfig.h"
 #include "relationships.h"
 #include "taskbarlayout.h"
+#include "popupplacement.h"
+#include "taskbarorganisation.h"
+#include "showdesktop.h"
 #include "themesession.h"
 #include "audioprovider.h"
 #include "networkprovider.h"
@@ -40,6 +43,9 @@ inline void registerCaptureTypes()
     qmlRegisterType<PresentationController>("BlackSwan.Presentation", 1, 0, "PresentationController");
     qmlRegisterType<PresentationWindow>("BlackSwan.Presentation", 1, 0, "PresentationWindow");
     qmlRegisterType<TaskbarLayout>("BlackSwan.Presentation", 1, 0, "TaskbarLayout");
+    qmlRegisterType<PopupPlacement>("BlackSwan.Presentation", 1, 0, "PopupPlacement");
+    qmlRegisterType<TaskbarOrganisation>("BlackSwan.Presentation", 1, 0, "TaskbarOrganisation");
+    qmlRegisterType<ShowDesktop>("BlackSwan.Session", 1, 0, "ShowDesktop");
     qmlRegisterType<RelationModel>("BlackSwan.Services", 1, 0, "RelationModel");
     qmlRegisterSingletonType<DesktopConfig>("BlackSwan.Config", 1, 0, "DesktopConfig", [](QQmlEngine *, QJSEngine *) -> QObject * {
         auto *config = new DesktopConfig;

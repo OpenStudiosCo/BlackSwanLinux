@@ -73,7 +73,7 @@ Rectangle {
                 color: Theme.textMuted
                 font: Theme.text10
             }
-            ComboBox {
+            ThemeComboBox {
                 id: layoutBox
                 width: parent.width
                 model: ["Flat", "Stacked", "Angled"]
@@ -89,7 +89,7 @@ Rectangle {
                 color: Theme.textMuted
                 font: Theme.text10
             }
-            ComboBox {
+            ThemeComboBox {
                 id: defaultBox
                 width: parent.width
                 model: ["preview", "icon", "hidden"]
@@ -137,13 +137,13 @@ Rectangle {
                         color: Theme.text
                         font: Theme.text11
                     }
-                    ComboBox {
+                    ThemeComboBox {
                         width: parent.width
                         model: ["preview", "icon", "hidden"]
                         currentIndex: Math.max(0, model.indexOf(config ? config.presentation(modelData) : "preview"))
                         onActivated: if (config) config.setPresentation(modelData, currentText)
                     }
-                    ComboBox {
+                    ThemeComboBox {
                         width: parent.width
                         model: ["default", "scale", "reflow"]
                         currentIndex: Math.max(0, model.indexOf(config ? config.preview(modelData) : "default"))

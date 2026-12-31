@@ -1,0 +1,41 @@
+{
+  "size": "1280x720",
+  "kind": "chronological compositor frames",
+  "frames": [
+    {
+      "name": "01-desktop",
+      "utc": "2026-12-31T16:28:02.144775+00:00",
+      "path": "/run/blackswan/shots/01-desktop.png"
+    },
+    {
+      "name": "02-reordered",
+      "utc": "2026-12-31T16:28:02.922075+00:00",
+      "path": "/run/blackswan/shots/02-reordered.png"
+    },
+    {
+      "name": "03-stack-created",
+      "utc": "2026-12-31T16:28:03.728836+00:00",
+      "path": "/run/blackswan/shots/03-stack-created.png"
+    },
+    {
+      "name": "04-stack-expanded",
+      "utc": "2026-12-31T16:28:04.584972+00:00",
+      "path": "/run/blackswan/shots/04-stack-expanded.png"
+    },
+    {
+      "name": "05-stack-collapsed",
+      "utc": "2026-12-31T16:28:05.233485+00:00",
+      "path": "/run/blackswan/shots/05-stack-collapsed.png"
+    },
+    {
+      "name": "06-show-desktop",
+      "utc": "2026-12-31T16:28:06.001992+00:00",
+      "path": "/run/blackswan/shots/06-show-desktop.png"
+    },
+    {
+      "name": "07-show-desktop-restored",
+      "utc": "2026-12-31T16:28:06.772851+00:00",
+      "path": "/run/blackswan/shots/07-show-desktop-restored.png"
+    }
+  ]
+}

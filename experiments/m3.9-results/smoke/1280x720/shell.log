@@ -1,0 +1,5 @@
+Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")
+error creating screencast "Could not find window id {4cb21203-82e9-4392-b616-067a7bee6d7f}"
+error creating screencast "Could not find window id {9c94d576-6e56-4f21-a9b5-2661cd406f82}"
+error creating screencast "Could not find window id {7bcbd6ff-bb16-4f42-9dcd-c835a84fa621}"
+error creating screencast "Could not find window id {2f3afe19-8cb6-408b-aed6-163c4b76d0b3}"

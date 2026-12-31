@@ -291,7 +291,10 @@ def measure_layout(s, wid):
     c = s.control
     W, H = logical(s)
     m = m341.open_menu(s, wid)
-    menu_fits = bool(m["open"] and inside(m["rect"], m["window"]) and m["window"][1] <= H + 0.5)
+    screen = m.get("screen") or []
+    output = m.get("output") or [W, H]
+    menu_fits = bool(m["open"] and inside(m["rect"], m["window"]) and m["window"][1] <= H + 0.5
+                     and screen and inside(screen, output))
     reachable = all(i[1] >= m["rect"][1] - 0.5 and i[1] + i[3] <= m["rect"][1] + m["rect"][3] + 0.5
                     for i in m["items"]) or (m["scrollable"] and m["interactive"])
     m341.close_menu(s, wid)

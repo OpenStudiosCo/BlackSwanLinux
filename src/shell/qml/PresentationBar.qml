@@ -12,9 +12,93 @@ ScheduledBar {
     property bool menuOpen: false
     property real menuHeight: 0
     property real menuLimit: 0
+    property var placement: null
 
     PresentationController {
         id: controller
+    }
+
+    function nudgeCell(cell, delta) {
+        if (!bar.organisation || !cell) return
+        bar.organisation.moveBy(bar.entryIdForCell(cell), delta)
+        bar.applyOrganisation()
+        bar.relayout()
+        if (bar.servicesHost && bar.servicesHost.saveOrganisation)
+            bar.servicesHost.saveOrganisation()
+    }
+
+    function stackAction(cell) {
+        if (!bar.organisation || !cell) return
+        if (cell.stackId) {
+            bar.organisation.detach(cell.handle.id)
+        } else {
+            var visible = bar.visibleCells()
+            var at = visible.indexOf(cell)
+            var other = visible[at + 1] || visible[at - 1]
+            if (other) bar.organisation.group(cell.handle.id, other.handle.id)
+        }
+        bar.applyOrganisation()
+        bar.relayout()
+        if (bar.servicesHost && bar.servicesHost.saveOrganisation)
+            bar.servicesHost.saveOrganisation()
+    }
+
+    function ungroupStack(stackId) {
+        if (!bar.organisation) return
+        bar.organisation.ungroup(stackId)
+        if (bar.expandedStack === stackId) bar.expandedStack = ""
+        bar.applyOrganisation()
+        bar.relayout()
+        if (bar.servicesHost && bar.servicesHost.saveOrganisation)
+            bar.servicesHost.saveOrganisation()
+    }
+
+    function toggleStack(stackId) {
+        if (bar.expandedStack !== "") {
+            var previous = bar.organisation ? bar.organisation.members(bar.expandedStack) : []
+            for (var i = 0; i < previous.length; i++) {
+                var old = bar.find(previous[i])
+                if (old) {
+                    old.flyoutMember = false
+                    old.parent = bar.stage
+                }
+            }
+        }
+        var opening = bar.expandedStack !== stackId
+        if (opening && bar.servicesHost) {
+            var representative = bar.find(bar.representativeId(stackId))
+            if (representative && bar.servicesHost.stackFlyoutAnchor !== undefined) {
+                var host = bar.Window.window
+                var at = representative.mapToItem(host && host.contentItem ? host.contentItem : null, 0, 0)
+                bar.servicesHost.stackFlyoutAnchor = at.x + representative.width / 2
+            }
+        }
+        bar.expandedStack = bar.expandedStack === stackId ? "" : stackId
+        bar.applyOrganisation()
+        if (bar.expandedStack !== "" && bar.servicesHost && bar.servicesHost.stackMemberRow) {
+            var ids = bar.organisation.members(bar.expandedStack)
+            for (var j = 0; j < ids.length; j++) {
+                var cell = bar.find(ids[j])
+                if (!cell || cell.representation === "hidden") continue
+                cell.organisationHidden = false
+                cell.flyoutMember = true
+                cell.parent = bar.servicesHost.stackMemberRow
+            }
+        } else {
+            bar.relayout()
+        }
+        if (bar.expandedStack !== "")
+            bar.relayout()
+        if (bar.servicesHost && bar.servicesHost.syncStackFlyout)
+            bar.servicesHost.syncStackFlyout()
+        if (bar.expandedStack !== "" && bar.servicesHost && bar.servicesHost.focusDismiss)
+            bar.servicesHost.focusDismiss()
+    }
+
+    function closeMenus() {
+        for (var i = 0; i < cells.length; i++)
+            if (cells[i].closeMenu) cells[i].closeMenu()
+        menuOpen = false
     }
 
     function moveFocus(cell, step) {
@@ -75,6 +159,34 @@ ScheduledBar {
         switch (verb) {
         case "layout":
             return bar.servicesHost ? bar.servicesHost.layoutState() : { ok: false, error: "layout unavailable" }
+        case "showdesktop":
+            if (!bar.servicesHost || !bar.servicesHost.showDesktopControl) return { ok: false, error: "show desktop unavailable" }
+            if (id === "toggle") bar.servicesHost.showDesktopControl.toggle()
+            else if (id === "1" || id === "show") bar.servicesHost.showDesktopControl.setActive(true)
+            else if (id === "0" || id === "restore") bar.servicesHost.showDesktopControl.setActive(false)
+            else bar.servicesHost.showDesktopControl.refresh()
+            return { ok: true, active: bar.servicesHost.showDesktopControl.active, available: bar.servicesHost.showDesktopControl.available }
+        case "organise":
+            if (!bar.organisation) return { ok: false, error: "organisation unavailable" }
+            if (id === "move") {
+                var move = (arg || "").split(",")
+                bar.organisation.move(move[0], parseInt(move[1]))
+            } else if (id === "nudge") {
+                var nudge = (arg || "").split(",")
+                bar.organisation.moveBy(nudge[0], parseInt(nudge[1]))
+            } else if (id === "group") {
+                var pair = (arg || "").split(",")
+                bar.organisation.group(pair[0], pair[1])
+            } else if (id === "add") {
+                var add = (arg || "").split(",")
+                bar.organisation.addToStack(add[0], add[1])
+            } else if (id === "detach") bar.organisation.detach(arg)
+            else if (id === "ungroup") bar.organisation.ungroup(arg)
+            else if (id === "expand") bar.toggleStack(arg)
+            bar.applyOrganisation()
+            bar.relayout()
+            if (bar.servicesHost.saveOrganisation) bar.servicesHost.saveOrganisation()
+            return { ok: true, entries: bar.organisation.entries, order: bar.organisation.orderedWindowIds() }
         case "manager":
             if (!bar.servicesHost || !bar.servicesHost.openManager) return { ok: false, error: "manager unavailable" }
             if (id === "open") bar.servicesHost.openManager(arg || "Overview")
@@ -98,11 +210,9 @@ ScheduledBar {
                 var menu = bar.servicesHost.desktopSurface.desktopMenu
                 if (arg.indexOf(",") >= 0) {
                     var at = arg.split(",")
-                    menu.x = parseInt(at[0])
-                    menu.y = parseInt(at[1])
-                    menu.visible = true
-                } else {
-                    menu.visible = arg !== "0"
+                    bar.servicesHost.desktopSurface.placeDesktopMenu(parseInt(at[0]), parseInt(at[1]))
+                } else if (arg === "0" || arg === "1") {
+                    menu.visible = arg === "1"
                 }
             }
             else if (id === "action") bar.servicesHost.desktopAction(arg)
@@ -110,7 +220,14 @@ ScheduledBar {
             else if (id === "height") bar.servicesHost.desktopConfig.taskbarHeight = parseInt(arg)
             else if (id === "layout") bar.servicesHost.desktopConfig.taskbarLayout = arg
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
-            return { ok: true, menu: bar.servicesHost.desktopSurface.desktopMenu.visible, treatment: bar.servicesHost.desktopConfig.treatment,
+            var desktopMenu = bar.servicesHost.desktopSurface.desktopMenu
+            var menuScreen = []
+            if (desktopMenu.visible) {
+                var mapped = desktopMenu.mapToGlobal(0, 0)
+                menuScreen = [mapped.x, mapped.y, desktopMenu.width, desktopMenu.height]
+            }
+            return { ok: true, menu: desktopMenu.visible, menu_screen: menuScreen,
+                     treatment: bar.servicesHost.desktopConfig.treatment,
                      height: bar.servicesHost.desktopConfig.taskbarHeight }
         case "launch":
             if (!bar.servicesHost || !bar.servicesHost.launchOperation)
@@ -180,7 +297,11 @@ ScheduledBar {
             if (!c) return { ok: false, error: "unknown window" }
             if (verb === "minimize") c.hide()
             else if (verb === "choice") c.setPreviewChoice(arg)
-            else if (verb === "representation") c.setRepresentation(arg)
+            else if (verb === "representation") {
+                c.setRepresentation(arg)
+                bar.applyOrganisation()
+                bar.relayout()
+            }
             else if (verb === "focus") c.forceActiveFocus()
             else if (verb === "close") c.handle.close()
             else if (verb === "new") c.handle.newInstance()

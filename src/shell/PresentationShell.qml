@@ -1,6 +1,8 @@
 import QtQuick
+import QtCore
 import org.kde.layershell 1.0 as LayerShell
 import BlackSwan 1.0
+import BlackSwan.Presentation 1.0
 import BlackSwan.Services 1.0
 import BlackSwan.Config 1.0
 import BlackSwan.Session 1.0
@@ -19,6 +21,7 @@ Window {
     property bool configOpen: false
     property bool managerOpen: false
     readonly property var session: DesktopSession
+    readonly property var showDesktopControl: showDesktop
     readonly property var desktopSurface: desktop
     // Composition supplies the window adapter. Tests inject a fixture adapter.
     property var adapter: null
@@ -35,13 +38,65 @@ Window {
         Qt.callLater(function() { shell.width = Qt.binding(function() { return shell.expectedWidth }) })
     }
     Screen.onWidthChanged: widthRetries = 0
-    // Room above the taskbar for the presentation menu, which grows with the font.
-    readonly property real menuRoom: Math.min(Screen.height - closedHeight, Math.max(140, Math.ceil(bar.menuHeight) + 8))
-    height: bar.menuOpen ? closedHeight + menuRoom
-            : quickOpen ? closedHeight + quick.height + 8
-            : configOpen ? closedHeight + taskbarConfig.height + 8
-            : trayMenu.visible ? closedHeight + trayMenu.height + 8
-            : closedHeight
+    PopupPlacement {
+        id: popupPlacement
+    }
+
+    TaskbarOrganisation {
+        id: organisation
+    }
+
+    ShowDesktop {
+        id: showDesktop
+        onActiveChanged: {
+            if (!showDesktop.active)
+                return
+            if (bar.expandedStack)
+                bar.toggleStack(bar.expandedStack)
+            if (bar.menuOpen)
+                bar.closeMenus()
+            if (shell.quickOpen)
+                shell.setQuickOpen(false)
+            if (shell.configOpen)
+                shell.setConfigOpen(false)
+            if (overlayMenu.visible)
+                overlayMenu.visible = false
+        }
+    }
+
+    function focusDismiss() {
+        keyCatcher.forceActiveFocus()
+    }
+
+    function saveOrganisation() {
+        organisation.save(StandardPaths.writableLocation(StandardPaths.RuntimeLocation) + "/blackswan-taskbar.json")
+    }
+
+    function restoreOrganisation() {
+        organisation.load(StandardPaths.writableLocation(StandardPaths.RuntimeLocation) + "/blackswan-taskbar.json")
+        bar.syncOrganisation()
+    }
+
+    readonly property var stackMemberRow: stackFlyout.memberRow
+    property real stackFlyoutAnchor: chrome.x + chrome.width / 2
+
+    function syncStackFlyout() {
+        stackFlyout.rebuild()
+    }
+
+    // Grow only enough for the open overlay. The exclusion zone stays at the
+    // closed height so maximised windows do not jump. Growing to the full output
+    // would intercept every click while a menu is visible.
+    readonly property real menuRoom: bar.menuOpen
+        ? Math.min(Screen.height - closedHeight, Math.max(140, Math.ceil(Math.max(bar.menuHeight, 1)) + 16))
+        : 0
+    readonly property real overlayRoom: bar.menuOpen ? menuRoom
+        : quickOpen ? Math.min(Screen.height - closedHeight, quick.height + 8)
+        : configOpen ? Math.min(Screen.height - closedHeight, taskbarConfig.height + 8)
+        : trayMenu.visible ? Math.min(Screen.height - closedHeight, trayMenu.height + 8)
+        : bar.expandedStack !== "" ? Math.min(Screen.height - closedHeight, stackFlyout.height + 16)
+        : 0
+    height: closedHeight + overlayRoom
     title: "BlackSwan Taskbar"
 
     LayerShell.Window.layer: LayerShell.Window.LayerTop
@@ -195,7 +250,8 @@ Window {
         else if (id === "terminal") launcher.launchTerminal()
         else if (id === "files") launcher.launchPreferred("filemanager")
         else if (id === "services") openManager("Overview")
-        desktop.desktopMenu.visible = false
+        else if (id === "showdesktop") showDesktop.toggle()
+        overlayMenu.visible = false
     }
 
     function managerState() {
@@ -364,6 +420,22 @@ Window {
         }
     }
 
+    function showDesktopRect() {
+        var at = showDesktopButton.mapToItem(null, 0, 0)
+        return [at.x, at.y, showDesktopButton.width, showDesktopButton.height]
+    }
+
+    function outputOrigin() {
+        return [Math.max(0, (Screen.width - width) / 2), Math.max(0, Screen.height - height)]
+    }
+
+    function flyoutRect() {
+        if (!stackFlyout.visible)
+            return []
+        var origin = outputOrigin()
+        return [origin[0] + stackFlyout.x, origin[1] + stackFlyout.y, stackFlyout.width, stackFlyout.height]
+    }
+
     function layoutState() {
         return {
             ok: true,
@@ -372,9 +444,17 @@ Window {
             wallpaper: desktop.desktopWallpaper.resolved,
             treatment: desktopConfig.treatment,
             taskbar: [shell.width, shell.height],
+            origin: shell.outputOrigin(),
             chrome: [chrome.x, chrome.y, chrome.width, chrome.height],
             chrome_color: Theme.rgb(look.chromeBase),
             tray: tray.state().rect,
+            show_desktop: shell.showDesktopRect(),
+            flyout: shell.flyoutRect(),
+            expanded_stack: bar.expandedStack,
+            drag: bar.dragCell && bar.dragCell.handle ? bar.dragCell.handle.id : "",
+            drag_index: bar.dragIndex,
+            drag_grouping: bar.dragGrouping,
+            drop_x: bar.dropX,
             controls: debugControls.active ? [debugControls.x + chrome.x, debugControls.y + chrome.y,
                                               debugControls.width, debugControls.height] : []
         }
@@ -391,6 +471,7 @@ Window {
     Component.onCompleted: {
         bar.presentation.start(Qt.resolvedUrl("../platform/kwin/geometry.js").toString().replace("file://", ""))
         session.setClockFormat(desktopConfig.clockFormat)
+        restoreOrganisation()
     }
 
     Connections {
@@ -400,8 +481,9 @@ Window {
 
     Window {
         id: desktop
-        property alias desktopMenu: desktopMenu
+        readonly property var desktopMenu: shell.desktopMenu
         property alias desktopWallpaper: desktopWallpaper
+        function placeDesktopMenu(px, py) { shell.placeDesktopMenu(px, py) }
         transientParent: null
         visible: true
         flags: Qt.FramelessWindowHint
@@ -412,8 +494,7 @@ Window {
         LayerShell.Window.layer: LayerShell.Window.LayerBackground
         LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
         LayerShell.Window.exclusionZone: -1
-        LayerShell.Window.keyboardInteractivity: desktopMenu.visible ? LayerShell.Window.KeyboardInteractivityOnDemand
-                                                 : LayerShell.Window.KeyboardInteractivityNone
+        LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
         LayerShell.Window.scope: "desktop"
         LayerShell.Window.activateOnShow: false
 
@@ -427,16 +508,71 @@ Window {
             anchors.fill: parent
             acceptedButtons: Qt.RightButton
             onClicked: function(mouse) {
-                desktopMenu.x = Math.min(mouse.x, desktop.width - desktopMenu.width - 8)
-                desktopMenu.y = Math.min(mouse.y, desktop.height - desktopMenu.height - 8)
-                desktopMenu.visible = true
-                desktop.requestActivate()
-                desktopMenu.forceActiveFocus()
+                desktop.placeDesktopMenu(mouse.x, mouse.y)
             }
+        }
+    }
+
+    readonly property var desktopMenu: overlayMenu
+
+    function placeDesktopMenu(px, py) {
+        var menuWidth = Math.max(overlayMenu.width, 196)
+        var menuHeight = Math.max(overlayMenu.height, overlayMenu.implicitHeight, 8)
+        var hostHeight = Math.max(1, desktopPopup.height - shell.closedHeight)
+        var placed = popupPlacement.place(px, py, menuWidth, menuHeight,
+                                          desktopPopup.width, hostHeight, 8,
+                                          py > hostHeight / 2,
+                                          Qt.application.layoutDirection === Qt.RightToLeft)
+        overlayMenu.x = placed.x
+        overlayMenu.y = placed.y
+        overlayMenu.visible = true
+        desktopPopup.requestActivate()
+        overlayMenu.forceActiveFocus()
+        Qt.callLater(function() {
+            if (!overlayMenu.visible)
+                return
+            var again = popupPlacement.place(px, py, Math.max(overlayMenu.width, 196),
+                                             Math.max(overlayMenu.height, 8),
+                                             desktopPopup.width, Math.max(1, desktopPopup.height - shell.closedHeight), 8,
+                                             py > (desktopPopup.height - shell.closedHeight) / 2,
+                                             Qt.application.layoutDirection === Qt.RightToLeft)
+            overlayMenu.x = again.x
+            overlayMenu.y = again.y
+        })
+    }
+
+    Window {
+        id: desktopPopup
+        visible: overlayMenu.visible
+        flags: Qt.FramelessWindowHint
+        color: "transparent"
+        width: shell.Screen.width
+        height: shell.Screen.height
+        title: "BlackSwan Desktop Menu"
+        LayerShell.Window.layer: LayerShell.Window.LayerOverlay
+        LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
+        LayerShell.Window.exclusionZone: -1
+        LayerShell.Window.keyboardInteractivity: overlayMenu.visible ? LayerShell.Window.KeyboardInteractivityOnDemand
+                                                 : LayerShell.Window.KeyboardInteractivityNone
+        LayerShell.Window.scope: "blackswan-popup"
+        LayerShell.Window.activateOnShow: true
+
+        Shortcut {
+            sequence: "Escape"
+            enabled: overlayMenu.visible
+            onActivated: overlayMenu.visible = false
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            focus: overlayMenu.visible
+            Keys.onEscapePressed: overlayMenu.visible = false
+            onClicked: overlayMenu.visible = false
         }
 
         DesktopMenu {
-            id: desktopMenu
+            id: overlayMenu
+            focus: overlayMenu.visible
             look: look
             actions: [
                 { id: "wallpaper", label: "Change wallpaper" },
@@ -445,10 +581,11 @@ Window {
                 { id: "taskbar", label: "Taskbar settings" },
                 { id: "terminal", label: "Open terminal" },
                 { id: "files", label: "Open file manager" },
-                { id: "services", label: "Open Services" }
+                { id: "services", label: "Open Services" },
+                { id: "showdesktop", label: "Show desktop" }
             ]
             onChosen: function(id) { shell.desktopAction(id) }
-            onDismissed: desktopMenu.visible = false
+            onDismissed: overlayMenu.visible = false
         }
     }
 
@@ -506,8 +643,9 @@ Window {
 
     MouseArea {
         anchors.fill: parent
-        visible: shell.quickOpen || shell.configOpen || trayMenu.visible
+        visible: shell.quickOpen || shell.configOpen || trayMenu.visible || bar.menuOpen
         onClicked: {
+            if (bar.menuOpen) bar.closeMenus()
             if (shell.quickOpen) shell.setQuickOpen(false)
             if (shell.configOpen) shell.setConfigOpen(false)
             if (trayMenu.visible) shell.closeTrayMenu()
@@ -516,13 +654,18 @@ Window {
 
     Item {
         id: keyCatcher
-        focus: shell.quickOpen || shell.configOpen || manager.visible
+        focus: shell.quickOpen || shell.configOpen || manager.visible || bar.dragCell || bar.expandedStack !== ""
+               || overlayMenu.visible
+        onFocusChanged: if (focus) keyCatcher.forceActiveFocus()
         Keys.onPressed: function(event) {
             if (event.key !== Qt.Key_Escape) return
             if (manager.visible) shell.closeManager()
             if (shell.quickOpen) shell.setQuickOpen(false)
             if (shell.configOpen) shell.setConfigOpen(false)
             if (trayMenu.visible) shell.closeTrayMenu()
+            if (overlayMenu.visible) overlayMenu.visible = false
+            if (bar.expandedStack) bar.toggleStack(bar.expandedStack)
+            if (bar.cancelDrag) bar.cancelDrag()
             event.accepted = true
         }
     }
@@ -533,8 +676,8 @@ Window {
         session: shell.session
         look: look
         limit: shell.Screen.height - shell.closedHeight - 8
-        x: Math.max(0, Math.min(chrome.x + chrome.width - width, shell.width - width))
-        y: chrome.y - height - 8
+        x: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).x
+        y: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).y
         z: 2
         onDismissed: shell.setQuickOpen(false)
         onConfigureRequested: shell.setConfigOpen(true)
@@ -558,8 +701,8 @@ Window {
             strokeWidth: look.border
             z: -1
         }
-        x: Math.max(0, Math.min(chrome.x + chrome.width - width, shell.width - width))
-        y: chrome.y - height - 8
+        x: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).x
+        y: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).y
         z: 4
         focus: visible
         Keys.onEscapePressed: shell.closeTrayMenu()
@@ -604,8 +747,8 @@ Window {
         look: look
         applications: shell.configApplications()
         limit: shell.Screen.height - shell.closedHeight - 8
-        x: Math.max(0, Math.min(chrome.x + chrome.width - width, shell.width - width))
-        y: chrome.y - height - 8
+        x: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).x
+        y: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).y
         z: 2
         onDismissed: shell.setConfigOpen(false)
     }
@@ -617,7 +760,7 @@ Window {
         anchors.bottomMargin: desktopConfig.taskbarFloating ? desktopConfig.taskbarMargin : 0
         readonly property real debugWidth: debugControls.active ? debugControls.width + 8 : 0
         readonly property real trayWidth: tray.implicitWidth
-        width: Math.min(shell.width, Math.max(64, servicesButton.width + bar.implicitWidth + trayWidth + 42 + debugWidth))
+        width: Math.min(shell.width, Math.max(64, servicesButton.width + bar.implicitWidth + trayWidth + showDesktopButton.width + 62 + debugWidth))
         height: chromeHeight
         radius: look.swan ? 0 : look.chromeRadius
         color: look.swan ? "transparent" : look.chrome
@@ -662,8 +805,8 @@ Window {
             y: 4
             preferredHeight: Math.max(64, chrome.height - 8)
             cellSpacing: desktopConfig.cellSpacing
-            width: Math.max(0, parent.width - x - tray.width - 16 - chrome.debugWidth)
-            availableWidth: shell.width - x - tray.width - 16 - chrome.debugWidth
+            width: Math.max(0, parent.width - x - tray.width - showDesktopButton.width - 34 - chrome.debugWidth)
+            availableWidth: shell.width - x - tray.width - showDesktopButton.width - 34 - chrome.debugWidth
             adapter: shell.windowAdapter
 
             config: shell.desktopConfig
@@ -671,7 +814,9 @@ Window {
             testHarness: shell.testHarness
             servicesHost: shell
             menuHost: menuLayer
-            menuLimit: shell.Screen.height - shell.closedHeight - 8
+            menuLimit: Math.max(32, shell.Screen.height - shell.closedHeight - 16)
+            placement: popupPlacement
+            organisation: organisation
         }
 
         Rectangle {
@@ -685,12 +830,68 @@ Window {
             opacity: 0.9
         }
 
+        Rectangle {
+            id: showDesktopButton
+            width: 28
+            anchors.right: parent.right
+            anchors.rightMargin: 12 + chrome.debugWidth
+            anchors.verticalCenter: parent.verticalCenter
+            height: Math.max(36, chrome.height - 28)
+            radius: 3
+            color: showDesktop.active ? Theme.accent : (showDesktopPointer.containsMouse || showDesktopButton.activeFocus ? Theme.controlHover : "transparent")
+            border.width: showDesktopButton.activeFocus ? 1 : 0
+            border.color: Theme.focusRing
+            activeFocusOnTab: true
+            Accessible.role: Accessible.Button
+            Accessible.name: showDesktop.active ? "Restore windows" : "Show desktop"
+            Accessible.onPressAction: showDesktop.toggle()
+            ThemeIcon {
+                anchors.centerIn: parent
+                width: 16
+                height: 16
+                control: "dashboard-show"
+            }
+            MouseArea {
+                id: showDesktopPointer
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: showDesktop.toggle()
+            }
+            Keys.onPressed: function(event) {
+                if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
+                    showDesktop.toggle()
+                    event.accepted = true
+                }
+            }
+        }
+
+        Rectangle {
+            visible: showDesktopPointer.containsMouse
+            enabled: false
+            z: 20
+            width: showDesktopTip.implicitWidth + 12
+            height: showDesktopTip.implicitHeight + 8
+            x: Math.max(8, Math.min(chrome.width - width - 8, showDesktopButton.x + showDesktopButton.width - width))
+            y: Math.max(4, showDesktopButton.y - height - 4)
+            radius: 4
+            color: Theme.surface
+            border.width: 1
+            border.color: Theme.separator
+            Text {
+                id: showDesktopTip
+                anchors.centerIn: parent
+                text: showDesktop.active ? "Restore windows" : "Show desktop"
+                color: Theme.text
+                font: Theme.text10
+            }
+        }
+
         SystemTray {
             id: tray
             session: shell.session
             look: look
-            anchors.right: parent.right
-            anchors.rightMargin: 8 + chrome.debugWidth
+            anchors.right: showDesktopButton.left
+            anchors.rightMargin: 6
             anchors.verticalCenter: parent.verticalCenter
             onQuickRequested: shell.setQuickOpen(!shell.quickOpen)
             onConfigRequested: shell.setConfigOpen(!shell.configOpen)
@@ -711,10 +912,62 @@ Window {
 
     Item {
         id: menuLayer
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        height: 0
+        anchors.fill: parent
         z: 3
+    }
+
+    Rectangle {
+        id: stackFlyout
+        visible: bar.expandedStack !== ""
+        z: 5
+        property var members: []
+        property alias memberRow: row
+        width: Math.min(shell.width - 24, Math.max(180, row.implicitWidth + 16))
+        height: 132
+        radius: look.swan ? 0 : look.radius
+        color: look.swan ? "transparent" : look.panel
+        border.width: look.swan ? 0 : look.border
+        border.color: look.line
+        x: popupPlacement.contain(shell.stackFlyoutAnchor - width / 2, chrome.y - height - 8,
+                                  width, height, shell.width, shell.height, 8).x
+        y: popupPlacement.contain(shell.stackFlyoutAnchor - width / 2, chrome.y - height - 8,
+                                  width, height, shell.width, Math.max(1, chrome.y), 8).y
+        SwanSurface {
+            anchors.fill: parent
+            visible: look.swan
+            silhouette: true
+            fill: look.panel
+            stroke: look.edge
+            strokeWidth: 1
+            z: -1
+        }
+
+        function rebuild() {
+            var next = []
+            if (bar.expandedStack !== "" && organisation) {
+                var ids = organisation.members(bar.expandedStack)
+                for (var i = 0; i < ids.length; i++) {
+                    var cell = bar.find(ids[i])
+                    if (cell && cell.representation !== "hidden") next.push(cell)
+                }
+            }
+            members = next
+        }
+
+        Flickable {
+            anchors.fill: parent
+            anchors.margins: 8
+            clip: true
+            contentWidth: Math.max(width, row.implicitWidth)
+            contentHeight: height
+            flickableDirection: Flickable.HorizontalFlick
+            boundsBehavior: Flickable.StopAtBounds
+            Row {
+                id: row
+                property alias memberRow: row
+                spacing: 8
+            }
+        }
+        Keys.onEscapePressed: bar.toggleStack(bar.expandedStack)
     }
 }

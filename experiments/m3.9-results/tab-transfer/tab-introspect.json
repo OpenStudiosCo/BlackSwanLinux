@@ -1,0 +1,610 @@
+{
+  "size": "1280x720",
+  "bus": "NAME                            PID PROCESS         USER CONNECTION UNIT              SESSION DESCRIPTION\n:1.1                              5 pipewire        paul :1.1       user@1000.service -       -\n:1.11                            85 blackswan-shell paul :1.11      user@1000.service -       -\n:1.12                           127 kate            paul :1.12      user@1000.service -       -\n:1.13                           125 konsole         paul :1.13      user@1000.service -       -\n:1.14                           126 dolphin         paul :1.14      user@1000.service -       -\n:1.15                           356 busctl          paul :1.15      user@1000.service -       -\n:1.2                              5 pipewire        paul :1.2       user@1000.service -       -\n:1.5                              8 pipewire-pulse  paul :1.5       user@1000.service -       -\n:1.7                              9 wireplumber     paul :1.7       user@1000.service -       -\n:1.9                             65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.blackswan.Presentation       85 blackswan-shell paul :1.11      user@1000.service -       -\norg.freedesktop.DBus              3 dbus-daemon     paul -          user@1000.service -       -\norg.freedesktop.FileManager1    126 dolphin         paul :1.14      user@1000.service -       -\norg.freedesktop.a11y.Manager     65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.kde.KWin                     65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.kde.KWin.Effect.WindowView1  65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.kde.KWin.HighlightWindow     65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.kde.KWin.NightLight          65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.kde.KWin.ScreenShot2         65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.kde.StatusNotifierHost-85    85 blackswan-shell paul :1.11      user@1000.service -       -\norg.kde.StatusNotifierWatcher    85 blackswan-shell paul :1.11      user@1000.service -       -\norg.kde.dolphin-126             126 dolphin         paul :1.14      user@1000.service -       -\norg.kde.kate-127                127 kate            paul :1.12      user@1000.service -       -\norg.kde.keyboard                 65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.kde.kglobalaccel             65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.kde.konsole-125             125 konsole         paul :1.13      user@1000.service -       -\norg.kde.touchpad                 65 kwin_wayland    paul :1.9       user@1000.service -       -\norg.pulseaudio.Server             8 pipewire-pulse  paul :1.5       user@1000.service -       -\n",
+  "services": {
+    "org.freedesktop.FileManager1": {
+      "path": "/",
+      "introspect": {
+        "ok": true,
+        "text": "node / {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node FileUndoManager {\n  };\n  node MainApplication {\n  };\n  node dolphin {\n  };\n  node org {\n  };\n};\n"
+      },
+      "children": {
+        "//": {
+          "path": "//",
+          "introspect": {
+            "ok": false,
+            "text": "Failed to introspect object // of service org.freedesktop.FileManager1: Invalid argument\n"
+          },
+          "children": {}
+        },
+        "/FileUndoManager": {
+          "path": "/FileUndoManager",
+          "introspect": {
+            "ok": true,
+            "text": "node /FileUndoManager {\n  interface org.kde.libkonq.FileUndoManager {\n    methods:\n      get(out ay commands);\n    signals:\n      lock();\n      pop();\n      push(ay command);\n      unlock();\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+          },
+          "children": {
+            "/FileUndoManager//FileUndoManager": {
+              "path": "/FileUndoManager//FileUndoManager",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /FileUndoManager//FileUndoManager of service org.freedesktop.FileManager1: Invalid argument\n"
+              },
+              "children": {}
+            }
+          }
+        },
+        "/MainApplication": {
+          "path": "/MainApplication",
+          "introspect": {
+            "ok": true,
+            "text": "node /MainApplication {\n  interface org.qtproject.Qt.QApplication {\n    methods:\n      setStyleSheet(in  s sheet);\n      setAutoSipEnabled(in  b enabled);\n      closeAllWindows();\n      aboutQt();\n    signals:\n    properties:\n      readwrite i cursorFlashTime = 1000;\n      readwrite i doubleClickInterval = 400;\n      readwrite i keyboardInputInterval = 400;\n      readwrite i wheelScrollLines = 3;\n      readwrite i startDragTime = 500;\n      readwrite i startDragDistance = 10;\n      readwrite s styleSheet = '';\n      readwrite b autoSipEnabled = true;\n  };\n  interface org.qtproject.Qt.QGuiApplication {\n    methods:\n      setBadgeNumber(in  x number);\n    signals:\n    properties:\n      readwrite s applicationDisplayName = 'Dolphin';\n      readwrite s desktopFileName = 'org.kde.dolphin';\n      readonly s platformName = 'wayland';\n      readwrite b quitOnLastWindowClosed = true;\n  };\n  interface org.qtproject.Qt.QCoreApplication {\n    methods:\n      quit();\n      exit(in  i retcode);\n      exit();\n    signals:\n    properties:\n      readwrite s applicationName = 'dolphin';\n      readwrite s applicationVersion = '25.12.3';\n      readwrite s organizationName = '';\n      readwrite s organizationDomain = 'kde.org';\n      readwrite b quitLockEnabled = true;\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+          },
+          "children": {
+            "/MainApplication//MainApplication": {
+              "path": "/MainApplication//MainApplication",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /MainApplication//MainApplication of service org.freedesktop.FileManager1: Invalid argument\n"
+              },
+              "children": {}
+            }
+          }
+        },
+        "/dolphin": {
+          "path": "/dolphin",
+          "introspect": {
+            "ok": true,
+            "text": "node /dolphin {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node Dolphin_1 {\n  };\n};\n"
+          },
+          "children": {
+            "/dolphin//dolphin": {
+              "path": "/dolphin//dolphin",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /dolphin//dolphin of service org.freedesktop.FileManager1: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/dolphin/Dolphin_1": {
+              "path": "/dolphin/Dolphin_1",
+              "introspect": {
+                "ok": true,
+                "text": "node /dolphin/Dolphin_1 {\n  interface org.kde.dolphin.MainWindow {\n    methods:\n      openDirectories(in  as dirs,\n                      in  b splitView);\n      openFiles(in  as files,\n                in  b splitView);\n      activateWindow(in  s activationToken);\n      isActiveWindow(out b arg_0);\n      isUrlOpen(in  s url,\n                out b arg_0);\n      isItemVisibleInAnyView(in  s urlOfItem,\n                             out b arg_0);\n      pasteIntoFolder();\n      quit();\n      slotSplitViewChanged();\n    signals:\n    properties:\n  };\n  interface org.kde.dolphin.KXmlGuiWindow {\n    methods:\n      configureToolbars();\n      slotStateChanged(in  s newstate);\n      slotStateChanged(in  s newstate,\n                       in  b reverse);\n      isToolBarVisible(in  s name,\n                       out b arg_0);\n      setToolBarVisible(in  s name,\n                        in  b visible);\n    signals:\n    properties:\n      readonly b hasMenuBar = true;\n      readonly b autoSaveSettings = true;\n      readonly s autoSaveGroup = 'MainWindow';\n      readwrite b standardToolBarMenuEnabled = true;\n      readonly as toolBars = ['mainToolBar'];\n  };\n  interface org.kde.dolphin.KMainWindow {\n    methods:\n      setCaption(in  s caption);\n      setCaption(in  s caption,\n                 in  b modified);\n      setPlainCaption(in  s caption);\n      appHelpActivated();\n      setSettingsDirty();\n    signals:\n    properties:\n      readonly b hasMenuBar = true;\n      readonly b autoSaveSettings = true;\n      readonly s autoSaveGroup = 'MainWindow';\n  };\n  interface org.qtproject.Qt.QMainWindow {\n    methods:\n      setAnimated(in  b enabled);\n      setDockNestingEnabled(in  b enabled);\n      setUnifiedTitleAndToolBarOnMac(in  b set);\n    signals:\n    properties:\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) iconSize = (22, 22);\n      readwrite b animated = true;\n      readwrite b documentMode = false;\n      readwrite b dockNestingEnabled = false;\n      readwrite b unifiedTitleAndToolBarOnMac = false;\n  };\n  interface org.qtproject.Qt.QWidget {\n    methods:\n      setEnabled(in  b arg_0);\n      setDisabled(in  b arg_0);\n      setWindowModified(in  b arg_0);\n      setWindowTitle(in  s arg_0);\n      setStyleSheet(in  s styleSheet);\n      setFocus();\n      update();\n      repaint();\n      setVisible(in  b visible);\n      setHidden(in  b hidden);\n      show();\n      hide();\n      showMinimized();\n      showMaximized();\n      showFullScreen();\n      showNormal();\n      close(out b arg_0);\n      raise();\n      lower();\n    signals:\n    properties:\n      readonly b modal = false;\n      readwrite b enabled = true;\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readwrite (iiii) geometry = (0, 0, 760, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) frameGeometry = (0, 0, 760, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) normalGeometry = (0, 0, 760, 480);\n      readonly i x = 0;\n      readonly i y = 0;\n      @org.qtproject.QtDBus.QtTypeName(\"QPoint\")\n      readwrite (ii) pos = (0, 0);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) frameSize = (760, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) size = (760, 480);\n      readonly i width = 760;\n      readonly i height = 480;\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) rect = (0, 0, 760, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) childrenRect = (0, 0, 760, 482);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) minimumSize = (173, 137);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) maximumSize = (16777215, 16777215);\n      readwrite i minimumWidth = 173;\n      readwrite i minimumHeight = 137;\n      readwrite i maximumWidth = 16777215;\n      readwrite i maximumHeight = 16777215;\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) sizeIncrement = (0, 0);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) baseSize = (0, 0);\n      readwrite b mouseTracking = false;\n      readwrite b tabletTracking = false;\n      readonly b isActiveWindow = false;\n      readonly b focus = false;\n      readwrite b updatesEnabled = true;\n      readwrite b visible = true;\n      readonly b minimized = false;\n      readonly b maximized = false;\n      readonly b fullScreen = false;\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) sizeHint = (760, 550);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) minimumSizeHint = (173, 137);\n      readwrite b acceptDrops = true;\n      readwrite s windowTitle = 'repo';\n      readwrite s windowIconText = '';\n      readwrite d windowOpacity = 1.0;\n      readwrite b windowModified = false;\n      readwrite s toolTip = '';\n      readwrite i toolTipDuration = -1;\n      readwrite s statusTip = '';\n      readwrite s whatsThis = '';\n      readwrite s accessibleName = '';\n      readwrite s accessibleDescription = '';\n      readwrite s accessibleIdentifier = '';\n      readwrite b autoFillBackground = false;\n      readwrite s styleSheet = '';\n      readwrite s windowFilePath = '';\n  };\n  interface org.kde.KMainWindow {\n    methods:\n      actions(out as arg_0);\n      activateAction(in  s action,\n                     out b arg_0);\n      disableAction(in  s action,\n                    out b arg_0);\n      enableAction(in  s action,\n                   out b arg_0);\n      actionIsEnabled(in  s action,\n                      out b arg_0);\n      actionToolTip(in  s action,\n                    out s arg_0);\n      winId(out x arg_0);\n      grabWindowToClipBoard();\n    signals:\n    properties:\n  };\n  interface org.kde.dolphin.MainWindow {\n    methods:\n      openDirectories(in  as dirs,\n                      in  b splitView);\n      openFiles(in  as files,\n                in  b splitView);\n      activateWindow(in  s activationToken);\n      isActiveWindow(out b arg_0);\n      isUrlOpen("
+              },
+              "children": {
+                "/dolphin/Dolphin_1//dolphin/Dolphin_1": {
+                  "path": "/dolphin/Dolphin_1//dolphin/Dolphin_1",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /dolphin/Dolphin_1//dolphin/Dolphin_1 of service org.freedesktop.FileManager1: Invalid argument\n"
+                  },
+                  "children": {}
+                }
+              }
+            }
+          }
+        },
+        "/org": {
+          "path": "/org",
+          "introspect": {
+            "ok": true,
+            "text": "node /org {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node freedesktop {\n  };\n  node kde {\n  };\n};\n"
+          },
+          "children": {
+            "/org//org": {
+              "path": "/org//org",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /org//org of service org.freedesktop.FileManager1: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/org/freedesktop": {
+              "path": "/org/freedesktop",
+              "introspect": {
+                "ok": true,
+                "text": "node /org/freedesktop {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node FileManager1 {\n  };\n};\n"
+              },
+              "children": {
+                "/org/freedesktop//org/freedesktop": {
+                  "path": "/org/freedesktop//org/freedesktop",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /org/freedesktop//org/freedesktop of service org.freedesktop.FileManager1: Invalid argument\n"
+                  },
+                  "children": {}
+                },
+                "/org/freedesktop/FileManager1": {
+                  "path": "/org/freedesktop/FileManager1",
+                  "introspect": {
+                    "ok": true,
+                    "text": "node /org/freedesktop/FileManager1 {\n  interface org.freedesktop.FileManager1 {\n    methods:\n      ShowFolders(in  as uriList,\n                  in  s startUpId);\n      ShowItems(in  as uriList,\n                in  s startUpId);\n      ShowItemProperties(in  as uriList,\n                         in  s startUpId);\n      SortOrderForUrl(in  s url,\n                      out s role,\n                      out s order);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+                  },
+                  "children": {
+                    "/org/freedesktop/FileManager1//org/freedesktop/FileManager1": {}
+                  }
+                }
+              }
+            },
+            "/org/kde": {
+              "path": "/org/kde",
+              "introspect": {
+                "ok": true,
+                "text": "node /org/kde {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node dolphin {\n  };\n};\n"
+              },
+              "children": {
+                "/org/kde//org/kde": {
+                  "path": "/org/kde//org/kde",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /org/kde//org/kde of service org.freedesktop.FileManager1: Invalid argument\n"
+                  },
+                  "children": {}
+                },
+                "/org/kde/dolphin": {
+                  "path": "/org/kde/dolphin",
+                  "introspect": {
+                    "ok": true,
+                    "text": "node /org/kde/dolphin {\n  interface org.freedesktop.Application {\n    methods:\n      @org.qtproject.QtDBus.QtTypeName.In0(\"QVariantMap\")\n      Activate(in  a{sv} platform-data);\n      @org.qtproject.QtDBus.QtTypeName.In1(\"QVariantMap\")\n      Open(in  as uris,\n           in  a{sv} platform-data);\n      @org.qtproject.QtDBus.QtTypeName.In2(\"QVariantMap\")\n      ActivateAction(in  s action_name,\n                     in  av parameter,\n                     in  a{sv} platform-data);\n    signals:\n    properties:\n  };\n  interface org.kde.KDBusService {\n    methods:\n      @org.qtproject.QtDBus.QtTypeName.In2(\"QVariantMap\")\n      CommandLine(in  as arguments,\n                  in  s working-dir,\n                  in  a{sv} platform-data,\n                  out i exit-status);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+                  },
+                  "children": {
+                    "/org/kde/dolphin//org/kde/dolphin": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "org.kde.dolphin-126": {
+      "path": "/",
+      "introspect": {
+        "ok": true,
+        "text": "node / {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node FileUndoManager {\n  };\n  node MainApplication {\n  };\n  node dolphin {\n  };\n  node org {\n  };\n};\n"
+      },
+      "children": {
+        "//": {
+          "path": "//",
+          "introspect": {
+            "ok": false,
+            "text": "Failed to introspect object // of service org.kde.dolphin-126: Invalid argument\n"
+          },
+          "children": {}
+        },
+        "/FileUndoManager": {
+          "path": "/FileUndoManager",
+          "introspect": {
+            "ok": true,
+            "text": "node /FileUndoManager {\n  interface org.kde.libkonq.FileUndoManager {\n    methods:\n      get(out ay commands);\n    signals:\n      lock();\n      pop();\n      push(ay command);\n      unlock();\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+          },
+          "children": {
+            "/FileUndoManager//FileUndoManager": {
+              "path": "/FileUndoManager//FileUndoManager",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /FileUndoManager//FileUndoManager of service org.kde.dolphin-126: Invalid argument\n"
+              },
+              "children": {}
+            }
+          }
+        },
+        "/MainApplication": {
+          "path": "/MainApplication",
+          "introspect": {
+            "ok": true,
+            "text": "node /MainApplication {\n  interface org.qtproject.Qt.QApplication {\n    methods:\n      setStyleSheet(in  s sheet);\n      setAutoSipEnabled(in  b enabled);\n      closeAllWindows();\n      aboutQt();\n    signals:\n    properties:\n      readwrite i cursorFlashTime = 1000;\n      readwrite i doubleClickInterval = 400;\n      readwrite i keyboardInputInterval = 400;\n      readwrite i wheelScrollLines = 3;\n      readwrite i startDragTime = 500;\n      readwrite i startDragDistance = 10;\n      readwrite s styleSheet = '';\n      readwrite b autoSipEnabled = true;\n  };\n  interface org.qtproject.Qt.QGuiApplication {\n    methods:\n      setBadgeNumber(in  x number);\n    signals:\n    properties:\n      readwrite s applicationDisplayName = 'Dolphin';\n      readwrite s desktopFileName = 'org.kde.dolphin';\n      readonly s platformName = 'wayland';\n      readwrite b quitOnLastWindowClosed = true;\n  };\n  interface org.qtproject.Qt.QCoreApplication {\n    methods:\n      quit();\n      exit(in  i retcode);\n      exit();\n    signals:\n    properties:\n      readwrite s applicationName = 'dolphin';\n      readwrite s applicationVersion = '25.12.3';\n      readwrite s organizationName = '';\n      readwrite s organizationDomain = 'kde.org';\n      readwrite b quitLockEnabled = true;\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+          },
+          "children": {
+            "/MainApplication//MainApplication": {
+              "path": "/MainApplication//MainApplication",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /MainApplication//MainApplication of service org.kde.dolphin-126: Invalid argument\n"
+              },
+              "children": {}
+            }
+          }
+        },
+        "/dolphin": {
+          "path": "/dolphin",
+          "introspect": {
+            "ok": true,
+            "text": "node /dolphin {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node Dolphin_1 {\n  };\n};\n"
+          },
+          "children": {
+            "/dolphin//dolphin": {
+              "path": "/dolphin//dolphin",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /dolphin//dolphin of service org.kde.dolphin-126: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/dolphin/Dolphin_1": {
+              "path": "/dolphin/Dolphin_1",
+              "introspect": {
+                "ok": true,
+                "text": "node /dolphin/Dolphin_1 {\n  interface org.kde.dolphin.MainWindow {\n    methods:\n      openDirectories(in  as dirs,\n                      in  b splitView);\n      openFiles(in  as files,\n                in  b splitView);\n      activateWindow(in  s activationToken);\n      isActiveWindow(out b arg_0);\n      isUrlOpen(in  s url,\n                out b arg_0);\n      isItemVisibleInAnyView(in  s urlOfItem,\n                             out b arg_0);\n      pasteIntoFolder();\n      quit();\n      slotSplitViewChanged();\n    signals:\n    properties:\n  };\n  interface org.kde.dolphin.KXmlGuiWindow {\n    methods:\n      configureToolbars();\n      slotStateChanged(in  s newstate);\n      slotStateChanged(in  s newstate,\n                       in  b reverse);\n      isToolBarVisible(in  s name,\n                       out b arg_0);\n      setToolBarVisible(in  s name,\n                        in  b visible);\n    signals:\n    properties:\n      readonly b hasMenuBar = true;\n      readonly b autoSaveSettings = true;\n      readonly s autoSaveGroup = 'MainWindow';\n      readwrite b standardToolBarMenuEnabled = true;\n      readonly as toolBars = ['mainToolBar'];\n  };\n  interface org.kde.dolphin.KMainWindow {\n    methods:\n      setCaption(in  s caption);\n      setCaption(in  s caption,\n                 in  b modified);\n      setPlainCaption(in  s caption);\n      appHelpActivated();\n      setSettingsDirty();\n    signals:\n    properties:\n      readonly b hasMenuBar = true;\n      readonly b autoSaveSettings = true;\n      readonly s autoSaveGroup = 'MainWindow';\n  };\n  interface org.qtproject.Qt.QMainWindow {\n    methods:\n      setAnimated(in  b enabled);\n      setDockNestingEnabled(in  b enabled);\n      setUnifiedTitleAndToolBarOnMac(in  b set);\n    signals:\n    properties:\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) iconSize = (22, 22);\n      readwrite b animated = true;\n      readwrite b documentMode = false;\n      readwrite b dockNestingEnabled = false;\n      readwrite b unifiedTitleAndToolBarOnMac = false;\n  };\n  interface org.qtproject.Qt.QWidget {\n    methods:\n      setEnabled(in  b arg_0);\n      setDisabled(in  b arg_0);\n      setWindowModified(in  b arg_0);\n      setWindowTitle(in  s arg_0);\n      setStyleSheet(in  s styleSheet);\n      setFocus();\n      update();\n      repaint();\n      setVisible(in  b visible);\n      setHidden(in  b hidden);\n      show();\n      hide();\n      showMinimized();\n      showMaximized();\n      showFullScreen();\n      showNormal();\n      close(out b arg_0);\n      raise();\n      lower();\n    signals:\n    properties:\n      readonly b modal = false;\n      readwrite b enabled = true;\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readwrite (iiii) geometry = (0, 0, 760, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) frameGeometry = (0, 0, 760, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) normalGeometry = (0, 0, 760, 480);\n      readonly i x = 0;\n      readonly i y = 0;\n      @org.qtproject.QtDBus.QtTypeName(\"QPoint\")\n      readwrite (ii) pos = (0, 0);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) frameSize = (760, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) size = (760, 480);\n      readonly i width = 760;\n      readonly i height = 480;\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) rect = (0, 0, 760, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) childrenRect = (0, 0, 760, 482);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) minimumSize = (173, 137);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) maximumSize = (16777215, 16777215);\n      readwrite i minimumWidth = 173;\n      readwrite i minimumHeight = 137;\n      readwrite i maximumWidth = 16777215;\n      readwrite i maximumHeight = 16777215;\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) sizeIncrement = (0, 0);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) baseSize = (0, 0);\n      readwrite b mouseTracking = false;\n      readwrite b tabletTracking = false;\n      readonly b isActiveWindow = false;\n      readonly b focus = false;\n      readwrite b updatesEnabled = true;\n      readwrite b visible = true;\n      readonly b minimized = false;\n      readonly b maximized = false;\n      readonly b fullScreen = false;\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) sizeHint = (760, 550);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) minimumSizeHint = (173, 137);\n      readwrite b acceptDrops = true;\n      readwrite s windowTitle = 'repo';\n      readwrite s windowIconText = '';\n      readwrite d windowOpacity = 1.0;\n      readwrite b windowModified = false;\n      readwrite s toolTip = '';\n      readwrite i toolTipDuration = -1;\n      readwrite s statusTip = '';\n      readwrite s whatsThis = '';\n      readwrite s accessibleName = '';\n      readwrite s accessibleDescription = '';\n      readwrite s accessibleIdentifier = '';\n      readwrite b autoFillBackground = false;\n      readwrite s styleSheet = '';\n      readwrite s windowFilePath = '';\n  };\n  interface org.kde.KMainWindow {\n    methods:\n      actions(out as arg_0);\n      activateAction(in  s action,\n                     out b arg_0);\n      disableAction(in  s action,\n                    out b arg_0);\n      enableAction(in  s action,\n                   out b arg_0);\n      actionIsEnabled(in  s action,\n                      out b arg_0);\n      actionToolTip(in  s action,\n                    out s arg_0);\n      winId(out x arg_0);\n      grabWindowToClipBoard();\n    signals:\n    properties:\n  };\n  interface org.kde.dolphin.MainWindow {\n    methods:\n      openDirectories(in  as dirs,\n                      in  b splitView);\n      openFiles(in  as files,\n                in  b splitView);\n      activateWindow(in  s activationToken);\n      isActiveWindow(out b arg_0);\n      isUrlOpen("
+              },
+              "children": {
+                "/dolphin/Dolphin_1//dolphin/Dolphin_1": {
+                  "path": "/dolphin/Dolphin_1//dolphin/Dolphin_1",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /dolphin/Dolphin_1//dolphin/Dolphin_1 of service org.kde.dolphin-126: Invalid argument\n"
+                  },
+                  "children": {}
+                }
+              }
+            }
+          }
+        },
+        "/org": {
+          "path": "/org",
+          "introspect": {
+            "ok": true,
+            "text": "node /org {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node freedesktop {\n  };\n  node kde {\n  };\n};\n"
+          },
+          "children": {
+            "/org//org": {
+              "path": "/org//org",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /org//org of service org.kde.dolphin-126: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/org/freedesktop": {
+              "path": "/org/freedesktop",
+              "introspect": {
+                "ok": true,
+                "text": "node /org/freedesktop {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node FileManager1 {\n  };\n};\n"
+              },
+              "children": {
+                "/org/freedesktop//org/freedesktop": {
+                  "path": "/org/freedesktop//org/freedesktop",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /org/freedesktop//org/freedesktop of service org.kde.dolphin-126: Invalid argument\n"
+                  },
+                  "children": {}
+                },
+                "/org/freedesktop/FileManager1": {
+                  "path": "/org/freedesktop/FileManager1",
+                  "introspect": {
+                    "ok": true,
+                    "text": "node /org/freedesktop/FileManager1 {\n  interface org.freedesktop.FileManager1 {\n    methods:\n      ShowFolders(in  as uriList,\n                  in  s startUpId);\n      ShowItems(in  as uriList,\n                in  s startUpId);\n      ShowItemProperties(in  as uriList,\n                         in  s startUpId);\n      SortOrderForUrl(in  s url,\n                      out s role,\n                      out s order);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+                  },
+                  "children": {
+                    "/org/freedesktop/FileManager1//org/freedesktop/FileManager1": {}
+                  }
+                }
+              }
+            },
+            "/org/kde": {
+              "path": "/org/kde",
+              "introspect": {
+                "ok": true,
+                "text": "node /org/kde {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node dolphin {\n  };\n};\n"
+              },
+              "children": {
+                "/org/kde//org/kde": {
+                  "path": "/org/kde//org/kde",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /org/kde//org/kde of service org.kde.dolphin-126: Invalid argument\n"
+                  },
+                  "children": {}
+                },
+                "/org/kde/dolphin": {
+                  "path": "/org/kde/dolphin",
+                  "introspect": {
+                    "ok": true,
+                    "text": "node /org/kde/dolphin {\n  interface org.freedesktop.Application {\n    methods:\n      @org.qtproject.QtDBus.QtTypeName.In0(\"QVariantMap\")\n      Activate(in  a{sv} platform-data);\n      @org.qtproject.QtDBus.QtTypeName.In1(\"QVariantMap\")\n      Open(in  as uris,\n           in  a{sv} platform-data);\n      @org.qtproject.QtDBus.QtTypeName.In2(\"QVariantMap\")\n      ActivateAction(in  s action_name,\n                     in  av parameter,\n                     in  a{sv} platform-data);\n    signals:\n    properties:\n  };\n  interface org.kde.KDBusService {\n    methods:\n      @org.qtproject.QtDBus.QtTypeName.In2(\"QVariantMap\")\n      CommandLine(in  as arguments,\n                  in  s working-dir,\n                  in  a{sv} platform-data,\n                  out i exit-status);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+                  },
+                  "children": {
+                    "/org/kde/dolphin//org/kde/dolphin": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "org.kde.kate-127": {
+      "path": "/",
+      "introspect": {
+        "ok": true,
+        "text": "node / {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node MainApplication {\n  };\n  node kate {\n  };\n  node org {\n  };\n};\n"
+      },
+      "children": {
+        "//": {
+          "path": "//",
+          "introspect": {
+            "ok": false,
+            "text": "Failed to introspect object // of service org.kde.kate-127: Invalid argument\n"
+          },
+          "children": {}
+        },
+        "/MainApplication": {
+          "path": "/MainApplication",
+          "introspect": {
+            "ok": true,
+            "text": "node /MainApplication {\n  interface org.qtproject.Qt.QApplication {\n    methods:\n      setStyleSheet(in  s sheet);\n      setAutoSipEnabled(in  b enabled);\n      closeAllWindows();\n      aboutQt();\n    signals:\n    properties:\n      readwrite i cursorFlashTime = 1000;\n      readwrite i doubleClickInterval = 400;\n      readwrite i keyboardInputInterval = 400;\n      readwrite i wheelScrollLines = 3;\n      readwrite i startDragTime = 500;\n      readwrite i startDragDistance = 10;\n      readwrite s styleSheet = '';\n      readwrite b autoSipEnabled = true;\n  };\n  interface org.qtproject.Qt.QGuiApplication {\n    methods:\n      setBadgeNumber(in  x number);\n    signals:\n    properties:\n      readwrite s applicationDisplayName = 'Kate';\n      readwrite s desktopFileName = 'org.kde.kate';\n      readonly s platformName = 'wayland';\n      readwrite b quitOnLastWindowClosed = true;\n  };\n  interface org.qtproject.Qt.QCoreApplication {\n    methods:\n      quit();\n      exit(in  i retcode);\n      exit();\n    signals:\n    properties:\n      readwrite s applicationName = 'kate';\n      readwrite s applicationVersion = '25.12.3';\n      readwrite s organizationName = '';\n      readwrite s organizationDomain = 'kde.org';\n      readwrite b quitLockEnabled = true;\n  };\n  interface org.kde.Kate.Application {\n    methods:\n      openUrl(in  s url,\n              in  s encoding,\n              out b arg_0);\n      tokenOpenUrl(in  s url,\n                   in  s encoding,\n                   out s arg_0);\n      openUrl(in  s url,\n              in  s encoding,\n              in  b isTempFile,\n              out b arg_0);\n      tokenOpenUrl(in  s url,\n                   in  s encoding,\n                   in  b isTempFile,\n                   out s arg_0);\n      tokenOpenUrlAt(in  s url,\n                     in  i line,\n                     in  i column,\n                     in  s encoding,\n                     in  b isTempFile,\n                     out s arg_0);\n      setCursor(in  i line,\n                in  i column,\n                out b arg_0);\n      openInput(in  s text,\n                in  s encoding,\n                out b arg_0);\n      activateSession(in  s session,\n                      out b arg_0);\n      activate(in  s token);\n      activate();\n    signals:\n      exiting();\n      documentClosed(s token);\n    properties:\n      readonly s activeSession = '';\n      readonly x lastActivationChange = 1798734340939;\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+          },
+          "children": {
+            "/MainApplication//MainApplication": {
+              "path": "/MainApplication//MainApplication",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /MainApplication//MainApplication of service org.kde.kate-127: Invalid argument\n"
+              },
+              "children": {}
+            }
+          }
+        },
+        "/kate": {
+          "path": "/kate",
+          "introspect": {
+            "ok": true,
+            "text": "node /kate {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node MainWindow_1 {\n  };\n};\n"
+          },
+          "children": {
+            "/kate//kate": {
+              "path": "/kate//kate",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /kate//kate of service org.kde.kate-127: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/kate/MainWindow_1": {
+              "path": "/kate/MainWindow_1",
+              "introspect": {
+                "ok": true,
+                "text": "node /kate/MainWindow_1 {\n  interface org.kde.kate.KateMainWindow {\n    methods:\n      @org.qtproject.QtDBus.QtTypeName.In0(\"QVariantMap\")\n      showMessage(in  a{sv} map,\n                  out b arg_0);\n    signals:\n    properties:\n  };\n  interface org.kde.kate.KateMDI.MainWindow {\n    methods:\n      setSidebarsVisible(in  b visible);\n      hideToolViews();\n    signals:\n    properties:\n  };\n  interface org.kde.kate.KParts.MainWindow {\n    methods:\n      configureToolbars();\n    signals:\n    properties:\n  };\n  interface org.kde.kate.KXmlGuiWindow {\n    methods:\n      configureToolbars();\n      slotStateChanged(in  s newstate);\n      slotStateChanged(in  s newstate,\n                       in  b reverse);\n      isToolBarVisible(in  s name,\n                       out b arg_0);\n      setToolBarVisible(in  s name,\n                        in  b visible);\n    signals:\n    properties:\n      readonly b hasMenuBar = true;\n      readonly b autoSaveSettings = false;\n      readonly s autoSaveGroup = '';\n      readwrite b standardToolBarMenuEnabled = true;\n      readonly as toolBars = ['mainToolBar', 'hamburgerBar'];\n  };\n  interface org.kde.kate.KMainWindow {\n    methods:\n      setCaption(in  s caption);\n      setCaption(in  s caption,\n                 in  b modified);\n      setPlainCaption(in  s caption);\n      appHelpActivated();\n      setSettingsDirty();\n    signals:\n    properties:\n      readonly b hasMenuBar = true;\n      readonly b autoSaveSettings = false;\n      readonly s autoSaveGroup = '';\n  };\n  interface org.qtproject.Qt.QMainWindow {\n    methods:\n      setAnimated(in  b enabled);\n      setDockNestingEnabled(in  b enabled);\n      setUnifiedTitleAndToolBarOnMac(in  b set);\n    signals:\n    properties:\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) iconSize = (22, 22);\n      readwrite b animated = true;\n      readwrite b documentMode = false;\n      readwrite b dockNestingEnabled = false;\n      readwrite b unifiedTitleAndToolBarOnMac = false;\n  };\n  interface org.qtproject.Qt.QWidget {\n    methods:\n      setEnabled(in  b arg_0);\n      setDisabled(in  b arg_0);\n      setWindowModified(in  b arg_0);\n      setWindowTitle(in  s arg_0);\n      setStyleSheet(in  s styleSheet);\n      setFocus();\n      update();\n      repaint();\n      setVisible(in  b visible);\n      setHidden(in  b hidden);\n      show();\n      hide();\n      showMinimized();\n      showMaximized();\n      showFullScreen();\n      showNormal();\n      close(out b arg_0);\n      raise();\n      lower();\n    signals:\n    properties:\n      readonly b modal = false;\n      readwrite b enabled = true;\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readwrite (iiii) geometry = (0, 0, 800, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) frameGeometry = (0, 0, 800, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) normalGeometry = (0, 0, 800, 480);\n      readonly i x = 0;\n      readonly i y = 0;\n      @org.qtproject.QtDBus.QtTypeName(\"QPoint\")\n      readwrite (ii) pos = (0, 0);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) frameSize = (800, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) size = (800, 480);\n      readonly i width = 800;\n      readonly i height = 480;\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) rect = (0, 0, 800, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) childrenRect = (0, 0, 800, 480);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) minimumSize = (296, 286);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) maximumSize = (16777215, 16777215);\n      readwrite i minimumWidth = 296;\n      readwrite i minimumHeight = 286;\n      readwrite i maximumWidth = 16777215;\n      readwrite i maximumHeight = 16777215;\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) sizeIncrement = (0, 0);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) baseSize = (0, 0);\n      readwrite b mouseTracking = false;\n      readwrite b tabletTracking = false;\n      readonly b isActiveWindow = true;\n      readonly b focus = false;\n      readwrite b updatesEnabled = true;\n      readwrite b visible = true;\n      readonly b minimized = false;\n      readonly b maximized = false;\n      readonly b fullScreen = false;\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) sizeHint = (800, 600);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) minimumSizeHint = (296, 286);\n      readwrite b acceptDrops = true;\n      readwrite s windowTitle = 'README.md [*]';\n      readwrite s windowIconText = '';\n      readwrite d windowOpacity = 1.0;\n      readwrite b windowModified = false;\n      readwrite s toolTip = '';\n      readwrite i toolTipDuration = -1;\n      readwrite s statusTip = '';\n      readwrite s whatsThis = '';\n      readwrite s accessibleName = '';\n      readwrite s accessibleDescription = '';\n      readwrite s accessibleIdentifier = '';\n      readwrite b autoFillBackground = false;\n      readwrite s styleSheet = '';\n      readwrite s windowFilePath = '/home/repo/README.md';\n  };\n  interface org.kde.KMainWindow {\n    methods:\n      actions(out as arg_0);\n      activateAction(in  s action,\n                     out b arg_0);\n      disableAction(in  s action,\n                    out b arg_0);\n      enableAction(in  s action,\n                   out b arg_0);\n      actionIsEnabled(in  s action,\n                      out b arg_0);\n      actionToolTip(in  s action,\n                    out s arg_0);\n      winId(out x arg_0);\n      grabWindowToClipBoard();\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAl"
+              },
+              "children": {
+                "/kate/MainWindow_1//kate/MainWindow_1": {
+                  "path": "/kate/MainWindow_1//kate/MainWindow_1",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /kate/MainWindow_1//kate/MainWindow_1 of service org.kde.kate-127: Invalid argument\n"
+                  },
+                  "children": {}
+                }
+              }
+            }
+          }
+        },
+        "/org": {
+          "path": "/org",
+          "introspect": {
+            "ok": true,
+            "text": "node /org {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node kde {\n  };\n};\n"
+          },
+          "children": {
+            "/org//org": {
+              "path": "/org//org",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /org//org of service org.kde.kate-127: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/org/kde": {
+              "path": "/org/kde",
+              "introspect": {
+                "ok": true,
+                "text": "node /org/kde {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node kate {\n  };\n};\n"
+              },
+              "children": {
+                "/org/kde//org/kde": {
+                  "path": "/org/kde//org/kde",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /org/kde//org/kde of service org.kde.kate-127: Invalid argument\n"
+                  },
+                  "children": {}
+                },
+                "/org/kde/kate": {
+                  "path": "/org/kde/kate",
+                  "introspect": {
+                    "ok": true,
+                    "text": "node /org/kde/kate {\n  interface org.freedesktop.Application {\n    methods:\n      @org.qtproject.QtDBus.QtTypeName.In0(\"QVariantMap\")\n      Activate(in  a{sv} platform-data);\n      @org.qtproject.QtDBus.QtTypeName.In1(\"QVariantMap\")\n      Open(in  as uris,\n           in  a{sv} platform-data);\n      @org.qtproject.QtDBus.QtTypeName.In2(\"QVariantMap\")\n      ActivateAction(in  s action_name,\n                     in  av parameter,\n                     in  a{sv} platform-data);\n    signals:\n    properties:\n  };\n  interface org.kde.KDBusService {\n    methods:\n      @org.qtproject.QtDBus.QtTypeName.In2(\"QVariantMap\")\n      CommandLine(in  as arguments,\n                  in  s working-dir,\n                  in  a{sv} platform-data,\n                  out i exit-status);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+                  },
+                  "children": {
+                    "/org/kde/kate//org/kde/kate": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "org.kde.konsole-125": {
+      "path": "/",
+      "introspect": {
+        "ok": true,
+        "text": "node / {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node MainApplication {\n  };\n  node Sessions {\n  };\n  node Windows {\n  };\n  node konsole {\n  };\n  node org {\n  };\n};\n"
+      },
+      "children": {
+        "//": {
+          "path": "//",
+          "introspect": {
+            "ok": false,
+            "text": "Failed to introspect object // of service org.kde.konsole-125: Invalid argument\n"
+          },
+          "children": {}
+        },
+        "/MainApplication": {
+          "path": "/MainApplication",
+          "introspect": {
+            "ok": true,
+            "text": "node /MainApplication {\n  interface org.qtproject.Qt.QApplication {\n    methods:\n      setStyleSheet(in  s sheet);\n      setAutoSipEnabled(in  b enabled);\n      closeAllWindows();\n      aboutQt();\n    signals:\n    properties:\n      readwrite i cursorFlashTime = 1000;\n      readwrite i doubleClickInterval = 400;\n      readwrite i keyboardInputInterval = 400;\n      readwrite i wheelScrollLines = 3;\n      readwrite i startDragTime = 500;\n      readwrite i startDragDistance = 10;\n      readwrite s styleSheet = '';\n      readwrite b autoSipEnabled = true;\n  };\n  interface org.qtproject.Qt.QGuiApplication {\n    methods:\n      setBadgeNumber(in  x number);\n    signals:\n    properties:\n      readwrite s applicationDisplayName = 'Konsole';\n      readwrite s desktopFileName = 'org.kde.konsole';\n      readonly s platformName = 'wayland';\n      readwrite b quitOnLastWindowClosed = true;\n  };\n  interface org.qtproject.Qt.QCoreApplication {\n    methods:\n      quit();\n      exit(in  i retcode);\n      exit();\n    signals:\n    properties:\n      readwrite s applicationName = 'konsole';\n      readwrite s applicationVersion = '25.12.3';\n      readwrite s organizationName = '';\n      readwrite s organizationDomain = 'kde.org';\n      readwrite b quitLockEnabled = true;\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+          },
+          "children": {
+            "/MainApplication//MainApplication": {
+              "path": "/MainApplication//MainApplication",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /MainApplication//MainApplication of service org.kde.konsole-125: Invalid argument\n"
+              },
+              "children": {}
+            }
+          }
+        },
+        "/Sessions": {
+          "path": "/Sessions",
+          "introspect": {
+            "ok": true,
+            "text": "node /Sessions {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node 1 {\n  };\n};\n"
+          },
+          "children": {
+            "/Sessions//Sessions": {
+              "path": "/Sessions//Sessions",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /Sessions//Sessions of service org.kde.konsole-125: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/Sessions/1": {
+              "path": "/Sessions/1",
+              "introspect": {
+                "ok": true,
+                "text": "node /Sessions/1 {\n  interface org.kde.konsole.Session {\n    methods:\n      environment(out as arg_0);\n      setEnvironment(in  as environment);\n      setMonitorPrompt(in  b arg_0);\n      isMonitorPrompt(out b arg_0);\n      setMonitorActivity(in  b arg_0);\n      isMonitorActivity(out b arg_0);\n      setMonitorSilence(in  b arg_0);\n      isMonitorSilence(out b arg_0);\n      setMonitorSilenceSeconds(in  i seconds);\n      setFlowControlEnabled(in  b enabled);\n      flowControlEnabled(out b arg_0);\n      sendText(in  s text);\n      runCommand(in  s command);\n      sendMouseEvent(in  i buttons,\n                     in  i column,\n                     in  i line,\n                     in  i eventType);\n      processId(out i arg_0);\n      foregroundProcessId(out i arg_0);\n      setCodec(in  ay name,\n               out b arg_0);\n      codec(out ay arg_0);\n      setTitle(in  i role,\n               in  s title);\n      title(in  i role,\n            out s arg_0);\n      shellSessionId(out s arg_0);\n      setTabTitleFormat(in  i context,\n                        in  s format);\n      tabTitleFormat(in  i context,\n                     out s arg_0);\n      setHistorySize(in  i lines);\n      historySize(out i arg_0);\n      setProfile(in  s profileName);\n      profile(out s arg_0);\n      copyInputToAllSessions(out b arg_0);\n      @org.qtproject.QtDBus.QtTypeName.In0(\"QList<int>\")\n      copyInputToSessions(in  ai sessions,\n                          out b arg_0);\n      copyInputToNone(out b arg_0);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QList<int>\")\n      copyingSessions(out ai arg_0);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QList<int>\")\n      feederSessions(out ai arg_0);\n      getAllDisplayedText(in  b removeTrailingEmptyLines,\n                          out s arg_0);\n      getAllDisplayedText(out s arg_0);\n      getAllDisplayedTextList(in  b removeTrailingEmptyLines,\n                              out as arg_0);\n      getAllDisplayedTextList(out as arg_0);\n      getDisplayedText(in  i startLineOffset,\n                       in  i endLineOffset,\n                       out s arg_0);\n      getDisplayedTextList(in  i startLineOffset,\n                           in  i endLineOffset,\n                           out as arg_0);\n      activationToken(in  s cookieForRequest,\n                      out s arg_0);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+              },
+              "children": {
+                "/Sessions/1//Sessions/1": {
+                  "path": "/Sessions/1//Sessions/1",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /Sessions/1//Sessions/1 of service org.kde.konsole-125: Invalid argument\n"
+                  },
+                  "children": {}
+                }
+              }
+            }
+          }
+        },
+        "/Windows": {
+          "path": "/Windows",
+          "introspect": {
+            "ok": true,
+            "text": "node /Windows {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node 1 {\n  };\n};\n"
+          },
+          "children": {
+            "/Windows//Windows": {
+              "path": "/Windows//Windows",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /Windows//Windows of service org.kde.konsole-125: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/Windows/1": {
+              "path": "/Windows/1",
+              "introspect": {
+                "ok": true,
+                "text": "node /Windows/1 {\n  interface org.kde.konsole.Window {\n    methods:\n      sessionCount(out i arg_0);\n      sessionList(out as arg_0);\n      currentSession(out i arg_0);\n      setCurrentSession(in  i sessionId);\n      newSession(out i arg_0);\n      newSession(in  s profile,\n                 out i arg_0);\n      newSession(in  s profile,\n                 in  s directory,\n                 out i arg_0);\n      defaultProfile(out s arg_0);\n      setDefaultProfile(in  s profile);\n      profileList(out as arg_0);\n      nextSession();\n      prevSession();\n      moveSessionLeft();\n      moveSessionRight();\n      setTabWidthToText(in  b arg_0);\n      saveLayoutFile();\n      loadLayoutFile();\n      loadLayout(in  s File);\n      viewHierarchy(out as arg_0);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QList<double>\")\n      getSplitProportions(in  i splitterId,\n                          out ad arg_0);\n      createSplit(in  i viewId,\n                  in  b horizontalSplit,\n                  out b arg_0);\n      createSplitWithExisting(in  i targetSplitterId,\n                              in  as widgetInfos,\n                              in  i idx,\n                              in  b horizontalSplit,\n                              out b arg_0);\n      setCurrentView(in  i viewId,\n                     out b arg_0);\n      @org.qtproject.QtDBus.QtTypeName.In1(\"QList<double>\")\n      resizeSplits(in  i splitterId,\n                   in  ad percentages,\n                   out b arg_0);\n      moveSplitter(in  i splitterId,\n                   in  i targetSplitterId,\n                   in  i idx,\n                   out b arg_0);\n      moveView(in  i viewId,\n               in  i targetSplitterId,\n               in  i idx,\n               out b arg_0);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+              },
+              "children": {
+                "/Windows/1//Windows/1": {
+                  "path": "/Windows/1//Windows/1",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /Windows/1//Windows/1 of service org.kde.konsole-125: Invalid argument\n"
+                  },
+                  "children": {}
+                }
+              }
+            }
+          }
+        },
+        "/konsole": {
+          "path": "/konsole",
+          "introspect": {
+            "ok": true,
+            "text": "node /konsole {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node MainWindow_1 {\n  };\n};\n"
+          },
+          "children": {
+            "/konsole//konsole": {
+              "path": "/konsole//konsole",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /konsole//konsole of service org.kde.konsole-125: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/konsole/MainWindow_1": {
+              "path": "/konsole/MainWindow_1",
+              "introspect": {
+                "ok": true,
+                "text": "node /konsole/MainWindow_1 {\n  interface org.kde.konsole.Konsole.MainWindow {\n    methods:\n      viewFullScreen(in  b fullScreen);\n    signals:\n    properties:\n  };\n  interface org.kde.konsole.KXmlGuiWindow {\n    methods:\n      configureToolbars();\n      slotStateChanged(in  s newstate);\n      slotStateChanged(in  s newstate,\n                       in  b reverse);\n      isToolBarVisible(in  s name,\n                       out b arg_0);\n      setToolBarVisible(in  s name,\n                        in  b visible);\n    signals:\n    properties:\n      readonly b hasMenuBar = true;\n      readonly b autoSaveSettings = true;\n      readonly s autoSaveGroup = 'MainWindow';\n      readwrite b standardToolBarMenuEnabled = true;\n      readonly as toolBars = ['mainToolBar', 'sessionToolbar'];\n  };\n  interface org.kde.konsole.KMainWindow {\n    methods:\n      setCaption(in  s caption);\n      setCaption(in  s caption,\n                 in  b modified);\n      setPlainCaption(in  s caption);\n      appHelpActivated();\n      setSettingsDirty();\n    signals:\n    properties:\n      readonly b hasMenuBar = true;\n      readonly b autoSaveSettings = true;\n      readonly s autoSaveGroup = 'MainWindow';\n  };\n  interface org.qtproject.Qt.QMainWindow {\n    methods:\n      setAnimated(in  b enabled);\n      setDockNestingEnabled(in  b enabled);\n      setUnifiedTitleAndToolBarOnMac(in  b set);\n    signals:\n    properties:\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) iconSize = (22, 22);\n      readwrite b animated = true;\n      readwrite b documentMode = false;\n      readwrite b dockNestingEnabled = false;\n      readwrite b unifiedTitleAndToolBarOnMac = false;\n  };\n  interface org.qtproject.Qt.QWidget {\n    methods:\n      setEnabled(in  b arg_0);\n      setDisabled(in  b arg_0);\n      setWindowModified(in  b arg_0);\n      setWindowTitle(in  s arg_0);\n      setStyleSheet(in  s styleSheet);\n      setFocus();\n      update();\n      repaint();\n      setVisible(in  b visible);\n      setHidden(in  b hidden);\n      show();\n      hide();\n      showMinimized();\n      showMaximized();\n      showFullScreen();\n      showNormal();\n      close(out b arg_0);\n      raise();\n      lower();\n    signals:\n    properties:\n      readonly b modal = false;\n      readwrite b enabled = true;\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readwrite (iiii) geometry = (0, 0, 911, 524);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) frameGeometry = (0, 0, 911, 524);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) normalGeometry = (0, 0, 911, 524);\n      readonly i x = 0;\n      readonly i y = 0;\n      @org.qtproject.QtDBus.QtTypeName(\"QPoint\")\n      readwrite (ii) pos = (0, 0);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) frameSize = (911, 524);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) size = (911, 524);\n      readonly i width = 911;\n      readonly i height = 524;\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) rect = (0, 0, 911, 524);\n      @org.qtproject.QtDBus.QtTypeName(\"QRect\")\n      readonly (iiii) childrenRect = (0, 0, 911, 524);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) minimumSize = (176, 80);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) maximumSize = (16777215, 16777215);\n      readwrite i minimumWidth = 176;\n      readwrite i minimumHeight = 80;\n      readwrite i maximumWidth = 16777215;\n      readwrite i maximumHeight = 16777215;\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) sizeIncrement = (0, 0);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readwrite (ii) baseSize = (0, 0);\n      readwrite b mouseTracking = false;\n      readwrite b tabletTracking = false;\n      readonly b isActiveWindow = false;\n      readonly b focus = false;\n      readwrite b updatesEnabled = true;\n      readwrite b visible = true;\n      readonly b minimized = false;\n      readonly b maximized = false;\n      readonly b fullScreen = false;\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) sizeHint = (911, 524);\n      @org.qtproject.QtDBus.QtTypeName(\"QSize\")\n      readonly (ii) minimumSizeHint = (176, 80);\n      readwrite b acceptDrops = true;\n      readwrite s windowTitle = 'repo : bash';\n      readwrite s windowIconText = '';\n      readwrite d windowOpacity = 1.0;\n      readwrite b windowModified = false;\n      readwrite s toolTip = '';\n      readwrite i toolTipDuration = -1;\n      readwrite s statusTip = '';\n      readwrite s whatsThis = '';\n      readwrite s accessibleName = '';\n      readwrite s accessibleDescription = '';\n      readwrite s accessibleIdentifier = '';\n      readwrite b autoFillBackground = false;\n      readwrite s styleSheet = '';\n      readwrite s windowFilePath = '';\n  };\n  interface org.kde.KMainWindow {\n    methods:\n      actions(out as arg_0);\n      activateAction(in  s action,\n                     out b arg_0);\n      disableAction(in  s action,\n                    out b arg_0);\n      enableAction(in  s action,\n                   out b arg_0);\n      actionIsEnabled(in  s action,\n                      out b arg_0);\n      actionToolTip(in  s action,\n                    out s arg_0);\n      winId(out x arg_0);\n      grabWindowToClipBoard();\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    "
+              },
+              "children": {
+                "/konsole/MainWindow_1//konsole/MainWindow_1": {
+                  "path": "/konsole/MainWindow_1//konsole/MainWindow_1",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /konsole/MainWindow_1//konsole/MainWindow_1 of service org.kde.konsole-125: Invalid argument\n"
+                  },
+                  "children": {}
+                }
+              }
+            }
+          }
+        },
+        "/org": {
+          "path": "/org",
+          "introspect": {
+            "ok": true,
+            "text": "node /org {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node kde {\n  };\n};\n"
+          },
+          "children": {
+            "/org//org": {
+              "path": "/org//org",
+              "introspect": {
+                "ok": false,
+                "text": "Failed to introspect object /org//org of service org.kde.konsole-125: Invalid argument\n"
+              },
+              "children": {}
+            },
+            "/org/kde": {
+              "path": "/org/kde",
+              "introspect": {
+                "ok": true,
+                "text": "node /org/kde {\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n  node konsole {\n  };\n};\n"
+              },
+              "children": {
+                "/org/kde//org/kde": {
+                  "path": "/org/kde//org/kde",
+                  "introspect": {
+                    "ok": false,
+                    "text": "Failed to introspect object /org/kde//org/kde of service org.kde.konsole-125: Invalid argument\n"
+                  },
+                  "children": {}
+                },
+                "/org/kde/konsole": {
+                  "path": "/org/kde/konsole",
+                  "introspect": {
+                    "ok": true,
+                    "text": "node /org/kde/konsole {\n  interface org.freedesktop.Application {\n    methods:\n      @org.qtproject.QtDBus.QtTypeName.In0(\"QVariantMap\")\n      Activate(in  a{sv} platform-data);\n      @org.qtproject.QtDBus.QtTypeName.In1(\"QVariantMap\")\n      Open(in  as uris,\n           in  a{sv} platform-data);\n      @org.qtproject.QtDBus.QtTypeName.In2(\"QVariantMap\")\n      ActivateAction(in  s action_name,\n                     in  av parameter,\n                     in  a{sv} platform-data);\n    signals:\n    properties:\n  };\n  interface org.kde.KDBusService {\n    methods:\n      @org.qtproject.QtDBus.QtTypeName.In2(\"QVariantMap\")\n      CommandLine(in  as arguments,\n                  in  s working-dir,\n                  in  a{sv} platform-data,\n                  out i exit-status);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Properties {\n    methods:\n      Get(in  s interface_name,\n          in  s property_name,\n          out v value);\n      Set(in  s interface_name,\n          in  s property_name,\n          in  v value);\n      @org.qtproject.QtDBus.QtTypeName.Out0(\"QVariantMap\")\n      GetAll(in  s interface_name,\n             out a{sv} values);\n    signals:\n      @org.qtproject.QtDBus.QtTypeName.Out1(\"QVariantMap\")\n      PropertiesChanged(s interface_name,\n                        a{sv} changed_properties,\n                        as invalidated_properties);\n    properties:\n  };\n  interface org.freedesktop.DBus.Introspectable {\n    methods:\n      Introspect(out s xml_data);\n    signals:\n    properties:\n  };\n  interface org.freedesktop.DBus.Peer {\n    methods:\n      Ping();\n      GetMachineId(out s machine_uuid);\n    signals:\n    properties:\n  };\n};\n"
+                  },
+                  "children": {
+                    "/org/kde/konsole//org/kde/konsole": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

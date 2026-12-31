@@ -1,0 +1,952 @@
+{
+  "desktop": [
+    {
+      "id": "{7c6a8f08-81b4-4071-b9e1-9a19901bc27e}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        75,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}",
+      "title": "repo \u2014 Dolphin",
+      "app": "org.kde.dolphin.desktop",
+      "active": false,
+      "cell": [
+        235.9166717529297,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        760,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{eae2c70f-a930-48c7-8320-d223d376f6f0}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        396.8333435058594,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{62be25ea-de27-427a-86b8-1d2b837c919d}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        557.75,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{f4994d50-7cc5-49a8-af91-8a3507c795f7}",
+      "title": "README.md \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        718.6666870117188,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{03548d5d-5f87-4d01-862a-e603b4a184da}",
+      "title": "Quick Settings \u2014 System Settings",
+      "app": "systemsettings.desktop",
+      "active": true,
+      "cell": [
+        879.5833129882812,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        930,
+        584
+      ],
+      "content": "live",
+      "mode": "limited"
+    }
+  ],
+  "reordered": [
+    {
+      "id": "{03548d5d-5f87-4d01-862a-e603b4a184da}",
+      "title": "Quick Settings \u2014 System Settings",
+      "app": "systemsettings.desktop",
+      "active": true,
+      "cell": [
+        75,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        930,
+        584
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{7c6a8f08-81b4-4071-b9e1-9a19901bc27e}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        235.9166717529297,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}",
+      "title": "repo \u2014 Dolphin",
+      "app": "org.kde.dolphin.desktop",
+      "active": false,
+      "cell": [
+        396.8333435058594,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        760,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{eae2c70f-a930-48c7-8320-d223d376f6f0}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        557.75,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{62be25ea-de27-427a-86b8-1d2b837c919d}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        718.6666870117188,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{f4994d50-7cc5-49a8-af91-8a3507c795f7}",
+      "title": "README.md \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        879.5833129882812,
+        14,
+        156.91666666666666,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    }
+  ],
+  "group": {
+    "entries": [
+      {
+        "count": 2,
+        "id": "stack:1",
+        "stack": true,
+        "windows": [
+          "{03548d5d-5f87-4d01-862a-e603b4a184da}",
+          "{7c6a8f08-81b4-4071-b9e1-9a19901bc27e}"
+        ]
+      },
+      {
+        "count": 1,
+        "id": "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}",
+        "stack": false,
+        "windows": [
+          "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}"
+        ]
+      },
+      {
+        "count": 1,
+        "id": "{eae2c70f-a930-48c7-8320-d223d376f6f0}",
+        "stack": false,
+        "windows": [
+          "{eae2c70f-a930-48c7-8320-d223d376f6f0}"
+        ]
+      },
+      {
+        "count": 1,
+        "id": "{62be25ea-de27-427a-86b8-1d2b837c919d}",
+        "stack": false,
+        "windows": [
+          "{62be25ea-de27-427a-86b8-1d2b837c919d}"
+        ]
+      },
+      {
+        "count": 1,
+        "id": "{f4994d50-7cc5-49a8-af91-8a3507c795f7}",
+        "stack": false,
+        "windows": [
+          "{f4994d50-7cc5-49a8-af91-8a3507c795f7}"
+        ]
+      }
+    ],
+    "ok": true,
+    "order": [
+      "{03548d5d-5f87-4d01-862a-e603b4a184da}",
+      "{7c6a8f08-81b4-4071-b9e1-9a19901bc27e}",
+      "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}",
+      "{eae2c70f-a930-48c7-8320-d223d376f6f0}",
+      "{62be25ea-de27-427a-86b8-1d2b837c919d}",
+      "{f4994d50-7cc5-49a8-af91-8a3507c795f7}"
+    ]
+  },
+  "collapsed": [
+    {
+      "id": "{7c6a8f08-81b4-4071-b9e1-9a19901bc27e}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stack": "stack:1",
+      "count": 2,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "cached",
+      "mode": "cached"
+    },
+    {
+      "id": "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}",
+      "title": "repo \u2014 Dolphin",
+      "app": "org.kde.dolphin.desktop",
+      "active": false,
+      "cell": [
+        304.5,
+        14,
+        158,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        760,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{eae2c70f-a930-48c7-8320-d223d376f6f0}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        466.5,
+        14,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{62be25ea-de27-427a-86b8-1d2b837c919d}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        635.5,
+        14,
+        173,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{f4994d50-7cc5-49a8-af91-8a3507c795f7}",
+      "title": "README.md \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        812.5,
+        14,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{03548d5d-5f87-4d01-862a-e603b4a184da}",
+      "title": "Quick Settings \u2014 System Settings",
+      "app": "systemsettings.desktop",
+      "active": true,
+      "cell": [
+        133.5,
+        14,
+        167,
+        108
+      ],
+      "stack": "stack:1",
+      "count": 2,
+      "rep": "preview",
+      "source": [
+        930,
+        584
+      ],
+      "content": "live",
+      "mode": "limited"
+    }
+  ],
+  "visible_collapsed": [
+    {
+      "id": "{03548d5d-5f87-4d01-862a-e603b4a184da}",
+      "title": "Quick Settings \u2014 System Settings",
+      "app": "systemsettings.desktop",
+      "active": true,
+      "cell": [
+        133.5,
+        14,
+        167,
+        108
+      ],
+      "stack": "stack:1",
+      "count": 2,
+      "rep": "preview",
+      "source": [
+        930,
+        584
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}",
+      "title": "repo \u2014 Dolphin",
+      "app": "org.kde.dolphin.desktop",
+      "active": false,
+      "cell": [
+        304.5,
+        14,
+        158,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        760,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{eae2c70f-a930-48c7-8320-d223d376f6f0}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        466.5,
+        14,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{62be25ea-de27-427a-86b8-1d2b837c919d}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        635.5,
+        14,
+        173,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{f4994d50-7cc5-49a8-af91-8a3507c795f7}",
+      "title": "README.md \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        812.5,
+        14,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    }
+  ],
+  "expanded": [
+    {
+      "id": "{7c6a8f08-81b4-4071-b9e1-9a19901bc27e}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        632.25,
+        22,
+        140,
+        108
+      ],
+      "stack": "stack:1",
+      "count": 2,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}",
+      "title": "repo \u2014 Dolphin",
+      "app": "org.kde.dolphin.desktop",
+      "active": false,
+      "cell": [
+        219.5,
+        162,
+        158,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        760,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{eae2c70f-a930-48c7-8320-d223d376f6f0}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        381.5,
+        162,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{62be25ea-de27-427a-86b8-1d2b837c919d}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        550.5,
+        162,
+        173,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{f4994d50-7cc5-49a8-af91-8a3507c795f7}",
+      "title": "README.md \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        727.5,
+        162,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{03548d5d-5f87-4d01-862a-e603b4a184da}",
+      "title": "Quick Settings \u2014 System Settings",
+      "app": "systemsettings.desktop",
+      "active": true,
+      "cell": [
+        484.25,
+        22,
+        140,
+        108
+      ],
+      "stack": "stack:1",
+      "count": 2,
+      "rep": "preview",
+      "source": [
+        930,
+        584
+      ],
+      "content": "live",
+      "mode": "limited"
+    }
+  ],
+  "layout": {
+    "chrome": [
+      143,
+      154,
+      970.5,
+      124
+    ],
+    "chrome_color": [
+      32,
+      36,
+      39
+    ],
+    "controls": [],
+    "desktop": [
+      1280,
+      720
+    ],
+    "desktop_color": [
+      54,
+      57,
+      59
+    ],
+    "ok": true,
+    "show_desktop": [
+      1073.5,
+      168,
+      28,
+      96
+    ],
+    "taskbar": [
+      1256,
+      284
+    ],
+    "tray": [
+      916,
+      158,
+      151.5,
+      116
+    ],
+    "treatment": "swan",
+    "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+  },
+  "recollapsed": [
+    {
+      "id": "{7c6a8f08-81b4-4071-b9e1-9a19901bc27e}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stack": "stack:1",
+      "count": 2,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "cached",
+      "mode": "cached"
+    },
+    {
+      "id": "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}",
+      "title": "repo \u2014 Dolphin",
+      "app": "org.kde.dolphin.desktop",
+      "active": false,
+      "cell": [
+        304.5,
+        14,
+        158,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        760,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{eae2c70f-a930-48c7-8320-d223d376f6f0}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        466.5,
+        14,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{62be25ea-de27-427a-86b8-1d2b837c919d}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        635.5,
+        14,
+        173,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{f4994d50-7cc5-49a8-af91-8a3507c795f7}",
+      "title": "README.md \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        812.5,
+        14,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{03548d5d-5f87-4d01-862a-e603b4a184da}",
+      "title": "Quick Settings \u2014 System Settings",
+      "app": "systemsettings.desktop",
+      "active": true,
+      "cell": [
+        133.5,
+        14,
+        167,
+        108
+      ],
+      "stack": "stack:1",
+      "count": 2,
+      "rep": "preview",
+      "source": [
+        930,
+        584
+      ],
+      "content": "live",
+      "mode": "limited"
+    }
+  ],
+  "visible_recollapsed": [
+    {
+      "id": "{03548d5d-5f87-4d01-862a-e603b4a184da}",
+      "title": "Quick Settings \u2014 System Settings",
+      "app": "systemsettings.desktop",
+      "active": true,
+      "cell": [
+        133.5,
+        14,
+        167,
+        108
+      ],
+      "stack": "stack:1",
+      "count": 2,
+      "rep": "preview",
+      "source": [
+        930,
+        584
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{9dbd91bc-a5ba-4ad5-a115-b558c97b63d9}",
+      "title": "repo \u2014 Dolphin",
+      "app": "org.kde.dolphin.desktop",
+      "active": false,
+      "cell": [
+        304.5,
+        14,
+        158,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        760,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{eae2c70f-a930-48c7-8320-d223d376f6f0}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        466.5,
+        14,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{62be25ea-de27-427a-86b8-1d2b837c919d}",
+      "title": "repo : bash \u2014 Konsole",
+      "app": "org.kde.konsole.desktop",
+      "active": false,
+      "cell": [
+        635.5,
+        14,
+        173,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        911,
+        552
+      ],
+      "content": "live",
+      "mode": "limited"
+    },
+    {
+      "id": "{f4994d50-7cc5-49a8-af91-8a3507c795f7}",
+      "title": "README.md \u2014 Kate",
+      "app": "org.kde.kate.desktop",
+      "active": false,
+      "cell": [
+        812.5,
+        14,
+        165,
+        108
+      ],
+      "stack": "",
+      "count": 0,
+      "rep": "preview",
+      "source": [
+        800,
+        508
+      ],
+      "content": "live",
+      "mode": "limited"
+    }
+  ]
+}

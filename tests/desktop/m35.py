@@ -334,9 +334,11 @@ def test(s):
     s.check("overflow_wheel_reveals_later_cells", wheeled["viewport"] > before + 1
             and later["cell"][0] >= area[0] - 1, overflow=wheeled, cell=later["cell"])
     c("scroll", 0)
-    start = s.win(extras[2][1])["cell"]
-    c("drag", f"{start[0] + start[2] / 2},{start[1] + start[3] / 2}",
-      f"{start[0] + start[2] / 2 - 180},{start[1] + start[3] / 2}")
+    area = c("list")["overflow"]["area"]
+    # Window drag now reorders. Overflow still scrolls from unused space.
+    scroll_y = area[1] + area[3] - 6
+    c("drag", f"{area[0] + area[2] / 2},{scroll_y}",
+      f"{area[0] + area[2] / 2 - 180},{scroll_y}")
     dragged = wait_for(lambda: c("list")["overflow"]["viewport"] > 1 and c("list")["overflow"], 3) or c("list")["overflow"]
     s.check("overflow_drag_scrolls", dragged["viewport"] > 1, overflow=dragged)
     c("scroll", 0)

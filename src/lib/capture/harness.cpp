@@ -181,26 +181,92 @@ void ScheduledHarness::poll()
         send(QEvent::MouseButtonRelease, to, Qt::LeftButton, Qt::NoButton);
         return reply(seq, {{QStringLiteral("ok"), true}});
     }
+    if (verb == QLatin1String("draghold")) {
+        // draghold x1,y1 x2,y2 presses and moves without releasing, so a
+        // screenshot can show insertion or grouping feedback.
+        const QPointF from(id.section(QLatin1Char(','), 0, 0).toDouble(), id.section(QLatin1Char(','), 1, 1).toDouble());
+        const QPointF to(rest.section(QLatin1Char(','), 0, 0).toDouble(), rest.section(QLatin1Char(','), 1, 1).toDouble());
+        const auto send = [&](QEvent::Type type, const QPointF &at, Qt::MouseButton button, Qt::MouseButtons held) {
+            const QPointF global = window->mapToGlobal(at);
+            QMouseEvent e(type, at, at, global, button, held, Qt::NoModifier, QPointingDevice::primaryPointingDevice());
+            e.setTimestamp(QDateTime::currentMSecsSinceEpoch());
+            QCoreApplication::sendEvent(window, &e);
+        };
+        send(QEvent::MouseMove, from, Qt::NoButton, Qt::NoButton);
+        send(QEvent::MouseButtonPress, from, Qt::LeftButton, Qt::LeftButton);
+        for (int i = 1; i <= 6; ++i) {
+            const QPointF at(from.x() + (to.x() - from.x()) * i / 6.0, from.y() + (to.y() - from.y()) * i / 6.0);
+            send(QEvent::MouseMove, at, Qt::NoButton, Qt::LeftButton);
+        }
+        return reply(seq, {{QStringLiteral("ok"), true}});
+    }
+    if (verb == QLatin1String("dragrelease")) {
+        const QPointF at(id.section(QLatin1Char(','), 0, 0).toDouble(), id.section(QLatin1Char(','), 1, 1).toDouble());
+        const QPointF global = window->mapToGlobal(at);
+        QMouseEvent move(QEvent::MouseMove, at, at, global, Qt::NoButton, Qt::LeftButton, Qt::NoModifier,
+                         QPointingDevice::primaryPointingDevice());
+        move.setTimestamp(QDateTime::currentMSecsSinceEpoch());
+        QCoreApplication::sendEvent(window, &move);
+        QMouseEvent release(QEvent::MouseButtonRelease, at, at, global, Qt::LeftButton, Qt::NoButton, Qt::NoModifier,
+                            QPointingDevice::primaryPointingDevice());
+        release.setTimestamp(QDateTime::currentMSecsSinceEpoch());
+        QCoreApplication::sendEvent(window, &release);
+        return reply(seq, {{QStringLiteral("ok"), true}});
+    }
+    if (verb == QLatin1String("dragcancel")) {
+        const QPointF from(id.section(QLatin1Char(','), 0, 0).toDouble(), id.section(QLatin1Char(','), 1, 1).toDouble());
+        const QPointF to(rest.section(QLatin1Char(','), 0, 0).toDouble(), rest.section(QLatin1Char(','), 1, 1).toDouble());
+        const auto send = [&](QEvent::Type type, const QPointF &at, Qt::MouseButton button, Qt::MouseButtons held) {
+            const QPointF global = window->mapToGlobal(at);
+            QMouseEvent e(type, at, at, global, button, held, Qt::NoModifier, QPointingDevice::primaryPointingDevice());
+            e.setTimestamp(QDateTime::currentMSecsSinceEpoch());
+            QCoreApplication::sendEvent(window, &e);
+        };
+        send(QEvent::MouseMove, from, Qt::NoButton, Qt::NoButton);
+        send(QEvent::MouseButtonPress, from, Qt::LeftButton, Qt::LeftButton);
+        for (int i = 1; i <= 6; ++i) {
+            const QPointF at(from.x() + (to.x() - from.x()) * i / 6.0, from.y() + (to.y() - from.y()) * i / 6.0);
+            send(QEvent::MouseMove, at, Qt::NoButton, Qt::LeftButton);
+        }
+        QKeyEvent press(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+        QKeyEvent release(QEvent::KeyRelease, Qt::Key_Escape, Qt::NoModifier);
+        QCoreApplication::sendEvent(window, &press);
+        QCoreApplication::sendEvent(window, &release);
+        send(QEvent::MouseButtonRelease, to, Qt::LeftButton, Qt::NoButton);
+        return reply(seq, {{QStringLiteral("ok"), true}});
+    }
     if (verb == QLatin1String("key")) {
-        const int key = id == QLatin1String("escape") ? Qt::Key_Escape : id == QLatin1String("down") ? Qt::Key_Down
-            : id == QLatin1String("up") ? Qt::Key_Up : id == QLatin1String("return") ? Qt::Key_Return
-            : id == QLatin1String("space") ? Qt::Key_Space : id == QLatin1String("left") ? Qt::Key_Left
-            : id == QLatin1String("right") ? Qt::Key_Right : id == QLatin1String("tab") ? Qt::Key_Tab
-            : id == QLatin1String("menu") ? Qt::Key_Menu : id == QLatin1String("delete") ? Qt::Key_Delete
-            : id == QLatin1String("f10") ? Qt::Key_F10 : 0;
-        const Qt::KeyboardModifiers modifiers = rest == QLatin1String("shift") ? Qt::ShiftModifier : Qt::NoModifier;
+        const QString keyName = id.toLower();
+        const int key = keyName == QLatin1String("escape") ? Qt::Key_Escape : keyName == QLatin1String("down") ? Qt::Key_Down
+            : keyName == QLatin1String("up") ? Qt::Key_Up : keyName == QLatin1String("return") ? Qt::Key_Return
+            : keyName == QLatin1String("space") ? Qt::Key_Space : keyName == QLatin1String("left") ? Qt::Key_Left
+            : keyName == QLatin1String("right") ? Qt::Key_Right : keyName == QLatin1String("tab") ? Qt::Key_Tab
+            : keyName == QLatin1String("menu") ? Qt::Key_Menu : keyName == QLatin1String("delete") ? Qt::Key_Delete
+            : keyName == QLatin1String("f10") ? Qt::Key_F10 : 0;
+        const Qt::KeyboardModifiers modifiers = rest == QLatin1String("shift") ? Qt::ShiftModifier
+            : rest == QLatin1String("ctrl") ? Qt::ControlModifier
+            : rest == QLatin1String("ctrlshift") ? (Qt::ControlModifier | Qt::ShiftModifier)
+            : Qt::NoModifier;
         if (key) {
-            // Deliver keys to the focused window so Services can take Escape
-            // after it becomes a separate manager window.
-            QQuickWindow *target = window;
+            // Deliver keys to the focused window so Services and overlay menus
+            // can take Escape after they become separate windows. Also deliver
+            // Escape to the taskbar so shell-owned popups still dismiss when
+            // the overlay window does not receive synthetic test keys.
+            QList<QQuickWindow *> targets;
             if (QWindow *focused = QGuiApplication::focusWindow()) {
                 if (auto *quick = qobject_cast<QQuickWindow *>(focused))
-                    target = quick;
+                    targets.append(quick);
             }
+            if (targets.isEmpty())
+                targets.append(window);
+            if (key == Qt::Key_Escape && !targets.contains(window))
+                targets.append(window);
             QKeyEvent press(QEvent::KeyPress, key, modifiers);
             QKeyEvent release(QEvent::KeyRelease, key, modifiers);
-            QCoreApplication::sendEvent(target, &press);
-            QCoreApplication::sendEvent(target, &release);
+            for (QQuickWindow *target : targets) {
+                QCoreApplication::sendEvent(target, &press);
+                QCoreApplication::sendEvent(target, &release);
+            }
         }
         return reply(seq, {{QStringLiteral("ok"), key != 0}});
     }

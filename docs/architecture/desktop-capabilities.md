@@ -46,6 +46,8 @@ Presentation does not interpret desktop files, Exec field codes, D-Bus names, KS
 | Power | Battery summary | `PowerProvider` | UPower D-Bus | UPower | UPower | None | Missing UPower is not “no battery” | `providers:*` | Portable Linux |
 | Tray items | Host third-party items | `StatusNotifierHost` | In-process watcher | StatusNotifierItem | Session D-Bus | kded watcher unused | No third-party items | `tray:*` `providers:*` | Works without plasmashell |
 | Windows | List, activate, close | Handle contract | `KWinAdapter` | KWin / plasma-workspace | `org.kde.taskmanager` | None | Empty taskbar | desktop suites | Another compositor must reimplement |
+| Show Desktop | Show or restore the desktop | `ShowDesktop` | KWin D-Bus `showDesktop` / `showingDesktop` | KWin | `org.kde.KWin` | None | Control reports unavailable | `organise:show_desktop_*` | Another compositor must reimplement |
+| Taskbar organisation | User order and manual stacks | `TaskbarOrganisation` | Session runtime file | Black Swan | Window UUIDs | None | Discovery order | `unit:organisation` `organise:*` | Independent of KDE |
 | Capture | Live previews | `CaptureView` + adapter stream | `CaptureStream` | KWin screencast, KPipeWire | KPipeWire, PipeWire | DMA-BUF | Cell placeholder | capture suites | Another compositor must reimplement |
 | Settings | Open existing modules | `DesktopSession.openSettings` | `systemsettings` / `kcmshell6` | KDE System Settings | System Settings | Individual KCMs | Open fails without inventing modules | `theme:settings_without_review_window` | KDE-specific |
 
@@ -121,7 +123,7 @@ Fixtures live in `src/platform/fake/`. They replace production adapters in unit 
 
 ## Future capabilities
 
-Bluetooth, a notification daemon, global shortcuts, a Polkit UI, display configuration inside Services, and Inspect remain future work. The [object model](object-model.md) can later treat catalogue IDs as inspectable application objects. M3.8 adds relationship grouping for Services and does not add those deferred services to the default session.
+Bluetooth, a notification daemon, a Black Swan shortcut registrar, a Polkit UI, display configuration inside Services, and Inspect remain future work. Show Desktop uses the existing KWin action and does not register a second shortcut. Nested sessions disable global shortcuts, so installed-session Meta+D validation remains outstanding. The [object model](object-model.md) can later treat catalogue IDs as inspectable application objects. M3.8 adds relationship grouping for Services and does not add those deferred services to the default session.
 
 ## Remaining coupling
 

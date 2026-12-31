@@ -36,7 +36,7 @@ SUITES = (("m32", "test"), ("m33", "test"), ("m331", "test"), ("m340", "test"),
           ("m341", "capture"), ("m341", "test"), ("m341", "persist"),
           ("m342", "scripts"), ("m342", "animations"), ("m342", "display"),
           ("m35", "test"), ("m36", "test"), ("m36", "providers"),
-          ("m37", "test"), ("m371", "test"), ("m38", "test"))
+          ("m37", "test"), ("m371", "test"), ("m38", "test"), ("m39", "test"))
 FONT_SIZES = (6, 8, 10, 14, 20, 26, 32)
 ACCENT = (60, 140, 230)
 
@@ -249,13 +249,17 @@ def menu_layout(s, wid):
         x, y, w, h = m["rect"]
         ww, wh = m["window"]
         inside = x >= 0 and y >= 0 and x + w <= ww + 0.5 and y + h <= wh + 0.5 and wh <= H
+        screen = m.get("screen") or []
+        output = m.get("output") or [W, H]
+        on_output = bool(screen) and screen[0] >= -0.5 and screen[1] >= -0.5 \
+            and screen[0] + screen[2] <= output[0] + 0.5 and screen[1] + screen[3] <= output[1] + 0.5
         cell_top = s.win(wid)["cell"][1]
         above = y + h <= cell_top + 0.5
         reachable = all(i[1] >= y - 0.5 and i[1] + i[3] <= y + h + 0.5 for i in m["items"]) or (
             m["scrollable"] and m["interactive"] and m["clipped"])
-        results[points] = {"height": round(h), "window": wh, "scrollable": m["scrollable"]}
-        s.check(f"menu_fits_at_{points}pt", applied and m["open"] and inside and above and reachable,
-                rect=m["rect"], window=m["window"], scrollable=m["scrollable"])
+        results[points] = {"height": round(h), "window": wh, "scrollable": m["scrollable"], "screen": screen}
+        s.check(f"menu_fits_at_{points}pt", applied and m["open"] and inside and above and reachable and on_output,
+                rect=m["rect"], window=m["window"], screen=screen, scrollable=m["scrollable"])
         close_menu(s, wid)
         state = c("services", "open")
         time.sleep(0.2)
@@ -293,7 +297,7 @@ def menu_layout(s, wid):
     s.check("menu_scrolls_when_constrained", m["scrollable"] and m["interactive"] and m["clipped"]
             and m["rect"][3] == 120 and m["content"] > 120, layout={k: m[k] for k in ("rect", "content", "interactive")})
     last_index = len(menu(s, wid)["items"]) - 1
-    for _ in range(last_index + 4):
+    for _ in range(last_index + 12):
         m = menu(s, wid)
         last = m["items"][last_index]
         if m["current"] == last_index and last[1] + last[3] <= m["rect"][1] + m["rect"][3] + 1:
@@ -327,14 +331,23 @@ def menu_layout(s, wid):
     last = max(shown, key=lambda w: w["cell"][0])
     time.sleep(0.5)
     x, y, w, h = s.win(last["id"])["cell"]
-    click(s, [x + w - 6, y + h / 2, 2, 2], "right")
-    wait_for(lambda: menu(s, last["id"])["open"], 3)
+    opened = False
+    for _ in range(3):
+        click(s, [x + w - 6, y + h / 2, 2, 2], "right")
+        opened = bool(wait_for(lambda: menu(s, last["id"])["open"], 3))
+        if opened:
+            break
+        time.sleep(0.3)
     time.sleep(0.5)
     m = menu(s, last["id"])
     mx, my, mw, mh = m["rect"]
+    screen = m.get("screen") or []
+    output = m.get("output") or [W, H]
+    on_output = bool(screen) and screen[0] >= -0.5 and screen[1] >= -0.5 \
+        and screen[0] + screen[2] <= output[0] + 0.5 and screen[1] + screen[3] <= output[1] + 0.5
     s.check("menu_fits_at_right_edge", m["open"] and x + w >= tray_x - 80 and mx >= 0
-            and mx + mw <= m["window"][0] + 0.5 and my >= 0, rect=m["rect"], cell=[x, y, w, h],
-            tray=tray_x, overflow=overflow)
+            and mx + mw <= m["window"][0] + 0.5 and my >= 0 and on_output, rect=m["rect"], screen=screen,
+            cell=[x, y, w, h], tray=tray_x, overflow=overflow)
     close_menu(s, last["id"])
     for p, _ in extra:
         s.drop(p)
@@ -500,6 +513,7 @@ SPEC_SUITES = {"capture": "m341-capture-{}.json", "presentation": "presentation-
                "experience": "m37-test-{}.json",
                "launch": "m371-test-{}.json",
                "layout": "m38-test-{}.json",
+               "organise": "m39-test-{}.json",
                "boundaries": "m342-boundaries.json"}
 PLATFORM_SECTION = "## Platform implementation checks"
 
@@ -548,7 +562,7 @@ def regression(args):
     m32.result_files.reserve_or_exit(out, "regression.json")
     summary = {}
     units = {}
-    for name in ("capture", "lock", "kpipewire", "services", "presentation", "layout", "relations", "config", "tray", "capabilities"):
+    for name in ("capture", "lock", "kpipewire", "services", "presentation", "layout", "popup", "organisation", "relations", "config", "tray", "capabilities"):
         r = subprocess.run([str(ROOT / f"build/custom-shell/test_{name}")], capture_output=True, text=True,
                            env=dict(os.environ, QT_QPA_PLATFORM="offscreen"))
         units[name] = {"ok": r.returncode == 0}

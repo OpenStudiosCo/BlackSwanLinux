@@ -1,0 +1,1502 @@
+{
+  "size": "1024x600",
+  "desktop": "/run/blackswan/shots/baseline-desktop.png",
+  "cases": [
+    {
+      "name": "flat-first",
+      "layout": "flat",
+      "window": "{e4d15db5-0534-43fc-8e3d-91faff97dd45}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        75,
+        14,
+        147.1,
+        108
+      ],
+      "where": "left",
+      "menu": {
+        "clipped": false,
+        "content": 271,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            83,
+            22,
+            144,
+            29
+          ],
+          [
+            83,
+            51,
+            144,
+            29
+          ],
+          [
+            83,
+            80,
+            144,
+            29
+          ],
+          [
+            83,
+            114,
+            144,
+            29
+          ],
+          [
+            83,
+            143,
+            144,
+            29
+          ],
+          [
+            83,
+            172,
+            144,
+            29
+          ],
+          [
+            83,
+            206,
+            144,
+            29
+          ],
+          [
+            83,
+            235,
+            144,
+            29
+          ],
+          [
+            83,
+            264,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "rect": [
+          79,
+          18,
+          152,
+          279
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          423
+        ]
+      },
+      "taskbar": [
+        1000,
+        423
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        0,
+        293,
+        1000,
+        124
+      ],
+      "screen": [
+        91.0,
+        195,
+        152,
+        279
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": false,
+        "off_output": false
+      },
+      "items_off_output": [],
+      "desktop_shot": "/run/blackswan/shots/flat-first.png",
+      "bar_shot": "/run/blackswan/flat-first-bar.png"
+    },
+    {
+      "name": "flat-last",
+      "layout": "flat",
+      "window": "{fc3d2a9c-ed3a-4c86-b90d-b929fbed6f99}",
+      "title": "Quick Settings \u2014 System Settings",
+      "cell": [
+        679.4000244140625,
+        14,
+        147.1,
+        108
+      ],
+      "where": "right",
+      "menu": {
+        "clipped": false,
+        "content": 242,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            826.5000244140625,
+            22,
+            144,
+            29
+          ],
+          [
+            826.5000244140625,
+            51,
+            144,
+            29
+          ],
+          [
+            826.5000244140625,
+            85,
+            144,
+            29
+          ],
+          [
+            826.5000244140625,
+            114,
+            144,
+            29
+          ],
+          [
+            826.5000244140625,
+            143,
+            144,
+            29
+          ],
+          [
+            826.5000244140625,
+            177,
+            144,
+            29
+          ],
+          [
+            826.5000244140625,
+            206,
+            144,
+            29
+          ],
+          [
+            826.5000244140625,
+            235,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "rect": [
+          822.5000244140625,
+          18,
+          152,
+          250
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          394
+        ]
+      },
+      "taskbar": [
+        1000,
+        394
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        0,
+        264,
+        1000,
+        124
+      ],
+      "screen": [
+        834.5000244140625,
+        224,
+        152,
+        250
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": false,
+        "off_output": false
+      },
+      "items_off_output": [],
+      "desktop_shot": "/run/blackswan/shots/flat-last.png",
+      "bar_shot": "/run/blackswan/flat-last-bar.png"
+    },
+    {
+      "name": "flat-middle",
+      "layout": "flat",
+      "window": "{ee6fb0b4-c7be-40cc-8069-1bfbb54d66c1}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "cell": [
+        377.20001220703125,
+        14,
+        147.1,
+        108
+      ],
+      "where": "centre",
+      "menu": {
+        "clipped": false,
+        "content": 271,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            454.75001220703126,
+            22,
+            144,
+            29
+          ],
+          [
+            454.75001220703126,
+            51,
+            144,
+            29
+          ],
+          [
+            454.75001220703126,
+            80,
+            144,
+            29
+          ],
+          [
+            454.75001220703126,
+            114,
+            144,
+            29
+          ],
+          [
+            454.75001220703126,
+            143,
+            144,
+            29
+          ],
+          [
+            454.75001220703126,
+            172,
+            144,
+            29
+          ],
+          [
+            454.75001220703126,
+            206,
+            144,
+            29
+          ],
+          [
+            454.75001220703126,
+            235,
+            144,
+            29
+          ],
+          [
+            454.75001220703126,
+            264,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "rect": [
+          450.75001220703126,
+          18,
+          152,
+          279
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          423
+        ]
+      },
+      "taskbar": [
+        1000,
+        423
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        0,
+        293,
+        1000,
+        124
+      ],
+      "screen": [
+        462.75001220703126,
+        195,
+        152,
+        279
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": false,
+        "off_output": false
+      },
+      "items_off_output": [],
+      "desktop_shot": "/run/blackswan/shots/flat-middle.png",
+      "bar_shot": "/run/blackswan/flat-middle-bar.png"
+    },
+    {
+      "name": "stacked-first",
+      "layout": "stacked",
+      "window": "{e4d15db5-0534-43fc-8e3d-91faff97dd45}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        129.5,
+        14,
+        204,
+        108
+      ],
+      "where": "left",
+      "menu": {
+        "clipped": false,
+        "content": 271,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            137.5,
+            22,
+            144,
+            29
+          ],
+          [
+            137.5,
+            51,
+            144,
+            29
+          ],
+          [
+            137.5,
+            80,
+            144,
+            29
+          ],
+          [
+            137.5,
+            114,
+            144,
+            29
+          ],
+          [
+            137.5,
+            143,
+            144,
+            29
+          ],
+          [
+            137.5,
+            172,
+            144,
+            29
+          ],
+          [
+            137.5,
+            206,
+            144,
+            29
+          ],
+          [
+            137.5,
+            235,
+            144,
+            29
+          ],
+          [
+            137.5,
+            264,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "rect": [
+          133.5,
+          18,
+          152,
+          279
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          423
+        ]
+      },
+      "taskbar": [
+        1000,
+        423
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        74,
+        293,
+        851.3000000000001,
+        124
+      ],
+      "screen": [
+        145.5,
+        195,
+        152,
+        279
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": false,
+        "off_output": false
+      },
+      "items_off_output": [],
+      "desktop_shot": "/run/blackswan/shots/stacked-first.png",
+      "bar_shot": "/run/blackswan/stacked-first-bar.png"
+    },
+    {
+      "name": "stacked-last",
+      "layout": "stacked",
+      "window": "{fc3d2a9c-ed3a-4c86-b90d-b929fbed6f99}",
+      "title": "Quick Settings \u2014 System Settings",
+      "cell": [
+        565.0399780273438,
+        14,
+        207,
+        108
+      ],
+      "where": "right",
+      "menu": {
+        "clipped": false,
+        "content": 242,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            826.5000244140625,
+            22,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            51,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            85,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            114,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            143,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            177,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            206,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            235,
+            136,
+            0
+          ]
+        ],
+        "offset": 0,
+        "open": false,
+        "rect": [
+          822.5000244140625,
+          18,
+          144,
+          250
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          136
+        ]
+      },
+      "taskbar": [
+        1000,
+        136
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        74,
+        6,
+        851.3000000000001,
+        124
+      ],
+      "screen": [
+        834.5000244140625,
+        482,
+        144,
+        250
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": true,
+        "off_output": true
+      },
+      "items_off_output": [
+        [
+          826.5000244140625,
+          143,
+          136,
+          0
+        ],
+        [
+          826.5000244140625,
+          177,
+          136,
+          0
+        ],
+        [
+          826.5000244140625,
+          206,
+          136,
+          0
+        ],
+        [
+          826.5000244140625,
+          235,
+          136,
+          0
+        ]
+      ],
+      "desktop_shot": "/run/blackswan/shots/stacked-last.png",
+      "bar_shot": "/run/blackswan/stacked-last-bar.png"
+    },
+    {
+      "name": "stacked-middle",
+      "layout": "stacked",
+      "window": "{ee6fb0b4-c7be-40cc-8069-1bfbb54d66c1}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "cell": [
+        337.260009765625,
+        14,
+        167,
+        108
+      ],
+      "where": "centre",
+      "menu": {
+        "clipped": false,
+        "content": 271,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            424.760009765625,
+            22,
+            144,
+            29
+          ],
+          [
+            424.760009765625,
+            51,
+            144,
+            29
+          ],
+          [
+            424.760009765625,
+            80,
+            144,
+            29
+          ],
+          [
+            424.760009765625,
+            114,
+            144,
+            29
+          ],
+          [
+            424.760009765625,
+            143,
+            144,
+            29
+          ],
+          [
+            424.760009765625,
+            172,
+            144,
+            29
+          ],
+          [
+            424.760009765625,
+            206,
+            144,
+            29
+          ],
+          [
+            424.760009765625,
+            235,
+            144,
+            29
+          ],
+          [
+            424.760009765625,
+            264,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "rect": [
+          420.760009765625,
+          18,
+          152,
+          279
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          423
+        ]
+      },
+      "taskbar": [
+        1000,
+        423
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        74,
+        293,
+        851.3000000000001,
+        124
+      ],
+      "screen": [
+        432.760009765625,
+        195,
+        152,
+        279
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": false,
+        "off_output": false
+      },
+      "items_off_output": [],
+      "desktop_shot": "/run/blackswan/shots/stacked-middle.png",
+      "bar_shot": "/run/blackswan/stacked-middle-bar.png"
+    },
+    {
+      "name": "angled-first",
+      "layout": "angled",
+      "window": "{e4d15db5-0534-43fc-8e3d-91faff97dd45}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        120.07140193569361,
+        15.443008096368388,
+        204,
+        108
+      ],
+      "where": "left",
+      "menu": {
+        "clipped": false,
+        "content": 271,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            128.07140193569364,
+            23.337149188438502,
+            144,
+            29
+          ],
+          [
+            128.07140193569364,
+            52.3371491884385,
+            144,
+            29
+          ],
+          [
+            128.07140193569364,
+            81.3371491884385,
+            144,
+            29
+          ],
+          [
+            128.07140193569364,
+            115.3371491884385,
+            144,
+            29
+          ],
+          [
+            128.07140193569364,
+            144.3371491884385,
+            144,
+            29
+          ],
+          [
+            128.07140193569364,
+            173.3371491884385,
+            144,
+            29
+          ],
+          [
+            128.07140193569364,
+            207.3371491884385,
+            144,
+            29
+          ],
+          [
+            128.07140193569364,
+            236.3371491884385,
+            144,
+            29
+          ],
+          [
+            128.07140193569364,
+            265.3371491884385,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "rect": [
+          124.07140193569364,
+          19.337149188438502,
+          152,
+          279
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          423
+        ]
+      },
+      "taskbar": [
+        1000,
+        423
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        53,
+        293,
+        893.6,
+        124
+      ],
+      "screen": [
+        136.07140193569364,
+        196.3371491884385,
+        152,
+        279
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": false,
+        "off_output": false
+      },
+      "items_off_output": [],
+      "desktop_shot": "/run/blackswan/shots/angled-first.png",
+      "bar_shot": "/run/blackswan/angled-first-bar.png"
+    },
+    {
+      "name": "angled-last",
+      "layout": "angled",
+      "window": "{fc3d2a9c-ed3a-4c86-b90d-b929fbed6f99}",
+      "title": "Quick Settings \u2014 System Settings",
+      "cell": [
+        582.4781562699152,
+        12.452452714642959,
+        207,
+        108
+      ],
+      "where": "right",
+      "menu": {
+        "clipped": false,
+        "content": 242,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            826.5000244140625,
+            22,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            51,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            85,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            114,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            143,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            177,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            206,
+            136,
+            0
+          ],
+          [
+            826.5000244140625,
+            235,
+            136,
+            0
+          ]
+        ],
+        "offset": 0,
+        "open": false,
+        "rect": [
+          822.5000244140625,
+          18,
+          144,
+          250
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          136
+        ]
+      },
+      "taskbar": [
+        1000,
+        136
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        35,
+        6,
+        930.24,
+        124
+      ],
+      "screen": [
+        834.5000244140625,
+        482,
+        144,
+        250
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": true,
+        "off_output": true
+      },
+      "items_off_output": [
+        [
+          826.5000244140625,
+          143,
+          136,
+          0
+        ],
+        [
+          826.5000244140625,
+          177,
+          136,
+          0
+        ],
+        [
+          826.5000244140625,
+          206,
+          136,
+          0
+        ],
+        [
+          826.5000244140625,
+          235,
+          136,
+          0
+        ]
+      ],
+      "desktop_shot": "/run/blackswan/shots/angled-last.png",
+      "bar_shot": "/run/blackswan/angled-last-bar.png"
+    },
+    {
+      "name": "angled-middle",
+      "layout": "angled",
+      "window": "{ee6fb0b4-c7be-40cc-8069-1bfbb54d66c1}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "cell": [
+        343.5199890136719,
+        14,
+        167,
+        108
+      ],
+      "where": "centre",
+      "menu": {
+        "clipped": false,
+        "content": 271,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            431.0199890136719,
+            21.53546749518614,
+            144,
+            29
+          ],
+          [
+            431.0199890136719,
+            50.53546749518614,
+            144,
+            29
+          ],
+          [
+            431.0199890136719,
+            79.53546749518614,
+            144,
+            29
+          ],
+          [
+            431.0199890136719,
+            113.53546749518614,
+            144,
+            29
+          ],
+          [
+            431.0199890136719,
+            142.53546749518614,
+            144,
+            29
+          ],
+          [
+            431.0199890136719,
+            171.53546749518614,
+            144,
+            29
+          ],
+          [
+            431.0199890136719,
+            205.53546749518614,
+            144,
+            29
+          ],
+          [
+            431.0199890136719,
+            234.53546749518614,
+            144,
+            29
+          ],
+          [
+            431.0199890136719,
+            263.53546749518614,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "rect": [
+          427.0199890136719,
+          17.53546749518614,
+          152,
+          279
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          423
+        ]
+      },
+      "taskbar": [
+        1000,
+        423
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        53,
+        293,
+        893.6,
+        124
+      ],
+      "screen": [
+        439.0199890136719,
+        194.53546749518614,
+        152,
+        279
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": false,
+        "off_output": false
+      },
+      "items_off_output": [],
+      "desktop_shot": "/run/blackswan/shots/angled-middle.png",
+      "bar_shot": "/run/blackswan/angled-middle-bar.png"
+    },
+    {
+      "name": "overflow-last-visible",
+      "layout": "flat",
+      "window": "{6d0e71e8-5f39-453e-b2f1-77b260f92284}",
+      "title": "BlackSwanProbe 39",
+      "cell": [
+        780.5,
+        14,
+        48,
+        108
+      ],
+      "where": "right",
+      "menu": {
+        "clipped": false,
+        "content": 242,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            828.5,
+            22,
+            144,
+            29
+          ],
+          [
+            828.5,
+            51,
+            144,
+            29
+          ],
+          [
+            828.5,
+            85,
+            144,
+            29
+          ],
+          [
+            828.5,
+            114,
+            144,
+            29
+          ],
+          [
+            828.5,
+            143,
+            144,
+            29
+          ],
+          [
+            828.5,
+            177,
+            144,
+            29
+          ],
+          [
+            828.5,
+            206,
+            144,
+            29
+          ],
+          [
+            828.5,
+            235,
+            144,
+            29
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "rect": [
+          824.5,
+          18,
+          152,
+          250
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          394
+        ]
+      },
+      "taskbar": [
+        1000,
+        394
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        0,
+        264,
+        1000,
+        124
+      ],
+      "screen": [
+        836.5,
+        224,
+        152,
+        250
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": false,
+        "off_output": false
+      },
+      "items_off_output": [],
+      "desktop_shot": "/run/blackswan/shots/overflow-last-visible.png",
+      "bar_shot": "/run/blackswan/overflow-last-visible-bar.png"
+    },
+    {
+      "name": "overflow-first-visible",
+      "layout": "flat",
+      "window": "{e4d15db5-0534-43fc-8e3d-91faff97dd45}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        52.5,
+        14,
+        48,
+        108
+      ],
+      "where": "left",
+      "menu": {
+        "clipped": false,
+        "content": 271,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            128.07140193569364,
+            23.337149188438502,
+            136,
+            0
+          ],
+          [
+            128.07140193569364,
+            52.3371491884385,
+            136,
+            0
+          ],
+          [
+            128.07140193569364,
+            81.3371491884385,
+            136,
+            0
+          ],
+          [
+            128.07140193569364,
+            115.3371491884385,
+            136,
+            0
+          ],
+          [
+            128.07140193569364,
+            144.3371491884385,
+            136,
+            0
+          ],
+          [
+            128.07140193569364,
+            173.3371491884385,
+            136,
+            0
+          ],
+          [
+            128.07140193569364,
+            207.3371491884385,
+            136,
+            0
+          ],
+          [
+            128.07140193569364,
+            236.3371491884385,
+            136,
+            0
+          ],
+          [
+            128.07140193569364,
+            265.3371491884385,
+            136,
+            0
+          ]
+        ],
+        "offset": 0,
+        "open": false,
+        "rect": [
+          124.07140193569364,
+          19.337149188438502,
+          144,
+          279
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          136
+        ]
+      },
+      "taskbar": [
+        1000,
+        136
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        0,
+        6,
+        1000,
+        124
+      ],
+      "screen": [
+        136.07140193569364,
+        483.3371491884385,
+        144,
+        279
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": true,
+        "off_output": true
+      },
+      "items_off_output": [
+        [
+          128.07140193569364,
+          144.3371491884385,
+          136,
+          0
+        ],
+        [
+          128.07140193569364,
+          173.3371491884385,
+          136,
+          0
+        ],
+        [
+          128.07140193569364,
+          207.3371491884385,
+          136,
+          0
+        ],
+        [
+          128.07140193569364,
+          236.3371491884385,
+          136,
+          0
+        ],
+        [
+          128.07140193569364,
+          265.3371491884385,
+          136,
+          0
+        ]
+      ],
+      "desktop_shot": "/run/blackswan/shots/overflow-first-visible.png",
+      "bar_shot": "/run/blackswan/overflow-first-visible-bar.png"
+    },
+    {
+      "name": "large-font-last",
+      "layout": "flat",
+      "window": "{fc3d2a9c-ed3a-4c86-b90d-b929fbed6f99}",
+      "title": "Quick Settings \u2014 System Settings",
+      "cell": [
+        633.2999877929688,
+        14,
+        135.575,
+        108
+      ],
+      "where": "right",
+      "menu": {
+        "clipped": false,
+        "content": 402,
+        "current": -1,
+        "interactive": false,
+        "items": [
+          [
+            768.8749877929688,
+            22,
+            188,
+            49
+          ],
+          [
+            768.8749877929688,
+            71,
+            188,
+            49
+          ],
+          [
+            768.8749877929688,
+            125,
+            188,
+            49
+          ],
+          [
+            768.8749877929688,
+            174,
+            188,
+            49
+          ],
+          [
+            768.8749877929688,
+            223,
+            188,
+            49
+          ],
+          [
+            768.8749877929688,
+            277,
+            188,
+            49
+          ],
+          [
+            768.8749877929688,
+            326,
+            188,
+            49
+          ],
+          [
+            768.8749877929688,
+            375,
+            188,
+            49
+          ]
+        ],
+        "offset": 0,
+        "open": true,
+        "rect": [
+          764.8749877929688,
+          18,
+          196,
+          410
+        ],
+        "scrollable": false,
+        "window": [
+          1000,
+          554
+        ]
+      },
+      "taskbar": [
+        1000,
+        554
+      ],
+      "desktop": [
+        1024,
+        600
+      ],
+      "chrome": [
+        0,
+        424,
+        1000,
+        124
+      ],
+      "screen": [
+        776.8749877929688,
+        64,
+        196,
+        410
+      ],
+      "flags": {
+        "left": false,
+        "top": false,
+        "right": false,
+        "bottom": false,
+        "off_output": false
+      },
+      "items_off_output": [],
+      "desktop_shot": "/run/blackswan/shots/large-font-last.png",
+      "bar_shot": "/run/blackswan/large-font-last-bar.png"
+    },
+    {
+      "name": "desktop-tl",
+      "desktop_menu": "8,8",
+      "desktop_shot": "/run/blackswan/shots/desktop-tl.png"
+    },
+    {
+      "name": "desktop-tr",
+      "desktop_menu": "1016,8",
+      "desktop_shot": "/run/blackswan/shots/desktop-tr.png"
+    },
+    {
+      "name": "desktop-bl",
+      "desktop_menu": "8,450",
+      "desktop_shot": "/run/blackswan/shots/desktop-bl.png"
+    },
+    {
+      "name": "desktop-br",
+      "desktop_menu": "1016,450",
+      "desktop_shot": "/run/blackswan/shots/desktop-br.png"
+    }
+  ],
+  "config_open": "/run/blackswan/shots/taskbar-config.png",
+  "quick_open": "/run/blackswan/shots/quick-settings.png",
+  "services": "/run/blackswan/shots/services-programs.png",
+  "off_output": [
+    "stacked-last",
+    "angled-last",
+    "overflow-first-visible"
+  ],
+  "window_local_negative": []
+}
