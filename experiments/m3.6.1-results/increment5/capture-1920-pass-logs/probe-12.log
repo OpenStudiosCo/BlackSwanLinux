@@ -1,0 +1,2 @@
+{"windowSystem":"wayland","graphicsApi":"OpenGL","animated":true,"event":"ready","id":12,"t":0.114,"wall":1798666606.829,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"event":"focus","id":12,"t":0.231,"wall":1798666606.946,"visibility":"windowed","active":true,"minimizeRequested":false}

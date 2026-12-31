@@ -13,6 +13,15 @@ Rectangle {
     width: 48
     height: 48
     radius: look && look.swan ? 0 : 6
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: "Services"
+    Keys.onPressed: function(event) {
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
+            button.toggled()
+            event.accepted = true
+        }
+    }
     color: look && look.swan ? "transparent"
            : theme ? (open || pointer.containsMouse ? theme.controlHover : theme.control)
            : open || pointer.containsMouse ? "#2a2a30" : "#1a1a1e"
@@ -27,8 +36,11 @@ Rectangle {
         radiusBottomRight: 5
         radiusBottomLeft: 5
         fill: theme ? (open || pointer.containsMouse ? theme.rowHover : look.rail) : "#191e21"
-        stroke: open && theme ? theme.accent : "transparent"
-        strokeWidth: open ? 2 : 0
+        stroke: button.activeFocus && theme ? theme.focusRing
+                : open && theme ? theme.accent
+                : pointer.containsMouse && theme ? theme.separator
+                : "transparent"
+        strokeWidth: button.activeFocus || open || pointer.containsMouse ? 2 : 0
     }
 
     Column {

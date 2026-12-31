@@ -23,7 +23,10 @@ QtObject {
     readonly property color overlayText: tooltip.Kirigami.Theme.textColor
 
     readonly property color text: Kirigami.Theme.textColor
-    readonly property color textMuted: Kirigami.Theme.disabledTextColor
+    readonly property color textMuted: session.inactiveText
+    readonly property color textDisabled: session.disabledText
+    readonly property color link: session.linkText
+    readonly property color visitedLink: session.visitedLinkText
     readonly property color accent: Kirigami.Theme.highlightColor
     readonly property color accentText: Kirigami.Theme.highlightedTextColor
     readonly property color emphasis: Kirigami.Theme.activeTextColor

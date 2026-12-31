@@ -1,6 +1,6 @@
 # Theming
 
-M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. M3.6 maps those schemes and the shell chrome onto the Cygnet v0.2 Dark and Light tokens. See [design](../design/README.md) and [implementation](../design/implementation.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration).
+M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. M3.6 maps those schemes and the shell chrome onto the Cygnet v0.2 Dark and Light tokens. See [design](../design/README.md) and [implementation](../design/implementation.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration). M3.6.1 records shared settings, independent scheme installation and native-application limits in [KDE ecosystem integration](kde-ecosystem.md).
 
 ```sh
 tests/desktop/m340.py run                         # interactive review
@@ -40,7 +40,7 @@ None of these need plasmashell. They read `kdeglobals` and listen on the session
 | [theme/ThemeReview.qml](../../src/platform/kde/theme/ThemeReview.qml) | Review window, loaded only with `--theme-review` |
 | [theme/setup.sh](../../src/platform/kde/theme/setup.sh) | Installs the schemes into the session and selects Dark for a new user |
 
-`Theme.qml` holds no palette of its own. It attaches `Kirigami.Theme` to plain `QtObject`s for the Window, View, Button and Tooltip colour sets. On an `Item`, Kirigami stops updating while the item is hidden and uses the inactive group while the window is unfocused, which the taskbar usually is.
+`Theme.qml` holds no palette of its own. It attaches `Kirigami.Theme` to plain `QtObject`s for the Window, View, Button and Tooltip colour sets. Kirigami 6.24 does not expose Window `ForegroundInactive`, so `ThemeSession` reads that role, together with disabled, link and visited-link text, through `KColorScheme`. On an `Item`, Kirigami stops updating while the item is hidden and uses the inactive group while the window is unfocused, which the taskbar usually is.
 
 | Shell role | KDE role |
 | --- | --- |
@@ -71,9 +71,17 @@ All settings live in `kdeglobals`.
 | Font | `General/font`, `smallestReadableFont`, `fixed` | `/KDEPlatformTheme` `org.kde.KDEPlatformTheme.refreshFonts` |
 | Icon theme | `Icons/Theme` | `/KIconLoader` `org.kde.KIconLoader.iconChanged` for each group |
 
-A user accent colour replaces `ForegroundActive`, `ForegroundLink`, `DecorationFocus`, `DecorationHover` and the selection colours. `ForegroundPositive` is left alone, so the secondary highlight keeps its hue.
+A user accent colour replaces `ForegroundActive`, `ForegroundLink`, `DecorationFocus`, `DecorationHover` and the selection colours. `ForegroundPositive` is left alone, so the secondary highlight keeps its hue. Appearance swatches may pass a hex colour; the adapter stores KDE's `r,g,b` `AccentColor` form and reapplies the current scheme with `plasma-apply-colorscheme --accent-color`. Reapplying the scheme name alone is ignored when that scheme is already selected.
 
 `Kirigami.Icon` recolours when the palette changes but does not reload when the icon theme changes. `ThemeSession` listens for `iconChanged` and `ThemeIcon` then requests a new polish. `QIcon::setThemeName` is avoided because it bypasses the KDE icon engine.
+
+Accent-only changes keep the current scheme name. The adapter therefore calls `plasma-apply-colorscheme --accent-color` and then notifies `/KGlobalSettings` so the shell reloads highlight and focus colours.
+
+`plasma-apply-colorscheme` omits `General/ColorScheme` when the selected scheme is the platform default. On this Ubuntu KDE install that default is Breeze Light. The adapter then identifies the scheme by matching Window background and text against the installed `.colors` files.
+
+Users who want only the colour schemes can copy them with `tools/install-color-schemes.sh`. That script writes the files and does not apply a scheme or change `kdeglobals`.
+
+A Plasma look-and-feel normally selects Breeze widgets, icons and window decorations. The Black Swan session writes those three defaults only when the corresponding keys are empty, so native applications keep Breeze without plasmashell.
 
 ## Colour schemes
 
@@ -99,7 +107,7 @@ Every foreground role is checked for at least 4.5:1 contrast against its backgro
 
 ## Typography
 
-A fresh nested or installed Black Swan configuration selects DM Sans 10 pt and DM Mono 10 pt. Bodoni Moda is used for Services section headings while the interface font remains DM Sans. If the user chooses another interface font, that face is used for everyday text, headings and fallbacks. The shell still scales from the user's `General/font`. High-DPI output is left to Qt's device pixel ratio. Bundled fonts live in [`src/platform/fonts`](../../src/platform/fonts) and are loaded by the shell. Nested setup copies them into the session font directory; provisioning installs them in `/usr/share/blackswan/fonts` and the session script copies them into the user font directory. They do not change the host Plasma desktop.
+A fresh nested or installed Black Swan configuration selects DM Sans 10 pt and DM Mono 10 pt. Bodoni Moda is used for Services section headings while the interface font remains DM Sans. If the user chooses another interface font, that face is used for everyday text, headings and fallbacks. The shell still scales from the user's `General/font`. High-DPI output is left to Qt's device pixel ratio. Bundled fonts live in [`src/platform/fonts`](../../src/platform/fonts) and are loaded by the shell. Nested setup copies them into the session font directory and runs `fc-cache` there so Dolphin, Kate, Konsole and System Settings can discover the same families. Provisioning installs them in `/usr/share/blackswan/fonts` and the session script copies them into the user font directory. They do not change the host Plasma desktop.
 
 | Font | Ubuntu 26.04 package | Licence | Notes |
 | --- | --- | --- | --- |

@@ -1,0 +1,243 @@
+{
+  "mode": "capture",
+  "size": "1280x720",
+  "session": "headless",
+  "error": "KeyError: 'age_ms'",
+  "checks": {
+    "kpipewire_compatibility": {
+      "ok": true
+    },
+    "empty_taskbar_visible": {
+      "ok": true,
+      "windows": 0
+    },
+    "services_lists_available_apps": {
+      "ok": true,
+      "ids": [
+        "konsole",
+        "dolphin",
+        "systemsettings",
+        "kate",
+        "gl-cube",
+        "gl-swarm",
+        "gl-field"
+      ]
+    },
+    "unavailable_apps_omitted": {
+      "ok": true,
+      "ids": [
+        "konsole",
+        "dolphin",
+        "systemsettings",
+        "kate",
+        "gl-cube",
+        "gl-swarm",
+        "gl-field"
+      ]
+    },
+    "services_drawer_opens": {
+      "ok": true,
+      "height": 136
+    },
+    "services_drawer_closes": {
+      "ok": true
+    },
+    "services_launch_opens_window": {
+      "ok": true,
+      "app": "konsole",
+      "window": "repo : sh \u2014 Konsole"
+    },
+    "services_launch_closes_drawer": {
+      "ok": true
+    },
+    "services_windows_cleared": {
+      "ok": true,
+      "windows": 0
+    },
+    "two_windows_one_process": {
+      "ok": true
+    },
+    "scheduled_startup": {
+      "ok": false,
+      "preview": {
+        "cached": false,
+        "captured": 0,
+        "content": "none",
+        "discarded": 0,
+        "drawn": [
+          438.5,
+          18,
+          0,
+          0
+        ],
+        "eligible": true,
+        "error": "PipeWireSourceStream not found; KPipeWire internals may have changed",
+        "failures": 1,
+        "fps": 0,
+        "generation": 8,
+        "mode": "suspended",
+        "negotiation_ms": -1,
+        "path": "none",
+        "period_ms": 0,
+        "ready": false,
+        "reason": "capture failed: PipeWireSourceStream not found; KPipeWire internals may have changed",
+        "refreshes": 0,
+        "refreshing": false,
+        "shown": 0,
+        "source": [
+          0,
+          0
+        ],
+        "stale_refreshes": 0,
+        "state": "failed",
+        "stream": false,
+        "stream_active": false,
+        "streams": 4,
+        "wakeup_ms": -1
+      }
+    },
+    "second_window_startup": {
+      "ok": false,
+      "preview": {
+        "cached": false,
+        "captured": 0,
+        "content": "none",
+        "discarded": 0,
+        "drawn": [
+          588.5,
+          18,
+          0,
+          0
+        ],
+        "eligible": true,
+        "error": "PipeWireSourceStream not found; KPipeWire internals may have changed",
+        "failures": 1,
+        "fps": 0,
+        "generation": 8,
+        "mode": "suspended",
+        "negotiation_ms": -1,
+        "path": "none",
+        "period_ms": 0,
+        "ready": false,
+        "reason": "capture failed: PipeWireSourceStream not found; KPipeWire internals may have changed",
+        "refreshes": 0,
+        "refreshing": false,
+        "shown": 0,
+        "source": [
+          0,
+          0
+        ],
+        "stale_refreshes": 0,
+        "state": "failed",
+        "stream": false,
+        "stream_active": false,
+        "streams": 4,
+        "wakeup_ms": -1
+      }
+    },
+    "live_pixels": {
+      "ok": false
+    },
+    "exclusion_while_streaming": {
+      "ok": true
+    },
+    "exclusion_releases_offscreen": {
+      "ok": true
+    },
+    "policy_cannot_override_exclusion": {
+      "ok": true
+    },
+    "sibling_unaffected": {
+      "ok": false
+    },
+    "eligibility_restored": {
+      "ok": false,
+      "preview": {
+        "cached": false,
+        "captured": 0,
+        "content": "none",
+        "discarded": 0,
+        "drawn": [
+          438.5,
+          18,
+          0,
+          0
+        ],
+        "eligible": true,
+        "error": "PipeWireSourceStream not found; KPipeWire internals may have changed",
+        "failures": 2,
+        "fps": 0,
+        "generation": 16,
+        "mode": "live",
+        "negotiation_ms": -1,
+        "path": "none",
+        "period_ms": 0,
+        "ready": false,
+        "reason": "capture failed: PipeWireSourceStream not found; KPipeWire internals may have changed",
+        "refreshes": 0,
+        "refreshing": false,
+        "shown": 0,
+        "source": [
+          0,
+          0
+        ],
+        "stale_refreshes": 0,
+        "state": "failed",
+        "stream": false,
+        "stream_active": false,
+        "streams": 8,
+        "wakeup_ms": -1
+      }
+    },
+    "cached_content": {
+      "ok": false,
+      "preview": {
+        "cached": false,
+        "captured": 0,
+        "content": "none",
+        "discarded": 0,
+        "drawn": [
+          438.5,
+          18,
+          0,
+          0
+        ],
+        "eligible": true,
+        "error": "PipeWireSourceStream not found; KPipeWire internals may have changed",
+        "failures": 2,
+        "fps": 0,
+        "generation": 16,
+        "mode": "cached",
+        "negotiation_ms": -1,
+        "path": "none",
+        "period_ms": 0,
+        "ready": false,
+        "reason": "capture failed: PipeWireSourceStream not found; KPipeWire internals may have changed",
+        "refreshes": 0,
+        "refreshing": false,
+        "shown": 0,
+        "source": [
+          0,
+          0
+        ],
+        "stale_refreshes": 0,
+        "state": "failed",
+        "stream": false,
+        "stream_active": false,
+        "streams": 8,
+        "wakeup_ms": -1
+      }
+    },
+    "cached_releases_offscreen": {
+      "ok": true
+    },
+    "cached_pixels": {
+      "ok": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

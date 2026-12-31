@@ -10,7 +10,7 @@ User-controlled appearance includes colour scheme, accent, icons, fonts, wallpap
 
 ## Approach
 
-M3.6 extends the existing theme and `Look` path with shared tokens and [`SwanSurface.qml`](../../src/shell/qml/SwanSurface.qml). There is no separate theme framework.
+M3.6 extends the existing theme and `Look` path with shared tokens and [`SwanSurface.qml`](../../src/shell/qml/SwanSurface.qml). There is no separate theme framework. M3.6.1 keeps that language and refines production spacing, Services presentation, KDE accent application and idle cost.
 
 KDE remains in charge of user fonts and colour schemes. Black Swan identity survives a user font change, a custom accent, a solid background and either light or dark appearance.
 
@@ -27,7 +27,8 @@ The selected synthesis provides Dark and Light token sets, DM Sans, Bodoni Moda,
 ## Remaining integration
 
 - Native Kate, Dolphin, Konsole and System Settings windows keep Breeze decorations and palettes. Black Swan identity has to survive mixed native windows.
-- Public production screenshots still show the previously approved appearance.
+- Public production screenshots still show the previously approved appearance. Proposed M3.6.1 captures are in `experiments/m3.6.1-results/proposed/`.
+- Konsole keeps its own profile colours. Wallpaper is a separate Settings panel. Appearance at 1280×720 still scrolls when the remaining controls exceed the manager height. Large fonts can clip native application chrome.
 - App history, Inspect and the shared object model remain deferred.
 - The production taskbar stays 136 px tall because live window previews need that height.
 
@@ -35,7 +36,7 @@ The selected synthesis provides Dark and Light token sets, DM Sans, Bodoni Moda,
 
 - **1280×720.** The Dell target has little vertical room. The Services manager is capped to the output.
 - **Integrated graphics.** Swan surfaces use Shape fills and a 1 px edge. There is no mandatory compositor blur.
-- **Taskbar and Services performance.** Opening Services still adds a live preview of the manager. Sampling stays on-demand.
+- **Taskbar and Services performance.** Opening Services still adds a live preview of the manager. Sampling stays on-demand. M3.6.1 removed a Breeze search-caret animation that had kept the manager presenting at display rate.
 - **Accessibility.** Keyboard overlay controls, large fonts, 1.25 scale, reduced motion and coarse pointers remain specification concerns.
 - **Font packaging.** Fonts are bundled with the shell and copied into the nested session. Ubuntu package mappings stay separate.
 - **Photography.** Production keeps missing-image fallback and decode limits. Light does not auto-switch wallpaper.

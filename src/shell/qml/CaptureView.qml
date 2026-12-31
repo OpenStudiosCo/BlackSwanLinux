@@ -53,7 +53,7 @@ Item {
             old.visible = false
             old.destroy()
         }
-        if (g !== 0 && !stream) {
+        if (g !== 0 && !stream && capture.streamWindow) {
             stream = streamComponent.createObject(holder, { capture: capture, generation: g, windowId: capture.streamWindow })
             stream.anchors.fill = holder
         }

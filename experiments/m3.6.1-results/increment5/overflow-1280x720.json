@@ -1,0 +1,1824 @@
+{
+  "samples": [
+    {
+      "label": "overflow_start",
+      "overflow": {
+        "active": true,
+        "area": [
+          69,
+          10,
+          1023,
+          116
+        ],
+        "left": false,
+        "max": 73,
+        "right": true,
+        "viewport": 0
+      },
+      "windows": 21,
+      "streams": 21,
+      "cached": 1,
+      "live": 14,
+      "failed": 0,
+      "pipewire_nodes": 42,
+      "pipewire_error": null,
+      "egl_bad_alloc": 0,
+      "missing_window": 20,
+      "null_window": 0,
+      "cells": [
+        {
+          "title": "BlackSwanProbe 0",
+          "on_screen": null,
+          "cell": [
+            73,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 41",
+          "on_screen": null,
+          "cell": [
+            125,
+            14,
+            48,
+            108
+          ],
+          "mode": "intermittent",
+          "content": "intermittent",
+          "state": "paused",
+          "stream": true,
+          "label": "periodic",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 42",
+          "on_screen": null,
+          "cell": [
+            177,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 43",
+          "on_screen": null,
+          "cell": [
+            229,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 44",
+          "on_screen": null,
+          "cell": [
+            281,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 45",
+          "on_screen": null,
+          "cell": [
+            333,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 46",
+          "on_screen": null,
+          "cell": [
+            385,
+            14,
+            48,
+            108
+          ],
+          "mode": "intermittent",
+          "content": "intermittent",
+          "state": "paused",
+          "stream": true,
+          "label": "periodic",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 47",
+          "on_screen": null,
+          "cell": [
+            437,
+            14,
+            48,
+            108
+          ],
+          "mode": "intermittent",
+          "content": "intermittent",
+          "state": "paused",
+          "stream": true,
+          "label": "periodic",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 48",
+          "on_screen": null,
+          "cell": [
+            489,
+            14,
+            48,
+            108
+          ],
+          "mode": "intermittent",
+          "content": "intermittent",
+          "state": "paused",
+          "stream": true,
+          "label": "periodic",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 49",
+          "on_screen": null,
+          "cell": [
+            541,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 50",
+          "on_screen": null,
+          "cell": [
+            593,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 51",
+          "on_screen": null,
+          "cell": [
+            645,
+            14,
+            48,
+            108
+          ],
+          "mode": "intermittent",
+          "content": "intermittent",
+          "state": "paused",
+          "stream": true,
+          "label": "periodic",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 52",
+          "on_screen": null,
+          "cell": [
+            697,
+            14,
+            48,
+            108
+          ],
+          "mode": "intermittent",
+          "content": "intermittent",
+          "state": "paused",
+          "stream": true,
+          "label": "periodic",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 53",
+          "on_screen": null,
+          "cell": [
+            749,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "recent activity"
+        },
+        {
+          "title": "BlackSwanProbe 54",
+          "on_screen": null,
+          "cell": [
+            801,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 55",
+          "on_screen": null,
+          "cell": [
+            853,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "recent activity"
+        },
+        {
+          "title": "BlackSwanProbe 56",
+          "on_screen": null,
+          "cell": [
+            905,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "recent activity"
+        },
+        {
+          "title": "BlackSwanProbe 57",
+          "on_screen": null,
+          "cell": [
+            957,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "recent activity"
+        },
+        {
+          "title": "BlackSwanProbe 58",
+          "on_screen": null,
+          "cell": [
+            1009,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "recent activity"
+        },
+        {
+          "title": "BlackSwanProbe 59",
+          "on_screen": null,
+          "cell": [
+            1061,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "recent activity"
+        },
+        {
+          "title": "BlackSwanProbe 60",
+          "on_screen": null,
+          "cell": [
+            1113,
+            14,
+            48,
+            108
+          ],
+          "mode": "cached",
+          "content": "cached",
+          "state": "paused",
+          "stream": true,
+          "label": "cached",
+          "reason": "preview off screen"
+        }
+      ]
+    },
+    {
+      "label": "scrolled_end",
+      "overflow": {
+        "active": true,
+        "area": [
+          69,
+          10,
+          1023,
+          116
+        ],
+        "left": true,
+        "max": 73,
+        "right": false,
+        "viewport": 73
+      },
+      "windows": 21,
+      "streams": 21,
+      "cached": 1,
+      "live": 17,
+      "failed": 0,
+      "pipewire_nodes": 42,
+      "pipewire_error": null,
+      "egl_bad_alloc": 0,
+      "missing_window": 20,
+      "null_window": 0,
+      "cells": [
+        {
+          "title": "BlackSwanProbe 0",
+          "on_screen": null,
+          "cell": [
+            0,
+            14,
+            48,
+            108
+          ],
+          "mode": "cached",
+          "content": "cached",
+          "state": "paused",
+          "stream": true,
+          "label": "cached",
+          "reason": "preview off screen"
+        },
+        {
+          "title": "BlackSwanProbe 41",
+          "on_screen": null,
+          "cell": [
+            52,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 42",
+          "on_screen": null,
+          "cell": [
+            104,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "intermittent",
+          "state": "resuming",
+          "stream": true,
+          "label": "periodic",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 43",
+          "on_screen": null,
+          "cell": [
+            156,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 44",
+          "on_screen": null,
+          "cell": [
+            208,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 45",
+          "on_screen": null,
+          "cell": [
+            260,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 46",
+          "on_screen": null,
+          "cell": [
+            312,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 47",
+          "on_screen": null,
+          "cell": [
+            364,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 48",
+          "on_screen": null,
+          "cell": [
+            416,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 49",
+          "on_screen": null,
+          "cell": [
+            468,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 50",
+          "on_screen": null,
+          "cell": [
+            520,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "intermittent",
+          "state": "resuming",
+          "stream": true,
+          "label": "periodic",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 51",
+          "on_screen": null,
+          "cell": [
+            572,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 52",
+          "on_screen": null,
+          "cell": [
+            624,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 53",
+          "on_screen": null,
+          "cell": [
+            676,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "intermittent",
+          "state": "resuming",
+          "stream": true,
+          "label": "periodic",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 54",
+          "on_screen": null,
+          "cell": [
+            728,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 55",
+          "on_screen": null,
+          "cell": [
+            780,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 56",
+          "on_screen": null,
+          "cell": [
+            832,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 57",
+          "on_screen": null,
+          "cell": [
+            884,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "recent activity"
+        },
+        {
+          "title": "BlackSwanProbe 58",
+          "on_screen": null,
+          "cell": [
+            936,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "recent activity"
+        },
+        {
+          "title": "BlackSwanProbe 59",
+          "on_screen": null,
+          "cell": [
+            988,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "recent activity"
+        },
+        {
+          "title": "BlackSwanProbe 60",
+          "on_screen": null,
+          "cell": [
+            1040,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "focused"
+        }
+      ]
+    },
+    {
+      "label": "scrolled_start",
+      "overflow": {
+        "active": true,
+        "area": [
+          69,
+          10,
+          1023,
+          116
+        ],
+        "left": false,
+        "max": 73,
+        "right": true,
+        "viewport": 0
+      },
+      "windows": 21,
+      "streams": 21,
+      "cached": 1,
+      "live": 20,
+      "failed": 0,
+      "pipewire_nodes": 42,
+      "pipewire_error": null,
+      "egl_bad_alloc": 0,
+      "missing_window": 20,
+      "null_window": 0,
+      "cells": [
+        {
+          "title": "BlackSwanProbe 0",
+          "on_screen": null,
+          "cell": [
+            73,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 41",
+          "on_screen": null,
+          "cell": [
+            125,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 42",
+          "on_screen": null,
+          "cell": [
+            177,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 43",
+          "on_screen": null,
+          "cell": [
+            229,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 44",
+          "on_screen": null,
+          "cell": [
+            281,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 45",
+          "on_screen": null,
+          "cell": [
+            333,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 46",
+          "on_screen": null,
+          "cell": [
+            385,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 47",
+          "on_screen": null,
+          "cell": [
+            437,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 48",
+          "on_screen": null,
+          "cell": [
+            489,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 49",
+          "on_screen": null,
+          "cell": [
+            541,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 50",
+          "on_screen": null,
+          "cell": [
+            593,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 51",
+          "on_screen": null,
+          "cell": [
+            645,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 52",
+          "on_screen": null,
+          "cell": [
+            697,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 53",
+          "on_screen": null,
+          "cell": [
+            749,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 54",
+          "on_screen": null,
+          "cell": [
+            801,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 55",
+          "on_screen": null,
+          "cell": [
+            853,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 56",
+          "on_screen": null,
+          "cell": [
+            905,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 57",
+          "on_screen": null,
+          "cell": [
+            957,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 58",
+          "on_screen": null,
+          "cell": [
+            1009,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 59",
+          "on_screen": null,
+          "cell": [
+            1061,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 60",
+          "on_screen": null,
+          "cell": [
+            1113,
+            14,
+            48,
+            108
+          ],
+          "mode": "cached",
+          "content": "cached",
+          "state": "paused",
+          "stream": true,
+          "label": "cached",
+          "reason": "preview off screen"
+        }
+      ]
+    },
+    {
+      "label": "retain_off",
+      "overflow": {
+        "active": true,
+        "area": [
+          69,
+          10,
+          1023,
+          116
+        ],
+        "left": false,
+        "max": 73,
+        "right": true,
+        "viewport": 0
+      },
+      "windows": 21,
+      "streams": 21,
+      "cached": 1,
+      "live": 20,
+      "failed": 0,
+      "pipewire_nodes": 42,
+      "pipewire_error": null,
+      "egl_bad_alloc": 0,
+      "missing_window": 20,
+      "null_window": 0,
+      "cells": [
+        {
+          "title": "BlackSwanProbe 0",
+          "on_screen": null,
+          "cell": [
+            73,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 41",
+          "on_screen": null,
+          "cell": [
+            125,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 42",
+          "on_screen": null,
+          "cell": [
+            177,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 43",
+          "on_screen": null,
+          "cell": [
+            229,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 44",
+          "on_screen": null,
+          "cell": [
+            281,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 45",
+          "on_screen": null,
+          "cell": [
+            333,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 46",
+          "on_screen": null,
+          "cell": [
+            385,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 47",
+          "on_screen": null,
+          "cell": [
+            437,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 48",
+          "on_screen": null,
+          "cell": [
+            489,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 49",
+          "on_screen": null,
+          "cell": [
+            541,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 50",
+          "on_screen": null,
+          "cell": [
+            593,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 51",
+          "on_screen": null,
+          "cell": [
+            645,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 52",
+          "on_screen": null,
+          "cell": [
+            697,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 53",
+          "on_screen": null,
+          "cell": [
+            749,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 54",
+          "on_screen": null,
+          "cell": [
+            801,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 55",
+          "on_screen": null,
+          "cell": [
+            853,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 56",
+          "on_screen": null,
+          "cell": [
+            905,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 57",
+          "on_screen": null,
+          "cell": [
+            957,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 58",
+          "on_screen": null,
+          "cell": [
+            1009,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 59",
+          "on_screen": null,
+          "cell": [
+            1061,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 60",
+          "on_screen": null,
+          "cell": [
+            1113,
+            14,
+            48,
+            108
+          ],
+          "mode": "cached",
+          "content": "cached",
+          "state": "paused",
+          "stream": true,
+          "label": "cached",
+          "reason": "preview off screen"
+        }
+      ]
+    },
+    {
+      "label": "retain_off_scrolled",
+      "overflow": {
+        "active": true,
+        "area": [
+          69,
+          10,
+          1023,
+          116
+        ],
+        "left": true,
+        "max": 73,
+        "right": false,
+        "viewport": 73
+      },
+      "windows": 21,
+      "streams": 20,
+      "cached": 1,
+      "live": 20,
+      "failed": 0,
+      "pipewire_nodes": 40,
+      "pipewire_error": null,
+      "egl_bad_alloc": 0,
+      "missing_window": 20,
+      "null_window": 0,
+      "cells": [
+        {
+          "title": "BlackSwanProbe 0",
+          "on_screen": null,
+          "cell": [
+            0,
+            14,
+            48,
+            108
+          ],
+          "mode": "cached",
+          "content": "cached",
+          "state": "cached",
+          "stream": false,
+          "label": "cached",
+          "reason": "preview off screen"
+        },
+        {
+          "title": "BlackSwanProbe 41",
+          "on_screen": null,
+          "cell": [
+            52,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 42",
+          "on_screen": null,
+          "cell": [
+            104,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 43",
+          "on_screen": null,
+          "cell": [
+            156,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 44",
+          "on_screen": null,
+          "cell": [
+            208,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 45",
+          "on_screen": null,
+          "cell": [
+            260,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 46",
+          "on_screen": null,
+          "cell": [
+            312,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 47",
+          "on_screen": null,
+          "cell": [
+            364,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 48",
+          "on_screen": null,
+          "cell": [
+            416,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 49",
+          "on_screen": null,
+          "cell": [
+            468,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 50",
+          "on_screen": null,
+          "cell": [
+            520,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 51",
+          "on_screen": null,
+          "cell": [
+            572,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 52",
+          "on_screen": null,
+          "cell": [
+            624,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 53",
+          "on_screen": null,
+          "cell": [
+            676,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 54",
+          "on_screen": null,
+          "cell": [
+            728,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 55",
+          "on_screen": null,
+          "cell": [
+            780,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 56",
+          "on_screen": null,
+          "cell": [
+            832,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 57",
+          "on_screen": null,
+          "cell": [
+            884,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 58",
+          "on_screen": null,
+          "cell": [
+            936,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 59",
+          "on_screen": null,
+          "cell": [
+            988,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "visible, reduced by budget"
+        },
+        {
+          "title": "BlackSwanProbe 60",
+          "on_screen": null,
+          "cell": [
+            1040,
+            14,
+            48,
+            108
+          ],
+          "mode": "limited",
+          "content": "live",
+          "state": "streaming",
+          "stream": true,
+          "label": "",
+          "reason": "focused"
+        }
+      ]
+    }
+  ]
+}

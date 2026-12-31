@@ -115,6 +115,11 @@ ScheduledBar {
             else if (id === "font") {
                 var at = arg.lastIndexOf(":")
                 applied = Theme.session.applyFont(arg.substring(0, at), parseInt(arg.substring(at + 1)))
+            } else if (id === "fixed") {
+                var fat = arg.lastIndexOf(":")
+                applied = Theme.session.applyFixedFont(arg.substring(0, fat), parseInt(arg.substring(fat + 1)))
+            } else if (id === "accent") {
+                applied = Theme.session.applyAccentColor(arg)
             }
             return { ok: applied, theme: Theme.describe() }
         case "presentation":

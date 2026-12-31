@@ -90,7 +90,11 @@ def capture_streams():
     """PipeWire video nodes currently present in the sandbox session."""
     out = subprocess.run(["pw-dump"], capture_output=True, text=True, timeout=10)
     if out.returncode:
-        raise RuntimeError(out.stderr.strip() or "pw-dump failed")
+        pipewire = subprocess.run(["pidof", "pipewire"], capture_output=True, text=True)
+        detail = out.stderr.strip() or "pw-dump failed"
+        if pipewire.returncode:
+            detail += "; pipewire is not running"
+        raise RuntimeError(detail)
     nodes = []
     for item in json.loads(out.stdout):
         if item.get("type") != "PipeWire:Interface:Node":

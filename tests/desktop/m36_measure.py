@@ -91,6 +91,20 @@ def inner(args):
             sample["open_programs_s"] = round(time.monotonic() - t0, 3)
             time.sleep(0.8)
             sample["programs_open"] = snapshot()
+            s.control("manager", "view", "Settings")
+            wait_for(lambda: s.control("manager").get("view") == "Settings", 4)
+            time.sleep(1.2)
+            sample["settings_open"] = snapshot()
+            services = next((w for w in s.control("list").get("windows", [])
+                             if (w.get("title") or "") == "Services"), None)
+            if services:
+                s.control("exclude", services["id"])
+                time.sleep(1.0)
+                sample["settings_capture_excluded"] = snapshot()
+                s.control("exclude", services["id"])
+                time.sleep(0.6)
+            else:
+                sample["settings_capture_excluded"] = None
             t1 = time.monotonic()
             s.control("manager", "view", "Overview")
             wait_for(lambda: s.control("manager").get("sampling"), 4)
@@ -110,6 +124,17 @@ def inner(args):
             sample["reopen_s"] = round(time.monotonic() - t2, 3)
             s.control("manager", "close")
             wait_for(lambda: not s.control("manager").get("open"), 3)
+            cycles = []
+            for cycle in range(4):
+                s.control("manager", "open", "Programs")
+                wait_for(lambda: s.control("manager").get("open"), 4)
+                time.sleep(0.5)
+                s.control("manager", "close")
+                wait_for(lambda: not s.control("manager").get("open"), 3)
+                time.sleep(0.6)
+                pid = shell_pid()
+                cycles.append({"cycle": cycle + 1, "shell_pss_mib": round(measure.pss(pid), 2) if pid else None})
+            sample["open_close_cycles"] = cycles
             result["runs"].append(sample)
         s.control("wallpaper", "image", "none")
         time.sleep(0.6)
@@ -142,7 +167,7 @@ def session(args):
     name = f"m36-measure-{args.label}-{args.size}-{time.strftime('%Y%m%d-%H%M%S')}"
     cmd = [sys.executable, str(ROOT / "tools/sandbox.py"), "kwin", "--name", name,
            "--size", args.size, "--env", "KDE_FULL_SESSION=true", "--setup", "src/platform/kwin/setup.sh",
-           "--env", "QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins", "--timeout", "420", "--headless",
+           "--env", "QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins", "--timeout", "720", "--headless",
            "--", "python3", f"/home/repo/{HERE}/m36_measure.py", "--inside", "--size", args.size,
            "--label", args.label, "--repeat", str(args.repeat)]
     code = m33.m3.run_sandbox(cmd)
@@ -156,6 +181,7 @@ def main():
     parser.add_argument("--repeat", type=int, default=2)
     parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--no-build", action="store_true")
+    parser.add_argument("--out", type=Path, help="directory for measure JSON; default is experiments/m3.6-results/<label>")
     args = parser.parse_args()
     args.mode = "measure"
     args.headless = True
@@ -164,7 +190,7 @@ def main():
         return inner(args)
     if not args.no_build:
         m33.build(argparse.Namespace(mode="test", demo=False, no_build=False))
-    dest = ROOT / "experiments/m3.6-results" / args.label
+    dest = args.out if args.out else ROOT / "experiments/m3.6-results" / args.label
     dest.mkdir(parents=True, exist_ok=True)
     code, run = session(args)
     produced = run / "m36-measure.json"

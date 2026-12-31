@@ -1,0 +1,516 @@
+{
+  "samples": [
+    {
+      "label": "closed",
+      "shell_cpu_percent": 0.5,
+      "kwin_cpu_percent": 0.0,
+      "shell_pss_mib": 96.37,
+      "manager": {
+        "open": false,
+        "view": "Overview",
+        "sampling": false,
+        "programs": 163,
+        "processes": 0,
+        "frames": 0
+      },
+      "frames_during_sample": 0,
+      "windows": [],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "programs",
+      "shell_cpu_percent": 29.0,
+      "kwin_cpu_percent": 13.0,
+      "shell_pss_mib": 116.93,
+      "manager": {
+        "open": true,
+        "view": "Programs",
+        "sampling": false,
+        "programs": 163,
+        "processes": 0,
+        "frames": 127
+      },
+      "frames_during_sample": 122,
+      "windows": [
+        {
+          "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+          "title": "Services",
+          "application_id": "com.openstudiosco.blackswan.shell",
+          "active": true,
+          "minimized": false,
+          "representation": "preview",
+          "preview_mode": "scale",
+          "preview": {
+            "content": "live",
+            "mode": "limited",
+            "fps": 30,
+            "shown": 34,
+            "updates": null
+          }
+        }
+      ],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "programs_hide_search",
+      "shell_cpu_percent": 1.0,
+      "kwin_cpu_percent": 1.0,
+      "shell_pss_mib": 116.95,
+      "manager": {
+        "open": true,
+        "view": "Programs",
+        "sampling": false,
+        "programs": 163,
+        "processes": 0,
+        "frames": 254
+      },
+      "frames_during_sample": 0,
+      "windows": [
+        {
+          "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+          "title": "Services",
+          "application_id": "com.openstudiosco.blackswan.shell",
+          "active": true,
+          "minimized": false,
+          "representation": "preview",
+          "preview_mode": "scale",
+          "preview": {
+            "content": "live",
+            "mode": "limited",
+            "fps": 30,
+            "shown": 96,
+            "updates": null
+          }
+        }
+      ],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "programs_hide_nav",
+      "shell_cpu_percent": 29.0,
+      "kwin_cpu_percent": 14.0,
+      "shell_pss_mib": 116.99,
+      "manager": {
+        "open": true,
+        "view": "Programs",
+        "sampling": false,
+        "programs": 163,
+        "processes": 0,
+        "frames": 289
+      },
+      "frames_during_sample": 122,
+      "windows": [
+        {
+          "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+          "title": "Services",
+          "application_id": "com.openstudiosco.blackswan.shell",
+          "active": true,
+          "minimized": false,
+          "representation": "preview",
+          "preview_mode": "scale",
+          "preview": {
+            "content": "live",
+            "mode": "limited",
+            "fps": 30,
+            "shown": 112,
+            "updates": null
+          }
+        }
+      ],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "programs_hide_programs",
+      "shell_cpu_percent": 21.0,
+      "kwin_cpu_percent": 13.0,
+      "shell_pss_mib": 117.03,
+      "manager": {
+        "open": true,
+        "view": "Programs",
+        "sampling": false,
+        "programs": 163,
+        "processes": 0,
+        "frames": 475
+      },
+      "frames_during_sample": 123,
+      "windows": [
+        {
+          "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+          "title": "Services",
+          "application_id": "com.openstudiosco.blackswan.shell",
+          "active": true,
+          "minimized": false,
+          "representation": "preview",
+          "preview_mode": "scale",
+          "preview": {
+            "content": "live",
+            "mode": "limited",
+            "fps": 30,
+            "shown": 203,
+            "updates": null
+          }
+        }
+      ],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "programs_capture_excluded",
+      "shell_cpu_percent": 21.0,
+      "kwin_cpu_percent": 9.0,
+      "shell_pss_mib": 111.56,
+      "manager": {
+        "open": true,
+        "view": "Programs",
+        "sampling": false,
+        "programs": 163,
+        "processes": 0,
+        "frames": 726
+      },
+      "frames_during_sample": 122,
+      "windows": [
+        {
+          "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+          "title": "Services",
+          "application_id": "com.openstudiosco.blackswan.shell",
+          "active": true,
+          "minimized": false,
+          "representation": "preview",
+          "preview_mode": "scale",
+          "preview": {
+            "content": "none",
+            "mode": "suspended",
+            "fps": 0,
+            "shown": 279,
+            "updates": null
+          }
+        }
+      ],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "settings",
+      "shell_cpu_percent": 22.0,
+      "kwin_cpu_percent": 11.5,
+      "shell_pss_mib": 113.12,
+      "manager": {
+        "open": true,
+        "view": "Settings",
+        "sampling": false,
+        "programs": 163,
+        "processes": 0,
+        "frames": 1049
+      },
+      "frames_during_sample": 122,
+      "windows": [
+        {
+          "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+          "title": "Services",
+          "application_id": "com.openstudiosco.blackswan.shell",
+          "active": true,
+          "minimized": false,
+          "representation": "preview",
+          "preview_mode": "scale",
+          "preview": {
+            "content": "live",
+            "mode": "limited",
+            "fps": 30,
+            "shown": 367,
+            "updates": null
+          }
+        }
+      ],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "overview",
+      "shell_cpu_percent": 25.5,
+      "kwin_cpu_percent": 12.0,
+      "shell_pss_mib": 117.54,
+      "manager": {
+        "open": true,
+        "view": "Overview",
+        "sampling": true,
+        "programs": 163,
+        "processes": 11,
+        "frames": 1306
+      },
+      "frames_during_sample": 121,
+      "windows": [
+        {
+          "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+          "title": "Services",
+          "application_id": "com.openstudiosco.blackswan.shell",
+          "active": true,
+          "minimized": false,
+          "representation": "preview",
+          "preview_mode": "scale",
+          "preview": {
+            "content": "live",
+            "mode": "limited",
+            "fps": 30,
+            "shown": 488,
+            "updates": null
+          }
+        }
+      ],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "performance",
+      "shell_cpu_percent": 23.0,
+      "kwin_cpu_percent": 12.0,
+      "shell_pss_mib": 117.62,
+      "manager": {
+        "open": true,
+        "view": "Performance",
+        "sampling": true,
+        "programs": 163,
+        "processes": 11,
+        "frames": 1559
+      },
+      "frames_during_sample": 123,
+      "windows": [
+        {
+          "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+          "title": "Services",
+          "application_id": "com.openstudiosco.blackswan.shell",
+          "active": true,
+          "minimized": false,
+          "representation": "preview",
+          "preview_mode": "scale",
+          "preview": {
+            "content": "live",
+            "mode": "limited",
+            "fps": 30,
+            "shown": 606,
+            "updates": null
+          }
+        }
+      ],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "performance_minimized",
+      "shell_cpu_percent": 3.5,
+      "kwin_cpu_percent": 0.5,
+      "shell_pss_mib": 118.62,
+      "manager": {
+        "open": true,
+        "view": "Performance",
+        "sampling": true,
+        "programs": 163,
+        "processes": 11,
+        "frames": 1696
+      },
+      "frames_during_sample": 2,
+      "windows": [
+        {
+          "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+          "title": "Services",
+          "application_id": "com.openstudiosco.blackswan.shell",
+          "active": false,
+          "minimized": true,
+          "representation": "preview",
+          "preview_mode": "scale",
+          "preview": {
+            "content": "intermittent",
+            "mode": "intermittent",
+            "fps": 0,
+            "shown": 668,
+            "updates": null
+          }
+        }
+      ],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    },
+    {
+      "label": "closed_again",
+      "shell_cpu_percent": 0.5,
+      "kwin_cpu_percent": 0.0,
+      "shell_pss_mib": 117.37,
+      "manager": {
+        "open": false,
+        "view": "Performance",
+        "sampling": false,
+        "programs": 163,
+        "processes": 11,
+        "frames": 1733
+      },
+      "frames_during_sample": 0,
+      "windows": [],
+      "cpu_note": "100% is one logical CPU; host has 20 threads"
+    }
+  ],
+  "services_window": {
+    "active": true,
+    "app_id": "com.openstudiosco.blackswan.shell.desktop",
+    "application_id": "com.openstudiosco.blackswan.shell",
+    "cell": [
+      496.5,
+      14,
+      167,
+      108
+    ],
+    "controls": {
+      "add": [],
+      "can_new": false,
+      "close": [],
+      "coarse": false,
+      "focused": false,
+      "hover_effects": true,
+      "menu": [],
+      "shown": false
+    },
+    "elsewhere": false,
+    "fullscreen": false,
+    "geometry": [
+      180,
+      2,
+      920,
+      580
+    ],
+    "hidden": false,
+    "id": "{ca3aa4b5-e5f1-45f6-8a94-3d72c3293579}",
+    "look": {
+      "accent": true,
+      "active": true,
+      "badge": false,
+      "border": [
+        255,
+        121,
+        103
+      ],
+      "color": [
+        32,
+        36,
+        39
+      ],
+      "icon": true,
+      "label": "",
+      "label_rect": [],
+      "opacity": 1,
+      "placeholder": "",
+      "placeholder_rect": []
+    },
+    "maximized": false,
+    "minimized": false,
+    "pid": 67,
+    "presentation": {
+      "accepted": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "busy": false,
+      "choice": "default",
+      "fallback": false,
+      "frame": [
+        0,
+        0
+      ],
+      "hidden_at": 0,
+      "in_flight": false,
+      "known": true,
+      "max": [
+        0,
+        0
+      ],
+      "min": [
+        640,
+        420
+      ],
+      "mode": "scale",
+      "original": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published": "503,18,154,97",
+      "publishes": true,
+      "reason": "default",
+      "reflowed": false,
+      "refresh": "",
+      "refresh_ms": -1,
+      "requested": [
+        0,
+        0
+      ],
+      "resizable": true,
+      "restore_ms": 0,
+      "restored": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "settle_ms": 0,
+      "shown_at": 0,
+      "target": [
+        920,
+        580
+      ],
+      "wake": false
+    },
+    "preview": {
+      "age_kind": "measured",
+      "age_ms": 28,
+      "cached": false,
+      "captured": 278,
+      "content": "live",
+      "discarded": 0,
+      "drawn": [
+        503.0689655172414,
+        18,
+        153.86206896551724,
+        97
+      ],
+      "eligible": true,
+      "failures": 0,
+      "fps": 30,
+      "generation": 1,
+      "mode": "limited",
+      "negotiation_ms": 188,
+      "path": "pipewire-dmabuf",
+      "period_ms": 0,
+      "ready": true,
+      "reason": "focused",
+      "refreshes": 0,
+      "refreshing": false,
+      "shown": 278,
+      "source": [
+        920,
+        580
+      ],
+      "stale_refreshes": 0,
+      "state": "streaming",
+      "stream": true,
+      "stream_active": true,
+      "streams": 1,
+      "wakeup_ms": -1
+    },
+    "representation": "preview",
+    "title": "Services",
+    "workspace": 0
+  },
+  "open_close_cycles": [
+    {
+      "cycle": 1,
+      "shell_pss_mib": 117.73
+    },
+    {
+      "cycle": 2,
+      "shell_pss_mib": 117.24
+    },
+    {
+      "cycle": 3,
+      "shell_pss_mib": 117.19
+    },
+    {
+      "cycle": 4,
+      "shell_pss_mib": 117.18
+    }
+  ]
+}

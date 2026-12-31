@@ -81,7 +81,7 @@ v0.1 `/`, Ctrl+Shift+K and the Services entry call the manager. Cygnet v0.2 keep
 - Final launcher artwork, to be drawn by hand by Open Studios.
 - Photographer and redistribution record for the repository photographs used as wallpapers.
 - Whether production App history should follow the nine-section prototype manager.
-- Whether public production screenshots should be replaced after the M3.6 appearance has been reviewed.
+- Whether public production screenshots should be replaced after the M3.6.1 appearance has been reviewed.
 - Native KDE window decorations, palettes and menus remain on third-party applications. A Qt widget style, GTK theme and KWin decoration are still later work.
 - Production keeps the 136 px taskbar so live previews remain readable. The prototype taskbar is shorter because its previews are simulated.
 - Light production appearance keeps the current wallpaper rather than switching automatically to the prototype river-sky photograph.

@@ -1,0 +1,248 @@
+{
+  "size": "1920x1080",
+  "cycles": [
+    {
+      "i": 0,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 5
+      },
+      "gone_ok": true,
+      "live_ok": true
+    },
+    {
+      "i": 1,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 7
+      },
+      "gone_ok": true,
+      "live_ok": true
+    },
+    {
+      "i": 2,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 9
+      },
+      "gone_ok": true,
+      "live_ok": true
+    },
+    {
+      "i": 3,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 11
+      },
+      "gone_ok": true,
+      "live_ok": true
+    },
+    {
+      "i": 4,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 13
+      },
+      "gone_ok": true,
+      "live_ok": true
+    },
+    {
+      "i": 5,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 15
+      },
+      "gone_ok": true,
+      "live_ok": true
+    },
+    {
+      "i": 6,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 17
+      },
+      "gone_ok": true,
+      "live_ok": true
+    },
+    {
+      "i": 7,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 19
+      },
+      "gone_ok": true,
+      "live_ok": true
+    },
+    {
+      "i": 8,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 21
+      },
+      "gone_ok": true,
+      "live_ok": true
+    },
+    {
+      "i": 9,
+      "gone": {
+        "content": "none",
+        "state": "idle",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0
+      },
+      "live": {
+        "content": "live",
+        "state": "streaming",
+        "stream": true,
+        "mode": "live",
+        "reason": "fixed policy",
+        "error": null,
+        "failures": 0,
+        "generation": 23
+      },
+      "gone_ok": true,
+      "live_ok": true
+    }
+  ],
+  "egl_bad_alloc": 76,
+  "stream_not_found": 0,
+  "missing_window": 17
+}

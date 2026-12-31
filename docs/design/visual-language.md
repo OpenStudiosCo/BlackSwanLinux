@@ -4,7 +4,7 @@ This page distinguishes three kinds of statement:
 
 - **Established principles** — design intent for Black Swan.
 - **Observed HTML values** — measurements and tokens taken from [Cygnet v0.2](../../prototypes/desktop/Cygnet-v0.2.html) and its [source](../../prototypes/desktop/cygnet-v0.2/README.md).
-- **Production implementation** — how M3.6 maps those roles onto the Qt/QML desktop.
+- **Production implementation** — how M3.6 maps those roles onto the Qt/QML desktop, and how M3.6.1 refines that production appearance.
 
 Cygnet v0.2 is a visual reference. Its CSS values are not automatically mandatory Qt/QML values.
 

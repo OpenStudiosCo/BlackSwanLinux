@@ -1,6 +1,6 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.6. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.6.1. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference.
 
 Every behaviour names the regression checks that protect it. `tests/desktop/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
@@ -42,7 +42,7 @@ Checks describe portable behaviour that any platform should provide, except thos
 | The taskbar grows to hold its cells, and each cell keeps the aspect ratio of its window. | `desktop:taskbar_grows_with_cells` |
 | Maximized windows end above the taskbar. | `desktop:maximized_respects_taskbar` `vm:maximized_respects_exclusion_zone` |
 | Each window has its own cell, including several windows of one process. Closed windows lose their cells. | `capture:two_windows_one_process` `capture:closed_windows_removed` `unit:qml` |
-| The active window's cell uses the accent colour, other visible windows the raised surface and minimized windows the sunken surface. Each cell shows its application icon. | `desktop:active_cell_highlighted` `desktop:minimized_cell_marked` |
+| The active window's cell uses an accent border and underline, other visible windows the raised surface and minimized windows the sunken surface. Each cell shows its application icon. | `desktop:active_cell_highlighted` `desktop:minimized_cell_marked` |
 | Windows on other workspaces remain in the taskbar and carry a mark in the secondary colour. | `desktop:current_workspace_unmarked` `desktop:other_workspace_marked` `desktop:workspace_mark_cleared` |
 
 ## Interaction
@@ -110,7 +110,7 @@ The historical `ScheduledShell` still uses the compact launcher. PresentationShe
 | Hovered previews get priority and visible previews are rate limited. | `capture:hover_priority` `capture:hover_released` `capture:restored_is_limited` |
 | Minimized windows and windows on other workspaces refresh periodically. | `capture:minimized_is_intermittent` `capture:intermittent_refreshes` `desktop:other_workspace_is_intermittent` |
 | Cached previews hold their last frame and stop the hidden client. An unchanged periodic preview becomes stale and resumes on the same stream. | `capture:cached_content` `capture:cached_releases_offscreen` `capture:cached_is_not_live` `capture:static_window_goes_stale` `capture:static_window_resumes` |
-| Previews outside the visible taskbar are cached. | `capture:offscreen_preview_cached` `capture:onscreen_preview_restored` |
+| Previews outside the visible taskbar are cached, including overflow cells that scroll out of view. Visible overflow cells restore live or periodic frames, and cached overflow cells keep a readable label when the cell is at least 36 px wide. | `capture:offscreen_preview_cached` `capture:onscreen_preview_restored` `capture:overflow_offscreen_previews_stay_cached` `capture:overflow_cached_cells_labelled` `capture:overflow_visible_previews_restore` |
 | A fullscreen window or a hidden taskbar suspends capture until it ends. | `capture:fullscreen_suspends` `capture:fullscreen_restores` `capture:hidden_taskbar_suspends` `capture:shown_taskbar_restores` |
 | All previews share one frame budget. | `capture:bounded_budget` `unit:capture` |
 | Periodic previews are labelled `periodic`. Cached previews are dimmed and labelled. Excluded previews show `hidden` and suspended ones `off`. | `desktop:periodic_preview_labelled` `desktop:cached_preview_dimmed` `desktop:excluded_cell_placeholder` `desktop:suspended_cell_placeholder` |
@@ -170,9 +170,9 @@ The historical `ScheduledShell` still uses the compact launcher. PresentationShe
 | Behaviour | Checks |
 | --- | --- |
 | Dark is the default colour scheme for a new user. Fresh configurations use the Black Swan swan treatment. | `theme:dark_is_default` `vm:dark_scheme_default` |
-| Nested fresh configurations use DM Sans, Bodoni Moda and DM Mono when those bundled fonts are available. A user font choice still overrides the interface face. | `theme:default_fonts` `theme:runtime_font_change` |
+| Nested fresh configurations use DM Sans, Bodoni Moda and DM Mono when those bundled fonts are available. A user font choice still overrides the interface face. Session fontconfig can discover the bundled families. | `theme:default_fonts` `theme:session_fonts_discoverable` `theme:runtime_font_change` `theme:runtime_fixed_font_change` |
 | Dark and Light are complete KDE colour schemes with at least 4.5:1 contrast. | `theme:dark_identity` `theme:light_identity` `theme:dark_has_breeze_roles` `theme:light_has_breeze_roles` `theme:dark_contrast` `theme:light_contrast` |
-| The shell follows any KDE colour scheme while running. | `theme:runtime_switch_to_light` `theme:third_party_scheme` `theme:capture_survives_switch` |
+| The shell follows any KDE colour scheme while running, including Breeze. Muted text follows the scheme's inactive foreground. | `theme:runtime_switch_to_light` `theme:third_party_scheme` `theme:breeze_light_scheme` `theme:blackswan_restored_after_breeze` `theme:capture_survives_switch` |
 | A user accent colour replaces the accent and focus colours and leaves the secondary colour alone. | `theme:user_accent_colour` `theme:accent_restored` |
 | The shell follows the KDE fonts and icon theme while running. | `theme:runtime_font_change` `theme:small_font_preference` `theme:runtime_icon_theme_change` `theme:icon_theme_restored` |
 | Changes applied in KDE System Settings reach the running shell without the theme review window. | `desktop:settings_without_review_window` `desktop:settings_colour_scheme` `desktop:settings_accent_colour` `desktop:settings_icon_theme` `desktop:settings_fonts` `desktop:capture_after_settings` |

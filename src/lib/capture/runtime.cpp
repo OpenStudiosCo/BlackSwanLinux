@@ -118,6 +118,16 @@ void PreviewCapture::observe(bool &field, bool v)
         m_runtime->invalidate();
 }
 
+void PreviewCapture::setPreviewVisible(bool v)
+{
+    if (m_previewVisible == v)
+        return;
+    m_previewVisible = v;
+    m_capture.setPreviewVisible(v);
+    if (m_runtime)
+        m_runtime->invalidate();
+}
+
 void PreviewCapture::setHovered(bool v)
 {
     if (m_hovered && !v)

@@ -8,6 +8,7 @@
 
 #include <KConfigWatcher>
 #include <KSharedConfig>
+#include <QColor>
 #include <QObject>
 #include <QProcess>
 #include <QStringList>
@@ -23,6 +24,11 @@ class ThemeSession : public QObject
     Q_PROPERTY(QVariantList colorSchemes READ colorSchemes CONSTANT)
     Q_PROPERTY(QVariantList iconThemes READ iconThemes CONSTANT)
     Q_PROPERTY(QStringList fonts READ fonts CONSTANT)
+    Q_PROPERTY(QStringList fixedFonts READ fixedFonts CONSTANT)
+    Q_PROPERTY(QColor inactiveText READ inactiveText NOTIFY changed)
+    Q_PROPERTY(QColor disabledText READ disabledText NOTIFY changed)
+    Q_PROPERTY(QColor linkText READ linkText NOTIFY changed)
+    Q_PROPERTY(QColor visitedLinkText READ visitedLinkText NOTIFY changed)
 
 public:
     explicit ThemeSession(QObject *parent = nullptr);
@@ -35,6 +41,11 @@ public:
     QVariantList colorSchemes() const;
     QVariantList iconThemes() const;
     QStringList fonts() const;
+    QStringList fixedFonts() const;
+    QColor inactiveText() const { return m_inactiveText; }
+    QColor disabledText() const { return m_disabledText; }
+    QColor linkText() const { return m_linkText; }
+    QColor visitedLinkText() const { return m_visitedLinkText; }
 
     // Apply an installed KDE colour scheme to the whole session.
     Q_INVOKABLE bool applyColorScheme(const QString &id);
@@ -42,6 +53,8 @@ public:
     Q_INVOKABLE bool applyIconTheme(const QString &id);
     // Set the general interface font the way the KDE fonts module does.
     Q_INVOKABLE bool applyFont(const QString &family, int points);
+    Q_INVOKABLE bool applyFixedFont(const QString &family, int points);
+    Q_INVOKABLE QString fixedFont() const;
     Q_INVOKABLE bool applyAccentColor(const QString &color);
     Q_INVOKABLE QString accentColor() const;
     // The -symbolic variant of an icon when the current theme has one.
@@ -60,11 +73,16 @@ private Q_SLOTS:
     void iconChanged(int group);
 
 private:
+    QString resolvedColorScheme() const;
     KSharedConfigPtr m_globals;
     KConfigWatcher::Ptr m_watcher;
     QProcess m_apply;
     QString m_scheme;
     QString m_icons;
+    QColor m_inactiveText;
+    QColor m_disabledText;
+    QColor m_linkText;
+    QColor m_visitedLinkText;
     int m_revision = 0;
     bool m_pending = false;
 };

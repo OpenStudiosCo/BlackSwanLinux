@@ -189,7 +189,9 @@ void Capture::closeStream()
 void Capture::release()
 {
     m_timeout = -1;
-    if (m_stream && m_config.retainStream && m_haveFrame) {
+    // Off-screen overflow cells can number in the dozens. Keeping every paused
+    // stream holds GPU buffers and has produced EGL_BAD_ALLOC under overflow.
+    if (m_stream && m_config.retainStream && m_haveFrame && m_previewVisible) {
         if (m_active) {
             m_active = false;
             m_backend.setActive(m_generation, false);

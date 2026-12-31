@@ -70,7 +70,7 @@ Exclusion relies on the shell honouring `IsExcludedFromCapture`. Enforcement ins
 | `failed` | Retries exhausted |
 | `closed` | The preview is gone |
 
-A request that is not answered within 1 second, a new or resumed stream that delivers no frame within 3 seconds, a stream error and a snapshot that fails or takes longer than 500 ms are retried. Attempts are counted until a stream completes what its policy needs: a frame for continuous capture, or a stored snapshot for cached and intermittent capture. After four attempts the capture reports `failed` and stays there until `retry()` is called or the window changes. The scheduler treats a failed capture as unavailable and suspends it. Suspension releases any cached image of a failed capture, which then shows `failed`, and later policy changes do not restart it. A change of window identity discards the old stream and cache and starts again.
+KWin can list a window before its screencast interface can find that window id. `CaptureStream` therefore repeats an unanswered `ScreencastingRequest` every 250 ms, up to four times, within the same capture generation. A request that is still unanswered after 1 second, a new or resumed stream that delivers no frame within 3 seconds, a stream error and a snapshot that fails or takes longer than 500 ms are retried by opening a new generation. Attempts are counted until a stream completes what its policy needs: a frame for continuous capture, or a stored snapshot for cached and intermittent capture. After four attempts the capture reports `failed` and stays there until `retry()` is called or the window changes. The scheduler treats a failed capture as unavailable and suspends it. Suspension releases any cached image of a failed capture, which then shows `failed`, and later policy changes do not restart it. A change of window identity discards the old stream and cache and starts again.
 
 ### KPipeWire dependency
 
@@ -127,7 +127,7 @@ A heavy 3D window and a light 2D window consume the same share of the budget.
 
 ### Stability
 
-One timer serves every deadline. Nothing polls, and no timer runs while nothing is pending. A preview keeps its policy for at least 1.5 seconds unless it becomes ineligible, unavailable, hovered, covered by fullscreen or hidden with the taskbar. A held policy is dropped early if it no longer fits the budget.
+One timer serves every deadline. Nothing polls, and no timer runs while nothing is pending. A preview keeps its policy for at least 1.5 seconds unless it becomes ineligible, unavailable, hovered, covered by fullscreen, hidden with the taskbar, or moved on or off the visible taskbar. A held policy is dropped early if it no longer fits the budget.
 
 ### Inspection
 
@@ -147,7 +147,7 @@ KWin releases its offscreen rendering reference when a window stream is paused, 
 | Wake-up | 31 ms | 36 ms |
 | PipeWire nodes held while cached | 2 | 0 |
 
-Both stop the hidden client. Pausing is the default because it reuses the stream. The retained stream keeps its buffers, so a cached preview holds about as much memory as a live one.
+Both stop the hidden client. A visible cached preview still pauses and retains the stream when `retainStream` is set, because the next restore can reuse it. The retained stream keeps its buffers, so a visible cached preview holds about as much memory as a live one. An off-screen cached preview destroys the stream instead. Overflow can leave dozens of cells off screen, and retaining every paused stream held GPU buffers and produced `EGL_BAD_ALLOC` under those bursts. Returning on screen recreates the stream and waits for a current frame.
 
 ### Refresh
 

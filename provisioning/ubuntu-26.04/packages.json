@@ -107,6 +107,9 @@
     "config-development": [
       "libkf6config-dev"
     ],
+    "colorscheme-development": [
+      "libkf6colorscheme-dev"
+    ],
     "test-bus": [
       "dbus-daemon"
     ],

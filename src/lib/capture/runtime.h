@@ -75,7 +75,7 @@ public:
     void setFocused(bool v);
     void setMinimized(bool v) { observe(m_minimized, v); }
     void setOtherWorkspace(bool v) { observe(m_otherWorkspace, v); }
-    void setPreviewVisible(bool v) { observe(m_previewVisible, v); }
+    void setPreviewVisible(bool v);
     void setFullscreen(bool v) { observe(m_fullscreen, v); }
     void setOutput(int v);
 

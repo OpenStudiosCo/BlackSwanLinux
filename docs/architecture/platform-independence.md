@@ -27,6 +27,7 @@ Paths below are relative to the repository root unless stated otherwise.
 | Kirigami | Theme roles and icons | Desktop environment integration |
 | plasma-integration and Breeze | Qt platform theme, control style and widget style | Desktop environment integration |
 | KDE colour schemes and `plasma-apply-colorscheme` | Dark and Light appearance | Desktop environment integration |
+| [KDE ecosystem integration](kde-ecosystem.md) | Shared appearance settings, independent scheme installation and native application limits | Desktop environment integration |
 | KDE System Settings | User appearance and animation settings | Desktop environment integration |
 | KDE applications in Services | Curated application catalogue | Desktop environment integration |
 | `org.kde.taskmanager` from plasma-workspace | Window listing, control and capture requests | Compositor-specific integration |

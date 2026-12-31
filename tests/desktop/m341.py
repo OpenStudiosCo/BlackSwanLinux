@@ -112,7 +112,7 @@ def interaction(s):
     s.check("taskbar_closed_height", state["height"] == 136, height=state["height"])
     click(s, state["button"])
     state = wait_for(lambda: c("services", "list") if c("services", "list").get("open") else None, 4) or c("services", "list")
-    manager = c("manager")
+    manager = wait_for(lambda: (lambda m: m if m.get("open") and m.get("searchFocused") else None)(c("manager")), 3) or c("manager")
     s.check("services_click_opens", state["open"] and manager.get("open") and manager.get("view") == "Overview"
             and manager.get("searchFocused") and state["rows"], manager=manager)
     c("key", "escape")
@@ -146,7 +146,9 @@ def interaction(s):
     c("activate", wa)
     wait_for(lambda: s.win(wa)["active"], 3)
     look_a, look_b = s.win(wa)["look"], s.win(wb)["look"]
-    s.check("active_cell_highlighted", look_a["color"] == colors["accent"] and look_b["color"] == colors["raised"]
+    s.check("active_cell_highlighted", look_a.get("active") and look_a.get("accent")
+            and look_a["border"] == colors["accent"] and look_a["color"] != colors["accent"]
+            and look_b["color"] == colors["raised"] and not look_b.get("accent")
             and look_a["icon"] and not look_a["label"] and not look_a["placeholder"] and not look_a["badge"],
             active=look_a, inactive=look_b)
     grown = c("layout")["chrome"]

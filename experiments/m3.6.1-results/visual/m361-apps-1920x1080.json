@@ -1,0 +1,121 @@
+{
+  "mode": "apps",
+  "size": "1920x1080",
+  "fonts": {
+    "sans": "Noto Sans",
+    "mono": "Noto Sans Mono",
+    "dm_sans": "DM Sans",
+    "dm_mono": "DM Mono",
+    "bodoni": "Bodoni Moda",
+    "kde_font": "DM Sans,10,-1,5,50,0,0,0,0,0",
+    "kde_fixed": "DM Mono,10,-1,5,50,0,0,0,0,0"
+  },
+  "appearance": {
+    "scheme": "BlackSwanDark",
+    "widget_style": "Breeze",
+    "icons": "breeze",
+    "decoration": "org.kde.breeze"
+  },
+  "shots": [
+    "/run/blackswan/m361-apps/native-dark.png",
+    "/run/blackswan/m361-apps/kate-menu-dark.png",
+    "/run/blackswan/m361-apps/kate-context-dark.png",
+    "/run/blackswan/m361-apps/kate-open-dialog-dark.png",
+    "/run/blackswan/m361-apps/native-light.png",
+    "/run/blackswan/m361-apps/native-breeze-dark.png",
+    "/run/blackswan/m361-apps/native-breeze-light.png",
+    "/run/blackswan/m361-apps/native-custom-accent.png"
+  ],
+  "windows": {
+    "kate": {
+      "title": "PresentationShell.qml \u2014 Kate",
+      "id": "{4f90cf13-bd94-43e5-b271-3ed1ba36b44f}"
+    },
+    "konsole": {
+      "title": "repo : bash \u2014 Konsole",
+      "id": "{24ce0bb6-c991-45b8-a734-78bbc3f5d021}"
+    },
+    "dolphin": {
+      "title": "repo \u2014 Dolphin",
+      "id": "{f85cce69-57c7-4cb7-8af7-9f146bb01656}"
+    },
+    "systemsettings": {
+      "title": "Quick Settings \u2014 System Settings",
+      "id": "{c81c672e-a45c-45ce-94f2-b3c172c0e1da}"
+    },
+    "kcalc": {
+      "title": "KCalc",
+      "id": "{f097e91c-74fd-429e-86ce-f70f2da98103}"
+    }
+  },
+  "theme_after_accent": {
+    "applying": false,
+    "colors": {
+      "accent": [
+        255,
+        121,
+        103
+      ],
+      "accent_text": [
+        22,
+        25,
+        28
+      ],
+      "control": [
+        22,
+        25,
+        28
+      ],
+      "desktop": [
+        54,
+        57,
+        59
+      ],
+      "focus": [
+        255,
+        121,
+        103
+      ],
+      "muted": [
+        183,
+        189,
+        189
+      ],
+      "raised": [
+        53,
+        59,
+        62
+      ],
+      "secondary": [
+        92,
+        200,
+        188
+      ],
+      "sunken": [
+        25,
+        30,
+        33
+      ],
+      "surface": [
+        32,
+        36,
+        39
+      ],
+      "text": [
+        247,
+        243,
+        234
+      ]
+    },
+    "display_font": "Bodoni Moda",
+    "fixed_font": "DM Mono",
+    "font": "DM Sans",
+    "font_points": 10,
+    "icon_revision": 1,
+    "icons": "breeze",
+    "mono_font": "DM Mono",
+    "scheme": "BlackSwanDark",
+    "small_points": 8,
+    "swan_fonts": true
+  }
+}

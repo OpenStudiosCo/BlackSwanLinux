@@ -1,6 +1,7 @@
 import QtQuick
 import BlackSwan.Config 1.0
 import BlackSwan.Services 1.0
+import "../../platform/kde/theme"
 
 // Static desktop background. The image is decoded to the output size and is
 // not redrawn continuously.
@@ -89,7 +90,7 @@ Item {
         anchors.bottomMargin: 152
         visible: view.missing
         text: "Wallpaper file is missing"
-        color: "#d0d0d4"
+        color: Theme.textMuted
         font.pixelSize: 13
     }
 }

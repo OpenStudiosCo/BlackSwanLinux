@@ -8,6 +8,11 @@ import BlackSwan.Capture 1.0
 //
 // The item stays visible while paused because hiding a PipeWireSourceItem
 // also deactivates its stream.
+//
+// KWin can announce a window to TasksModel before the screencast interface can
+// find it, and a nested compositor can also miss the lookup briefly after a
+// burst of stream creation. A request that produces no node is repeated a few
+// times within this generation, matching the older KWin preview helper.
 Item {
     id: stream
 
@@ -19,14 +24,34 @@ Item {
     readonly property alias source: source
     readonly property size streamSize: source.streamSize
     readonly property string transport: source.ready ? (source.usingDmaBuf ? "pipewire-dmabuf" : "pipewire-shm") : ""
+    property int attempts: 0
+
+    function begin() {
+        if (stream.windowId === "")
+            return
+        stream.attempts++
+        request.uuid = stream.windowId
+        retry.restart()
+    }
 
     TaskManager.ScreencastingRequest {
         id: request
-        uuid: stream.windowId
         onNodeIdChanged: function(nodeId) {
             if (nodeId === 0) return
+            retry.stop()
             source.nodeId = nodeId
             if (bridge.attach()) stream.capture.negotiated(stream.generation)
+        }
+    }
+
+    Timer {
+        id: retry
+        interval: 250
+        onTriggered: {
+            if (source.nodeId === 0 && stream.attempts < 4) {
+                request.uuid = ""
+                stream.begin()
+            }
         }
     }
 
@@ -45,8 +70,10 @@ Item {
         onFailed: function(error) { stream.capture.failed(stream.generation, error) }
     }
 
+    Component.onCompleted: begin()
     Component.onDestruction: {
-        source.nodeId = 0
+        retry.stop()
         request.uuid = ""
+        source.nodeId = 0
     }
 }

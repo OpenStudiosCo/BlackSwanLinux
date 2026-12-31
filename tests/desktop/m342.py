@@ -226,7 +226,9 @@ def transitions(s, wid, rect, label, animated):
     c("activate", wid)
     wait_for(lambda: s.win(wid)["active"], 3)
     time.sleep(0.3)
-    s.check(f"{label}_taskbar_state", s.win(wid)["look"]["color"] == m341.theme(s)["colors"]["accent"])
+    look = s.win(wid)["look"]
+    accent = m341.theme(s)["colors"]["accent"]
+    s.check(f"{label}_taskbar_state", look.get("accent") and look.get("border") == accent and look["color"] != accent)
 
 
 def animations(s, args):

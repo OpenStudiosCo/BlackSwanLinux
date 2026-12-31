@@ -1,0 +1,6 @@
+{"windowSystem":"wayland","graphicsApi":"OpenGL","animated":false,"event":"ready","id":67,"t":0.094,"wall":1798666597.186,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"event":"focus","id":67,"t":0.209,"wall":1798666597.3,"visibility":"windowed","active":true,"minimizeRequested":false}
+{"event":"focus","id":67,"t":0.917,"wall":1798666598.008,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":3.6,"phase":0,"event":"frames","id":67,"t":1.1,"wall":1798666598.191,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":67,"t":2.099,"wall":1798666599.19,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":67,"t":3.1,"wall":1798666600.191,"visibility":"windowed","active":false,"minimizeRequested":false}

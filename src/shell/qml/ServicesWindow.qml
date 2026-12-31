@@ -31,6 +31,7 @@ Window {
     property bool grouped: true
     property string sortKey: "cpu"
     property bool sortDesc: true
+    property int frames: 0
     property var history: []
     property var menuActions: []
 
@@ -67,6 +68,7 @@ Window {
     visible: false
 
     onVisibleChanged: updateSampling()
+    onActiveChanged: if (active && visible) focusSearch()
     onViewChanged: {
         updateSampling()
         if (view === "System units" || view === "Startup")
@@ -78,12 +80,17 @@ Window {
         monitor.sampling = liveView
     }
 
+    function focusSearch() {
+        searchField.forceActiveFocus()
+    }
+
     function open(section) {
         if (section) view = section
         visible = true
         raise()
         requestActivate()
-        searchField.forceActiveFocus()
+        focusSearch()
+        Qt.callLater(focusSearch)
         inventory.refresh()
         catalog.refresh()
     }
@@ -99,13 +106,41 @@ Window {
             processes: monitor.processes.length,
             systemd: monitor.systemdAvailable,
             sampling: monitor.sampling,
-            searchFocused: searchField.activeFocus
+            searchFocused: searchField.activeFocus,
+            frames: frames
         }
     }
+
+    onFrameSwapped: frames += 1
 
     function matches(text) {
         return !query || String(text).toLowerCase().indexOf(query.toLowerCase()) >= 0
     }
+
+    function formatMemory(kb) {
+        var value = Number(kb) || 0
+        if (value >= 1024 * 1024)
+            return (value / (1024 * 1024)).toFixed(1) + " GiB"
+        if (value >= 1024)
+            return (value / 1024).toFixed(1) + " MiB"
+        return Math.round(value) + " KiB"
+    }
+
+    function formatRate(bytes, seconds) {
+        var value = Number(bytes) || 0
+        var per = seconds > 0 ? value / seconds : value
+        if (per >= 1024 * 1024)
+            return (per / (1024 * 1024)).toFixed(1) + " MiB/s"
+        if (per >= 1024)
+            return (per / 1024).toFixed(1) + " KiB/s"
+        return Math.round(per) + " B/s"
+    }
+
+    function formatCount(value, unit) {
+        return String(value) + " " + unit
+    }
+
+    readonly property real sampleSeconds: 1.5
 
     function launchSearch() {
         var rows = inventory.search(query)
@@ -304,26 +339,21 @@ Window {
                 anchors.fill: parent
                 anchors.margins: 8
                 spacing: 10
-                Text {
-                    id: managerTitle
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "Services"
-                    color: Theme.text
-                    font: look.swan ? Qt.font({ family: Theme.displayFamily, italic: Theme.swanFonts, pixelSize: Theme.size(22) }) : Theme.text13
-                }
                 TextField {
                     id: searchField
-                    width: Math.min(280, Math.max(140, manager.width - managerTitle.width - 180))
+                    width: Math.min(420, Math.max(180, manager.width - 180))
                     height: 28
                     anchors.verticalCenter: parent.verticalCenter
                     placeholderText: view === "Programs" ? "Search installed programs"
                                      : view === "Settings" ? "Search settings"
                                      : "Find a program, process, PID or user"
                     text: manager.query
-                    onTextChanged: manager.query = text
+                    cursorDelegate: SearchCursor { target: searchField }
+                    onTextEdited: manager.query = text
                     Keys.onReturnPressed: manager.launchSearch()
+                    Accessible.name: placeholderText
                 }
-                Item { width: Math.max(0, parent.width - managerTitle.width - searchField.width - 160); height: 1 }
+                Item { width: Math.max(0, parent.width - searchField.width - 120); height: 1 }
                 Button {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Refresh"
@@ -395,6 +425,22 @@ Window {
                                     manager.selected = ""
                                 }
                             }
+                            activeFocusOnTab: true
+                            Keys.onPressed: function(event) {
+                                if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
+                                    manager.view = modelData
+                                    manager.panel = ""
+                                    manager.selected = ""
+                                    event.accepted = true
+                                }
+                            }
+                            Rectangle {
+                                anchors.fill: parent
+                                color: "transparent"
+                                border.width: parent.activeFocus ? 2 : 0
+                                border.color: Theme.focusRing
+                                radius: parent.radius
+                            }
                         }
                     }
                 }
@@ -441,7 +487,7 @@ Window {
                     height: parent.height - (manager.width < 760 ? 36 : 0) - 28
                     color: look.panel
 
-                    Flickable {
+                        Flickable {
                         id: body
                         visible: view !== "Programs"
                         anchors.fill: parent
@@ -450,10 +496,15 @@ Window {
                         contentHeight: content.implicitHeight
                         clip: true
                         boundsBehavior: Flickable.StopAtBounds
+                        ScrollBar.vertical: ScrollBar {
+                            // Breeze AlwaysOn binds Separator.thickness to its own size and loops.
+                            policy: body.contentHeight > body.height + 1 ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
+                            minimumSize: 0.18
+                        }
 
                         Column {
                             id: content
-                            width: body.width
+                            width: Math.max(0, body.width - 10)
                             spacing: 6
 
                             Text {
@@ -467,9 +518,15 @@ Window {
 
                             // Overview
                             Column {
+                                id: overviewColumn
                                 visible: view === "Overview"
                                 width: parent.width
-                                spacing: 4
+                                spacing: 2
+                                readonly property real pidWidth: 58
+                                readonly property real cpuWidth: 78
+                                readonly property real memWidth: 92
+                                readonly property real userWidth: 84
+                                readonly property real nameWidth: Math.max(140, width - pidWidth - cpuWidth - memWidth - userWidth - 34)
                                 Row {
                                     spacing: 8
                                     Button { text: grouped ? "Grouped" : "Ungrouped"; onClicked: grouped = !grouped }
@@ -480,24 +537,32 @@ Window {
                                         font: Theme.text11
                                     }
                                 }
+                                Rectangle {
+                                    width: parent.width
+                                    height: 1
+                                    color: look.line
+                                }
                                 Row {
+                                    width: parent.width
                                     spacing: 8
                                     Repeater {
                                         model: [
-                                            { key: "name", label: "Name", width: 206 },
-                                            { key: "pid", label: "PID", width: 56 },
-                                            { key: "cpu", label: "CPU", width: 64 },
-                                            { key: "rss", label: "Memory", width: 72 },
-                                            { key: "user", label: "User", width: 80 }
+                                            { key: "name", label: "Name", width: overviewColumn.nameWidth, align: Text.AlignLeft },
+                                            { key: "pid", label: "PID", width: overviewColumn.pidWidth, align: Text.AlignRight },
+                                            { key: "cpu", label: "CPU", width: overviewColumn.cpuWidth, align: Text.AlignRight },
+                                            { key: "rss", label: "Memory", width: overviewColumn.memWidth, align: Text.AlignRight },
+                                            { key: "user", label: "User", width: overviewColumn.userWidth, align: Text.AlignLeft }
                                         ]
                                         Text {
                                             required property var modelData
                                             width: modelData.width
-                                            text: modelData.label + (sortKey === modelData.key ? (sortDesc ? " ↓" : " ↑") : "")
-                                            color: Theme.textMuted
+                                            text: modelData.label + (sortKey === modelData.key ? (sortDesc ? "  ↓" : "  ↑") : "")
+                                            color: sortKey === modelData.key ? Theme.text : Theme.textMuted
                                             font: Theme.text10
+                                            horizontalAlignment: modelData.align
                                             MouseArea {
                                                 anchors.fill: parent
+                                                cursorShape: Qt.PointingHandCursor
                                                 onClicked: {
                                                     if (sortKey === modelData.key) sortDesc = !sortDesc
                                                     else {
@@ -514,21 +579,22 @@ Window {
                                     Rectangle {
                                         required property var modelData
                                         width: content.width
-                                        height: modelData.header ? 22 : 28
+                                        height: modelData.header ? 24 : 30
                                         color: modelData.header ? Theme.surfaceRaised
                                                : selected === String(modelData.pid) ? Theme.rowHover : "transparent"
                                         Text {
                                             visible: modelData.header
                                             anchors.verticalCenter: parent.verticalCenter
-                                            x: 4
-                                            text: (modelData.open ? "▾ " : "▸ ") + modelData.name
-                                            color: Theme.textMuted
+                                            x: 6
+                                            text: (modelData.open ? "▾  " : "▸  ") + modelData.name
+                                            color: Theme.text
                                             font: Theme.text10
                                         }
                                         Row {
                                             visible: !modelData.header
                                             anchors.fill: parent
                                             anchors.leftMargin: 4
+                                            anchors.rightMargin: 4
                                             spacing: 8
                                             Loader {
                                                 width: 18
@@ -538,40 +604,72 @@ Window {
                                                 sourceComponent: ThemeIcon {}
                                                 onLoaded: item.source = modelData.icon
                                             }
-                                            Text {
-                                                width: 180
-                                                anchors.verticalCenter: parent.verticalCenter
-                                                text: modelData.name
-                                                color: Theme.text
-                                                font: Theme.text11
-                                                elide: Text.ElideRight
+                                            Item {
+                                                width: overviewColumn.nameWidth - 26
+                                                height: parent.height
+                                                Column {
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    width: parent.width
+                                                    Text {
+                                                        width: parent.width
+                                                        text: modelData.name
+                                                        color: Theme.text
+                                                        font: Theme.text11
+                                                        elide: Text.ElideRight
+                                                    }
+                                                }
                                             }
                                             Text {
-                                                width: 56
+                                                width: overviewColumn.pidWidth
                                                 anchors.verticalCenter: parent.verticalCenter
+                                                horizontalAlignment: Text.AlignRight
                                                 text: modelData.header ? "" : String(modelData.pid)
                                                 color: Theme.textMuted
                                                 font: look.swan ? Theme.monoSmall : Theme.text10
                                             }
+                                            Item {
+                                                width: overviewColumn.cpuWidth
+                                                height: parent.height
+                                                Rectangle {
+                                                    anchors.right: parent.right
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    width: parent.width
+                                                    height: 3
+                                                    radius: 1
+                                                    color: Theme.mix(Theme.surface, Theme.text, 0.08)
+                                                    Rectangle {
+                                                        anchors.right: parent.right
+                                                        height: parent.height
+                                                        width: parent.width * Math.min(1, Number(modelData.cpu) / 100)
+                                                        radius: 1
+                                                        color: Number(modelData.cpu) >= 25 ? Theme.warning : Theme.accent
+                                                        opacity: 0.55
+                                                    }
+                                                }
+                                                Text {
+                                                    anchors.right: parent.right
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    anchors.verticalCenterOffset: -5
+                                                    text: modelData.header ? "" : Number(modelData.cpu).toFixed(1) + "%"
+                                                    color: Theme.text
+                                                    font: look.swan ? Theme.monoSmall : Theme.text10
+                                                }
+                                            }
                                             Text {
-                                                width: 64
+                                                width: overviewColumn.memWidth
                                                 anchors.verticalCenter: parent.verticalCenter
-                                                text: modelData.header ? "" : Number(modelData.cpu).toFixed(1) + "%"
+                                                horizontalAlignment: Text.AlignRight
+                                                text: modelData.header ? "" : manager.formatMemory(modelData.rss)
                                                 color: Theme.text
                                                 font: look.swan ? Theme.monoSmall : Theme.text10
                                             }
                                             Text {
-                                                width: 72
-                                                anchors.verticalCenter: parent.verticalCenter
-                                                text: modelData.header ? "" : modelData.rss + " kB"
-                                                color: Theme.text
-                                                font: look.swan ? Theme.monoSmall : Theme.text10
-                                            }
-                                            Text {
+                                                width: overviewColumn.userWidth
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: modelData.user || ""
                                                 color: Theme.textMuted
                                                 font: Theme.text10
+                                                elide: Text.ElideRight
                                             }
                                         }
                                         MouseArea {
@@ -610,47 +708,79 @@ Window {
                                 width: parent.width
                                 spacing: 8
 
-                                Grid {
+                                Flow {
+                                    id: settingsGrid
                                     visible: panel === ""
                                     width: parent.width
-                                    columns: width > 520 ? 2 : 1
-                                    spacing: 8
+                                    spacing: 0
+                                    readonly property int columns: width > 560 && !manager.query ? 2 : 1
                                     Repeater {
                                         model: [
-                                            { id: "Appearance", description: "Wallpaper, colour and type" },
-                                            { id: "Wallpaper", description: "Background image and colour" },
-                                            { id: "Taskbar", description: "Size, surface and clock" },
-                                            { id: "Window behaviour", description: "KWin window options", module: "kcm_kwinoptions" },
-                                            { id: "Sound", description: "Volume and devices", module: "kcm_pulseaudio" },
-                                            { id: "Network", description: "Connections", module: "kcm_networkmanagement" },
-                                            { id: "Displays", description: "Resolution and arrangement", module: "kcm_kscreen" },
-                                            { id: "Devices", description: "Bluetooth and printers", module: "kcm_bluetooth" },
-                                            { id: "Power", description: "Energy behaviour", module: "kcm_powerdevilprofilesconfig" },
-                                            { id: "Startup", description: "Session startup", view: "Startup" },
-                                            { id: "System services", description: "systemd units", view: "System units" }
+                                            { id: "Appearance", description: "Wallpaper, colour and type", icon: "preferences-desktop-theme" },
+                                            { id: "Wallpaper", description: "Background image and colour", icon: "preferences-desktop-wallpaper" },
+                                            { id: "Taskbar", description: "Size, surface and clock", icon: "configure" },
+                                            { id: "Window behaviour", description: "KWin window options", module: "kcm_kwinoptions", icon: "preferences-system-windows" },
+                                            { id: "Sound", description: "Volume and devices", module: "kcm_pulseaudio", icon: "audio-volume-high" },
+                                            { id: "Network", description: "Connections", module: "kcm_networkmanagement", icon: "network-wired" },
+                                            { id: "Displays", description: "Resolution and arrangement", module: "kcm_kscreen", icon: "video-display" },
+                                            { id: "Devices", description: "Bluetooth and printers", module: "kcm_bluetooth", icon: "preferences-devices-tree" },
+                                            { id: "Power", description: "Energy behaviour", module: "kcm_powerdevilprofilesconfig", icon: "battery" },
+                                            { id: "Startup", description: "Session startup", view: "Startup", icon: "system-run" },
+                                            { id: "System services", description: "systemd units", view: "System units", icon: "preferences-system-services" }
                                         ]
                                         Rectangle {
+                                            id: settingsRow
                                             required property var modelData
-                                            width: Math.max(180, (parent.width - 8) / parent.columns - 4)
-                                            height: visible ? 56 : 0
+                                            width: visible ? settingsGrid.width / settingsGrid.columns : 0
+                                            height: visible ? 48 : 0
                                             visible: manager.matches(modelData.id + " " + modelData.description)
                                                      && (!modelData.module || manager.moduleAvailable(modelData.module))
-                                            radius: look.swan ? look.chromeRadius : look.radius
-                                            color: Theme.surfaceRaised
-                                            border.width: look.border
-                                            border.color: look.line
+                                            color: settingsPointer.containsMouse || settingsRow.activeFocus ? Theme.rowHover : "transparent"
+                                            activeFocusOnTab: visible
+                                            Accessible.role: Accessible.Button
+                                            Accessible.name: modelData.id + ". " + modelData.description
+                                            function activate() {
+                                                if (modelData.view) manager.view = modelData.view
+                                                else if (modelData.module) session.openSettings(modelData.module)
+                                                else manager.panel = modelData.id
+                                            }
+                                            ThemeIcon {
+                                                anchors.verticalCenter: parent.verticalCenter
+                                                x: 4
+                                                width: 22
+                                                height: 22
+                                                control: settingsRow.modelData.icon
+                                            }
                                             Column {
                                                 anchors.verticalCenter: parent.verticalCenter
-                                                x: 10
-                                                Text { text: modelData.id; color: Theme.text; font: Theme.text11 }
-                                                Text { text: modelData.description; color: Theme.textMuted; font: Theme.text10 }
+                                                x: 36
+                                                width: parent.width - 48
+                                                Text { text: settingsRow.modelData.id; color: Theme.text; font: Theme.text13 }
+                                                Text { text: settingsRow.modelData.description; color: Theme.textMuted; font: Theme.text10 }
+                                            }
+                                            Rectangle {
+                                                anchors.left: parent.left
+                                                anchors.right: parent.right
+                                                anchors.bottom: parent.bottom
+                                                height: 1
+                                                color: look.line
+                                            }
+                                            Rectangle {
+                                                anchors.fill: parent
+                                                color: "transparent"
+                                                border.width: settingsRow.activeFocus ? 2 : 0
+                                                border.color: Theme.focusRing
                                             }
                                             MouseArea {
+                                                id: settingsPointer
                                                 anchors.fill: parent
-                                                onClicked: {
-                                                    if (modelData.view) manager.view = modelData.view
-                                                    else if (modelData.module) session.openSettings(modelData.module)
-                                                    else manager.panel = modelData.id
+                                                hoverEnabled: true
+                                                onClicked: settingsRow.activate()
+                                            }
+                                            Keys.onPressed: function(event) {
+                                                if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
+                                                    settingsRow.activate()
+                                                    event.accepted = true
                                                 }
                                             }
                                         }
@@ -658,10 +788,105 @@ Window {
                                 }
 
                                 Column {
-                                    visible: panel === "Appearance" || panel === "Wallpaper"
+                                    visible: panel === "Appearance"
                                     width: parent.width
                                     spacing: 8
                                     Button { text: "Settings"; onClicked: panel = "" }
+                                    Text { text: "Colour scheme"; color: Theme.textMuted; font: Theme.text10 }
+                                    ComboBox {
+                                        id: schemeBox
+                                        width: 220
+                                        model: Theme.session.colorSchemes
+                                        textRole: "name"
+                                        currentIndex: {
+                                            var list = Theme.session.colorSchemes
+                                            for (var i = 0; i < list.length; i++)
+                                                if (list[i].id === Theme.session.colorScheme) return i
+                                            return 0
+                                        }
+                                        onActivated: Theme.session.applyColorScheme(model[currentIndex].id)
+                                    }
+                                    Text { text: "Accent colour"; color: Theme.textMuted; font: Theme.text10 }
+                                    Row {
+                                        spacing: 8
+                                        Repeater {
+                                            model: ["#ff7967", "#b32719", "#3d7eff", "#72dfbf", "#d93419"]
+                                            Rectangle {
+                                                id: swatch
+                                                required property string modelData
+                                                width: 22
+                                                height: 22
+                                                radius: look.radius ? 11 : 0
+                                                color: modelData
+                                                border.width: Qt.colorEqual(Theme.accent, modelData) ? 2 : 1
+                                                border.color: swatch.activeFocus ? Theme.focusRing : Theme.text
+                                                activeFocusOnTab: true
+                                                Accessible.role: Accessible.Button
+                                                Accessible.name: "Accent " + modelData
+                                                MouseArea { anchors.fill: parent; onClicked: Theme.session.applyAccentColor(modelData) }
+                                                Keys.onPressed: function(event) {
+                                                    if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
+                                                        Theme.session.applyAccentColor(modelData)
+                                                        event.accepted = true
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    Text { text: "Icon theme"; color: Theme.textMuted; font: Theme.text10 }
+                                    ComboBox {
+                                        width: 220
+                                        model: Theme.session.iconThemes
+                                        textRole: "name"
+                                        currentIndex: {
+                                            var list = Theme.session.iconThemes
+                                            for (var i = 0; i < list.length; i++)
+                                                if (list[i].id === Theme.session.iconTheme) return i
+                                            return 0
+                                        }
+                                        onActivated: Theme.session.applyIconTheme(model[currentIndex].id)
+                                    }
+                                    Text { text: "Font"; color: Theme.textMuted; font: Theme.text10 }
+                                    ComboBox {
+                                        id: fontBox
+                                        width: 220
+                                        model: Theme.session.fonts
+                                        currentIndex: Math.max(0, model.indexOf(Theme.font.family))
+                                        onActivated: Theme.session.applyFont(currentText, Theme.font.pointSize > 0 ? Theme.font.pointSize : 10)
+                                    }
+                                    Text { text: "Fixed-width font"; color: Theme.textMuted; font: Theme.text10 }
+                                    ComboBox {
+                                        id: fixedFontBox
+                                        width: 220
+                                        model: Theme.session.fixedFonts
+                                        currentIndex: Math.max(0, model.indexOf(Theme.fixedFont.family))
+                                        onActivated: Theme.session.applyFixedFont(currentText, Theme.fixedFont.pointSize > 0 ? Theme.fixedFont.pointSize : 10)
+                                    }
+                                    CheckBox {
+                                        text: "Animations"
+                                        checked: config.animations
+                                        onToggled: config.animations = checked
+                                    }
+                                    Text { text: "Visual treatment"; color: Theme.textMuted; font: Theme.text10 }
+                                    ComboBox {
+                                        width: 180
+                                        model: ["swan", "baseline", "cygnet", "glass", "classic"]
+                                        currentIndex: Math.max(0, model.indexOf(config.treatment))
+                                        onActivated: config.treatment = currentText
+                                    }
+                                    Row {
+                                        spacing: 6
+                                        Button { text: "More colour settings"; onClicked: session.openSettings("kcm_colors") }
+                                        Button { text: "More icon settings"; onClicked: session.openSettings("kcm_icons") }
+                                        Button { text: "More font settings"; onClicked: session.openSettings("kcm_fonts") }
+                                    }
+                                }
+
+                                Column {
+                                    visible: panel === "Wallpaper" || panel === "Appearance"
+                                    width: parent.width
+                                    spacing: 8
+                                    Button { visible: panel === "Wallpaper"; text: "Settings"; onClicked: panel = "" }
                                     Text { text: "Wallpaper"; color: Theme.textMuted; font: Theme.text10 }
                                     Flow {
                                         width: parent.width
@@ -670,12 +895,14 @@ Window {
                                             model: library.collection()
                                             Rectangle {
                                                 required property var modelData
-                                                width: 96
-                                                height: 58
+                                                readonly property bool chosen: config.wallpaperImage === modelData.path || (!config.wallpaperImage && modelData.path === library.defaultImage())
+                                                width: 88
+                                                height: 52
                                                 radius: Math.max(0, look.radius - 4)
-                                                border.width: config.wallpaperImage === modelData.path || (!config.wallpaperImage && modelData.path === library.defaultImage()) ? 2 : 1
-                                                border.color: Theme.accent
+                                                border.width: chosen ? 2 : 1
+                                                border.color: chosen ? Theme.accent : look.line
                                                 clip: true
+                                                activeFocusOnTab: true
                                                 Image {
                                                     anchors.fill: parent
                                                     source: modelData.url
@@ -707,67 +934,8 @@ Window {
                                         width: 160
                                         placeholderText: "Background colour"
                                         text: config.backgroundColor
+                                        cursorDelegate: SearchCursor { target: parent }
                                         onEditingFinished: config.backgroundColor = text
-                                    }
-                                }
-
-                                Column {
-                                    visible: panel === "Appearance"
-                                    width: parent.width
-                                    spacing: 8
-                                    Text { text: "Colour scheme"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
-                                        width: 220
-                                        model: Theme.session.colorSchemes
-                                        textRole: "name"
-                                        onActivated: Theme.session.applyColorScheme(model[currentIndex].id)
-                                    }
-                                    Text { text: "Accent colour"; color: Theme.textMuted; font: Theme.text10 }
-                                    Row {
-                                        spacing: 6
-                                        Repeater {
-                                            model: ["#ff7967", "#b32719", "#3d7eff", "#72dfbf", "#d93419"]
-                                            Rectangle {
-                                                required property string modelData
-                                                width: 22
-                                                height: 22
-                                                radius: look.radius ? 11 : 0
-                                                color: modelData
-                                                MouseArea { anchors.fill: parent; onClicked: Theme.session.applyAccentColor(modelData) }
-                                            }
-                                        }
-                                    }
-                                    Text { text: "Icon theme"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
-                                        width: 220
-                                        model: Theme.session.iconThemes
-                                        textRole: "name"
-                                        onActivated: Theme.session.applyIconTheme(model[currentIndex].id)
-                                    }
-                                    Text { text: "Font"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
-                                        id: fontBox
-                                        width: 220
-                                        model: Theme.session.fonts
-                                        onActivated: Theme.session.applyFont(currentText, 10)
-                                    }
-                                    CheckBox {
-                                        text: "Animations"
-                                        checked: config.animations
-                                        onToggled: config.animations = checked
-                                    }
-                                    Text { text: "Visual treatment"; color: Theme.textMuted; font: Theme.text10 }
-                                    ComboBox {
-                                        width: 180
-                                        model: ["swan", "baseline", "cygnet", "glass", "classic"]
-                                        currentIndex: Math.max(0, model.indexOf(config.treatment))
-                                        onActivated: config.treatment = currentText
-                                    }
-                                    Row {
-                                        spacing: 6
-                                        Button { text: "More colour settings"; onClicked: session.openSettings("kcm_colors") }
-                                        Button { text: "More icon settings"; onClicked: session.openSettings("kcm_icons") }
-                                        Button { text: "More font settings"; onClicked: session.openSettings("kcm_fonts") }
                                     }
                                 }
 
@@ -786,6 +954,7 @@ Window {
                                     Slider { width: 240; from: 0; to: 24; stepSize: 1; value: config.taskbarMargin; onMoved: config.taskbarMargin = value }
                                     CheckBox { text: "Floating taskbar"; checked: config.taskbarFloating; onToggled: config.taskbarFloating = checked }
                                     CheckBox { text: "Overlay window controls"; checked: config.overlayControls; onToggled: config.overlayControls = checked }
+                                    Text { text: "Clock format"; color: Theme.textMuted; font: Theme.text10 }
                                     ComboBox {
                                         id: clockFormatBox
                                         width: 160
@@ -887,57 +1056,109 @@ Window {
                             Column {
                                 visible: view === "Performance"
                                 width: parent.width
-                                spacing: 8
-                                Text { text: "CPU  " + Number(monitor.resources.cpu || 0).toFixed(1) + "%"; color: Theme.text; font: Theme.text13 }
-                                Canvas {
-                                    id: cpuChart
+                                spacing: 10
+                                Grid {
                                     width: parent.width
-                                    height: 72
-                                    onPaint: {
-                                        var ctx = getContext("2d")
-                                        ctx.reset()
-                                        ctx.strokeStyle = Theme.accent
-                                        ctx.beginPath()
-                                        for (var i = 0; i < history.length; i++) {
-                                            var x = history.length < 2 ? 0 : i * width / (history.length - 1)
-                                            var y = height - height * Math.min(1, history[i] / 100)
-                                            if (i === 0) ctx.moveTo(x, y)
-                                            else ctx.lineTo(x, y)
+                                    columns: width > 620 ? 4 : 2
+                                    columnSpacing: 18
+                                    rowSpacing: 8
+                                    Repeater {
+                                        model: [
+                                            { label: "CPU", value: Number(monitor.resources.cpu || 0).toFixed(1) + "%" },
+                                            { label: "Memory", value: manager.formatMemory(monitor.resources.memoryUsed || 0) + " / " + manager.formatMemory(monitor.resources.memoryTotal || 0) },
+                                            { label: "Swap", value: manager.formatMemory(monitor.resources.swapUsed || 0) + " / " + manager.formatMemory(monitor.resources.swapTotal || 0) },
+                                            { label: "GPU", value: monitor.resources.gpu && monitor.resources.gpu.available ? Number(monitor.resources.gpu.percent).toFixed(0) + "%" : "Unavailable" }
+                                        ]
+                                        Column {
+                                            required property var modelData
+                                            width: Math.max(120, (parent.width - 54) / parent.columns)
+                                            spacing: 2
+                                            Text { text: modelData.label; color: Theme.textMuted; font: Theme.text10 }
+                                            Text {
+                                                width: parent.width
+                                                elide: Text.ElideRight
+                                                text: modelData.value
+                                                color: modelData.value === "Unavailable" ? Theme.textMuted : Theme.text
+                                                font: look.swan ? Theme.monoFont : Theme.text13
+                                            }
                                         }
-                                        ctx.stroke()
-                                    }
-                                    Connections {
-                                        target: manager
-                                        function onHistoryChanged() { cpuChart.requestPaint() }
                                     }
                                 }
-                                Text {
-                                    text: "Memory  " + Math.round((monitor.resources.memoryUsed || 0) / 1024) + " / "
-                                          + Math.round((monitor.resources.memoryTotal || 0) / 1024) + " MiB"
-                                    color: Theme.text
-                                    font: Theme.text11
+                                Item {
+                                    width: parent.width
+                                    height: 118
+                                    Text {
+                                        id: cpuScaleTop
+                                        text: "100%"
+                                        color: Theme.textMuted
+                                        font: look.swan ? Theme.monoSmall : Theme.text10
+                                    }
+                                    Text {
+                                        anchors.bottom: parent.bottom
+                                        text: "0%"
+                                        color: Theme.textMuted
+                                        font: look.swan ? Theme.monoSmall : Theme.text10
+                                    }
+                                    Canvas {
+                                        id: cpuChart
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 36
+                                        anchors.right: parent.right
+                                        anchors.top: parent.top
+                                        anchors.bottom: parent.bottom
+                                        onPaint: {
+                                            var ctx = getContext("2d")
+                                            ctx.reset()
+                                            ctx.strokeStyle = Theme.separator
+                                            ctx.lineWidth = 1
+                                            ctx.beginPath()
+                                            ctx.moveTo(0, 0.5)
+                                            ctx.lineTo(width, 0.5)
+                                            ctx.moveTo(0, height / 2)
+                                            ctx.lineTo(width, height / 2)
+                                            ctx.moveTo(0, height - 0.5)
+                                            ctx.lineTo(width, height - 0.5)
+                                            ctx.stroke()
+                                            if (!history.length)
+                                                return
+                                            ctx.strokeStyle = Theme.accent
+                                            ctx.lineWidth = 1.5
+                                            ctx.beginPath()
+                                            for (var i = 0; i < history.length; i++) {
+                                                var x = history.length < 2 ? 0 : i * width / (history.length - 1)
+                                                var y = height - height * Math.min(1, history[i] / 100)
+                                                if (i === 0) ctx.moveTo(x, y)
+                                                else ctx.lineTo(x, y)
+                                            }
+                                            ctx.stroke()
+                                        }
+                                        Connections {
+                                            target: manager
+                                            function onHistoryChanged() { cpuChart.requestPaint() }
+                                        }
+                                        Connections {
+                                            target: Theme
+                                            function onAccentChanged() { cpuChart.requestPaint() }
+                                        }
+                                    }
                                 }
                                 Text {
-                                    text: "Swap  " + Math.round((monitor.resources.swapUsed || 0) / 1024) + " / "
-                                          + Math.round((monitor.resources.swapTotal || 0) / 1024) + " MiB"
-                                    color: Theme.text
-                                    font: Theme.text11
+                                    text: history.length ? "CPU history from live samples while this view is open."
+                                                         : "Waiting for the first CPU sample."
+                                    color: Theme.textMuted
+                                    font: Theme.text10
                                 }
                                 Text {
-                                    text: "Disk activity  " + (monitor.resources.diskSectors || 0) + " sectors since the last sample"
+                                    text: "Disk  " + manager.formatRate((monitor.resources.diskSectors || 0) * 512, manager.sampleSeconds)
+                                          + "   ·   " + (monitor.resources.diskSectors || 0) + " sectors since the last sample"
                                     color: Theme.text
-                                    font: Theme.text11
+                                    font: look.swan ? Theme.monoSmall : Theme.text11
                                 }
                                 Text {
-                                    text: "Network activity  " + (monitor.resources.networkBytes || 0) + " bytes since the last sample"
+                                    text: "Network  " + manager.formatRate(monitor.resources.networkBytes || 0, manager.sampleSeconds)
+                                          + "   ·   " + (monitor.resources.networkBytes || 0) + " bytes since the last sample"
                                     color: Theme.text
-                                    font: Theme.text11
-                                }
-                                Text {
-                                    visible: !!(monitor.resources.gpu && monitor.resources.gpu.available)
-                                    text: "GPU  " + Number(monitor.resources.gpu ? monitor.resources.gpu.percent : 0).toFixed(0) + "%"
-                                    color: Theme.text
-                                    font: Theme.text11
+                                    font: look.swan ? Theme.monoSmall : Theme.text11
                                 }
                                 Text {
                                     visible: !(monitor.resources.gpu && monitor.resources.gpu.available)
@@ -962,8 +1183,8 @@ Window {
                                         color: "transparent"
                                         Text {
                                             anchors.verticalCenter: parent.verticalCenter
-                                            text: modelData.name + "  ·  " + modelData.processes + " processes  ·  "
-                                                  + modelData.rss + " kB  ·  " + modelData.session
+                                                text: modelData.name + "  ·  " + modelData.processes + " processes  ·  "
+                                                  + manager.formatMemory(modelData.rss) + "  ·  " + modelData.session
                                             color: Theme.text
                                             font: Theme.text11
                                         }
@@ -988,7 +1209,7 @@ Window {
                                         Text {
                                             anchors.verticalCenter: parent.verticalCenter
                                             text: modelData.pid + "  " + modelData.user + "  " + modelData.name
-                                                  + "  " + Number(modelData.cpu).toFixed(1) + "%  " + modelData.rss + " kB"
+                                                  + "  " + Number(modelData.cpu).toFixed(1) + "%  " + manager.formatMemory(modelData.rss)
                                             color: Theme.text
                                             font: Theme.text10
                                             elide: Text.ElideRight
@@ -1052,49 +1273,83 @@ Window {
                             clip: true
                             model: manager.programRows
                             boundsBehavior: Flickable.StopAtBounds
+                            focus: true
+                            keyNavigationEnabled: true
+                            ScrollBar.vertical: ScrollBar {
+                                policy: programsList.contentHeight > programsList.height + 1 ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
+                                minimumSize: 0.18
+                            }
+                            Keys.onReturnPressed: {
+                                if (currentIndex < 0 || currentIndex >= manager.programRows.length)
+                                    return
+                                var row = manager.programRows[currentIndex]
+                                var open = manager.windowsForApp(row.id)
+                                if (open.length) manager.activateWindow(open[0].id)
+                                else launcher.launchFile(row.path)
+                            }
                             delegate: Rectangle {
                                 required property var modelData
+                                required property int index
                                 width: programsList.width
-                                height: 40
-                                color: selected === modelData.id ? Theme.rowHover : "transparent"
-                                Row {
+                                height: 46
+                                color: selected === modelData.id || programsList.currentIndex === index ? Theme.rowHover : "transparent"
+                                RowLayout {
                                     anchors.fill: parent
+                                    anchors.rightMargin: 14
                                     spacing: 8
                                     Loader {
-                                        width: 22
-                                        height: 22
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        Layout.preferredWidth: 24
+                                        Layout.preferredHeight: 24
+                                        Layout.alignment: Qt.AlignVCenter
                                         sourceComponent: ThemeIcon {}
                                         onLoaded: item.source = modelData.icon
                                     }
                                     Column {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: 220
-                                        Text { text: modelData.name; color: Theme.text; font: Theme.text11; elide: Text.ElideRight; width: parent.width }
-                                        Text { text: modelData.comment || modelData.source; color: Theme.textMuted; font: Theme.text10; elide: Text.ElideRight; width: parent.width }
+                                        Layout.fillWidth: true
+                                        Layout.minimumWidth: 120
+                                        Layout.alignment: Qt.AlignVCenter
+                                        Text { text: modelData.name; color: Theme.text; font: Theme.text13; elide: Text.ElideRight; width: parent.width }
+                                        Text { text: modelData.comment || modelData.id; color: Theme.textMuted; font: Theme.text10; elide: Text.ElideRight; width: parent.width }
                                     }
                                     Text {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: 70
+                                        visible: programsList.width > 520
+                                        Layout.preferredWidth: 64
+                                        Layout.alignment: Qt.AlignVCenter
                                         text: manager.runningProgram(modelData) ? "Running" : modelData.kind
-                                        color: Theme.textMuted
+                                        color: manager.runningProgram(modelData) ? Theme.text : Theme.textMuted
                                         font: Theme.text10
                                     }
                                     ComboBox {
-                                        width: 100
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        Layout.preferredWidth: 96
+                                        Layout.alignment: Qt.AlignVCenter
                                         model: ["preview", "icon", "hidden"]
                                         currentIndex: Math.max(0, model.indexOf(config.presentation(modelData.id)))
                                         onActivated: config.setPresentation(modelData.id, currentText)
                                     }
                                     Button {
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        Layout.preferredWidth: 64
+                                        Layout.alignment: Qt.AlignVCenter
                                         text: manager.runningProgram(modelData) ? "Show" : "Open"
+                                        highlighted: true
                                         onClicked: {
                                             var open = manager.windowsForApp(modelData.id)
                                             if (open.length) manager.activateWindow(open[0].id)
                                             else launcher.launchFile(modelData.path)
                                         }
+                                    }
+                                }
+                                MouseArea {
+                                    anchors.fill: parent
+                                    acceptedButtons: Qt.LeftButton
+                                    z: -1
+                                    onClicked: {
+                                        manager.selected = modelData.id
+                                        programsList.currentIndex = index
+                                    }
+                                    onDoubleClicked: {
+                                        var open = manager.windowsForApp(modelData.id)
+                                        if (open.length) manager.activateWindow(open[0].id)
+                                        else launcher.launchFile(modelData.path)
                                     }
                                 }
                                 MouseArea {

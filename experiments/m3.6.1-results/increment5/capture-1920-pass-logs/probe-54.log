@@ -1,0 +1,15 @@
+{"windowSystem":"wayland","graphicsApi":"OpenGL","animated":false,"event":"ready","id":54,"t":0.094,"wall":1798666587.738,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"event":"focus","id":54,"t":0.227,"wall":1798666587.871,"visibility":"windowed","active":true,"minimizeRequested":false}
+{"event":"focus","id":54,"t":0.875,"wall":1798666588.519,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":4.5,"phase":0,"event":"frames","id":54,"t":1.1,"wall":1798666588.744,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":2.102,"wall":1798666589.746,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":3.101,"wall":1798666590.745,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":4.102,"wall":1798666591.746,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":5.101,"wall":1798666592.745,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":6.101,"wall":1798666593.745,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":7.101,"wall":1798666594.745,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":8.101,"wall":1798666595.745,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":9.101,"wall":1798666596.745,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":10.1,"wall":1798666597.744,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":11.1,"wall":1798666598.744,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":54,"t":12.1,"wall":1798666599.745,"visibility":"windowed","active":false,"minimizeRequested":false}

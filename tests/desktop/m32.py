@@ -361,32 +361,84 @@ def integration(s):
         time.sleep(0.05)
     c("scroll", 5000)
     s.expect("offscreen_preview_cached", wa, lambda p: p["mode"] == "cached")
+    hidden = []
+    deadline = time.monotonic() + 3
+    while time.monotonic() < deadline:
+        hidden = [w for w in c.windows() if (w.get("preview") or {}).get("reason") == "preview off screen"]
+        if hidden and all(w["preview"]["mode"] == "cached" for w in hidden):
+            break
+        time.sleep(0.1)
+    s.check("overflow_offscreen_previews_stay_cached",
+            bool(hidden) and all(w["preview"]["mode"] == "cached" for w in hidden),
+            hidden=len(hidden),
+            modes=[w["preview"]["mode"] for w in hidden])
+    labelled = [w for w in hidden if w.get("look") and w["cell"][2] >= 36]
+    if labelled:
+        deadline = time.monotonic() + 3
+        while time.monotonic() < deadline and not all(w["look"].get("label") in ("cached", "stale") for w in labelled):
+            hidden = [w for w in c.windows() if (w.get("preview") or {}).get("reason") == "preview off screen"]
+            labelled = [w for w in hidden if w.get("look") and w["cell"][2] >= 36]
+            time.sleep(0.1)
+        s.check("overflow_cached_cells_labelled",
+                bool(labelled) and all(w["look"].get("label") in ("cached", "stale") for w in labelled),
+                labels=[w["look"].get("label") for w in labelled],
+                widths=[w["cell"][2] for w in labelled])
     c("scroll", 0)
     s.expect("onscreen_preview_restored", wa, live)
+    visible = []
+    deadline = time.monotonic() + 4
+    while time.monotonic() < deadline:
+        visible = [w for w in c.windows() if (w.get("preview") or {}).get("reason") != "preview off screen"]
+        if visible and all(w["preview"]["content"] in ("live", "intermittent", "stale") for w in visible):
+            break
+        time.sleep(0.1)
+    s.check("overflow_visible_previews_restore",
+            bool(visible) and all(w["preview"]["content"] in ("live", "intermittent", "stale") for w in visible),
+            visible=len(visible),
+            contents=[w["preview"]["content"] for w in visible])
     for probe, _ in extra:
         s.drop(probe)
 
     c("configure", "budget", 4)
     time.sleep(0.5)
-    total = sum(w["preview"]["fps"] for w in c.windows() if w["preview"]["mode"] == "limited")
-    s.check("bounded_budget", total <= 4, allocated=total)
+    budgeted = c.windows()
+    total = sum(w["preview"]["fps"] for w in budgeted if w["preview"]["mode"] == "limited")
+    s.check("bounded_budget", total <= 4, allocated=total,
+            modes=[w["preview"]["mode"] for w in budgeted],
+            fps=[w["preview"]["fps"] for w in budgeted])
     c("configure", "budget", 120)
+
+    def preview_fields(p):
+        if not p:
+            return None
+        return {k: p.get(k) for k in ("content", "state", "stream", "mode", "reason", "error",
+                                      "failures", "generation", "cached")}
 
     # Repeated suspend and resume.
     ok = True
-    for _ in range(10):
+    suspend_fail = None
+    for i in range(10):
         s.policy("suspended")
-        ok &= gone(s.until(wa, gone))
+        paused = s.until(wa, gone)
         s.policy("live")
-        ok &= live(s.until(wa, live))
-    s.check("repeated_suspend_resume", ok)
+        resumed = s.until(wa, live)
+        cycle_ok = paused is not None and gone(paused) and resumed is not None and live(resumed)
+        ok &= cycle_ok
+        if not cycle_ok and suspend_fail is None:
+            suspend_fail = {"cycle": i, "gone": preview_fields(paused), "live": preview_fields(resumed)}
+    s.check("repeated_suspend_resume", ok, **({} if ok else suspend_fail))
     ok = True
-    for _ in range(10):
+    pause_fail = None
+    for i in range(10):
         s.policy("cached")
-        ok &= s.until(wa, lambda p: p["state"] == "paused")["state"] == "paused"
+        held = s.until(wa, lambda p: p["state"] == "paused")
         s.policy("live")
-        ok &= live(s.until(wa, live))
-    s.check("repeated_pause_resume", ok)
+        resumed = s.until(wa, live)
+        cycle_ok = held is not None and held["state"] == "paused" and resumed is not None and live(resumed)
+        ok &= cycle_ok
+        if not cycle_ok and pause_fail is None:
+            pause_fail = {"cycle": i, "paused": preview_fields(held), "live": preview_fields(resumed)}
+    s.check("repeated_pause_resume", ok, **({} if ok else pause_fail))
 
     # Closing while a stream is being created.
     for i in range(3):

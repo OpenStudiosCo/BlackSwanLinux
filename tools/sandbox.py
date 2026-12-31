@@ -240,6 +240,10 @@ class Session:
         self.processes.append((name, proc))
         return proc
 
+    def pipewire_ready(self):
+        dumped = subprocess.run(["pw-dump"], env=self.env, capture_output=True, text=True, timeout=2)
+        return dumped.returncode == 0 and dumped.stdout.strip() not in ("", "[]")
+
     def wait_for(self, predicate, what, owner=None, timeout=20.0):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
@@ -264,7 +268,8 @@ class Session:
         pipewire = self.spawn("pipewire", ["pipewire"])
         self.wait_for((RUNTIME / "pipewire-0").exists, "PipeWire", pipewire)
         self.spawn("pipewire-pulse", ["pipewire-pulse"])
-        self.spawn("wireplumber", ["wireplumber", "--profile", "blackswan"])
+        wireplumber = self.spawn("wireplumber", ["wireplumber", "--profile", "blackswan"])
+        self.wait_for(self.pipewire_ready, "PipeWire clients", wireplumber)
 
     def wayland_sockets(self):
         return [p.name for p in sorted(RUNTIME.glob("wayland-*")) if p.is_socket()]

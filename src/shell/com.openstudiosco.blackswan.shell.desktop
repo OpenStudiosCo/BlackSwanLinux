@@ -2,5 +2,6 @@
 Type=Application
 Name=Black Swan Shell
 Exec=@EXEC@
+Icon=preferences-system
 NoDisplay=true
 X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,zkde_screencast_unstable_v1

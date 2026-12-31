@@ -7,6 +7,7 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QStringList>
+#include <QWindow>
 
 #include "qmltypes.h"
 
@@ -43,6 +44,7 @@ int main(int argc, char **argv)
     QGuiApplication::setDesktopFileName(QStringLiteral("com.openstudiosco.blackswan.shell"));
     if (QIcon::themeName().isEmpty() || QIcon::themeName() == QLatin1String("hicolor"))
         QIcon::setThemeName(QStringLiteral("breeze"));
+    QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("preferences-system")));
     loadBundledFonts();
 
     registerCaptureTypes();
@@ -56,5 +58,8 @@ int main(int argc, char **argv)
     engine.load(QUrl::fromLocalFile(QString::fromLocal8Bit(argv[1])));
     if (engine.rootObjects().isEmpty())
         return 1;
+    const QIcon windowIcon = QIcon::fromTheme(QStringLiteral("preferences-system"));
+    for (QWindow *window : QGuiApplication::allWindows())
+        window->setIcon(windowIcon);
     return app.exec();
 }

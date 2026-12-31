@@ -524,7 +524,7 @@ Window {
         anchors.bottomMargin: desktopConfig.taskbarFloating ? desktopConfig.taskbarMargin : 0
         readonly property real debugWidth: debugControls.active ? debugControls.width + 8 : 0
         readonly property real trayWidth: tray.implicitWidth
-        width: Math.min(shell.width, Math.max(64, servicesButton.width + bar.implicitWidth + trayWidth + 28 + debugWidth))
+        width: Math.min(shell.width, Math.max(64, servicesButton.width + bar.implicitWidth + trayWidth + 42 + debugWidth))
         height: chromeHeight
         radius: look.swan ? 0 : look.chromeRadius
         color: look.swan ? "transparent" : look.chrome
@@ -553,14 +553,24 @@ Window {
             onToggled: shell.setServicesOpen(!manager.visible)
         }
 
+        Rectangle {
+            id: servicesSplit
+            x: servicesButton.x + servicesButton.width + 6
+            width: 1
+            height: Math.max(28, chrome.height - 36)
+            anchors.verticalCenter: parent.verticalCenter
+            color: look.line
+            opacity: 0.9
+        }
+
         PresentationBar {
             id: bar
-            x: servicesButton.x + servicesButton.width + 8
+            x: servicesSplit.x + servicesSplit.width + 6
             y: 4
             preferredHeight: Math.max(64, chrome.height - 8)
             cellSpacing: desktopConfig.cellSpacing
-            width: Math.max(0, parent.width - x - tray.width - 12 - chrome.debugWidth)
-            availableWidth: shell.width - x - tray.width - 12 - chrome.debugWidth
+            width: Math.max(0, parent.width - x - tray.width - 16 - chrome.debugWidth)
+            availableWidth: shell.width - x - tray.width - 16 - chrome.debugWidth
             adapter: KWinAdapter {}
             config: shell.desktopConfig
             output: outputOf(Qt.rect(shell.Screen.virtualX, shell.Screen.virtualY, 0, 0))
@@ -568,6 +578,17 @@ Window {
             servicesHost: shell
             menuHost: menuLayer
             menuLimit: shell.Screen.height - shell.closedHeight - 8
+        }
+
+        Rectangle {
+            id: traySplit
+            anchors.right: tray.left
+            anchors.rightMargin: 6
+            width: 1
+            height: Math.max(28, chrome.height - 36)
+            anchors.verticalCenter: parent.verticalCenter
+            color: look.line
+            opacity: 0.9
         }
 
         SystemTray {

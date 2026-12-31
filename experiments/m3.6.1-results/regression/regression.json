@@ -1,0 +1,251 @@
+{
+  "unit": {
+    "ok": true,
+    "passed": 9,
+    "failed": []
+  },
+  "m342-boundaries": {
+    "ok": true,
+    "passed": 10,
+    "failed": [],
+    "error": null
+  },
+  "m32-test-1280x720": {
+    "ok": true,
+    "passed": 62,
+    "failed": [],
+    "error": null
+  },
+  "m33-test-1280x720": {
+    "ok": true,
+    "passed": 56,
+    "failed": [],
+    "error": null
+  },
+  "m331-test-1280x720": {
+    "ok": true,
+    "passed": 65,
+    "failed": [],
+    "error": null
+  },
+  "m340-test-1280x720": {
+    "ok": false,
+    "passed": 28,
+    "failed": [
+      "no_qml_warnings"
+    ],
+    "error": null
+  },
+  "m341-capture-1280x720": {
+    "ok": false,
+    "passed": 41,
+    "failed": [],
+    "error": "TimeoutError: taskbar did not answer '152 list'"
+  },
+  "m341-test-1280x720": {
+    "ok": false,
+    "passed": 61,
+    "failed": [
+      "no_qml_warnings",
+      "no_debug_qml_warnings"
+    ],
+    "error": null
+  },
+  "m341-persist-1280x720": {
+    "ok": true,
+    "passed": 14,
+    "failed": [],
+    "error": null
+  },
+  "m342-scripts-1280x720": {
+    "ok": true,
+    "passed": 18,
+    "failed": [],
+    "error": null
+  },
+  "m342-animations-1280x720": {
+    "ok": true,
+    "passed": 40,
+    "failed": [],
+    "error": null
+  },
+  "m342-display-1280x720": {
+    "ok": false,
+    "passed": 21,
+    "failed": [
+      "display_no_qml_warnings"
+    ],
+    "error": null
+  },
+  "m35-test-1280x720": {
+    "ok": false,
+    "passed": 50,
+    "failed": [
+      "controls_no_qml_warnings"
+    ],
+    "skipped": [
+      "touch_controls_follow_hover_capability"
+    ],
+    "error": null
+  },
+  "m36-test-1280x720": {
+    "ok": true,
+    "passed": 54,
+    "failed": [],
+    "error": null
+  },
+  "m36-providers-1280x720": {
+    "ok": true,
+    "passed": 10,
+    "failed": [],
+    "error": null
+  },
+  "m37-test-1280x720": {
+    "ok": false,
+    "passed": 29,
+    "failed": [
+      "test_no_qml_warnings"
+    ],
+    "error": null
+  },
+  "specification-1280x720": {
+    "ok": false,
+    "passed": 327,
+    "failed": [
+      "capture:closed_windows_removed",
+      "capture:restored_is_limited",
+      "capture:offscreen_preview_cached",
+      "capture:onscreen_preview_restored",
+      "capture:overflow_offscreen_previews_stay_cached",
+      "capture:overflow_cached_cells_labelled",
+      "capture:overflow_visible_previews_restore",
+      "capture:fullscreen_suspends",
+      "capture:fullscreen_restores",
+      "capture:hidden_taskbar_suspends",
+      "capture:shown_taskbar_restores",
+      "capture:bounded_budget",
+      "capture:repeated_suspend_resume",
+      "capture:repeated_pause_resume",
+      "capture:closed_during_negotiation",
+      "capture:no_leftover_streams",
+      "capture:repeated_shell_restarts",
+      "capture:unknown_lock_state_blocks_capture",
+      "capture:restart_while_locked",
+      "capture:lost_lock_service_releases",
+      "desktop:no_qml_warnings",
+      "desktop:no_debug_qml_warnings",
+      "theme:no_qml_warnings"
+    ],
+    "portable": 340,
+    "platform": 57
+  },
+  "m32-test-1920x1080": {
+    "ok": true,
+    "passed": 62,
+    "failed": [],
+    "error": null
+  },
+  "m33-test-1920x1080": {
+    "ok": true,
+    "passed": 56,
+    "failed": [],
+    "error": null
+  },
+  "m331-test-1920x1080": {
+    "ok": true,
+    "passed": 65,
+    "failed": [],
+    "error": null
+  },
+  "m340-test-1920x1080": {
+    "ok": false,
+    "passed": 28,
+    "failed": [
+      "no_qml_warnings"
+    ],
+    "error": null
+  },
+  "m341-capture-1920x1080": {
+    "ok": true,
+    "passed": 63,
+    "failed": [],
+    "error": null
+  },
+  "m341-test-1920x1080": {
+    "ok": false,
+    "passed": 61,
+    "failed": [
+      "no_qml_warnings",
+      "no_debug_qml_warnings"
+    ],
+    "error": null
+  },
+  "m341-persist-1920x1080": {
+    "ok": true,
+    "passed": 14,
+    "failed": [],
+    "error": null
+  },
+  "m342-scripts-1920x1080": {
+    "ok": true,
+    "passed": 18,
+    "failed": [],
+    "error": null
+  },
+  "m342-animations-1920x1080": {
+    "ok": true,
+    "passed": 40,
+    "failed": [],
+    "error": null
+  },
+  "m342-display-1920x1080": {
+    "ok": false,
+    "passed": 21,
+    "failed": [
+      "display_no_qml_warnings"
+    ],
+    "error": null
+  },
+  "m35-test-1920x1080": {
+    "ok": false,
+    "passed": 50,
+    "failed": [
+      "controls_no_qml_warnings"
+    ],
+    "skipped": [
+      "touch_controls_follow_hover_capability"
+    ],
+    "error": null
+  },
+  "m36-test-1920x1080": {
+    "ok": true,
+    "passed": 54,
+    "failed": [],
+    "error": null
+  },
+  "m36-providers-1920x1080": {
+    "ok": true,
+    "passed": 10,
+    "failed": [],
+    "error": null
+  },
+  "m37-test-1920x1080": {
+    "ok": false,
+    "passed": 29,
+    "failed": [
+      "test_no_qml_warnings"
+    ],
+    "error": null
+  },
+  "specification-1920x1080": {
+    "ok": false,
+    "passed": 347,
+    "failed": [
+      "desktop:no_qml_warnings",
+      "desktop:no_debug_qml_warnings",
+      "theme:no_qml_warnings"
+    ],
+    "portable": 340,
+    "platform": 57
+  }
+}

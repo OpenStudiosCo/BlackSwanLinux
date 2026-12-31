@@ -1,0 +1,3 @@
+{"windowSystem":"wayland","graphicsApi":"OpenGL","animated":false,"event":"ready","id":70,"t":0.103,"wall":1798666599.34,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"event":"focus","id":70,"t":0.224,"wall":1798666599.461,"visibility":"windowed","active":true,"minimizeRequested":false}
+{"fps":2.7,"phase":0,"event":"frames","id":70,"t":1.109,"wall":1798666600.346,"visibility":"windowed","active":true,"minimizeRequested":false}

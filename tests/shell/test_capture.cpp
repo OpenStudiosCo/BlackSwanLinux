@@ -675,8 +675,11 @@ private Q_SLOTS:
         QCOMPARE(s.decisions["a"].policy.fps, cfg.perWindowLimit);
         w.hovered = false;
         w.previewVisible = false;
-        s = schedule({w}, {}, cfg, s.decisions, 12000);
+        s = schedule({w}, {}, cfg, s.decisions, 9110);
         QCOMPARE(s.decisions["a"].policy.mode, Mode::Cached);
+        w.previewVisible = true;
+        s = schedule({w}, {}, cfg, s.decisions, 9120);
+        QCOMPARE(s.decisions["a"].policy.mode, Mode::Intermittent);
         w.available = false;
         s = schedule({w}, {}, cfg, s.decisions, 12100);
         QCOMPARE(s.decisions["a"].policy.mode, Mode::Suspended);

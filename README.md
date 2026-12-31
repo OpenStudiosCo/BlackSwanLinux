@@ -69,7 +69,7 @@ The design borrows responsive layout from the web, spatial rendering and budgeti
 
 ## Status
 
-This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. M3.5 established window controls, presentation preferences, overflow, the system tray, wallpaper, a desktop menu and the Services manager. M3.6 applies the Cygnet v0.2 visual identity to that desktop. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public production screenshots remain the previously approved set; see [screenshot maintenance](docs/development/environment.md#screenshots). Design methodology, the historical studies and the selected Cygnet v0.2 visual reference are in [docs/design](docs/design/README.md).
+This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. M3.5 established window controls, presentation preferences, overflow, the system tray, wallpaper, a desktop menu and the Services manager. M3.6 applies the Cygnet v0.2 visual identity to that desktop. M3.6.1 refines that production appearance, KDE interoperability and Services idle cost. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public production screenshots remain the previously approved set; see [screenshot maintenance](docs/development/environment.md#screenshots). Design methodology, the historical studies and the selected Cygnet v0.2 visual reference are in [docs/design](docs/design/README.md).
 
 ## Architecture
 
@@ -82,6 +82,7 @@ The provisional production architecture is a standalone Qt Quick shell on KWin, 
 - [Preview scheduling](docs/architecture/scheduling.md)
 - [Framework integration](docs/architecture/framework-integration.md)
 - [Theming](docs/architecture/theming.md)
+- [KDE ecosystem integration](docs/architecture/kde-ecosystem.md)
 - [System tray and quick settings](docs/architecture/tray.md)
 - [Platform independence](docs/architecture/platform-independence.md)
 - [Object model](docs/architecture/object-model.md)

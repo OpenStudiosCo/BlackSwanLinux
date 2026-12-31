@@ -10,6 +10,9 @@ if [ -n "${BLACKSWAN_REPO:-}" ] && [ -d "$BLACKSWAN_REPO/src/platform/fonts" ]; 
 elif [ -d /usr/share/blackswan/fonts ]; then
   cp /usr/share/blackswan/fonts/*.ttf "$XDG_DATA_HOME/fonts/"
 fi
+if command -v fc-cache >/dev/null 2>&1; then
+  fc-cache -f "$XDG_DATA_HOME/fonts" >/dev/null 2>&1 || true
+fi
 
 globals="$XDG_CONFIG_HOME/kdeglobals"
 if [ -z "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)" ] \
@@ -33,4 +36,13 @@ mkdir -p "$XDG_CONFIG_HOME/blackswan"
 touch "$stamp"
 if [ -n "${BLACKSWAN_ICON_THEME:-}" ]; then
   kwriteconfig6 --file kdeglobals --group Icons --key Theme "$BLACKSWAN_ICON_THEME"
+elif [ -z "$(kreadconfig6 --file kdeglobals --group Icons --key Theme)" ]; then
+  kwriteconfig6 --file kdeglobals --group Icons --key Theme breeze
+fi
+if [ -z "$(kreadconfig6 --file kdeglobals --group KDE --key widgetStyle)" ]; then
+  kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
+fi
+if [ -z "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key library)" ]; then
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.breeze
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
 fi

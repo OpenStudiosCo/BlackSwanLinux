@@ -64,7 +64,7 @@ Rectangle {
         height: label.implicitHeight + 2
         radius: 2
         color: "#c0000000"
-        visible: label.text !== "" && cell.width > 50
+        visible: label.text !== "" && cell.width >= 36
         Text {
             id: label
             anchors.centerIn: parent

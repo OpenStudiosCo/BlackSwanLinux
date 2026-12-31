@@ -83,6 +83,7 @@ def matches(t, config):
             and c["sunken"] == rgb(config, "Colors:View", "BackgroundNormal")
             and c["control"] == rgb(config, "Colors:Button", "BackgroundNormal")
             and c["text"] == rgb(config, "Colors:Window", "ForegroundNormal")
+            and c["muted"] == rgb(config, "Colors:Window", "ForegroundInactive")
             and c["accent"] == rgb(config, "Colors:Selection", "BackgroundNormal")
             and c["secondary"] == rgb(config, "Colors:Window", "ForegroundPositive"))
 
@@ -127,6 +128,10 @@ def test(s):
     s.check("dark_is_default", t["scheme"] == "BlackSwanDark" and matches(t, dark), theme=t)
     s.check("default_fonts", t.get("font") == "DM Sans" and t.get("fixed_font") == "DM Mono"
             and t.get("display_font") == "Bodoni Moda" and t.get("swan_fonts") is True, theme=t)
+    discovered = subprocess.run(["fc-list", ":family"], capture_output=True, text=True).stdout
+    s.check("session_fonts_discoverable", "DM Sans" in discovered and "DM Mono" in discovered
+            and "Bodoni Moda" in discovered,
+            fonts=[name for name in ("DM Sans", "Bodoni Moda", "DM Mono") if name in discovered])
     s.check("review_panel_absent", not any(w["title"] == "Theme review" for w in c.windows()))
 
     p, w = s.window_probe(0, (80, 40, 900, 520), "--static")
@@ -166,6 +171,14 @@ def test(s):
     ok, t = switch(s, "BlackSwanLight")
     s.check("accent_restored", ok and matches(t, light))
 
+    breeze_light = scheme("/usr/share/color-schemes/BreezeLight.colors")
+    ok, t = switch(s, "BreezeLight")
+    s.check("breeze_light_scheme", ok and matches(t, breeze_light),
+            scheme=(t or {}).get("scheme"), applying=(t or {}).get("applying"),
+            colors=(t or {}).get("colors"))
+    ok, t = switch(s, "BlackSwanDark")
+    s.check("blackswan_restored_after_breeze", ok and matches(t, dark), colors=(t or {}).get("colors"))
+
     # Fonts.
     before = theme(s)
     family = next((f for f in ("DejaVu Sans", "Liberation Sans", "Cantarell")
@@ -185,6 +198,14 @@ def test(s):
             points=theme(s)["small_points"])
     c("theme", "font", f"{before['font']}:10")
     wait_for(lambda: theme(s)["font_points"] == 10, 6)
+    mono = next((f for f in ("DejaVu Sans Mono", "Liberation Mono", "Hack")
+                 if f != before["fixed_font"] and subprocess.run(["fc-list", f, "family"], capture_output=True,
+                                                                 text=True).stdout.strip()), before["fixed_font"])
+    reply = c("theme", "fixed", f"{mono}:11")
+    t = wait_for(lambda: (lambda v: v if v["fixed_font"] == mono else None)(theme(s)), 6)
+    s.check("runtime_fixed_font_change", reply["ok"] and t, font=(t or theme(s)).get("fixed_font"))
+    c("theme", "fixed", f"{before['fixed_font']}:10")
+    wait_for(lambda: theme(s)["fixed_font"] == before["fixed_font"], 6)
 
     # Icons, changed from outside the shell the way the KDE module does.
     other = next((i for i in ("breeze-dark", "oxygen") if i in icon_dirs()), None)

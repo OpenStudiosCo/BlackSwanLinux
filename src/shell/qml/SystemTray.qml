@@ -78,7 +78,7 @@ Item {
     Row {
         id: row
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 6
+        spacing: 8
         height: 48
 
         Rectangle {

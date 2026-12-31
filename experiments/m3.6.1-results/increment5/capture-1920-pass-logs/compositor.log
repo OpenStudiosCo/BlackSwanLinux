@@ -1,0 +1,8 @@
+Accepting client connections on sockets: QList("wayland-0")
+Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")
+Received D-Bus message is error: "Message recipient disconnected from message bus without replying"
+Received D-Bus message is error: "Message recipient disconnected from message bus without replying"
+Received D-Bus message is error: "Message recipient disconnected from message bus without replying"
+Received D-Bus message is error: "Message recipient disconnected from message bus without replying"
+Received D-Bus message is error: "Message recipient disconnected from message bus without replying"
+Received D-Bus message is error: "Message recipient disconnected from message bus without replying"

@@ -1,0 +1,13 @@
+{"windowSystem":"wayland","graphicsApi":"OpenGL","animated":false,"event":"ready","id":57,"t":0.095,"wall":1798666589.853,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"event":"focus","id":57,"t":0.208,"wall":1798666589.966,"visibility":"windowed","active":true,"minimizeRequested":false}
+{"event":"focus","id":57,"t":0.894,"wall":1798666590.652,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":3.6,"phase":0,"event":"frames","id":57,"t":1.099,"wall":1798666590.857,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":57,"t":2.099,"wall":1798666591.857,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":57,"t":3.099,"wall":1798666592.857,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":57,"t":4.1,"wall":1798666593.858,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":57,"t":5.1,"wall":1798666594.858,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":57,"t":6.1,"wall":1798666595.858,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":57,"t":7.099,"wall":1798666596.857,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":57,"t":8.1,"wall":1798666597.858,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":57,"t":9.099,"wall":1798666598.857,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":0,"phase":0,"event":"frames","id":57,"t":10.099,"wall":1798666599.857,"visibility":"windowed","active":false,"minimizeRequested":false}

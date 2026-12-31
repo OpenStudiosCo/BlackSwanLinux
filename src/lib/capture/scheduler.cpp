@@ -135,7 +135,9 @@ Schedule schedule(const std::vector<WindowState> &windows, const SessionState &s
         } else if (barCovered || fullscreenOutputs.count(w.output)) {
             c = {&w, with(config.fullscreen, "fullscreen window"), 8, true};
         } else if (!w.previewVisible) {
-            c = {&w, with(config.offscreen, "preview off screen"), 7, false};
+            // Overflow scrolling changes which previews are on screen. Holding
+            // the previous live or cached policy would keep the wrong frames.
+            c = {&w, with(config.offscreen, "preview off screen"), 7, true};
         } else if (w.refresh) {
             // A refresh needs only a few frames, so it is capped to let
             // several windows refresh together.
@@ -208,7 +210,8 @@ Schedule schedule(const std::vector<WindowState> &windows, const SessionState &s
             const Policy &before = old->second.policy;
             if (before.sameAction(policy)) {
                 d.since = old->second.since;
-            } else if (!c.immediate && !old->second.refresh && before.mode != Mode::Suspended && now - old->second.since < config.holdFor
+            } else if (!c.immediate && before.mode != Mode::Cached && !old->second.refresh && before.mode != Mode::Suspended
+                       && now - old->second.since < config.holdFor
                        && before.cost(config.displayFps) <= remaining + 1e-9) {
                 // Keep the previous action briefly, but only while it still fits the budget.
                 d = old->second;

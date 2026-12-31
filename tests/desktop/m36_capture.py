@@ -157,6 +157,10 @@ def inner(args):
         wait_for(lambda: s.control("manager").get("panel") == "Appearance", 3)
         time.sleep(0.35)
         result["shots"].append(str(shot(dest, "appearance")))
+        s.control("manager", "panel", "Wallpaper")
+        wait_for(lambda: s.control("manager").get("panel") == "Wallpaper", 3)
+        time.sleep(0.35)
+        result["shots"].append(str(shot(dest, "wallpaper")))
         s.control("manager", "panel", "Taskbar")
         wait_for(lambda: s.control("manager").get("panel") == "Taskbar", 3)
         time.sleep(0.25)
@@ -208,7 +212,46 @@ def inner(args):
         s.control("wallpaper", "image", "none")
         time.sleep(0.5)
         result["shots"].append(str(shot(dest, "solid-background")))
+        windows = populate(s)
+        wait_live(s)
+        result["shots"].append(str(shot(dest, "populated-solid")))
+        for w in list(s.control.windows()):
+            s.control("close", w["id"])
+        wait_for(lambda: not s.control.windows(), 8)
         s.control("wallpaper", "restore")
+        time.sleep(0.4)
+
+        windows = populate(s)
+        wait_live(s)
+        def theme_ready(scheme=None, focus=None):
+            theme = (s.control("theme") or {}).get("theme") or {}
+            if theme.get("applying"):
+                return None
+            if scheme and theme.get("scheme") != scheme:
+                return None
+            if focus and theme.get("colors", {}).get("focus") != list(focus):
+                return None
+            return theme
+
+        s.control("theme", "scheme", "BreezeDark")
+        wait_for(lambda: theme_ready("BreezeDark"), 8)
+        wait_live(s)
+        result["shots"].append(str(shot(dest, "breeze-dark")))
+        s.control("theme", "scheme", "BreezeLight")
+        wait_for(lambda: theme_ready("BreezeLight"), 8)
+        wait_live(s)
+        result["shots"].append(str(shot(dest, "breeze-light")))
+        s.control("theme", "scheme", "BlackSwanDark")
+        wait_for(lambda: theme_ready("BlackSwanDark"), 8)
+        s.control("theme", "accent", "#3d7eff")
+        wait_for(lambda: theme_ready(focus=(61, 126, 255)), 8)
+        wait_live(s)
+        result["shots"].append(str(shot(dest, "custom-accent")))
+        result["theme_after_accent"] = theme_ready()
+        s.control("theme", "font", "Noto Sans:11")
+        time.sleep(0.5)
+        result["shots"].append(str(shot(dest, "custom-font")))
+        s.control("theme", "scheme", "BlackSwanDark")
         time.sleep(0.4)
 
         result["layout"] = s.control("layout")
@@ -233,7 +276,7 @@ def inner(args):
 
 def session(args):
     name = f"m36-capture-{args.label}-{args.size}-{time.strftime('%Y%m%d-%H%M%S')}"
-    out = ROOT / "experiments/m3.6-results" / args.label / args.size
+    out = args.out if args.out else ROOT / "experiments/m3.6-results" / args.label / args.size
     cmd = [sys.executable, str(ROOT / "tools/sandbox.py"), "kwin", "--name", name,
            "--size", args.size, "--env", "KDE_FULL_SESSION=true", "--setup", "src/platform/kwin/setup.sh",
            "--env", "QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins",
@@ -251,6 +294,7 @@ def main():
     parser.add_argument("--scale", type=float, default=1.0)
     parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--no-build", action="store_true")
+    parser.add_argument("--out", type=Path, help="directory for captures; default is experiments/m3.6-results/<label>/<size>")
     args = parser.parse_args()
     args.mode = "capture"
     args.headless = True

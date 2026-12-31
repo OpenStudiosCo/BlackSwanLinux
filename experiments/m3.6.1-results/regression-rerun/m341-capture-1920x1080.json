@@ -1,0 +1,423 @@
+{
+  "mode": "capture",
+  "size": "1920x1080",
+  "session": "headless",
+  "checks": {
+    "kpipewire_compatibility": {
+      "ok": true
+    },
+    "empty_taskbar_visible": {
+      "ok": true,
+      "windows": 0
+    },
+    "services_lists_available_apps": {
+      "ok": true,
+      "ids": [
+        "konsole",
+        "dolphin",
+        "systemsettings",
+        "kate",
+        "gl-cube",
+        "gl-swarm",
+        "gl-field"
+      ]
+    },
+    "unavailable_apps_omitted": {
+      "ok": true,
+      "ids": [
+        "konsole",
+        "dolphin",
+        "systemsettings",
+        "kate",
+        "gl-cube",
+        "gl-swarm",
+        "gl-field"
+      ]
+    },
+    "services_drawer_opens": {
+      "ok": true,
+      "height": 136
+    },
+    "services_drawer_closes": {
+      "ok": true
+    },
+    "services_launch_opens_window": {
+      "ok": true,
+      "app": "konsole",
+      "window": "repo : sh \u2014 Konsole"
+    },
+    "services_launch_closes_drawer": {
+      "ok": true
+    },
+    "services_windows_cleared": {
+      "ok": true,
+      "windows": 0
+    },
+    "two_windows_one_process": {
+      "ok": true
+    },
+    "scheduled_startup": {
+      "ok": true
+    },
+    "second_window_startup": {
+      "ok": true
+    },
+    "live_pixels": {
+      "ok": true
+    },
+    "exclusion_while_streaming": {
+      "ok": true
+    },
+    "exclusion_releases_offscreen": {
+      "ok": true
+    },
+    "policy_cannot_override_exclusion": {
+      "ok": true
+    },
+    "sibling_unaffected": {
+      "ok": true
+    },
+    "eligibility_restored": {
+      "ok": true
+    },
+    "cached_content": {
+      "ok": true
+    },
+    "cached_releases_offscreen": {
+      "ok": true
+    },
+    "cached_pixels": {
+      "ok": true,
+      "rgb": [
+        145,
+        58,
+        135
+      ]
+    },
+    "cached_is_not_live": {
+      "ok": true
+    },
+    "exclusion_while_cached": {
+      "ok": true
+    },
+    "cached_after_restore": {
+      "ok": true
+    },
+    "cached_without_stream": {
+      "ok": true
+    },
+    "cached_pixels_without_stream": {
+      "ok": true
+    },
+    "identity_replacement": {
+      "ok": true
+    },
+    "identity_restored": {
+      "ok": true
+    },
+    "transient_failure_recovers": {
+      "ok": true
+    },
+    "retry_exhaustion": {
+      "ok": true
+    },
+    "recovery_after_rebind": {
+      "ok": true
+    },
+    "simulated_lock_releases": {
+      "ok": true
+    },
+    "simulated_unlock_restores": {
+      "ok": true
+    },
+    "sandbox_fallback_without_lock_service": {
+      "ok": true
+    },
+    "intermittent_content": {
+      "ok": true
+    },
+    "intermittent_refreshes": {
+      "ok": true,
+      "refreshes": 3
+    },
+    "static_window_goes_stale": {
+      "ok": true
+    },
+    "static_window_resumes": {
+      "ok": true
+    },
+    "minimized_is_intermittent": {
+      "ok": true
+    },
+    "hover_priority": {
+      "ok": true
+    },
+    "hover_released": {
+      "ok": true
+    },
+    "restored_is_limited": {
+      "ok": true
+    },
+    "fullscreen_suspends": {
+      "ok": true
+    },
+    "fullscreen_restores": {
+      "ok": true
+    },
+    "hidden_taskbar_suspends": {
+      "ok": true
+    },
+    "shown_taskbar_restores": {
+      "ok": false,
+      "preview": {
+        "cached": false,
+        "captured": 107,
+        "content": "none",
+        "discarded": 10,
+        "drawn": [
+          758.5344827586207,
+          18,
+          137.9310344827586,
+          100
+        ],
+        "eligible": true,
+        "error": "no capture stream was offered",
+        "failures": 2,
+        "fps": 0,
+        "generation": 36,
+        "mode": "suspended",
+        "negotiation_ms": 55,
+        "path": "none",
+        "period_ms": 0,
+        "ready": false,
+        "reason": "capture failed: no capture stream was offered",
+        "refreshes": 7,
+        "refreshing": false,
+        "shown": 103,
+        "source": [
+          480,
+          348
+        ],
+        "stale_refreshes": 0,
+        "state": "failed",
+        "stream": false,
+        "stream_active": false,
+        "streams": 18,
+        "wakeup_ms": -1
+      }
+    },
+    "offscreen_preview_cached": {
+      "ok": false,
+      "preview": {
+        "cached": false,
+        "captured": 107,
+        "content": "none",
+        "discarded": 10,
+        "drawn": [
+          20,
+          53.5,
+          40,
+          29
+        ],
+        "eligible": true,
+        "error": "no capture stream was offered",
+        "failures": 2,
+        "fps": 0,
+        "generation": 36,
+        "mode": "suspended",
+        "negotiation_ms": 55,
+        "path": "none",
+        "period_ms": 0,
+        "ready": false,
+        "reason": "capture failed: no capture stream was offered",
+        "refreshes": 7,
+        "refreshing": false,
+        "shown": 103,
+        "source": [
+          480,
+          348
+        ],
+        "stale_refreshes": 0,
+        "state": "failed",
+        "stream": false,
+        "stream_active": false,
+        "streams": 18,
+        "wakeup_ms": -1
+      }
+    },
+    "overflow_offscreen_previews_stay_cached": {
+      "ok": false,
+      "hidden": 0,
+      "modes": []
+    },
+    "onscreen_preview_restored": {
+      "ok": false,
+      "preview": {
+        "cached": false,
+        "captured": 107,
+        "content": "none",
+        "discarded": 10,
+        "drawn": [
+          77,
+          53.5,
+          40,
+          29
+        ],
+        "eligible": true,
+        "error": "no capture stream was offered",
+        "failures": 2,
+        "fps": 0,
+        "generation": 36,
+        "mode": "suspended",
+        "negotiation_ms": 55,
+        "path": "none",
+        "period_ms": 0,
+        "ready": false,
+        "reason": "capture failed: no capture stream was offered",
+        "refreshes": 7,
+        "refreshing": false,
+        "shown": 103,
+        "source": [
+          480,
+          348
+        ],
+        "stale_refreshes": 0,
+        "state": "failed",
+        "stream": false,
+        "stream_active": false,
+        "streams": 18,
+        "wakeup_ms": -1
+      }
+    },
+    "overflow_visible_previews_restore": {
+      "ok": false,
+      "visible": 32,
+      "contents": [
+        "none",
+        "none",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live",
+        "live"
+      ]
+    },
+    "bounded_budget": {
+      "ok": true,
+      "allocated": 0,
+      "modes": [
+        "suspended",
+        "suspended"
+      ],
+      "fps": [
+        0,
+        0
+      ]
+    },
+    "repeated_suspend_resume": {
+      "ok": false,
+      "cycle": 0,
+      "gone": {
+        "content": "none",
+        "state": "failed",
+        "stream": false,
+        "mode": "suspended",
+        "reason": "capture failed: no capture stream was offered",
+        "error": "no capture stream was offered",
+        "failures": 2,
+        "generation": 36,
+        "cached": false
+      },
+      "live": {
+        "content": "none",
+        "state": "failed",
+        "stream": false,
+        "mode": "live",
+        "reason": "capture failed: no capture stream was offered",
+        "error": "no capture stream was offered",
+        "failures": 2,
+        "generation": 36,
+        "cached": false
+      }
+    },
+    "repeated_pause_resume": {
+      "ok": false,
+      "cycle": 0,
+      "paused": {
+        "content": "none",
+        "state": "failed",
+        "stream": false,
+        "mode": "cached",
+        "reason": "capture failed: no capture stream was offered",
+        "error": "no capture stream was offered",
+        "failures": 2,
+        "generation": 36,
+        "cached": false
+      },
+      "live": {
+        "content": "none",
+        "state": "failed",
+        "stream": false,
+        "mode": "live",
+        "reason": "capture failed: no capture stream was offered",
+        "error": "no capture stream was offered",
+        "failures": 2,
+        "generation": 36,
+        "cached": false
+      }
+    },
+    "closed_during_negotiation": {
+      "ok": true
+    },
+    "closed_windows_removed": {
+      "ok": true
+    },
+    "no_leftover_streams": {
+      "ok": true,
+      "streams": []
+    },
+    "repeated_shell_restarts": {
+      "ok": true
+    },
+    "unknown_lock_state_blocks_capture": {
+      "ok": true
+    },
+    "lock_service_reports_locked": {
+      "ok": true
+    },
+    "restart_while_locked": {
+      "ok": true
+    },
+    "unlock_after_restart": {
+      "ok": true
+    },
+    "lost_lock_service_releases": {
+      "ok": true
+    }
+  }
+}

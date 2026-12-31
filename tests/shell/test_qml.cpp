@@ -112,6 +112,7 @@ private Q_SLOTS:
         QVERIFY(!ThemeSession::instance()->applyColorScheme(QStringLiteral("BlackSwanMissing")));
         QVERIFY(!ThemeSession::instance()->applyIconTheme(QStringLiteral("blackswan-missing")));
         QVERIFY(!ThemeSession::instance()->applyFont(QStringLiteral("BlackSwan Missing"), 10));
+        QVERIFY(!ThemeSession::instance()->applyFixedFont(QStringLiteral("BlackSwan Missing"), 10));
     }
 
     void createsCaptureStream()

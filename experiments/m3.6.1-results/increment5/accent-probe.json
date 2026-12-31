@@ -1,0 +1,38 @@
+{
+  "before_focus": [
+    255,
+    121,
+    103
+  ],
+  "hex_reply_ok": true,
+  "after_hex_focus": [
+    61,
+    126,
+    255
+  ],
+  "after_hex_accent": [
+    50,
+    97,
+    188
+  ],
+  "kdeglobals": [
+    "BackgroundNormal=22,25,28",
+    "DecorationFocus=61,126,255",
+    "BackgroundNormal=250,249,245",
+    "DecorationFocus=61,126,255",
+    "BackgroundNormal=22,25,28",
+    "DecorationFocus=61,126,255",
+    "BackgroundNormal=22,25,28",
+    "DecorationFocus=255,121,103",
+    "BackgroundNormal=50,97,188",
+    "DecorationFocus=61,126,255",
+    "BackgroundNormal=22,25,28",
+    "DecorationFocus=61,126,255",
+    "BackgroundNormal=25,30,33",
+    "DecorationFocus=61,126,255",
+    "BackgroundNormal=32,36,39",
+    "DecorationFocus=61,126,255",
+    "AccentColor=61,126,255",
+    "ColorScheme=BlackSwanDark"
+  ]
+}

@@ -38,10 +38,14 @@ Rectangle {
             : cell.config && cell.config.treatment === "swan" ? 4
             : 3
     visible: handle.isWindow && representation !== "hidden"
-    color: presentation.inFlight ? Theme.surfaceSunken : handle.active ? Theme.accent
-           : handle.minimized ? Theme.surfaceSunken : Theme.surfaceRaised
-    border.width: cell.config && cell.config.treatment === "swan" ? 1 : 0
-    border.color: handle.active ? Theme.accent : Theme.separator
+    color: presentation.inFlight ? Theme.surfaceSunken
+           : handle.minimized ? Theme.surfaceSunken
+           : handle.active ? Theme.surface
+           : Theme.surfaceRaised
+    border.width: cell.config && cell.config.treatment === "swan" ? 1 : (handle.active ? 1 : 0)
+    border.color: handle.active ? Theme.accent
+                  : hovered && !handle.active ? Theme.mix(Theme.surface, Theme.text, 0.45)
+                  : Theme.separator
 
     PreviewCapture {
         id: capture
@@ -77,7 +81,9 @@ Rectangle {
     CaptureView {
         id: preview
         anchors.fill: parent
-        anchors.margins: cell.config && cell.config.previewPadding !== undefined ? cell.config.previewPadding : 4
+        anchors.margins: cell.config && cell.config.previewPadding !== undefined ? cell.config.previewPadding : 5
+        anchors.bottomMargin: (cell.config && cell.config.previewPadding !== undefined ? cell.config.previewPadding : 5)
+                              + (cell.handle.active ? 3 : 0)
         capture: cell.capture
         visible: cell.representation === "preview"
         opacity: presentation.inFlight ? 0
@@ -95,7 +101,7 @@ Rectangle {
         visible: cell.representation === "preview" && cell.capture.content === "none" && !presentation.inFlight
         text: !cell.capture.eligible ? "hidden" : cell.capture.state === "failed" ? "failed"
               : cell.capture.mode === "suspended" ? "off" : "..."
-        color: cell.handle.active ? Theme.accentText : Theme.text
+        color: Theme.text
         font: Theme.text13
     }
 
@@ -109,7 +115,7 @@ Rectangle {
         clip: label.implicitHeight + 2 > height
         radius: 2
         color: Theme.overlay
-        visible: cell.representation === "preview" && label.text !== "" && cell.width > 50 && !presentation.inFlight
+        visible: cell.representation === "preview" && label.text !== "" && cell.width >= 36 && !presentation.inFlight
         Text {
             id: label
             anchors.centerIn: parent
@@ -145,17 +151,29 @@ Rectangle {
 
     ThemeIcon {
         id: icon
-        x: cell.representation === "icon" ? (cell.width - width) / 2 : 4
-        y: cell.representation === "icon" ? (cell.height - height) / 2 : 4
-        width: cell.representation === "icon" ? Math.min(48, cell.height - 24) : 20
+        x: cell.representation === "icon" ? (cell.width - width) / 2 : 6
+        y: cell.representation === "icon" ? (cell.height - height) / 2 - (cell.handle.active ? 1 : 0) : 6
+        width: cell.representation === "icon" ? Math.min(52, cell.height - 36) : 18
         height: width
         source: cell.handle.icon
         visible: !presentation.inFlight
     }
 
     Rectangle {
+        id: activeMark
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: 1
+        height: 3
+        color: Theme.accent
+        visible: cell.handle.active && !presentation.inFlight
+    }
+
+    Rectangle {
         id: elsewhereMark
         anchors.bottom: parent.bottom
+        anchors.bottomMargin: activeMark.visible ? 3 : 0
         width: parent.width
         height: 3
         color: Theme.secondary
@@ -178,6 +196,8 @@ Rectangle {
         return { color: Theme.rgb(color), opacity: preview.opacity,
                  placeholder: placeholder.visible ? placeholder.text : "",
                  label: tag.visible ? label.text : "", icon: icon.visible, badge: debugBadge.active,
+                 active: cell.handle.active, accent: activeMark.visible,
+                 border: Theme.rgb(border.color),
                  label_rect: tag.visible ? [tag.x, tag.y, tag.width, tag.height] : [],
                  placeholder_rect: placeholder.visible ? [placeholder.x, placeholder.y, placeholder.width, placeholder.height] : [] }
     }
@@ -218,7 +238,7 @@ Rectangle {
     readonly property bool controlsShown: (!cell.config || cell.config.overlayControls)
                                           && !presentation.inFlight && (hovered || activeFocus || coarsePointer
                                                                    || cell.bar.hoverOverride === cell.handle.id)
-    readonly property int controlSize: Math.max(14, Math.min(21, Math.floor(Math.min(width, height) / 3)))
+    readonly property int controlSize: Math.max(16, Math.min(22, Math.floor(Math.min(width, height) / 3)))
     readonly property bool roomForMenu: width >= controlSize * 2 + 10 && height >= controlSize * 2 + 10
     readonly property bool roomForNew: roomForMenu && handle.canLaunchNewInstance
     readonly property bool roomForClose: width >= controlSize + 6 && height >= controlSize + 6
