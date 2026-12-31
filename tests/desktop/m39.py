@@ -276,7 +276,10 @@ def test(s):
         after_streams = sum(1 for w in c.windows() if w.get("preview", {}).get("stream"))
         s.check("expanded_stack_reuses_capture_streams", after_streams <= before_streams + len(members),
                 before=before_streams, after=after_streams, members=len(members))
-        target = next((w for w in members if not w.get("active")), members[-1] if members else None)
+        flyout_members = [w for w in members if w.get("flyout")]
+        target = next((w for w in flyout_members if not w.get("active")),
+                      flyout_members[-1] if flyout_members else
+                      next((w for w in members if not w.get("active")), members[-1] if members else None))
         if target:
             c("click", f"{target['cell'][0] + target['cell'][2] / 2},{target['cell'][1] + target['cell'][3] / 2}", "left")
             s.check("expanded_stack_member_activates",

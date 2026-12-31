@@ -20,6 +20,10 @@ The selected synthesis provides Dark and Light token sets, DM Sans, Bodoni Moda,
 
 The taskbar remains a floating swan surface. Show Desktop is a narrow control at the far right, using the existing Breeze `dashboard-show` icon. Manual stacks keep the live-preview language and add a count badge. Expanded stacks reuse the same preview cells above the taskbar. Public screenshots stay unchanged until this appearance is reviewed.
 
+## M3.9.1 stack corrections
+
+An expanded manual stack keeps its taskbar anchor, count and neighbouring positions. The flyout sits above that anchor. Overlapping surface edges mark a group without decorative graphics. Public screenshots stay unchanged until this appearance is reviewed.
+
 ## Implemented work
 
 - Map v0.2 roles onto existing theme tokens without copying every CSS pixel.

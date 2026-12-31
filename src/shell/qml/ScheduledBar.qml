@@ -26,6 +26,7 @@ Item {
     property var extendCommand: null
     property var organisation: null
     property string expandedStack: ""
+    property bool applyingOrganisation: false
     property var dragCell: null
     property int dragIndex: -1
     property bool dragGrouping: false
@@ -221,14 +222,51 @@ Item {
             var representative = representativeId(entry)
             cell.stackId = stacked ? entry : ""
             cell.stackCount = stacked ? organisation.members(entry).length : 0
-            cell.organisationHidden = stacked && !expanded && (cell.handle.id !== representative
-                                                               || cell.representation === "hidden")
-            if (!expanded) {
-                cell.flyoutMember = false
-                if (cell.parent !== stage)
-                    cell.parent = stage
-            }
+            cell.stackAnchor = stacked && cell.handle.id === representative && cell.representation !== "hidden"
+            var flyout = expanded && cell.handle.id !== representative && cell.representation !== "hidden"
+            cell.flyoutMember = flyout
+            cell.organisationHidden = stacked && !flyout && (cell.handle.id !== representative
+                                                             || cell.representation === "hidden")
+            if (flyout && bar.servicesHost && bar.servicesHost.stackMemberRow)
+                cell.parent = bar.servicesHost.stackMemberRow
+            else if (cell.parent !== stage)
+                cell.parent = stage
         }
+        if (!applyingOrganisation && expandedStack !== "" && (!organisation || !organisation.isStack(expandedStack)
+                                                              || organisation.members(expandedStack).length < 2)) {
+            expandedStack = ""
+            applyingOrganisation = true
+            applyOrganisation()
+            applyingOrganisation = false
+        }
+    }
+
+    function collapseStack() {
+        if (expandedStack === "")
+            return
+        expandedStack = ""
+        applyOrganisation()
+        relayout()
+        if (bar.servicesHost && bar.servicesHost.syncStackFlyout)
+            bar.servicesHost.syncStackFlyout()
+    }
+
+    function stackAnchorRect() {
+        if (!organisation)
+            return []
+        var stackId = expandedStack
+        if (stackId === "") {
+            var rows = organisation.entries
+            for (var r = 0; r < rows.length; r++)
+                if (organisation.isStack(rows[r].id)) { stackId = rows[r].id; break }
+        }
+        if (stackId === "")
+            return []
+        var cell = find(representativeId(stackId))
+        if (!cell || !cell.visible)
+            return []
+        var at = cell.mapToItem(null, 0, 0)
+        return [at.x, at.y, cell.width, cell.height]
     }
 
     function visibleCells() {
@@ -236,8 +274,6 @@ Item {
         if (organisation) {
             var rows = organisation.entries
             for (var r = 0; r < rows.length; r++) {
-                if (expandedStack !== "" && rows[r].id === expandedStack)
-                    continue
                 var id = representativeId(rows[r].id)
                 var cell = find(id)
                 if (cell && cell.visible) list.push(cell)
@@ -325,10 +361,25 @@ Item {
             return
         }
         var sourceEntry = entryIdForCell(cell)
-        if (dragGrouping && dragIndex >= 0) {
+        if (cell.flyoutMember) {
+            var fromStack = cell.stackId
+            if (dragGrouping && dragIndex >= 0) {
+                var flyTarget = organisation.entries[dragIndex]
+                if (flyTarget && flyTarget.id !== fromStack)
+                    mergeInto(cell.handle.id, flyTarget.id, representativeId(flyTarget.id))
+            } else {
+                organisation.detach(cell.handle.id)
+                if (dragIndex >= 0)
+                    organisation.move(cell.handle.id, dragIndex)
+            }
+            if (expandedStack === fromStack)
+                expandedStack = ""
+        } else if (dragGrouping && dragIndex >= 0) {
             var target = organisation.entries[dragIndex]
             if (target)
                 mergeInto(sourceEntry, target.id, representativeId(target.id))
+            if (expandedStack !== "")
+                expandedStack = ""
         } else if (dragIndex >= 0) {
             organisation.move(sourceEntry, dragIndex)
         }
@@ -509,6 +560,8 @@ Item {
             if (describeCell) describeCell(c, list[list.length - 1])
             list[list.length - 1].stack = c.stackId || ""
             list[list.length - 1].stack_count = c.stackCount || 0
+            list[list.length - 1].flyout = !!c.flyoutMember
+            list[list.length - 1].stack_anchor = !!c.stackAnchor
         }
         return list
     }

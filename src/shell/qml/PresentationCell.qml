@@ -51,6 +51,8 @@ Rectangle {
     property bool organisationHidden: false
     property string stackId: ""
     property int stackCount: 0
+    property bool stackAnchor: false
+    readonly property bool stackExpanded: cell.stackId !== "" && cell.bar.expandedStack === cell.stackId
     property bool dragMoved: false
     property real dragOrigin: 0
     visible: handle.isWindow && representation !== "hidden" && !organisationHidden
@@ -60,11 +62,38 @@ Rectangle {
            : Theme.surfaceRaised
     opacity: cell.bar.dragCell === cell ? 0.5 : 1
     border.width: cell.bar.dropTarget === cell ? 3
+                  : cell.stackExpanded && cell.stackAnchor ? 2
                   : cell.config && cell.config.treatment === "swan" ? 1 : (handle.active ? 1 : 0)
     border.color: cell.bar.dropTarget === cell ? Theme.accent
+                  : cell.stackExpanded && cell.stackAnchor ? Theme.accent
                   : handle.active ? Theme.accent
                   : hovered && !handle.active ? Theme.mix(Theme.surface, Theme.text, 0.45)
                   : Theme.separator
+
+    Rectangle {
+        visible: cell.stackCount > 1 && !cell.flyoutMember
+        x: 5
+        y: -4
+        width: parent.width
+        height: parent.height
+        radius: parent.radius
+        color: Theme.surfaceRaised
+        border.width: 1
+        border.color: Theme.separator
+        z: -2
+    }
+    Rectangle {
+        visible: cell.stackCount > 2 && !cell.flyoutMember
+        x: 10
+        y: -7
+        width: parent.width
+        height: parent.height
+        radius: parent.radius
+        color: Theme.surface
+        border.width: 1
+        border.color: Theme.separator
+        z: -3
+    }
 
     PreviewCapture {
         id: capture
@@ -156,7 +185,7 @@ Rectangle {
         radius: 9
         z: 6
         color: Theme.accent
-        visible: cell.stackCount > 1 && cell.bar.expandedStack !== cell.stackId
+        visible: cell.stackCount > 1 && !cell.flyoutMember
         Text {
             id: stackLabel
             anchors.centerIn: parent
@@ -256,6 +285,24 @@ Rectangle {
         else cell.show()
     }
 
+    function activateFromPointer() {
+        if (cell.flyoutMember) {
+            cell.show()
+            if (cell.bar.collapseStack) cell.bar.collapseStack()
+            return
+        }
+        if (cell.stackAnchor && cell.stackExpanded) {
+            if (cell.bar.collapseStack) cell.bar.collapseStack()
+            return
+        }
+        if (cell.bar.expandedStack && cell.bar.collapseStack)
+            cell.bar.collapseStack()
+        if (cell.stackId && cell.bar.toggleStack)
+            cell.bar.toggleStack(cell.stackId)
+        else
+            cell.toggle()
+    }
+
     function setRepresentation(value) {
         if (!applicationId || !config) return
         config.setPresentation(applicationId, value)
@@ -324,9 +371,7 @@ Rectangle {
             cell.forceActiveFocus()
             if (mouse.button === Qt.MiddleButton) cell.handle.close()
             else if (mouse.button === Qt.RightButton) cell.openMenu(mouse.x)
-            else if (cell.stackId && cell.bar.expandedStack === cell.stackId) cell.toggle()
-            else if (cell.stackId && cell.bar.toggleStack) cell.bar.toggleStack(cell.stackId)
-            else cell.toggle()
+            else cell.activateFromPointer()
         }
     }
 
@@ -389,7 +434,7 @@ Rectangle {
     activeFocusOnTab: true
     Keys.onPressed: function(event) {
         if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
-            cell.toggle()
+            cell.activateFromPointer()
             event.accepted = true
         } else if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && event.modifiers & Qt.ShiftModifier)) {
             cell.openMenu()
@@ -403,8 +448,8 @@ Rectangle {
             event.accepted = true
         } else if (event.key === Qt.Key_Escape) {
             if (cell.bar.cancelDrag) cell.bar.cancelDrag()
-            if (cell.bar.expandedStack && cell.bar.toggleStack)
-                cell.bar.toggleStack(cell.bar.expandedStack)
+            if (cell.bar.expandedStack && cell.bar.collapseStack)
+                cell.bar.collapseStack()
             event.accepted = true
         }
     }
@@ -685,6 +730,8 @@ Rectangle {
     }
 
     function openMenu(x) {
+        if (cell.bar.expandedStack && cell.bar.collapseStack)
+            cell.bar.collapseStack()
         var m = ensureMenu()
         cell.bar.menuOpen = true
         var host = cell.bar.menuHost || cell

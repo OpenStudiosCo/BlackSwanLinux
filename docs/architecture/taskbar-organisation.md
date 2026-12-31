@@ -41,10 +41,14 @@ Ordinary click, overflow scrolling and overlay controls keep their existing beha
 
 ## Stack presentation
 
-A manual stack is independent of the Stacked layout. The collapsed entry shows the active member, or the first member, and a count badge. Left-click expands the stack. Right-click opens the representative window menu, which also contains stack actions.
+A manual stack is independent of the Stacked layout. The collapsed entry shows the active member, or the first member, a count badge and restrained overlapping edges so the group is recognisable without hover. Left-click expands the stack. Right-click opens the representative window menu, which also contains stack actions.
 
-The expanded flyout reparents the existing member cells, so it reuses their capture streams. Hidden members do not keep a second live stream. Nested stacks are not supported.
+M3.9.1 keeps that representative in the taskbar while the stack is expanded. The anchor stays at the same place, keeps its count, and uses a restrained accent so the flyout remains attached to its origin. Neighbouring entries do not shift. Expanding no longer reparents the representative into the flyout.
 
-Activating a member in the flyout activates that window only. Expanding or collapsing a stack does not close or activate every member.
+The flyout shows each visible member. Non-representative members move into the flyout and keep their existing capture streams. The representative remains on the taskbar with its live stream. The flyout uses a cached grab of that taskbar cell, so it does not open another stream. Hidden members do not keep a second live stream. Nested stacks are not supported.
 
-Show Desktop collapses an expanded stack and dismisses shell menus so the desktop surface is reachable. Escape also collapses an expanded stack.
+The expanded stack is a transient popup. Clicking the origin, another taskbar entry, a member, the desktop, another application, Services, quick settings, Show Desktop, a workspace change or Escape dismisses it. Opening Services while a stack is expanded also dismisses the flyout. Escape while the flyout is open closes the flyout only and does not close Services. A temporary overlay above application windows receives outside clicks while the flyout is open. It is not a permanent full-screen input surface.
+
+Activating a member in the flyout activates that window and closes the flyout. Expanding or collapsing a stack does not close every member. Dragging a member out of the flyout onto the taskbar detaches it. Context-menu detach and ungroup remain available.
+
+Creating a stack leaves the new group collapsed. Closing the flyout restores the taskbar surface to its closed height.

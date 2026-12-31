@@ -1,0 +1,325 @@
+{
+  "mode": "test",
+  "size": "1920x1080",
+  "session": "headless",
+  "checks": {
+    "geometry_bridge_connected": {
+      "ok": true
+    },
+    "scale_is_default": {
+      "ok": true
+    },
+    "debug_off_by_default": {
+      "ok": true
+    },
+    "flight_effect_loaded": {
+      "ok": true
+    },
+    "empty_taskbar_visible": {
+      "ok": true,
+      "windows": 0
+    },
+    "services_lists_available_apps": {
+      "ok": true,
+      "ids": [
+        "konsole",
+        "dolphin",
+        "systemsettings",
+        "kate",
+        "gl-cube",
+        "gl-swarm",
+        "gl-field"
+      ]
+    },
+    "unavailable_apps_omitted": {
+      "ok": true,
+      "ids": [
+        "konsole",
+        "dolphin",
+        "systemsettings",
+        "kate",
+        "gl-cube",
+        "gl-swarm",
+        "gl-field"
+      ]
+    },
+    "services_drawer_opens": {
+      "ok": true,
+      "height": 136
+    },
+    "services_drawer_closes": {
+      "ok": true
+    },
+    "services_launch_opens_window": {
+      "ok": true,
+      "app": "konsole",
+      "window": "repo : sh \u2014 Konsole"
+    },
+    "services_launch_closes_drawer": {
+      "ok": true
+    },
+    "services_windows_cleared": {
+      "ok": true,
+      "windows": 0
+    },
+    "window_defaults_to_scale": {
+      "ok": true
+    },
+    "preview_geometry_published": {
+      "ok": true,
+      "icon": [
+        805,
+        962,
+        167,
+        97
+      ]
+    },
+    "context_menu_entries": {
+      "ok": true,
+      "items": [
+        {
+          "checked": false,
+          "text": "Minimize"
+        },
+        {
+          "checked": false,
+          "text": "Close"
+        },
+        {
+          "checked": false,
+          "text": "Move left"
+        },
+        {
+          "checked": false,
+          "text": "Move right"
+        },
+        {
+          "checked": false,
+          "text": "Stack with next"
+        },
+        {
+          "checked": true,
+          "text": "Preview"
+        },
+        {
+          "checked": false,
+          "text": "Icon"
+        },
+        {
+          "checked": false,
+          "text": "Hidden"
+        },
+        {
+          "checked": true,
+          "text": "Default"
+        },
+        {
+          "checked": false,
+          "text": "Scale"
+        },
+        {
+          "checked": false,
+          "text": "Reflow"
+        }
+      ]
+    },
+    "minimize_starts_flight": {
+      "ok": true
+    },
+    "scale_keeps_geometry": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "scale_restores": {
+      "ok": true
+    },
+    "context_menu_selects_reflow": {
+      "ok": true
+    },
+    "reflow_resizes": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        480,
+        277
+      ],
+      "reason": "override"
+    },
+    "reflow_updates_preview": {
+      "ok": true,
+      "source": [
+        480,
+        277
+      ]
+    },
+    "reflow_reuses_stream": {
+      "ok": true,
+      "before": 1,
+      "after": 1
+    },
+    "geometry_back_when_shown": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "reflow_restores": {
+      "ok": true,
+      "reason": "override"
+    },
+    "switching_to_scale_restores": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "switching_to_reflow_while_minimized": {
+      "ok": true,
+      "reason": "override"
+    },
+    "external_restore_keeps_geometry": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "maximized_starts_flight": {
+      "ok": true
+    },
+    "maximized_falls_back": {
+      "ok": true,
+      "reason": "maximized"
+    },
+    "maximized_state_kept": {
+      "ok": true
+    },
+    "interrupted_animation": {
+      "ok": true,
+      "active": true
+    },
+    "rapid_toggle_scale": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ],
+      "reason": "override"
+    },
+    "rapid_toggle_reflow": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ],
+      "reason": "override"
+    },
+    "closed_during_scale_transition": {
+      "ok": true
+    },
+    "closed_during_reflow_transition": {
+      "ok": true
+    },
+    "closed_while_reflowing": {
+      "ok": true
+    },
+    "exclusion_disables_reflow": {
+      "ok": true,
+      "reason": "capture ineligible"
+    },
+    "exclusion_withdraws_geometry": {
+      "ok": true
+    },
+    "excluded_window_restores_geometry": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "fullscreen_suspends": {
+      "ok": true
+    },
+    "fullscreen_withdraws_geometry": {
+      "ok": true
+    },
+    "fullscreen_restores": {
+      "ok": true
+    },
+    "lock_releases_capture": {
+      "ok": true
+    },
+    "lock_withdraws_geometry": {
+      "ok": true
+    },
+    "unlock_restores_capture": {
+      "ok": true
+    },
+    "animations_disabled": {
+      "ok": true
+    },
+    "no_flight_when_disabled": {
+      "ok": true
+    },
+    "reflow_without_animation": {
+      "ok": true,
+      "reason": "override"
+    },
+    "restore_without_animation": {
+      "ok": true
+    },
+    "animations_reenabled": {
+      "ok": true
+    },
+    "crash_while_reflowed_restores": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "bridge_reconnects": {
+      "ok": true
+    },
+    "restarted_shell_restores_leftover": {
+      "ok": true,
+      "geometry": [
+        80,
+        40,
+        900,
+        520
+      ]
+    },
+    "crash_in_flight_ends_effect": {
+      "ok": true
+    },
+    "window_usable_after_crash": {
+      "ok": true
+    },
+    "shell_recovers_after_crash": {
+      "ok": true
+    }
+  }
+}

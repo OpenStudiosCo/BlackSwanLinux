@@ -53,45 +53,37 @@ ScheduledBar {
             bar.servicesHost.saveOrganisation()
     }
 
-    function toggleStack(stackId) {
-        if (bar.expandedStack !== "") {
-            var previous = bar.organisation ? bar.organisation.members(bar.expandedStack) : []
-            for (var i = 0; i < previous.length; i++) {
-                var old = bar.find(previous[i])
-                if (old) {
-                    old.flyoutMember = false
-                    old.parent = bar.stage
-                }
-            }
-        }
-        var opening = bar.expandedStack !== stackId
-        if (opening && bar.servicesHost) {
-            var representative = bar.find(bar.representativeId(stackId))
-            if (representative && bar.servicesHost.stackFlyoutAnchor !== undefined) {
-                var host = bar.Window.window
-                var at = representative.mapToItem(host && host.contentItem ? host.contentItem : null, 0, 0)
-                bar.servicesHost.stackFlyoutAnchor = at.x + representative.width / 2
-            }
-        }
-        bar.expandedStack = bar.expandedStack === stackId ? "" : stackId
+    function collapseStack() {
+        if (bar.expandedStack === "")
+            return
+        bar.expandedStack = ""
         bar.applyOrganisation()
-        if (bar.expandedStack !== "" && bar.servicesHost && bar.servicesHost.stackMemberRow) {
-            var ids = bar.organisation.members(bar.expandedStack)
-            for (var j = 0; j < ids.length; j++) {
-                var cell = bar.find(ids[j])
-                if (!cell || cell.representation === "hidden") continue
-                cell.organisationHidden = false
-                cell.flyoutMember = true
-                cell.parent = bar.servicesHost.stackMemberRow
-            }
-        } else {
-            bar.relayout()
-        }
-        if (bar.expandedStack !== "")
-            bar.relayout()
+        bar.relayout()
         if (bar.servicesHost && bar.servicesHost.syncStackFlyout)
             bar.servicesHost.syncStackFlyout()
-        if (bar.expandedStack !== "" && bar.servicesHost && bar.servicesHost.focusDismiss)
+    }
+
+    function toggleStack(stackId) {
+        if (bar.expandedStack === stackId) {
+            bar.collapseStack()
+            return
+        }
+        if (bar.servicesHost && bar.servicesHost.dismissTransient)
+            bar.servicesHost.dismissTransient("stack")
+        else if (bar.expandedStack !== "")
+            bar.collapseStack()
+        var representative = bar.find(bar.representativeId(stackId))
+        if (representative && bar.servicesHost && bar.servicesHost.stackFlyoutAnchor !== undefined) {
+            var host = bar.Window.window
+            var at = representative.mapToItem(host && host.contentItem ? host.contentItem : null, 0, 0)
+            bar.servicesHost.stackFlyoutAnchor = at.x + representative.width / 2
+        }
+        bar.expandedStack = stackId
+        bar.applyOrganisation()
+        bar.relayout()
+        if (bar.servicesHost && bar.servicesHost.syncStackFlyout)
+            bar.servicesHost.syncStackFlyout()
+        if (bar.servicesHost && bar.servicesHost.focusDismiss)
             bar.servicesHost.focusDismiss()
     }
 
@@ -183,6 +175,7 @@ ScheduledBar {
             } else if (id === "detach") bar.organisation.detach(arg)
             else if (id === "ungroup") bar.organisation.ungroup(arg)
             else if (id === "expand") bar.toggleStack(arg)
+            else if (id === "collapse") bar.collapseStack()
             bar.applyOrganisation()
             bar.relayout()
             if (bar.servicesHost.saveOrganisation) bar.servicesHost.saveOrganisation()

@@ -1,0 +1,1200 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "layout_defaults_to_flat": {
+      "ok": true,
+      "layout": "flat"
+    },
+    "flat_keeps_independent_windows": {
+      "ok": true,
+      "count": 4
+    },
+    "flat_cells_do_not_overlap": {
+      "ok": true,
+      "cells": [
+        [
+          250.5,
+          14,
+          171,
+          108
+        ],
+        [
+          425.5,
+          14,
+          75,
+          108
+        ],
+        [
+          504.5,
+          14,
+          172,
+          108
+        ],
+        [
+          680.5,
+          14,
+          183,
+          108
+        ]
+      ]
+    },
+    "stacked_layout_applies_without_restart": {
+      "ok": true,
+      "listing": "stacked"
+    },
+    "stacked_previews_overlap": {
+      "ok": true,
+      "cells": [
+        [
+          328.5,
+          14,
+          171,
+          108
+        ],
+        [
+          441.3599853515625,
+          14,
+          75,
+          108
+        ],
+        [
+          490.8599853515625,
+          14,
+          172,
+          108
+        ],
+        [
+          604.3800048828125,
+          14,
+          183,
+          108
+        ]
+      ]
+    },
+    "stacked_keeps_one_cell_per_window": {
+      "ok": true,
+      "count": 4
+    },
+    "stacked_reuses_capture_streams": {
+      "ok": true,
+      "before": 4,
+      "after": 4
+    },
+    "stacked_hover_keeps_window_identity": {
+      "ok": true,
+      "window": {
+        "active": false,
+        "app_id": "qml6",
+        "application_id": "qml6",
+        "cell": [
+          441.3599853515625,
+          14,
+          75,
+          108
+        ],
+        "controls": {
+          "add": [],
+          "can_new": false,
+          "close": [
+            491.3599853515625,
+            17,
+            22,
+            22
+          ],
+          "coarse": false,
+          "focused": false,
+          "hover_effects": true,
+          "layout": "stacked",
+          "menu": [
+            444.3599853515625,
+            97,
+            22,
+            22
+          ],
+          "more": [],
+          "shown": true,
+          "yaw": 0
+        },
+        "elsewhere": false,
+        "flyout": false,
+        "fullscreen": false,
+        "geometry": [
+          580,
+          40,
+          280,
+          420
+        ],
+        "hidden": false,
+        "id": "{52175744-d04c-4d8f-a396-38a5cf2744cd}",
+        "look": {
+          "accent": false,
+          "active": false,
+          "badge": false,
+          "border": [
+            75,
+            77,
+            78
+          ],
+          "color": [
+            53,
+            59,
+            62
+          ],
+          "icon": true,
+          "label": "",
+          "label_rect": [],
+          "opacity": 1,
+          "placeholder": "",
+          "placeholder_rect": []
+        },
+        "maximized": false,
+        "minimized": false,
+        "pid": 163,
+        "presentation": {
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "busy": false,
+          "choice": "default",
+          "fallback": false,
+          "frame": [
+            0,
+            0
+          ],
+          "hidden_at": 0,
+          "in_flight": false,
+          "known": true,
+          "max": [
+            0,
+            0
+          ],
+          "min": [
+            150,
+            150
+          ],
+          "mode": "scale",
+          "original": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "published": "446,18,67,100",
+          "publishes": true,
+          "reason": "default",
+          "reflowed": false,
+          "refresh": "",
+          "refresh_ms": -1,
+          "requested": [
+            0,
+            0
+          ],
+          "resizable": true,
+          "restore_ms": 0,
+          "restored": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "settle_ms": 0,
+          "shown_at": 0,
+          "target": [
+            480,
+            348
+          ],
+          "wake": false
+        },
+        "preview": {
+          "age_kind": "measured",
+          "age_ms": 16,
+          "cached": false,
+          "captured": 34,
+          "content": "live",
+          "discarded": 0,
+          "drawn": [
+            445.5266520182292,
+            18,
+            66.66666666666666,
+            100
+          ],
+          "eligible": true,
+          "failures": 0,
+          "fps": 30,
+          "generation": 1,
+          "mode": "limited",
+          "negotiation_ms": 268,
+          "path": "pipewire-dmabuf",
+          "period_ms": 0,
+          "ready": true,
+          "reason": "hovered",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 34,
+          "source": [
+            280,
+            420
+          ],
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 1,
+          "wakeup_ms": -1
+        },
+        "representation": "preview",
+        "stack": "",
+        "stack_anchor": false,
+        "stack_count": 0,
+        "title": "BlackSwanProbe 1",
+        "workspace": 0
+      }
+    },
+    "stacked_hover_reveals_close": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          491.3599853515625,
+          17,
+          22,
+          22
+        ],
+        "coarse": false,
+        "focused": false,
+        "hover_effects": true,
+        "layout": "stacked",
+        "menu": [
+          444.3599853515625,
+          97,
+          22,
+          22
+        ],
+        "more": [],
+        "shown": true,
+        "yaw": 0
+      }
+    },
+    "narrow_or_overlapped_cell_keeps_menu_access": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          491.3599853515625,
+          17,
+          22,
+          22
+        ],
+        "coarse": false,
+        "focused": false,
+        "hover_effects": true,
+        "layout": "stacked",
+        "menu": [
+          444.3599853515625,
+          97,
+          22,
+          22
+        ],
+        "more": [],
+        "shown": true,
+        "yaw": 0
+      }
+    },
+    "angled_layout_applies": {
+      "ok": true,
+      "layout": "angled"
+    },
+    "angled_previews_remain_accessible": {
+      "ok": true,
+      "count": 4
+    },
+    "angled_yaw_stays_restrained": {
+      "ok": true,
+      "yaws": [
+        18,
+        16,
+        8,
+        0
+      ]
+    },
+    "layout_change_preserves_active_window": {
+      "ok": true,
+      "windows": [
+        "{40894698-0577-4f64-97cf-04e59579e862}",
+        "{52175744-d04c-4d8f-a396-38a5cf2744cd}",
+        "{af3cb76a-ad41-413a-b40d-9be0040e2790}",
+        "{6c79d703-6063-4db4-9b4b-62c265ce9a36}"
+      ]
+    },
+    "layout_persists_in_desktop_toml": {
+      "ok": true,
+      "text": "]\ntreatment = \"swan\"\nanimations = true\n\n\n[taskbar]\nheight = 136\nradius = 6\nopacity = 0.94\nmargin = 6\nfloating = true\noverlays = true\nclock = \"\"\npreview_padding = 4\ncell_spacing = 4\nlayout = \"angled\"\n\n"
+    },
+    "flat_layout_can_be_restored": {
+      "ok": true,
+      "cells": [
+        [
+          250.5,
+          14,
+          171,
+          108
+        ],
+        [
+          425.5,
+          14,
+          75,
+          108
+        ],
+        [
+          504.5,
+          14,
+          172,
+          108
+        ],
+        [
+          680.5,
+          14,
+          183,
+          108
+        ]
+      ]
+    },
+    "services_groups_multiple_windows_of_one_application": {
+      "ok": true,
+      "overview": [
+        {
+          "active_count": 0,
+          "confidence": "confirmed",
+          "cpu": 0,
+          "icon": "kate",
+          "id": "org.kde.kate",
+          "kind": "application",
+          "measurement": "sum of unique processes belonging to this application",
+          "minimized_count": 0,
+          "name": "Kate",
+          "process_count": 5,
+          "processes": [
+            {
+              "confidence": "inferred",
+              "cpu": 0,
+              "exe": "",
+              "name": "git-submodule",
+              "owned": true,
+              "pid": 487,
+              "rss": 2488,
+              "start": 12260500,
+              "user": "paul"
+            },
+            {
+              "confidence": "inferred",
+              "cpu": 0,
+              "exe": "/usr/bin/git",
+              "name": "git",
+              "owned": true,
+              "pid": 486,
+              "rss": 4624,
+              "start": 12260499,
+              "user": "paul"
+            },
+            {
+              "confidence": "inferred",
+              "cpu": 0,
+              "exe": "",
+              "name": "git",
+              "owned": true,
+              "pid": 478,
+              "rss": 0,
+              "start": 12260496,
+              "user": "paul"
+            },
+            {
+              "confidence": "confirmed",
+              "cpu": 0,
+              "exe": "/usr/bin/kate",
+              "name": "kate",
+              "owned": true,
+              "pid": 266,
+              "rss": 168576,
+              "start": 12260464,
+              "user": "paul"
+            },
+            {
+              "confidence": "confirmed",
+              "cpu": 0,
+              "exe": "/usr/bin/kate",
+              "name": "kate",
+              "owned": true,
+              "pid": 265,
+              "rss": 170760,
+              "start": 12260464,
+              "user": "paul"
+            }
+          ],
+          "rss": 346448,
+          "taskbar_count": 2,
+          "window_count": 2,
+          "windows": [
+            {
+              "active": false,
+              "application": "org.kde.kate",
+              "confidence": "confirmed",
+              "hidden": false,
+              "id": "{b83f8d76-0271-4e0c-89f1-3282d98634da}",
+              "minimized": false,
+              "pid": 265,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "vision.md \u2014 Kate",
+              "workspace": 0
+            },
+            {
+              "active": false,
+              "application": "org.kde.kate",
+              "confidence": "confirmed",
+              "hidden": false,
+              "id": "{bbeb59cc-fd81-4239-91e8-0fbf37d8efff}",
+              "minimized": false,
+              "pid": 266,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "README.md \u2014 Kate",
+              "workspace": 0
+            }
+          ]
+        },
+        {
+          "active_count": 0,
+          "confidence": "confirmed",
+          "cpu": 0,
+          "icon": "utilities-terminal",
+          "id": "org.kde.konsole",
+          "kind": "application",
+          "measurement": "sum of unique processes belonging to this application",
+          "minimized_count": 0,
+          "name": "Konsole",
+          "process_count": 2,
+          "processes": [
+            {
+              "confidence": "inferred",
+              "cpu": 0,
+              "exe": "/usr/lib/cargo/bin/coreutils/sleep",
+              "name": "sleep",
+              "owned": true,
+              "pid": 300,
+              "rss": 8604,
+              "start": 12260476,
+              "user": "paul"
+            },
+            {
+              "confidence": "confirmed",
+              "cpu": 0,
+              "exe": "/usr/bin/konsole",
+              "name": "konsole",
+              "owned": true,
+              "pid": 264,
+              "rss": 158824,
+              "start": 12260461,
+              "user": "paul"
+            }
+          ],
+          "rss": 167428,
+          "taskbar_count": 1,
+          "window_count": 1,
+          "windows": [
+            {
+              "active": false,
+              "application": "org.kde.konsole",
+              "confidence": "confirmed",
+              "hidden": false,
+              "id": "{3b992658-18cd-4896-ae12-0b1bcc37bbc0}",
+              "minimized": false,
+              "pid": 264,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "repo : bash \u2014 Konsole",
+              "workspace": 0
+            }
+          ]
+        },
+        {
+          "confidence": "unavailable",
+          "kind": "unresolved",
+          "name": "Unresolved windows",
+          "window_count": 5,
+          "windows": [
+            {
+              "active": false,
+              "application": "qml6",
+              "confidence": "unavailable",
+              "hidden": false,
+              "id": "{40894698-0577-4f64-97cf-04e59579e862}",
+              "minimized": false,
+              "pid": 119,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "BlackSwanProbe 0",
+              "workspace": 0
+            },
+            {
+              "active": false,
+              "application": "qml6",
+              "confidence": "unavailable",
+              "hidden": false,
+              "id": "{52175744-d04c-4d8f-a396-38a5cf2744cd}",
+              "minimized": false,
+              "pid": 163,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "BlackSwanProbe 1",
+              "workspace": 0
+            },
+            {
+              "active": false,
+              "application": "qml6",
+              "confidence": "unavailable",
+              "hidden": false,
+              "id": "{af3cb76a-ad41-413a-b40d-9be0040e2790}",
+              "minimized": false,
+              "pid": 196,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "BlackSwanProbe 2",
+              "workspace": 0
+            },
+            {
+              "active": false,
+              "application": "qml6",
+              "confidence": "unavailable",
+              "hidden": false,
+              "id": "{6c79d703-6063-4db4-9b4b-62c265ce9a36}",
+              "minimized": false,
+              "pid": 229,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "BlackSwanProbe 3",
+              "workspace": 0
+            },
+            {
+              "active": true,
+              "application": "com.openstudiosco.blackswan.shell",
+              "confidence": "unavailable",
+              "hidden": false,
+              "id": "{1ff5e78c-cdec-4d0d-85ee-4121d6578118}",
+              "minimized": false,
+              "pid": 83,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "Services",
+              "workspace": 0
+            }
+          ]
+        },
+        {
+          "kind": "background",
+          "name": "Background",
+          "process_count": 17,
+          "processes": [
+            {
+              "command": "wireplumber --profile blackswan",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/bin/wireplumber",
+              "kind": "process",
+              "name": "wireplumber",
+              "owned": true,
+              "pid": 9,
+              "rss": 15444,
+              "start": 12259723,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "/home/repo/build/custom-shell/blackswan-shell /home/repo/src/shell/PresentationShell.qml",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/home/repo/build/custom-shell/blackswan-shell",
+              "kind": "process",
+              "name": "blackswan-shell",
+              "owned": true,
+              "pid": 83,
+              "rss": 249468,
+              "start": 12259979,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "python3 /home/repo/tests/desktop/m38.py --inside test --headless --no-build --size 1280x720 --results experiments/m3.9.1-results/regression",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/bin/python3.14",
+              "kind": "process",
+              "name": "python3",
+              "owned": true,
+              "pid": 81,
+              "rss": 24720,
+              "start": 12259974,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "pipewire-pulse",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/bin/pipewire",
+              "kind": "process",
+              "name": "pipewire-pulse",
+              "owned": true,
+              "pid": 8,
+              "rss": 11016,
+              "start": 12259723,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "sleep infinity",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/lib/cargo/bin/coreutils/sleep",
+              "kind": "process",
+              "name": "sleep",
+              "owned": true,
+              "pid": 79,
+              "rss": 7804,
+              "start": 12259974,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "kwin_wayland --xwayland --socket wayland-0 --width 1280 --height 720 --output-count 1 --no-lockscreen --no-kactivities --no-global-shortcuts --virtual /home/repo/tools/lib/report-session.sh",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/bin/kwin_wayland",
+              "kind": "process",
+              "name": "kwin_wayland",
+              "owned": true,
+              "pid": 65,
+              "rss": 234248,
+              "start": 12259944,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "pipewire",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/bin/pipewire",
+              "kind": "process",
+              "name": "pipewire",
+              "owned": true,
+              "pid": 5,
+              "rss": 9672,
+              "start": 12259713,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "dbus-daemon --nofork --nopidfile --config-file=/run/user/blackswan/system-bus.conf",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/bin/dbus-daemon",
+              "kind": "process",
+              "name": "dbus-daemon",
+              "owned": true,
+              "pid": 4,
+              "rss": 4872,
+              "start": 12259702,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --dir /tmp/.X11-unix --chmod 1777 /tmp/.X11-unix --tmpfs /var/tmp --tmpfs /home --tmpfs /run --dir /run/user/blackswan --chmod 0700 /run/user/blackswan --ro-bind /home/paul/git/openStudiosCo/BlackSwanLinux /home/repo --bind /home/paul/git/openStudiosCo/BlackSwanLinux/.sandbox/m38-test-1280x720-20270101-022008 /run/blackswan --bind /home/paul/git/openStudiosCo/BlackSwanLinux/.sandbox/m38-test-1280x720-20270101-022008/home /home/blackswan --tmpfs /home/blackswan/.cache --unshare-pid --unshare-ipc --unshare-uts --hostname blackswan --die-with-parent --new-session --chdir /home/repo --unshare-net --dev-bind /dev/dri /dev/dri --bind /sys/kernel/security/apparmor/.access /sys/kernel/security/apparmor/.access --ro-bind /run/udev /run/udev /usr/bin/python3 /home/repo/tools/sandbox.py --inner m38-test-1280x720-20270101-022008 kwin --name m38-test-1280x720-20270101-022008 --size 1280x720 --env KDE_FULL_SESSION=true --setup src/platform/kwin/setup.sh --env QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins --timeout 900 --headless -- python3 /home/repo/tests/desktop/m38.py --inside test --headless --no-build --size 1280x720 --results experiments/m3.9.1-results/regression",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/bin/bwrap",
+              "kind": "process",
+              "name": "bwrap",
+              "owned": true,
+              "pid": 1,
+              "rss": 1812,
+              "start": 12259688,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "dbus-daemon --nofork --nopidfile --config-file=/run/user/blackswan/bus.conf",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/bin/dbus-daemon",
+              "kind": "process",
+              "name": "dbus-daemon",
+              "owned": true,
+              "pid": 3,
+              "rss": 5200,
+              "start": 12259692,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "",
+              "kind": "process",
+              "name": "kate",
+              "owned": true,
+              "pid": 263,
+              "rss": 0,
+              "start": 12260461,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "",
+              "kind": "process",
+              "name": "kate",
+              "owned": true,
+              "pid": 262,
+              "rss": 0,
+              "start": 12260461,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "qml6 /home/repo/tools/probe/Probe.qml -- --id 3",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/lib/qt6/bin/qml",
+              "kind": "process",
+              "name": "qml6",
+              "owned": true,
+              "pid": 229,
+              "rss": 162764,
+              "start": 12260265,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "/usr/bin/python3 /home/repo/tools/sandbox.py --inner m38-test-1280x720-20270101-022008 kwin --name m38-test-1280x720-20270101-022008 --size 1280x720 --env KDE_FULL_SESSION=true --setup src/platform/kwin/setup.sh --env QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins --timeout 900 --headless -- python3 /home/repo/tests/desktop/m38.py --inside test --headless --no-build --size 1280x720 --results experiments/m3.9.1-results/regression",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/bin/python3.14",
+              "kind": "process",
+              "name": "python3",
+              "owned": true,
+              "pid": 2,
+              "rss": 17724,
+              "start": 12259689,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "qml6 /home/repo/tools/probe/Probe.qml -- --id 2",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/lib/qt6/bin/qml",
+              "kind": "process",
+              "name": "qml6",
+              "owned": true,
+              "pid": 196,
+              "rss": 162624,
+              "start": 12260197,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "qml6 /home/repo/tools/probe/Probe.qml -- --id 1",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/lib/qt6/bin/qml",
+              "kind": "process",
+              "name": "qml6",
+              "owned": true,
+              "pid": 163,
+              "rss": 162484,
+              "start": 12260122,
+              "uid": 1000,
+              "user": "paul"
+            },
+            {
+              "command": "qml6 /home/repo/tools/probe/Probe.qml -- --id 0",
+              "confidence": "unavailable",
+              "cpu": 0,
+              "exe": "/usr/lib/qt6/bin/qml",
+              "kind": "process",
+              "name": "qml6",
+              "owned": true,
+              "pid": 119,
+              "rss": 164936,
+              "start": 12260037,
+              "uid": 1000,
+              "user": "paul"
+            }
+          ]
+        }
+      ]
+    },
+    "grouped_measurements_count_unique_processes": {
+      "ok": true,
+      "group": {
+        "active_count": 0,
+        "confidence": "confirmed",
+        "cpu": 0,
+        "icon": "kate",
+        "id": "org.kde.kate",
+        "kind": "application",
+        "measurement": "sum of unique processes belonging to this application",
+        "minimized_count": 0,
+        "name": "Kate",
+        "process_count": 5,
+        "processes": [
+          {
+            "confidence": "inferred",
+            "cpu": 0,
+            "exe": "",
+            "name": "git-submodule",
+            "owned": true,
+            "pid": 487,
+            "rss": 2488,
+            "start": 12260500,
+            "user": "paul"
+          },
+          {
+            "confidence": "inferred",
+            "cpu": 0,
+            "exe": "/usr/bin/git",
+            "name": "git",
+            "owned": true,
+            "pid": 486,
+            "rss": 4624,
+            "start": 12260499,
+            "user": "paul"
+          },
+          {
+            "confidence": "inferred",
+            "cpu": 0,
+            "exe": "",
+            "name": "git",
+            "owned": true,
+            "pid": 478,
+            "rss": 0,
+            "start": 12260496,
+            "user": "paul"
+          },
+          {
+            "confidence": "confirmed",
+            "cpu": 0,
+            "exe": "/usr/bin/kate",
+            "name": "kate",
+            "owned": true,
+            "pid": 266,
+            "rss": 168576,
+            "start": 12260464,
+            "user": "paul"
+          },
+          {
+            "confidence": "confirmed",
+            "cpu": 0,
+            "exe": "/usr/bin/kate",
+            "name": "kate",
+            "owned": true,
+            "pid": 265,
+            "rss": 170760,
+            "start": 12260464,
+            "user": "paul"
+          }
+        ],
+        "rss": 346448,
+        "taskbar_count": 2,
+        "window_count": 2,
+        "windows": [
+          {
+            "active": false,
+            "application": "org.kde.kate",
+            "confidence": "confirmed",
+            "hidden": false,
+            "id": "{b83f8d76-0271-4e0c-89f1-3282d98634da}",
+            "minimized": false,
+            "pid": 265,
+            "process_confidence": "confirmed",
+            "representation": "preview",
+            "title": "vision.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "application": "org.kde.kate",
+            "confidence": "confirmed",
+            "hidden": false,
+            "id": "{bbeb59cc-fd81-4239-91e8-0fbf37d8efff}",
+            "minimized": false,
+            "pid": 266,
+            "process_confidence": "confirmed",
+            "representation": "preview",
+            "title": "README.md \u2014 Kate",
+            "workspace": 0
+          }
+        ]
+      }
+    },
+    "unresolved_windows_are_not_silently_assigned": {
+      "ok": true,
+      "assigned": [
+        "{3b992658-18cd-4896-ae12-0b1bcc37bbc0}",
+        "{b83f8d76-0271-4e0c-89f1-3282d98634da}",
+        "{bbeb59cc-fd81-4239-91e8-0fbf37d8efff}"
+      ],
+      "unresolved": [
+        "{1ff5e78c-cdec-4d0d-85ee-4121d6578118}",
+        "{40894698-0577-4f64-97cf-04e59579e862}",
+        "{52175744-d04c-4d8f-a396-38a5cf2744cd}",
+        "{6c79d703-6063-4db4-9b4b-62c265ce9a36}",
+        "{af3cb76a-ad41-413a-b40d-9be0040e2790}"
+      ]
+    },
+    "background_processes_remain_separate": {
+      "ok": true,
+      "kinds": [
+        "application",
+        "application",
+        "unresolved",
+        "background"
+      ]
+    },
+    "services_details_opens": {
+      "ok": true,
+      "state": {
+        "details": {
+          "active_count": 0,
+          "confidence": "confirmed",
+          "cpu": 0,
+          "icon": "kate",
+          "id": "org.kde.kate",
+          "kind": "application",
+          "measurement": "sum of unique processes belonging to this application",
+          "minimized_count": 0,
+          "name": "Kate",
+          "process_count": 5,
+          "processes": [
+            {
+              "confidence": "inferred",
+              "cpu": 0,
+              "exe": "",
+              "name": "git-submodule",
+              "owned": true,
+              "pid": 487,
+              "rss": 2488,
+              "start": 12260500,
+              "user": "paul"
+            },
+            {
+              "confidence": "inferred",
+              "cpu": 0,
+              "exe": "/usr/bin/git",
+              "name": "git",
+              "owned": true,
+              "pid": 486,
+              "rss": 4624,
+              "start": 12260499,
+              "user": "paul"
+            },
+            {
+              "confidence": "inferred",
+              "cpu": 0,
+              "exe": "",
+              "name": "git",
+              "owned": true,
+              "pid": 478,
+              "rss": 0,
+              "start": 12260496,
+              "user": "paul"
+            },
+            {
+              "confidence": "confirmed",
+              "cpu": 0,
+              "exe": "/usr/bin/kate",
+              "name": "kate",
+              "owned": true,
+              "pid": 266,
+              "rss": 168576,
+              "start": 12260464,
+              "user": "paul"
+            },
+            {
+              "confidence": "confirmed",
+              "cpu": 0,
+              "exe": "/usr/bin/kate",
+              "name": "kate",
+              "owned": true,
+              "pid": 265,
+              "rss": 170760,
+              "start": 12260464,
+              "user": "paul"
+            }
+          ],
+          "rss": 346448,
+          "taskbar_count": 2,
+          "window_count": 2,
+          "windows": [
+            {
+              "active": false,
+              "application": "org.kde.kate",
+              "confidence": "confirmed",
+              "hidden": false,
+              "id": "{b83f8d76-0271-4e0c-89f1-3282d98634da}",
+              "minimized": false,
+              "pid": 265,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "vision.md \u2014 Kate",
+              "workspace": 0
+            },
+            {
+              "active": false,
+              "application": "org.kde.kate",
+              "confidence": "confirmed",
+              "hidden": false,
+              "id": "{bbeb59cc-fd81-4239-91e8-0fbf37d8efff}",
+              "minimized": false,
+              "pid": 266,
+              "process_confidence": "confirmed",
+              "representation": "preview",
+              "title": "README.md \u2014 Kate",
+              "workspace": 0
+            }
+          ]
+        },
+        "frames": 71,
+        "ok": true,
+        "open": true,
+        "panel": "",
+        "processes": 24,
+        "programs": 160,
+        "query": "",
+        "sampling": true,
+        "searchFocused": true,
+        "selected": "org.kde.kate",
+        "selectedKind": "application",
+        "systemd": false,
+        "view": "Details"
+      }
+    },
+    "services_details_shows_application_windows": {
+      "ok": true,
+      "details": {
+        "active_count": 0,
+        "confidence": "confirmed",
+        "cpu": 0,
+        "icon": "kate",
+        "id": "org.kde.kate",
+        "kind": "application",
+        "measurement": "sum of unique processes belonging to this application",
+        "minimized_count": 0,
+        "name": "Kate",
+        "process_count": 5,
+        "processes": [
+          {
+            "confidence": "inferred",
+            "cpu": 0,
+            "exe": "",
+            "name": "git-submodule",
+            "owned": true,
+            "pid": 487,
+            "rss": 2488,
+            "start": 12260500,
+            "user": "paul"
+          },
+          {
+            "confidence": "inferred",
+            "cpu": 0,
+            "exe": "/usr/bin/git",
+            "name": "git",
+            "owned": true,
+            "pid": 486,
+            "rss": 4624,
+            "start": 12260499,
+            "user": "paul"
+          },
+          {
+            "confidence": "inferred",
+            "cpu": 0,
+            "exe": "",
+            "name": "git",
+            "owned": true,
+            "pid": 478,
+            "rss": 0,
+            "start": 12260496,
+            "user": "paul"
+          },
+          {
+            "confidence": "confirmed",
+            "cpu": 0,
+            "exe": "/usr/bin/kate",
+            "name": "kate",
+            "owned": true,
+            "pid": 266,
+            "rss": 168576,
+            "start": 12260464,
+            "user": "paul"
+          },
+          {
+            "confidence": "confirmed",
+            "cpu": 0,
+            "exe": "/usr/bin/kate",
+            "name": "kate",
+            "owned": true,
+            "pid": 265,
+            "rss": 170760,
+            "start": 12260464,
+            "user": "paul"
+          }
+        ],
+        "rss": 346448,
+        "taskbar_count": 2,
+        "window_count": 2,
+        "windows": [
+          {
+            "active": false,
+            "application": "org.kde.kate",
+            "confidence": "confirmed",
+            "hidden": false,
+            "id": "{b83f8d76-0271-4e0c-89f1-3282d98634da}",
+            "minimized": false,
+            "pid": 265,
+            "process_confidence": "confirmed",
+            "representation": "preview",
+            "title": "vision.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "application": "org.kde.kate",
+            "confidence": "confirmed",
+            "hidden": false,
+            "id": "{bbeb59cc-fd81-4239-91e8-0fbf37d8efff}",
+            "minimized": false,
+            "pid": 266,
+            "process_confidence": "confirmed",
+            "representation": "preview",
+            "title": "README.md \u2014 Kate",
+            "workspace": 0
+          }
+        ]
+      }
+    },
+    "layout_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

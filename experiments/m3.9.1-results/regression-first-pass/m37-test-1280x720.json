@@ -1,0 +1,349 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "sampling_idle_before_manager": {
+      "ok": true,
+      "manager": {
+        "details": {},
+        "frames": 0,
+        "ok": true,
+        "open": false,
+        "panel": "",
+        "processes": 0,
+        "programs": 160,
+        "query": "",
+        "sampling": false,
+        "searchFocused": false,
+        "selected": "",
+        "selectedKind": "",
+        "systemd": false,
+        "view": "Overview"
+      }
+    },
+    "wallpaper_resolves_default": {
+      "ok": true,
+      "wallpaper": {
+        "color": "",
+        "image": "",
+        "missing": false,
+        "mode": "fill",
+        "ok": true,
+        "resolved": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "wallpaper_default_is_recommended": {
+      "ok": true,
+      "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+    },
+    "desktop_reports_wallpaper": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          481,
+          6,
+          294,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "ok": true,
+        "origin": [
+          12,
+          584
+        ],
+        "show_desktop": [
+          735,
+          20,
+          28,
+          96
+        ],
+        "stack_anchor": [],
+        "taskbar": [
+          1256,
+          136
+        ],
+        "tray": [
+          581,
+          10,
+          148,
+          116
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "wallpaper_mode_persists": {
+      "ok": true,
+      "mode": "fit"
+    },
+    "missing_wallpaper_is_reported": {
+      "ok": true,
+      "wallpaper": {
+        "color": "",
+        "image": "/no/such/wallpaper.jpg",
+        "missing": true,
+        "mode": "fit",
+        "ok": true,
+        "resolved": ""
+      }
+    },
+    "wallpaper_restore_defaults": {
+      "ok": true,
+      "wallpaper": {
+        "color": "",
+        "image": "",
+        "missing": false,
+        "mode": "fill",
+        "ok": true,
+        "resolved": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "desktop_menu_opens": {
+      "ok": true,
+      "menu": {
+        "height": 136,
+        "menu": true,
+        "menu_screen": [
+          0,
+          0,
+          196,
+          8
+        ],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "desktop_menu_closes": {
+      "ok": true,
+      "menu": {
+        "height": 136,
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "desktop_menu_opens_services": {
+      "ok": true,
+      "manager": {
+        "details": {},
+        "frames": 3,
+        "ok": true,
+        "open": true,
+        "panel": "",
+        "processes": 11,
+        "programs": 160,
+        "query": "",
+        "sampling": true,
+        "searchFocused": true,
+        "selected": "",
+        "selectedKind": "",
+        "systemd": false,
+        "view": "Overview"
+      },
+      "action": {
+        "height": 136,
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "services_window_is_listed": {
+      "ok": true,
+      "titles": [
+        "Services"
+      ]
+    },
+    "programs_catalogue_lists_entries": {
+      "ok": true,
+      "programs": 160
+    },
+    "settings_view_opens": {
+      "ok": true,
+      "view": "Settings"
+    },
+    "appearance_panel_opens": {
+      "ok": true,
+      "panel": "Appearance"
+    },
+    "overview_samples_while_visible": {
+      "ok": true,
+      "sampling": true
+    },
+    "overview_reads_processes": {
+      "ok": true,
+      "processes": 11
+    },
+    "system_units_view_opens": {
+      "ok": true,
+      "systemd": false
+    },
+    "nested_systemd_does_not_invent_availability": {
+      "ok": true,
+      "systemd": false
+    },
+    "performance_samples_while_visible": {
+      "ok": true,
+      "sampling": true
+    },
+    "services_manager_closes": {
+      "ok": true,
+      "manager": {
+        "details": {},
+        "frames": 18,
+        "ok": true,
+        "open": false,
+        "panel": "Appearance",
+        "processes": 11,
+        "programs": 160,
+        "query": "",
+        "sampling": false,
+        "searchFocused": false,
+        "selected": "",
+        "selectedKind": "",
+        "systemd": false,
+        "view": "Performance"
+      }
+    },
+    "sampling_stops_when_closed": {
+      "ok": true,
+      "manager": {
+        "details": {},
+        "frames": 18,
+        "ok": true,
+        "open": false,
+        "panel": "Appearance",
+        "processes": 11,
+        "programs": 160,
+        "query": "",
+        "sampling": false,
+        "searchFocused": false,
+        "selected": "",
+        "selectedKind": "",
+        "systemd": false,
+        "view": "Performance"
+      }
+    },
+    "services_reopens_without_second_instance": {
+      "ok": true,
+      "windows": [
+        "Services"
+      ],
+      "manager": {
+        "details": {},
+        "frames": 21,
+        "ok": true,
+        "open": true,
+        "panel": "Appearance",
+        "processes": 11,
+        "programs": 160,
+        "query": "",
+        "sampling": false,
+        "searchFocused": true,
+        "selected": "",
+        "selectedKind": "",
+        "systemd": false,
+        "view": "Programs"
+      },
+      "opened": {
+        "details": {},
+        "frames": 18,
+        "ok": true,
+        "open": true,
+        "panel": "Appearance",
+        "processes": 11,
+        "programs": 160,
+        "query": "",
+        "sampling": false,
+        "searchFocused": true,
+        "selected": "",
+        "selectedKind": "",
+        "systemd": false,
+        "view": "Programs"
+      }
+    },
+    "launcher_still_opens": {
+      "ok": true,
+      "open": true,
+      "view": "Overview",
+      "manager": {
+        "details": {},
+        "frames": 43,
+        "ok": true,
+        "open": true,
+        "panel": "Appearance",
+        "processes": 11,
+        "programs": 160,
+        "query": "",
+        "sampling": true,
+        "searchFocused": true,
+        "selected": "",
+        "selectedKind": "",
+        "systemd": false,
+        "view": "Overview"
+      }
+    },
+    "launcher_escape_closes": {
+      "ok": true
+    },
+    "glass_treatment_applies": {
+      "ok": true,
+      "treatment": {
+        "height": 136,
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "glass"
+      }
+    },
+    "baseline_treatment_restored": {
+      "ok": true,
+      "treatment": "swan"
+    },
+    "taskbar_height_updates_closed_geometry": {
+      "ok": true,
+      "height": 148,
+      "command": {
+        "height": 148,
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "taskbar_height_restores_default": {
+      "ok": true,
+      "height": 136
+    },
+    "config_records_wallpaper_section": {
+      "ok": true,
+      "path": "/home/blackswan/.config/blackswan/desktop.toml"
+    },
+    "test_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

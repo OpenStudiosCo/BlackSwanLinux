@@ -1,0 +1,79 @@
+{
+  "size": "1024x600",
+  "scale": "1",
+  "shots": {
+    "before-grouping": "/run/blackswan/shots/before-grouping.png",
+    "immediately-after-grouping": "/run/blackswan/shots/immediately-after-grouping.png",
+    "collapsed-stack": "/run/blackswan/shots/collapsed-stack.png",
+    "expanded-with-anchor": "/run/blackswan/shots/expanded-with-anchor.png",
+    "expanded-above-services": "/run/blackswan/shots/expanded-above-services.png",
+    "services-after-outside-click": "/run/blackswan/shots/services-after-outside-click.png",
+    "member-activation": "/run/blackswan/shots/member-activation.png",
+    "multiple-stacks": "/run/blackswan/shots/multiple-stacks.png",
+    "group-detachment": "/run/blackswan/shots/group-detachment.png",
+    "group-dissolution": "/run/blackswan/shots/group-dissolution.png"
+  },
+  "expanded": {
+    "chrome": [
+      6,
+      154,
+      988.5,
+      124
+    ],
+    "chrome_color": [
+      32,
+      36,
+      39
+    ],
+    "controls": [],
+    "desktop": [
+      1024,
+      600
+    ],
+    "desktop_color": [
+      54,
+      57,
+      59
+    ],
+    "drag": "",
+    "drag_grouping": false,
+    "drag_index": -1,
+    "drop_x": 0,
+    "expanded_stack": "stack:1",
+    "flyout": [
+      20,
+      330,
+      452,
+      132
+    ],
+    "ok": true,
+    "origin": [
+      12,
+      316
+    ],
+    "show_desktop": [
+      954.5,
+      168,
+      28,
+      96
+    ],
+    "stack_anchor": [
+      82.5,
+      162,
+      174.25,
+      108
+    ],
+    "taskbar": [
+      1000,
+      284
+    ],
+    "tray": [
+      800.5,
+      158,
+      148,
+      116
+    ],
+    "treatment": "swan",
+    "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+  }
+}

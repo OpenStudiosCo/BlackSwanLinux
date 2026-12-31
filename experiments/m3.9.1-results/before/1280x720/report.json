@@ -1,0 +1,286 @@
+{
+  "size": "1280x720",
+  "shots": {
+    "before-grouping": "/run/blackswan/shots/before-grouping.png",
+    "after-grouping": "/run/blackswan/shots/after-grouping.png",
+    "expanded": "/run/blackswan/shots/expanded.png",
+    "expanded-with-services": "/run/blackswan/shots/expanded-with-services.png",
+    "after-services-click": "/run/blackswan/shots/after-services-click.png"
+  },
+  "observations": {
+    "expanded_layout": {
+      "chrome": [
+        313,
+        154,
+        630,
+        124
+      ],
+      "chrome_color": [
+        32,
+        36,
+        39
+      ],
+      "controls": [],
+      "desktop": [
+        1280,
+        720
+      ],
+      "desktop_color": [
+        54,
+        57,
+        59
+      ],
+      "drag": "",
+      "drag_grouping": false,
+      "drag_index": -1,
+      "drop_x": 177,
+      "expanded_stack": "stack:1",
+      "flyout": [
+        173.5,
+        450,
+        452,
+        132
+      ],
+      "ok": true,
+      "origin": [
+        12,
+        436
+      ],
+      "show_desktop": [
+        903,
+        168,
+        28,
+        96
+      ],
+      "taskbar": [
+        1256,
+        284
+      ],
+      "tray": [
+        749,
+        158,
+        148,
+        116
+      ],
+      "treatment": "swan",
+      "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+    },
+    "visible_after_expand": [
+      {
+        "id": "{6d96a2e8-367e-4275-9964-caded033b088}",
+        "title": "repo : bash \u2014 Konsole",
+        "cell": [
+          317.5,
+          22,
+          140,
+          108
+        ],
+        "stack": "stack:1"
+      },
+      {
+        "id": "{69797bf2-c099-4f9d-aa26-0b1e0c5d866a}",
+        "title": "repo \u2014 Dolphin",
+        "cell": [
+          169.5,
+          22,
+          140,
+          108
+        ],
+        "stack": "stack:1"
+      },
+      {
+        "id": "{bfb90f45-4fe2-41a1-834e-67b611d9ace7}",
+        "title": "README.md \u2014 Kate",
+        "cell": [
+          465.5,
+          22,
+          140,
+          108
+        ],
+        "stack": "stack:1"
+      },
+      {
+        "id": "{75d2076e-431c-4821-aa18-e2206d6838cd}",
+        "title": "PresentationShell.qml \u2014 Kate",
+        "cell": [
+          389.5,
+          162,
+          165,
+          108
+        ],
+        "stack": ""
+      },
+      {
+        "id": "{616877a9-5bc8-4554-92a1-449d976c6dbe}",
+        "title": "Quick Settings \u2014 System Settings",
+        "cell": [
+          558.5,
+          162,
+          167,
+          108
+        ],
+        "stack": ""
+      }
+    ],
+    "stack_anchor_missing": true,
+    "services": {
+      "active": true,
+      "client": [
+        180,
+        30,
+        920,
+        552
+      ],
+      "damage": 59,
+      "elevated": false,
+      "fullscreen": false,
+      "geometry": [
+        180,
+        2,
+        920,
+        580
+      ],
+      "icon": [
+        662,
+        602,
+        153,
+        97
+      ],
+      "id": "{e24570b2-2cc7-40ce-8509-df166f4f14da}",
+      "minimized": false,
+      "offscreen": true,
+      "painted": true,
+      "pid": 83,
+      "title": "Services",
+      "workspace": 0
+    },
+    "after_services_click": {
+      "chrome": [
+        227,
+        154,
+        801,
+        124
+      ],
+      "chrome_color": [
+        32,
+        36,
+        39
+      ],
+      "controls": [],
+      "desktop": [
+        1280,
+        720
+      ],
+      "desktop_color": [
+        54,
+        57,
+        59
+      ],
+      "drag": "",
+      "drag_grouping": false,
+      "drag_index": -1,
+      "drop_x": 177,
+      "expanded_stack": "stack:1",
+      "flyout": [
+        173.5,
+        450,
+        452,
+        132
+      ],
+      "ok": true,
+      "origin": [
+        12,
+        436
+      ],
+      "show_desktop": [
+        988,
+        168,
+        28,
+        96
+      ],
+      "taskbar": [
+        1256,
+        284
+      ],
+      "tray": [
+        834,
+        158,
+        148,
+        116
+      ],
+      "treatment": "swan",
+      "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+    },
+    "flyout_survived_services_click": true
+  },
+  "before": [
+    {
+      "id": "{6d96a2e8-367e-4275-9964-caded033b088}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        135.5,
+        14,
+        173,
+        108
+      ]
+    },
+    {
+      "id": "{69797bf2-c099-4f9d-aa26-0b1e0c5d866a}",
+      "title": "repo \u2014 Dolphin",
+      "cell": [
+        312.5,
+        14,
+        158,
+        108
+      ]
+    },
+    {
+      "id": "{bfb90f45-4fe2-41a1-834e-67b611d9ace7}",
+      "title": "README.md \u2014 Kate",
+      "cell": [
+        474.5,
+        14,
+        165,
+        108
+      ]
+    },
+    {
+      "id": "{75d2076e-431c-4821-aa18-e2206d6838cd}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "cell": [
+        643.5,
+        14,
+        165,
+        108
+      ]
+    },
+    {
+      "id": "{616877a9-5bc8-4554-92a1-449d976c6dbe}",
+      "title": "Quick Settings \u2014 System Settings",
+      "cell": [
+        812.5,
+        14,
+        167,
+        108
+      ]
+    }
+  ],
+  "collapsed": [
+    {
+      "id": "{69797bf2-c099-4f9d-aa26-0b1e0c5d866a}",
+      "title": "repo \u2014 Dolphin",
+      "cell": [
+        308.5,
+        14,
+        158,
+        108
+      ],
+      "count": 3
+    }
+  ],
+  "neighbours_before_expand": [
+    308.5,
+    470.5,
+    639.5
+  ]
+}

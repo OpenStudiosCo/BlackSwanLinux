@@ -51,17 +51,30 @@ Window {
         onActiveChanged: {
             if (!showDesktop.active)
                 return
-            if (bar.expandedStack)
-                bar.toggleStack(bar.expandedStack)
-            if (bar.menuOpen)
-                bar.closeMenus()
-            if (shell.quickOpen)
-                shell.setQuickOpen(false)
-            if (shell.configOpen)
-                shell.setConfigOpen(false)
-            if (overlayMenu.visible)
-                overlayMenu.visible = false
+            shell.dismissTransient("")
         }
+    }
+
+    function collapseStack() {
+        if (bar.collapseStack)
+            bar.collapseStack()
+        else if (bar.expandedStack)
+            bar.expandedStack = ""
+    }
+
+    function dismissTransient(keep) {
+        if (keep !== "stack" && bar.expandedStack)
+            shell.collapseStack()
+        if (keep !== "menu" && bar.menuOpen)
+            bar.closeMenus()
+        if (keep !== "quick" && shell.quickOpen)
+            shell.setQuickOpen(false)
+        if (keep !== "config" && shell.configOpen)
+            shell.setConfigOpen(false)
+        if (keep !== "tray" && trayMenu.visible)
+            shell.closeTrayMenu()
+        if (keep !== "desktop-menu" && overlayMenu.visible)
+            overlayMenu.visible = false
     }
 
     function focusDismiss() {
@@ -149,9 +162,10 @@ Window {
     readonly property alias relations: relationModel
 
     function setServicesOpen(open) {
-        if (open)
+        if (open) {
+            shell.dismissTransient("services")
             openManager("Overview")
-        else
+        } else
             closeManager()
     }
 
@@ -162,6 +176,7 @@ Window {
     }
 
     function openManager(section) {
+        shell.dismissTransient("services")
         managerOpen = true
         servicesOpen = true
         manager.open(section || "Overview")
@@ -316,6 +331,7 @@ Window {
 
     function setQuickOpen(open) {
         if (open) {
+            shell.dismissTransient("quick")
             setServicesOpen(false)
             configOpen = false
         }
@@ -328,6 +344,7 @@ Window {
 
     function setConfigOpen(open) {
         if (open) {
+            shell.dismissTransient("config")
             setServicesOpen(false)
             quickOpen = false
         }
@@ -360,6 +377,7 @@ Window {
     property var trayMenuEntries: []
 
     function openTrayMenu(id) {
+        shell.dismissTransient("tray")
         trayMenuId = id
         trayMenuEntries = []
         trayMenu.visible = false
@@ -451,6 +469,7 @@ Window {
             show_desktop: shell.showDesktopRect(),
             flyout: shell.flyoutRect(),
             expanded_stack: bar.expandedStack,
+            stack_anchor: bar.stackAnchorRect ? bar.stackAnchorRect() : [],
             drag: bar.dragCell && bar.dragCell.handle ? bar.dragCell.handle.id : "",
             drag_index: bar.dragIndex,
             drag_grouping: bar.dragGrouping,
@@ -506,8 +525,12 @@ Window {
 
         MouseArea {
             anchors.fill: parent
-            acceptedButtons: Qt.RightButton
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
             onClicked: function(mouse) {
+                if (mouse.button === Qt.LeftButton) {
+                    shell.dismissTransient("")
+                    return
+                }
                 desktop.placeDesktopMenu(mouse.x, mouse.y)
             }
         }
@@ -516,6 +539,7 @@ Window {
     readonly property var desktopMenu: overlayMenu
 
     function placeDesktopMenu(px, py) {
+        shell.dismissTransient("desktop-menu")
         var menuWidth = Math.max(overlayMenu.width, 196)
         var menuHeight = Math.max(overlayMenu.height, overlayMenu.implicitHeight, 8)
         var hostHeight = Math.max(1, desktopPopup.height - shell.closedHeight)
@@ -644,7 +668,9 @@ Window {
     MouseArea {
         anchors.fill: parent
         visible: shell.quickOpen || shell.configOpen || trayMenu.visible || bar.menuOpen
+                 || bar.expandedStack !== ""
         onClicked: {
+            if (bar.expandedStack) shell.collapseStack()
             if (bar.menuOpen) bar.closeMenus()
             if (shell.quickOpen) shell.setQuickOpen(false)
             if (shell.configOpen) shell.setConfigOpen(false)
@@ -659,15 +685,21 @@ Window {
         onFocusChanged: if (focus) keyCatcher.forceActiveFocus()
         Keys.onPressed: function(event) {
             if (event.key !== Qt.Key_Escape) return
-            if (manager.visible) shell.closeManager()
-            if (shell.quickOpen) shell.setQuickOpen(false)
-            if (shell.configOpen) shell.setConfigOpen(false)
-            if (trayMenu.visible) shell.closeTrayMenu()
-            if (overlayMenu.visible) overlayMenu.visible = false
-            if (bar.expandedStack) bar.toggleStack(bar.expandedStack)
-            if (bar.cancelDrag) bar.cancelDrag()
+            if (bar.cancelDrag && bar.dragCell) bar.cancelDrag()
+            else if (overlayMenu.visible) overlayMenu.visible = false
+            else if (bar.menuOpen) bar.closeMenus()
+            else if (trayMenu.visible) shell.closeTrayMenu()
+            else if (shell.quickOpen) shell.setQuickOpen(false)
+            else if (shell.configOpen) shell.setConfigOpen(false)
+            else if (bar.expandedStack) shell.collapseStack()
+            else if (manager.visible) shell.closeManager()
             event.accepted = true
         }
+    }
+
+    Connections {
+        target: shell.windowAdapter
+        function onCurrentDesktopChanged() { shell.dismissTransient("") }
     }
 
     QuickSettings {
@@ -786,7 +818,11 @@ Window {
             open: manager.visible
             theme: Theme
             look: look
-            onToggled: shell.setServicesOpen(!manager.visible)
+            onToggled: {
+                if (!manager.visible)
+                    shell.dismissTransient("services")
+                shell.setServicesOpen(!manager.visible)
+            }
         }
 
         Rectangle {
@@ -855,7 +891,10 @@ Window {
                 id: showDesktopPointer
                 anchors.fill: parent
                 hoverEnabled: true
-                onClicked: showDesktop.toggle()
+                onClicked: {
+                    shell.dismissTransient("")
+                    showDesktop.toggle()
+                }
             }
             Keys.onPressed: function(event) {
                 if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
@@ -893,8 +932,16 @@ Window {
             anchors.right: showDesktopButton.left
             anchors.rightMargin: 6
             anchors.verticalCenter: parent.verticalCenter
-            onQuickRequested: shell.setQuickOpen(!shell.quickOpen)
-            onConfigRequested: shell.setConfigOpen(!shell.configOpen)
+            onQuickRequested: {
+                if (!shell.quickOpen)
+                    shell.dismissTransient("quick")
+                shell.setQuickOpen(!shell.quickOpen)
+            }
+            onConfigRequested: {
+                if (!shell.configOpen)
+                    shell.dismissTransient("config")
+                shell.setConfigOpen(!shell.configOpen)
+            }
             onItemActivated: function(id) { shell.session.tray.activate(id) }
             onItemSecondary: function(id) { shell.session.tray.secondaryActivate(id) }
             onItemMenu: function(id) { shell.openTrayMenu(id) }
@@ -922,6 +969,7 @@ Window {
         z: 5
         property var members: []
         property alias memberRow: row
+        readonly property bool overflowing: flick.contentWidth > flick.width + 1
         width: Math.min(shell.width - 24, Math.max(180, row.implicitWidth + 16))
         height: 132
         radius: look.swan ? 0 : look.radius
@@ -944,17 +992,28 @@ Window {
 
         function rebuild() {
             var next = []
+            representativeTile.cell = null
             if (bar.expandedStack !== "" && organisation) {
                 var ids = organisation.members(bar.expandedStack)
                 for (var i = 0; i < ids.length; i++) {
                     var cell = bar.find(ids[i])
-                    if (cell && cell.representation !== "hidden") next.push(cell)
+                    if (!cell || cell.representation === "hidden")
+                        continue
+                    next.push(cell)
+                    if (cell.stackAnchor) {
+                        representativeTile.cell = cell
+                        representativeTile.parent = row
+                        representativeTile.captureSnapshot()
+                    } else {
+                        cell.parent = row
+                    }
                 }
             }
             members = next
         }
 
         Flickable {
+            id: flick
             anchors.fill: parent
             anchors.margins: 8
             clip: true
@@ -966,8 +1025,132 @@ Window {
                 id: row
                 property alias memberRow: row
                 spacing: 8
+                Rectangle {
+                    id: representativeTile
+                    property var cell: null
+                    property url snapshot: ""
+                    width: 140
+                    height: 108
+                    radius: 4
+                    color: cell && cell.handle && cell.handle.active ? Theme.surface : Theme.surfaceRaised
+                    border.width: cell && cell.handle && cell.handle.active ? 1 : 0
+                    border.color: Theme.accent
+                    visible: cell !== null
+                    function captureSnapshot() {
+                        snapshot = ""
+                        if (!cell)
+                            return
+                        cell.grabToImage(function(result) {
+                            if (result && String(result.url) !== "")
+                                representativeTile.snapshot = result.url
+                        })
+                    }
+                    Image {
+                        anchors.fill: parent
+                        anchors.margins: 5
+                        fillMode: Image.PreserveAspectFit
+                        source: representativeTile.snapshot
+                        visible: representativeTile.snapshot !== ""
+                                 && representativeTile.cell
+                                 && representativeTile.cell.representation === "preview"
+                    }
+                    ThemeIcon {
+                        anchors.centerIn: parent
+                        width: 36
+                        height: 36
+                        source: representativeTile.cell && representativeTile.cell.handle
+                                ? (representativeTile.cell.handle.icon || "") : ""
+                        visible: representativeTile.cell && representativeTile.cell.representation === "icon"
+                    }
+                    Text {
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.bottom: parent.bottom
+                        anchors.margins: 4
+                        height: 16
+                        elide: Text.ElideRight
+                        text: representativeTile.cell && representativeTile.cell.handle
+                              ? (representativeTile.cell.handle.title || "")
+                              : ""
+                        color: Theme.text
+                        font: Theme.text10
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        onClicked: function(mouse) {
+                            if (!representativeTile.cell)
+                                return
+                            if (mouse.button === Qt.RightButton) {
+                                representativeTile.cell.openMenu()
+                                return
+                            }
+                            representativeTile.cell.show()
+                            shell.collapseStack()
+                        }
+                    }
+                }
             }
         }
-        Keys.onEscapePressed: bar.toggleStack(bar.expandedStack)
+        Rectangle {
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: 16
+            visible: stackFlyout.overflowing && flick.contentX > 1
+            enabled: false
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0; color: look.panel }
+                GradientStop { position: 1; color: "transparent" }
+            }
+        }
+        Rectangle {
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: 16
+            visible: stackFlyout.overflowing && flick.contentX < flick.contentWidth - flick.width - 1
+            enabled: false
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0; color: "transparent" }
+                GradientStop { position: 1; color: look.panel }
+            }
+        }
+        Keys.onEscapePressed: shell.collapseStack()
+    }
+
+    Window {
+        id: stackDismiss
+        visible: bar.expandedStack !== ""
+        flags: Qt.FramelessWindowHint
+        color: "transparent"
+        width: shell.Screen.width
+        height: Math.max(1, shell.Screen.height - shell.height)
+        title: "BlackSwan Stack Dismiss"
+        LayerShell.Window.layer: LayerShell.Window.LayerOverlay
+        LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
+        LayerShell.Window.exclusionZone: -1
+        LayerShell.Window.keyboardInteractivity: bar.expandedStack !== "" ? LayerShell.Window.KeyboardInteractivityOnDemand
+                                                 : LayerShell.Window.KeyboardInteractivityNone
+        LayerShell.Window.scope: "blackswan-popup"
+        LayerShell.Window.activateOnShow: true
+
+        onVisibleChanged: if (visible) stackDismiss.requestActivate()
+
+        Shortcut {
+            sequence: "Escape"
+            enabled: stackDismiss.visible
+            onActivated: shell.collapseStack()
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+            focus: stackDismiss.visible
+            Keys.onEscapePressed: shell.collapseStack()
+            onClicked: shell.collapseStack()
+        }
     }
 }
