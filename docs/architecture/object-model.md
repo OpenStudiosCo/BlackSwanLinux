@@ -4,6 +4,22 @@ This is a conceptual model of the things the Black Swan desktop observes and pre
 
 The model is a small graph of observed objects with optional capabilities and one or more presentations.
 
+M3.8 implements the smallest useful relationship model for Services. Installed applications, running processes, managed windows and running applications remain distinct identities. Relationships are confirmed, inferred, ambiguous or unavailable. An unresolved identity is preferred to an incorrect assignment. Inspect remains deferred.
+
+## M3.8 relationship rules
+
+`RelationModel` joins the existing catalogue, managed windows and on-demand process samples. It is not a persistent object graph.
+
+- A window matches an installed application when its desktop-entry identity is in the catalogue.
+- A window-to-process association is confirmed when the PID is present and the start identity matches, or when no start identity is available.
+- If the same PID is claimed by two catalogue applications, the process is ambiguous and remains unassigned.
+- A child of a confirmed process is inferred as belonging to that application.
+- A window without a catalogue match stays unresolved.
+- PID reuse is detected when the window start identity and the current process start identity differ. The association becomes unavailable.
+- Grouped CPU and memory sum unique processes. Window rows do not invent a second measurement.
+
+Platform adapters still own KWin window records, KService catalogue entries and `/proc` sampling. Black Swan owns the matching rules and the Services presentation of those relationships.
+
 ```text
 ProcessGroup ── Process (1..n)
       │

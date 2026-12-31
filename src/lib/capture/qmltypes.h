@@ -12,6 +12,8 @@
 #include "wallpaper.h"
 #include "controller.h"
 #include "desktopconfig.h"
+#include "relationships.h"
+#include "taskbarlayout.h"
 #include "themesession.h"
 #include "audioprovider.h"
 #include "networkprovider.h"
@@ -37,6 +39,8 @@ inline void registerCaptureTypes()
     qmlRegisterType<WallpaperLibrary>("BlackSwan.Services", 1, 0, "WallpaperLibrary");
     qmlRegisterType<PresentationController>("BlackSwan.Presentation", 1, 0, "PresentationController");
     qmlRegisterType<PresentationWindow>("BlackSwan.Presentation", 1, 0, "PresentationWindow");
+    qmlRegisterType<TaskbarLayout>("BlackSwan.Presentation", 1, 0, "TaskbarLayout");
+    qmlRegisterType<RelationModel>("BlackSwan.Services", 1, 0, "RelationModel");
     qmlRegisterSingletonType<DesktopConfig>("BlackSwan.Config", 1, 0, "DesktopConfig", [](QQmlEngine *, QJSEngine *) -> QObject * {
         auto *config = new DesktopConfig;
         QQmlEngine::setObjectOwnership(config, QQmlEngine::CppOwnership);

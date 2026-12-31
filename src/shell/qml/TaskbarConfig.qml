@@ -69,6 +69,22 @@ Rectangle {
             }
 
             Text {
+                text: "Preview layout"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            ComboBox {
+                id: layoutBox
+                width: parent.width
+                model: ["Flat", "Stacked", "Angled"]
+                currentIndex: {
+                    var layout = config ? config.taskbarLayout : "flat"
+                    return layout === "stacked" ? 1 : layout === "angled" ? 2 : 0
+                }
+                onActivated: if (config) config.taskbarLayout = currentText.toLowerCase()
+            }
+
+            Text {
                 text: "Default presentation"
                 color: Theme.textMuted
                 font: Theme.text10

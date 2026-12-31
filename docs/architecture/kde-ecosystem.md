@@ -38,6 +38,7 @@ Black Swan-specific, stored in `desktop.toml`:
 - Visual treatment
 - Wallpaper
 - Taskbar geometry and opacity
+- Taskbar preview layout: Flat, Stacked or Angled
 - Per-application Preview / Icon / Hidden representation
 - Overlay window controls
 

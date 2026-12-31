@@ -46,7 +46,7 @@ Each window has its own taskbar cell. The cell is a live preview of that window.
 - Scale keeps a window’s size and shrinks the preview. Reflow resizes a minimized window so the preview stays readable.
 - When more windows are open than the bar can show, the window area scrolls. Services and the tray stay reachable.
 - The tray shows the clock and date, audio when PipeWire is available, and third-party StatusNotifier items. Quick settings report unavailable network or power instead of inventing status.
-- Taskbar configuration and per-application presentation preferences persist in `~/.config/blackswan/desktop.toml`.
+- Taskbar configuration and per-application presentation preferences persist in `~/.config/blackswan/desktop.toml`. Flat remains the default preview layout. Stacked and Angled layouts are available for evaluation.
 - Light and dark Black Swan colour schemes follow KDE appearance settings.
 
 The nested desktop uses the Cygnet v0.2 Black Swan appearance: Dark and Light schemes, DM Sans, Bodoni Moda, DM Mono, the raised-corner taskbar silhouette and a restrained red accent. Inspect, Widget/MPRIS controls and a full object model remain later work. [Cygnet v0.1](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference. Both prototypes and production open the Services manager directly.

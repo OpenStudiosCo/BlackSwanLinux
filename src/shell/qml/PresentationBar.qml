@@ -7,7 +7,6 @@ ScheduledBar {
     id: bar
 
     readonly property alias presentation: controller
-    property var config: null
     cellDelegate: presentationCell
     property Item menuHost: null
     property bool menuOpen: false
@@ -36,6 +35,7 @@ ScheduledBar {
 
     // One coalescing timer publishes every cell's landing geometry, as the
     // Plasma task manager does.
+    function publishPreviewGeometry() { publisher.restart() }
     function publishLater() { publisher.restart() }
     Timer {
         id: publisher
@@ -82,6 +82,8 @@ ScheduledBar {
             else if (id === "view") bar.servicesHost.openManager(arg)
             else if (id === "panel") bar.servicesHost.setManagerPanel(arg)
             else if (id === "query") bar.servicesHost.setManagerQuery(arg)
+            else if (id === "select") bar.servicesHost.selectManager(arg)
+            else if (id === "expand") bar.servicesHost.expandManager(arg)
             return bar.servicesHost.managerState()
         case "wallpaper":
             if (!bar.servicesHost || !bar.servicesHost.wallpaperState) return { ok: false, error: "wallpaper unavailable" }
@@ -106,6 +108,7 @@ ScheduledBar {
             else if (id === "action") bar.servicesHost.desktopAction(arg)
             else if (id === "treatment") bar.servicesHost.desktopConfig.treatment = arg
             else if (id === "height") bar.servicesHost.desktopConfig.taskbarHeight = parseInt(arg)
+            else if (id === "layout") bar.servicesHost.desktopConfig.taskbarLayout = arg
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
             return { ok: true, menu: bar.servicesHost.desktopSurface.desktopMenu.visible, treatment: bar.servicesHost.desktopConfig.treatment,
                      height: bar.servicesHost.desktopConfig.taskbarHeight }

@@ -37,6 +37,7 @@ private Q_SLOTS:
         QCOMPARE(config.defaultPresentation(), QStringLiteral("preview"));
         QCOMPARE(config.presentation(QStringLiteral("org.kde.konsole.desktop")), QStringLiteral("preview"));
         QCOMPARE(config.applicationId(QStringLiteral("org.kde.konsole.desktop")), QStringLiteral("org.kde.konsole"));
+        QCOMPARE(config.taskbarLayout(), QStringLiteral("flat"));
     }
 
     void persistsApplicationPreferences()
@@ -169,6 +170,25 @@ private Q_SLOTS:
         QCOMPARE(again.wallpaperMode(), QStringLiteral("fill"));
         QCOMPARE(again.taskbarHeight(), 136);
         QCOMPARE(again.treatment(), QStringLiteral("swan"));
+    }
+
+    void persistsTaskbarLayoutAndFallsBackFromInvalidValues()
+    {
+        QFile::remove(path());
+        DesktopConfig config;
+        config.setPath(path());
+        config.setTaskbarLayout(QStringLiteral("stacked"));
+        DesktopConfig again;
+        again.setPath(path());
+        QVERIFY(again.loaded());
+        QCOMPARE(again.taskbarLayout(), QStringLiteral("stacked"));
+        write(QStringLiteral("version = 1\n\n[taskbar]\nlayout = \"spiral\"\n"));
+        DesktopConfig fallback;
+        fallback.setPath(path());
+        QVERIFY(fallback.loaded());
+        QCOMPARE(fallback.taskbarLayout(), QStringLiteral("flat"));
+        fallback.restoreDefaults();
+        QCOMPARE(fallback.taskbarLayout(), QStringLiteral("flat"));
     }
 };
 

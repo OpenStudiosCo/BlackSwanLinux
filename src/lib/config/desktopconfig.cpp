@@ -99,6 +99,14 @@ QString DesktopConfig::normalizeTreatment(const QString &value)
     return {};
 }
 
+QString DesktopConfig::normalizeTaskbarLayout(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("flat") || name == QLatin1String("stacked") || name == QLatin1String("angled"))
+        return name;
+    return {};
+}
+
 void DesktopConfig::setPath(const QString &path)
 {
     m_path = path;
@@ -249,6 +257,16 @@ void DesktopConfig::setCellSpacing(int value)
     emit changed();
 }
 
+void DesktopConfig::setTaskbarLayout(const QString &value)
+{
+    const QString name = normalizeTaskbarLayout(value);
+    if (name.isEmpty() || name == m_taskbarLayout)
+        return;
+    m_taskbarLayout = name;
+    save();
+    emit changed();
+}
+
 QString DesktopConfig::presentation(const QString &appId) const
 {
     const QString id = applicationId(appId);
@@ -311,6 +329,7 @@ void DesktopConfig::resetAppearance()
     m_clockFormat.clear();
     m_previewPadding = 4;
     m_cellSpacing = 4;
+    m_taskbarLayout = QStringLiteral("flat");
 }
 
 bool DesktopConfig::reload()
@@ -466,7 +485,10 @@ bool DesktopConfig::parse(const QString &text)
                 m_previewPadding = qBound(0, value.toInt(&ok), 16);
             else if (key == QLatin1String("cell_spacing"))
                 m_cellSpacing = qBound(0, value.toInt(&ok), 16);
-            else
+            else if (key == QLatin1String("layout")) {
+                const QString name = normalizeTaskbarLayout(value);
+                m_taskbarLayout = name.isEmpty() ? QStringLiteral("flat") : name;
+            } else
                 m_taskbarExtra << raw;
             if (!ok)
                 return false;
@@ -529,6 +551,7 @@ QString DesktopConfig::serialize() const
     out << "clock = " << quote(m_clockFormat) << "\n";
     out << "preview_padding = " << m_previewPadding << "\n";
     out << "cell_spacing = " << m_cellSpacing << "\n";
+    out << "layout = " << quote(m_taskbarLayout) << "\n";
     for (const QString &extra : m_taskbarExtra)
         out << extra << "\n";
     QStringList ids = m_apps.keys();

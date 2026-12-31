@@ -1,0 +1,182 @@
+{
+  "flat": {
+    "windows": [
+      {
+        "id": "{283c9ac2-f829-48df-91cb-b51426784af2}",
+        "title": "repo : sleep \u2014 Konsole",
+        "cell": [
+          158.5,
+          14,
+          173,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{4a3c3234-f6e7-4282-a8d3-3d84ff59dff4}",
+        "title": "repo \u2014 Dolphin",
+        "cell": [
+          335.5,
+          14,
+          158,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{6dad4062-34ff-49fe-b89b-e5b21ec45600}",
+        "title": "PresentationShell.qml \u2014 Kate",
+        "cell": [
+          497.5,
+          14,
+          165,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{4c8b8e69-cef9-43b0-8c97-3c882264c983}",
+        "title": "Quick Settings \u2014 System Settings",
+        "cell": [
+          666.5,
+          14,
+          167,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{4e2d43a0-b374-4a9a-9037-ae926c71dc16}",
+        "title": "README.md \u2014 Kate",
+        "cell": [
+          837.5,
+          14,
+          165,
+          108
+        ],
+        "representation": "preview"
+      }
+    ],
+    "cell_count": 5
+  },
+  "stacked": {
+    "windows": [
+      {
+        "id": "{283c9ac2-f829-48df-91cb-b51426784af2}",
+        "title": "repo : sleep \u2014 Konsole",
+        "cell": [
+          312.5,
+          14,
+          173,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{4a3c3234-f6e7-4282-a8d3-3d84ff59dff4}",
+        "title": "repo \u2014 Dolphin",
+        "cell": [
+          409.3800048828125,
+          14,
+          158,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{6dad4062-34ff-49fe-b89b-e5b21ec45600}",
+        "title": "PresentationShell.qml \u2014 Kate",
+        "cell": [
+          497.8599853515625,
+          14,
+          165,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{4c8b8e69-cef9-43b0-8c97-3c882264c983}",
+        "title": "Quick Settings \u2014 System Settings",
+        "cell": [
+          590.260009765625,
+          14,
+          167,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{4e2d43a0-b374-4a9a-9037-ae926c71dc16}",
+        "title": "README.md \u2014 Kate",
+        "cell": [
+          683.780029296875,
+          14,
+          165,
+          108
+        ],
+        "representation": "preview"
+      }
+    ],
+    "cell_count": 5
+  },
+  "angled": {
+    "windows": [
+      {
+        "id": "{283c9ac2-f829-48df-91cb-b51426784af2}",
+        "title": "repo : sleep \u2014 Konsole",
+        "cell": [
+          298.826416716429,
+          15.373727807351194,
+          173,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{4a3c3234-f6e7-4282-a8d3-3d84ff59dff4}",
+        "title": "repo \u2014 Dolphin",
+        "cell": [
+          405.3760417595709,
+          15.257392769992387,
+          158,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{6dad4062-34ff-49fe-b89b-e5b21ec45600}",
+        "title": "PresentationShell.qml \u2014 Kate",
+        "cell": [
+          502.63873411861016,
+          15.17313039984746,
+          165,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{4c8b8e69-cef9-43b0-8c97-3c882264c983}",
+        "title": "Quick Settings \u2014 System Settings",
+        "cell": [
+          601.7604577756189,
+          14.605948485155308,
+          167,
+          108
+        ],
+        "representation": "preview"
+      },
+      {
+        "id": "{4e2d43a0-b374-4a9a-9037-ae926c71dc16}",
+        "title": "README.md \u2014 Kate",
+        "cell": [
+          703.5599975585938,
+          14,
+          165,
+          108
+        ],
+        "representation": "preview"
+      }
+    ],
+    "cell_count": 5
+  }
+}

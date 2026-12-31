@@ -1,0 +1,27 @@
+{
+  "size": "1280x720",
+  "shots": {
+    "flat-four": "/run/blackswan/flat-four-1280x720.png",
+    "flat-desktop": "/run/blackswan/shots/flat-desktop-1280x720.png",
+    "flat-hover": "/run/blackswan/flat-hover-1280x720.png",
+    "flat-focus": "/run/blackswan/flat-focus-1280x720.png",
+    "stacked-four": "/run/blackswan/stacked-four-1280x720.png",
+    "stacked-desktop": "/run/blackswan/shots/stacked-desktop-1280x720.png",
+    "stacked-hover": "/run/blackswan/stacked-hover-1280x720.png",
+    "stacked-focus": "/run/blackswan/stacked-focus-1280x720.png",
+    "angled-four": "/run/blackswan/angled-four-1280x720.png",
+    "angled-desktop": "/run/blackswan/shots/angled-desktop-1280x720.png",
+    "angled-hover": "/run/blackswan/angled-hover-1280x720.png",
+    "angled-focus": "/run/blackswan/angled-focus-1280x720.png",
+    "stacked-many": "/run/blackswan/stacked-many-1280x720.png",
+    "angled-many": "/run/blackswan/angled-many-1280x720.png",
+    "flat-many": "/run/blackswan/flat-many-1280x720.png",
+    "taskbar-config": "/run/blackswan/shots/taskbar-config-1280x720.png",
+    "services-overview": "/run/blackswan/shots/services-overview-1280x720.png",
+    "services-expanded": "/run/blackswan/shots/services-expanded-1280x720.png",
+    "services-details": "/run/blackswan/shots/services-details-1280x720.png",
+    "stacked-light": "/run/blackswan/stacked-light-1280x720.png"
+  },
+  "layout": "stacked",
+  "windows": 13
+}

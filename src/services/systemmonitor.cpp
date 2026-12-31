@@ -171,12 +171,19 @@ void SystemMonitor::readProcesses()
         }
         const QString stat = readFile(entry.filePath() + QStringLiteral("/stat"));
         qint64 ticks = 0;
+        int ppid = 0;
+        qint64 start = 0;
         const int close = stat.lastIndexOf(QLatin1Char(')'));
         if (close > 0) {
             const QStringList fields = stat.mid(close + 2).split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            if (fields.size() > 1)
+                ppid = fields.at(1).toInt();
             if (fields.size() > 12)
                 ticks = fields.at(11).toLongLong() + fields.at(12).toLongLong();
+            if (fields.size() > 19)
+                start = fields.at(19).toLongLong();
         }
+        const QString exe = QFileInfo(entry.filePath() + QStringLiteral("/exe")).symLinkTarget();
         cpuNow.insert(pid, ticks);
         const qint64 previous = m_lastCpu.value(pid, ticks);
         const double cpu = totalDelta > 0 ? qMax(0.0, 100.0 * double(ticks - previous) / double(totalDelta))
@@ -186,7 +193,10 @@ void SystemMonitor::readProcesses()
         command = command.trimmed();
         next << QVariantMap{
             {QStringLiteral("pid"), pid},
+            {QStringLiteral("ppid"), ppid},
+            {QStringLiteral("start"), start},
             {QStringLiteral("name"), name},
+            {QStringLiteral("exe"), exe},
             {QStringLiteral("user"), userName(uid)},
             {QStringLiteral("uid"), int(uid)},
             {QStringLiteral("rss"), rss},

@@ -20,12 +20,15 @@ Window {
     required property var look
     property var windows: []
     property var hiddenWindows: []
+    property var relations: null
+    property int relationStamp: 0
 
     property string view: "Overview"
     property string query: ""
     property string kind: "All"
     property string panel: ""
     property string selected: ""
+    property string selectedKind: ""
     property var expanded: ({ "Applications": true, "Background": true, "System": true })
     property bool grouped: true
     property string sortKey: "cpu"
@@ -35,9 +38,14 @@ Window {
     property var menuActions: []
 
     signal activateWindow(string id)
+    signal closeWindow(string id)
     signal showApplication(string id)
     signal launchCatalog(string id)
     signal closedByUser()
+    Connections {
+        target: manager.relations
+        function onChanged() { manager.relationStamp++ }
+    }
 
     readonly property var views: ["Overview", "Programs", "Settings", "System units", "Startup",
                                   "Performance", "Users", "Details"]
@@ -101,6 +109,7 @@ Window {
             query: query,
             panel: panel,
             selected: selected,
+            selectedKind: selectedKind,
             programs: inventory.programs.length,
             processes: monitor.processes.length,
             systemd: monitor.systemdAvailable,
@@ -190,7 +199,116 @@ Window {
         var e = expanded
         var k = sortKey
         var d = sortDesc
+        var r = relationStamp
         return overviewRows()
+    }
+
+    readonly property var detailModel: {
+        var stamp = relationStamp
+        var q = query
+        var w = windows
+        var p = monitor.processes
+        return detailRows()
+    }
+
+    function selectRelation(kind, id) {
+        selectedKind = kind || ""
+        selected = id ? String(id) : ""
+    }
+
+    function expandGroup(id) {
+        if (!id)
+            return
+        var next = Object.assign({}, expanded)
+        next[id] = true
+        expanded = next
+    }
+
+    function selectedDetails() {
+        if (!relations || !selected)
+            return ({})
+        var kind = selectedKind
+        var id = selected
+        if (!kind) {
+            if (id.indexOf("{") === 0)
+                kind = "window"
+            else if (String(parseInt(id, 10)) === id)
+                kind = "process"
+            else
+                kind = "application"
+        }
+        if (id.indexOf("app:") === 0)
+            id = id.substring(4)
+        return relations.details(kind, id)
+    }
+
+    function detailsText() {
+        relationStamp
+        if (!relations)
+            return ""
+        var item = selectedDetails()
+        var lines = []
+        if (item.name) lines.push(item.name)
+        if (item.title && item.title !== item.name) lines.push(item.title)
+        if (item.application_name) lines.push("Application: " + item.application_name)
+        if (item.application) lines.push("Identity: " + item.application)
+        else if (item.kind === "application" && item.id) lines.push("Identity: " + item.id)
+        if (item.confidence) lines.push("Relationship: " + item.confidence)
+        if (item.process_confidence) lines.push("Process: " + item.process_confidence)
+        if (item.pid) lines.push("PID " + item.pid + (item.start ? "  start " + item.start : ""))
+        if (item.exe) lines.push(item.exe)
+        if (item.command) lines.push(item.command)
+        if (item.cpu !== undefined) lines.push(Number(item.cpu).toFixed(1) + "%  " + manager.formatMemory(item.rss || 0))
+        if (item.measurement) lines.push(item.measurement)
+        if (item.representation) lines.push("Taskbar: " + item.representation)
+        if (item.workspace !== undefined && item.kind === "window") lines.push("Workspace " + item.workspace)
+        if (item.active) lines.push("Active window")
+        if (item.minimized) lines.push("Minimised")
+        var wins = item.windows || []
+        for (var i = 0; i < wins.length; i++)
+            lines.push((wins[i].minimized ? "Minimised: " : "Window: ") + wins[i].title
+                       + "  " + (wins[i].representation || "preview")
+                       + (wins[i].active ? "  active" : ""))
+        var procs = item.processes || []
+        for (var p = 0; p < procs.length; p++)
+            lines.push("Process: " + procs[p].name + "  PID " + procs[p].pid
+                       + "  " + (procs[p].confidence || ""))
+        if (!lines.length)
+            return "No confirmed relationship is available for this entry."
+        return lines.join("\n")
+    }
+
+    function activateSelected() {
+        var item = selectedDetails()
+        if (selectedKind === "window" || selected.indexOf("{") === 0)
+            manager.activateWindow(item.id || selected)
+        else if (item.windows && item.windows.length)
+            manager.activateWindow(item.windows[0].id)
+    }
+
+    function detailRows() {
+        if (!relations)
+            return monitor.processes
+        var rows = []
+        var groups = relations.overview()
+        for (var g = 0; g < groups.length; g++) {
+            var group = groups[g]
+            if (group.kind === "application") {
+                rows.push({ kind: "application", id: group.id, name: group.name,
+                            confidence: group.confidence, pid: group.window_count })
+            }
+            var wins = group.windows || []
+            for (var w = 0; w < wins.length; w++) {
+                rows.push({ kind: "window", id: wins[w].id, name: wins[w].title,
+                            title: wins[w].title, confidence: wins[w].confidence, pid: wins[w].pid })
+            }
+            var procs = group.processes || []
+            for (var p = 0; p < procs.length; p++) {
+                rows.push({ kind: "process", id: String(procs[p].pid), name: procs[p].name,
+                            confidence: procs[p].confidence, pid: procs[p].pid })
+            }
+        }
+        return rows
     }
 
     function sortRows(rows) {
@@ -215,6 +333,64 @@ Window {
     }
 
     function overviewRows() {
+        if (grouped && relations) {
+            var groupedRows = []
+            var groups = relations.overview()
+            for (var g = 0; g < groups.length; g++) {
+                var group = groups[g]
+                var key = group.id || group.name
+                var open = expanded[key] !== false
+                groupedRows.push({ header: true, name: group.name + "  " + (group.window_count || group.process_count || 0),
+                                   key: key, open: open,
+                                   kind: group.kind, count: group.window_count || group.process_count || 0 })
+                if (!open)
+                    continue
+                if (group.kind === "application" || group.kind === "unresolved") {
+                    if (group.kind === "application") {
+                        groupedRows.push({
+                            header: false, application: true, id: group.id, name: group.name,
+                            pid: group.window_count, user: group.confidence, cpu: group.cpu, rss: group.rss,
+                            owned: false, windowId: group.windows && group.windows.length ? group.windows[0].id : "",
+                            icon: group.icon, windows: group.window_count, processes: group.process_count,
+                            measurement: group.measurement
+                        })
+                    }
+                    var wins = group.windows || []
+                    for (var w = 0; w < wins.length; w++) {
+                        var win = wins[w]
+                        if (!(matches(win.title) || matches(win.application) || matches(win.pid)))
+                            continue
+                        groupedRows.push({
+                            header: false, name: win.title, pid: win.pid, user: win.representation,
+                            cpu: 0, rss: 0, owned: false, windowId: win.id, icon: "",
+                            minimized: win.minimized, confidence: win.confidence, window: true
+                        })
+                    }
+                    var procs = group.processes || []
+                    for (var p = 0; p < procs.length; p++) {
+                        var proc = procs[p]
+                        groupedRows.push({
+                            header: false, name: proc.name, pid: proc.pid, user: proc.user,
+                            cpu: proc.cpu, rss: proc.rss, owned: proc.owned, windowId: "",
+                            confidence: proc.confidence
+                        })
+                    }
+                } else {
+                    var list = group.processes || []
+                    for (var i = 0; i < list.length; i++) {
+                        var item = list[i]
+                        if (!(matches(item.name) || matches(item.pid) || matches(item.user)))
+                            continue
+                        groupedRows.push({
+                            header: false, name: item.name, pid: item.pid, user: item.user,
+                            cpu: item.cpu, rss: item.rss, owned: item.owned, windowId: "",
+                            confidence: item.confidence
+                        })
+                    }
+                }
+            }
+            return groupedRows
+        }
         var rows = []
         var groups = grouped ? ["Applications", "Background", "System"] : ["All"]
         for (var g = 0; g < groups.length; g++) {
@@ -580,7 +756,7 @@ Window {
                                         width: content.width
                                         height: modelData.header ? 24 : 30
                                         color: modelData.header ? Theme.surfaceRaised
-                                               : selected === String(modelData.pid) ? Theme.rowHover : "transparent"
+                                               : selected === String(modelData.windowId || modelData.id || modelData.pid) ? Theme.rowHover : "transparent"
                                         Text {
                                             visible: modelData.header
                                             anchors.verticalCenter: parent.verticalCenter
@@ -649,7 +825,7 @@ Window {
                                                     anchors.right: parent.right
                                                     anchors.verticalCenter: parent.verticalCenter
                                                     anchors.verticalCenterOffset: -5
-                                                    text: modelData.header ? "" : Number(modelData.cpu).toFixed(1) + "%"
+                                                    text: modelData.header || modelData.window ? "" : Number(modelData.cpu).toFixed(1) + "%"
                                                     color: Theme.text
                                                     font: look.swan ? Theme.monoSmall : Theme.text10
                                                 }
@@ -658,7 +834,7 @@ Window {
                                                 width: overviewColumn.memWidth
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 horizontalAlignment: Text.AlignRight
-                                                text: modelData.header ? "" : manager.formatMemory(modelData.rss)
+                                                text: modelData.header || modelData.window ? "" : manager.formatMemory(modelData.rss)
                                                 color: Theme.text
                                                 font: look.swan ? Theme.monoSmall : Theme.text10
                                             }
@@ -677,11 +853,17 @@ Window {
                                             onClicked: function(mouse) {
                                                 if (modelData.header) {
                                                     var next = Object.assign({}, manager.expanded)
-                                                    next[modelData.name] = manager.expanded[modelData.name] === false
+                                                    var key = modelData.key || modelData.name
+                                                    next[key] = manager.expanded[key] === false
                                                     manager.expanded = next
                                                     return
                                                 }
-                                                manager.selected = String(modelData.pid)
+                                                if (modelData.application)
+                                                    manager.selectRelation("application", modelData.id)
+                                                else if (modelData.window)
+                                                    manager.selectRelation("window", modelData.windowId)
+                                                else
+                                                    manager.selectRelation("process", String(modelData.pid))
                                                 if (mouse.button === Qt.RightButton) {
                                                     manager.menuActions = []
                                                     if (modelData.windowId)
@@ -692,8 +874,12 @@ Window {
                                                     desktopMenu.x = 24
                                                     desktopMenu.y = 80
                                                     desktopMenu.visible = true
+                                                } else if (modelData.application) {
+                                                    manager.view = "Details"
                                                 } else if (modelData.windowId) {
                                                     manager.activateWindow(modelData.windowId)
+                                                } else {
+                                                    manager.view = "Details"
                                                 }
                                             }
                                         }
@@ -953,6 +1139,13 @@ Window {
                                     Slider { width: 240; from: 0; to: 24; stepSize: 1; value: config.taskbarMargin; onMoved: config.taskbarMargin = value }
                                     CheckBox { text: "Floating taskbar"; checked: config.taskbarFloating; onToggled: config.taskbarFloating = checked }
                                     CheckBox { text: "Overlay window controls"; checked: config.overlayControls; onToggled: config.overlayControls = checked }
+                                    Text { text: "Preview layout"; color: Theme.textMuted; font: Theme.text10 }
+                                    ComboBox {
+                                        width: 160
+                                        model: ["Flat", "Stacked", "Angled"]
+                                        currentIndex: config.taskbarLayout === "stacked" ? 1 : config.taskbarLayout === "angled" ? 2 : 0
+                                        onActivated: config.taskbarLayout = currentText.toLowerCase()
+                                    }
                                     Text { text: "Clock format"; color: Theme.textMuted; font: Theme.text10 }
                                     ComboBox {
                                         id: clockFormatBox
@@ -1196,19 +1389,89 @@ Window {
                                 visible: view === "Details"
                                 width: parent.width
                                 spacing: 3
+                                Text {
+                                    visible: selected === ""
+                                    width: parent.width
+                                    wrapMode: Text.Wrap
+                                    text: "Select an application, window or process to inspect its relationships."
+                                    color: Theme.textMuted
+                                    font: Theme.text11
+                                }
+                                Text {
+                                    visible: selected !== ""
+                                    width: parent.width
+                                    wrapMode: Text.Wrap
+                                    text: manager.detailsText()
+                                    color: Theme.text
+                                    font: Theme.text11
+                                }
+                                Flow {
+                                    spacing: 6
+                                    visible: selected !== ""
+                                    width: parent.width
+                                    Button {
+                                        text: "Activate"
+                                        onClicked: manager.activateSelected()
+                                    }
+                                    Button {
+                                        text: "Restore"
+                                        visible: {
+                                            var item = manager.selectedDetails()
+                                            var wins = item.windows || []
+                                            return item.minimized || (wins.length && wins[0].minimized)
+                                        }
+                                        onClicked: manager.activateSelected()
+                                    }
+                                    Button {
+                                        text: "Close window"
+                                        visible: selectedKind === "window" || selected.indexOf("{") === 0
+                                        onClicked: manager.closeWindow(selected)
+                                    }
+                                    Button {
+                                        text: "New window"
+                                        visible: {
+                                            var item = manager.selectedDetails()
+                                            return !!(item.application || (selectedKind === "application" && item.id))
+                                        }
+                                        onClicked: {
+                                            var item = manager.selectedDetails()
+                                            var id = item.application || item.id
+                                            if (id) launcher.openNewWindow(id)
+                                        }
+                                    }
+                                    Button {
+                                        text: "Show on taskbar"
+                                        visible: {
+                                            var item = manager.selectedDetails()
+                                            return !!(item.hidden || item.representation === "hidden")
+                                        }
+                                        onClicked: {
+                                            var item = manager.selectedDetails()
+                                            if (item.id) manager.showApplication(item.id)
+                                        }
+                                    }
+                                    Button {
+                                        text: "Presentation"
+                                        onClicked: {
+                                            manager.view = "Settings"
+                                            manager.panel = "Taskbar"
+                                        }
+                                    }
+                                }
                                 Repeater {
-                                    model: monitor.processes
+                                    model: manager.detailModel
                                     Rectangle {
                                         required property var modelData
                                         width: content.width
                                         height: visible ? 26 : 0
                                         visible: manager.matches(modelData.name) || manager.matches(modelData.pid)
-                                                 || manager.matches(modelData.command)
-                                        color: selected === String(modelData.pid) ? Theme.rowHover : "transparent"
+                                                 || manager.matches(modelData.id) || manager.matches(modelData.title)
+                                        color: selected === String(modelData.id) ? Theme.rowHover : "transparent"
                                         Text {
                                             anchors.verticalCenter: parent.verticalCenter
-                                            text: modelData.pid + "  " + modelData.user + "  " + modelData.name
-                                                  + "  " + Number(modelData.cpu).toFixed(1) + "%  " + manager.formatMemory(modelData.rss)
+                                            leftPadding: 4
+                                            text: (modelData.kind || "") + "  " + (modelData.name || modelData.title || "")
+                                                  + (modelData.confidence ? "  ·  " + modelData.confidence : "")
                                             color: Theme.text
                                             font: Theme.text10
                                             elide: Text.ElideRight
@@ -1216,20 +1479,9 @@ Window {
                                         }
                                         MouseArea {
                                             anchors.fill: parent
-                                            onClicked: manager.selected = String(modelData.pid)
+                                            onClicked: manager.selectRelation(modelData.kind, modelData.id)
                                         }
                                     }
-                                }
-                                Text {
-                                    visible: selected !== "" && !!monitor.process(parseInt(selected)).pid
-                                    width: parent.width
-                                    wrapMode: Text.Wrap
-                                    text: {
-                                        var item = monitor.process(parseInt(selected))
-                                        return item.pid ? ("PID " + item.pid + "\n" + item.command + "\n" + item.user) : ""
-                                    }
-                                    color: Theme.textMuted
-                                    font: Theme.text11
                                 }
                             }
                         }

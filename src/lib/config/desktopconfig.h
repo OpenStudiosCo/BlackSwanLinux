@@ -28,6 +28,7 @@ class DesktopConfig : public QObject
     Q_PROPERTY(QString clockFormat READ clockFormat WRITE setClockFormat NOTIFY changed)
     Q_PROPERTY(int previewPadding READ previewPadding WRITE setPreviewPadding NOTIFY changed)
     Q_PROPERTY(int cellSpacing READ cellSpacing WRITE setCellSpacing NOTIFY changed)
+    Q_PROPERTY(QString taskbarLayout READ taskbarLayout WRITE setTaskbarLayout NOTIFY changed)
 
 public:
     static constexpr int CurrentVersion = 1;
@@ -69,6 +70,8 @@ public:
     void setPreviewPadding(int value);
     int cellSpacing() const { return m_cellSpacing; }
     void setCellSpacing(int value);
+    QString taskbarLayout() const { return m_taskbarLayout; }
+    void setTaskbarLayout(const QString &value);
 
     Q_INVOKABLE QString applicationId(const QString &appId) const;
     Q_INVOKABLE QString presentation(const QString &appId) const;
@@ -104,6 +107,7 @@ private:
     static QString normalizePreview(const QString &value);
     static QString normalizeWallpaperMode(const QString &value);
     static QString normalizeTreatment(const QString &value);
+    static QString normalizeTaskbarLayout(const QString &value);
 
     QString m_path;
     int m_version = CurrentVersion;
@@ -122,6 +126,7 @@ private:
     QString m_clockFormat;
     int m_previewPadding = 4;
     int m_cellSpacing = 4;
+    QString m_taskbarLayout = QStringLiteral("flat");
     QHash<QString, AppPrefs> m_apps;
     QStringList m_presentationExtra;
     QStringList m_wallpaperExtra;

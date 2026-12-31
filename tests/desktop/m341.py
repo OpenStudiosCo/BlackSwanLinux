@@ -36,7 +36,7 @@ SUITES = (("m32", "test"), ("m33", "test"), ("m331", "test"), ("m340", "test"),
           ("m341", "capture"), ("m341", "test"), ("m341", "persist"),
           ("m342", "scripts"), ("m342", "animations"), ("m342", "display"),
           ("m35", "test"), ("m36", "test"), ("m36", "providers"),
-          ("m37", "test"), ("m371", "test"))
+          ("m37", "test"), ("m371", "test"), ("m38", "test"))
 FONT_SIZES = (6, 8, 10, 14, 20, 26, 32)
 ACCENT = (60, 140, 230)
 
@@ -499,6 +499,7 @@ SPEC_SUITES = {"capture": "m341-capture-{}.json", "presentation": "presentation-
                "tray": "m36-test-{}.json", "providers": "m36-providers-{}.json",
                "experience": "m37-test-{}.json",
                "launch": "m371-test-{}.json",
+               "layout": "m38-test-{}.json",
                "boundaries": "m342-boundaries.json"}
 PLATFORM_SECTION = "## Platform implementation checks"
 
@@ -547,7 +548,7 @@ def regression(args):
     m32.result_files.reserve_or_exit(out, "regression.json")
     summary = {}
     units = {}
-    for name in ("capture", "lock", "kpipewire", "services", "presentation", "config", "tray", "capabilities"):
+    for name in ("capture", "lock", "kpipewire", "services", "presentation", "layout", "relations", "config", "tray", "capabilities"):
         r = subprocess.run([str(ROOT / f"build/custom-shell/test_{name}")], capture_output=True, text=True,
                            env=dict(os.environ, QT_QPA_PLATFORM="offscreen"))
         units[name] = {"ok": r.returncode == 0}

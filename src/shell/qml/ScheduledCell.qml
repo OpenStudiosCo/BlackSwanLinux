@@ -20,6 +20,7 @@ Rectangle {
     width: Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
     height: bar.height - 8
     y: 4
+    onWidthChanged: if (bar && bar.relayout) bar.relayout()
     radius: 3
     visible: handle.isWindow
     color: handle.active ? "#466eaa" : handle.minimized ? "#19191c" : "#34343a"

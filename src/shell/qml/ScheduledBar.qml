@@ -1,5 +1,6 @@
 import QtQuick
 import BlackSwan.Capture 1.0
+import BlackSwan.Presentation 1.0
 import "../../platform/kde/theme"
 
 // Taskbar whose previews are driven by the capture runtime.
@@ -24,6 +25,14 @@ Item {
     property var describeCell: null
     property var extendCommand: null
     readonly property alias runtime: runtime
+    property var config: null
+    property string layoutMode: config && config.taskbarLayout ? config.taskbarLayout : "flat"
+    property var hoverCell: null
+    property var focusCell: null
+
+    TaskbarLayout {
+        id: layoutEngine
+    }
 
     CaptureRuntime {
         id: runtime
@@ -53,17 +62,19 @@ Item {
             if (cells[i].visible) n++
         n = Math.max(1, n)
         var room = availableWidth > 0 ? availableWidth : width
+        if (layoutMode !== "flat")
+            return Math.max(48, Math.min((height - 16) * 2.2, Math.max(72, room * 0.72)))
         return Math.max(40, Math.min((height - 16) * 2, (room - 8) / n - 12))
     }
 
     property int preferredHeight: 116
     property int cellSpacing: 4
-    implicitWidth: row.width + 8
+    implicitWidth: stage.width + 8
     implicitHeight: preferredHeight
     height: implicitHeight
     clip: true
 
-    readonly property bool overflowing: row.width + 8 > width + 0.5
+    readonly property bool overflowing: stage.width + 8 > width + 0.5
     readonly property real maxViewport: Math.max(0, flick.contentWidth - flick.width)
     readonly property bool canScrollLeft: overflowing && viewportX > 1
     readonly property bool canScrollRight: overflowing && viewportX < maxViewport - 1
@@ -96,7 +107,7 @@ Item {
         id: flick
         anchors.fill: parent
         clip: true
-        contentWidth: Math.max(width, row.width + 8)
+        contentWidth: Math.max(width, stage.width + 8)
         contentHeight: height
         flickableDirection: Flickable.HorizontalFlick
         boundsBehavior: Flickable.StopAtBounds
@@ -116,12 +127,81 @@ Item {
             }
         }
 
-        Row {
-            id: row
+        Item {
+            id: stage
             x: bar.overflowing ? 4 : Math.max(4, (flick.width - width) / 2)
             height: flick.height
-            spacing: bar.cellSpacing
+            width: 0
         }
+    }
+
+    function visibleCells() {
+        var list = []
+        for (var i = 0; i < cells.length; i++)
+            if (cells[i].visible) list.push(cells[i])
+        return list
+    }
+
+    function focusIndex(visible) {
+        var target = hoverCell && hoverCell.visible ? hoverCell : focusCell
+        if (!target) {
+            for (var i = 0; i < visible.length; i++)
+                if (visible[i].handle && visible[i].handle.active) return i
+            return -1
+        }
+        return visible.indexOf(target)
+    }
+
+    function publishLater() {}
+
+    Timer {
+        id: layoutTimer
+        interval: 0
+        onTriggered: bar.applyLayout()
+    }
+
+    function relayout() {
+        applyLayout()
+        layoutTimer.restart()
+    }
+
+    function applyLayout() {
+        var visible = visibleCells()
+        var widths = []
+        for (var i = 0; i < visible.length; i++)
+            widths.push(visible[i].width)
+        var placed = layoutEngine.place(layoutMode, widths, cellSpacing, flick.width, focusIndex(visible))
+        var end = 0
+        for (var j = 0; j < visible.length; j++) {
+            var cell = visible[j]
+            var spot = placed[j] || { x: 0, z: j, yaw: 0 }
+            cell.x = spot.x
+            cell.z = spot.z
+            if (cell.yaw !== undefined) cell.yaw = spot.yaw
+            end = Math.max(end, spot.x + cell.width)
+        }
+        stage.width = end
+        if (bar.publishPreviewGeometry) bar.publishPreviewGeometry()
+    }
+
+    function noteHover(cell, on) {
+        if (on) hoverCell = cell
+        else if (hoverCell === cell) hoverCell = null
+        relayout()
+    }
+
+    function noteFocus(cell, on) {
+        if (on) focusCell = cell
+        else if (focusCell === cell) focusCell = null
+        relayout()
+    }
+
+    onLayoutModeChanged: relayout()
+    onCellSpacingChanged: relayout()
+    onCellsChanged: relayout()
+    Connections {
+        target: bar.config
+        function onChanged() { bar.layoutMode = bar.config && bar.config.taskbarLayout ? bar.config.taskbarLayout : "flat" }
     }
 
     Rectangle {
@@ -159,8 +239,9 @@ Item {
         delegate: bar.adapter.windowHandle
         onObjectAdded: function(index, handle) {
             handle.adapter = bar.adapter
-            bar.cells.push((bar.cellDelegate || cellComponent).createObject(row, { handle: handle, bar: bar }))
+            bar.cells.push((bar.cellDelegate || cellComponent).createObject(stage, { handle: handle, bar: bar }))
             bar.cellsChanged()
+            bar.relayout()
         }
         onObjectRemoved: function(index, handle) {
             for (var i = 0; i < bar.cells.length; i++) {
@@ -172,6 +253,7 @@ Item {
                 }
             }
             bar.cellsChanged()
+            bar.relayout()
         }
     }
 
@@ -233,7 +315,8 @@ Item {
         switch (verb) {
         case "list":
             return JSON.stringify({ ok: true, workspace: adapter.currentDesktop, visible: taskbarShown,
-                                    locked: runtime.locked, overflow: overflowState(), windows: snapshot() })
+                                    locked: runtime.locked, overflow: overflowState(), layout: layoutMode,
+                                    windows: snapshot() })
         case "policy":
             return JSON.stringify({ ok: policy(id, parseFloat(arg) || 10), policy: runtime.describe() })
         case "configure": return JSON.stringify({ ok: runtime.configure(id, arg) })
@@ -271,6 +354,10 @@ Item {
                 var shownState = servicesHost.servicesState()
                 shownState.ok = shown
                 return JSON.stringify(shownState)
+            }
+            if (id === "relations") {
+                if (servicesHost.refreshRelations) servicesHost.refreshRelations()
+                return JSON.stringify({ ok: true, overview: servicesHost.relations ? servicesHost.relations.overview() : [] })
             }
             return JSON.stringify({ ok: false, error: "unknown services command" })
         }

@@ -70,6 +70,10 @@ Window {
         id: monitor
     }
 
+    RelationModel {
+        id: relationModel
+    }
+
     WallpaperLibrary {
         id: wallpapers
     }
@@ -87,6 +91,7 @@ Window {
     readonly property var windowAdapter: adapter !== null ? adapter : platformAdapter.item
 
     readonly property var desktopConfig: DesktopConfig
+    readonly property alias relations: relationModel
 
     function setServicesOpen(open) {
         if (open)
@@ -117,6 +122,22 @@ Window {
         manager.query = text || ""
     }
 
+    function selectManager(id) {
+        openManager("Details")
+        var value = id || ""
+        if (value.indexOf("{") === 0)
+            manager.selectRelation("window", value)
+        else if (String(parseInt(value, 10)) === value)
+            manager.selectRelation("process", value)
+        else
+            manager.selectRelation("application", value)
+    }
+
+    function expandManager(id) {
+        openManager(manager.view || "Overview")
+        manager.expandGroup(id || "")
+    }
+
     function closeManager() {
         manager.visible = false
         managerOpen = false
@@ -129,6 +150,7 @@ Window {
         for (var i = 0; i < bar.cells.length; i++) {
             var cell = bar.cells[i]
             if (!cell.handle.isWindow) continue
+            var process = cell.handle.pid ? monitor.process(cell.handle.pid) : ({})
             rows.push({
                 id: cell.handle.id,
                 name: cell.handle.title || cell.handle.appName,
@@ -136,7 +158,12 @@ Window {
                 application: cell.applicationId,
                 appId: cell.handle.appId,
                 pid: cell.handle.pid,
-                minimized: cell.handle.minimized
+                start: process.start || 0,
+                minimized: cell.handle.minimized,
+                active: cell.handle.active,
+                workspace: cell.handle.workspace,
+                representation: cell.representation,
+                hidden: cell.representation === "hidden"
             })
         }
         return rows
@@ -174,6 +201,8 @@ Window {
     function managerState() {
         var state = manager.state()
         state.ok = true
+        if (manager.selectedDetails)
+            state.details = manager.selectedDetails()
         return state
     }
 
@@ -205,6 +234,19 @@ Window {
         cell.show()
         setServicesOpen(false)
         return true
+    }
+
+    function closeWindow(id) {
+        var cell = bar.find(id)
+        if (!cell) return false
+        cell.handle.close()
+        return true
+    }
+
+    function refreshRelations() {
+        relationModel.windows = windowRows()
+        relationModel.processes = monitor.processes
+        relationModel.applications = inventory.programs
     }
 
     function showApplication(id) {
@@ -422,7 +464,9 @@ Window {
         look: look
         windows: shell.windowRows()
         hiddenWindows: shell.hiddenWindows()
+        relations: relationModel
         onActivateWindow: function(id) { shell.activateWindow(id) }
+        onCloseWindow: function(id) { shell.closeWindow(id) }
         onShowApplication: function(id) { shell.showApplication(id) }
         onLaunchCatalog: function(id) { shell.launchApplication(id) }
         onClosedByUser: {
@@ -435,6 +479,7 @@ Window {
             if (visible) {
                 windows = shell.windowRows()
                 hiddenWindows = shell.hiddenWindows()
+                shell.refreshRelations()
             } else {
                 shell.requestActivate()
             }
@@ -444,6 +489,19 @@ Window {
     Connections {
         target: desktopConfig
         function onChanged() { session.setClockFormat(desktopConfig.clockFormat) }
+    }
+    Connections {
+        target: monitor
+        function onUpdated() { if (manager.visible) shell.refreshRelations() }
+    }
+    Connections {
+        target: bar
+        function onCellsChanged() {
+            if (!manager.visible) return
+            manager.windows = shell.windowRows()
+            manager.hiddenWindows = shell.hiddenWindows()
+            shell.refreshRelations()
+        }
     }
 
     MouseArea {

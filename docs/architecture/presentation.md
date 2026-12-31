@@ -2,7 +2,7 @@
 
 A presentation is one on-screen instance of an object from the [object model](object-model.md). This document describes how presentations are configured, how they move and how they respond to size. Rendering cost and technology are in [rendering.md](rendering.md).
 
-Most of this is design for later experiments. M3 and M3.1 implemented flat, scaled, continuously updated previews. M3.2 added an experimental scheduler and capture eligibility, described in [scheduling.md](scheduling.md).
+M3 and M3.1 implemented flat, scaled, continuously updated previews. M3.2 added an experimental scheduler and capture eligibility, described in [scheduling.md](scheduling.md). M3.8 adds selectable Flat, Stacked and Angled taskbar layouts.
 
 ## Five independent dimensions
 
@@ -129,6 +129,14 @@ Configuration is data only and contains no executable snippets. The final format
 
 Groups of windows may be shown as a tilted, overlapping stack of live representations.
 
+M3.8 implements three taskbar presentation layouts: Flat, Stacked and Angled. Flat remains the default. Layout is a presentation-geometry choice. It does not change Preview / Icon / Hidden representation, Scale or Reflow rendering, capture streams or window identity. See [specification](../specification.md).
+
+`TaskbarLayout` places each visible cell. Flat keeps independent cells and existing spacing. Stacked overlaps neighbouring live previews. Overlap increases with window count, and each overlapped neighbour keeps a minimum visible strip. Angled uses the same compact placement and a restrained Y-axis rotation, clamped to 18 degrees. Invalid persisted layout names place as Flat.
+
+Hover or keyboard focus raises the target preview and leaves a modest gap so overlay controls remain reachable. Layout is applied immediately, without a position animation, so hit testing stays predictable. Overlay controls remain upright and untransformed. When a cell cannot fit the menu control, a window-actions control opens the same menu. Close remains an ordinary window close request.
+
+Capture streams stay bound to window identity. Changing layout does not create a second stream for the same window. Off-screen overflow cells keep the existing cache policy.
+
 ### Qt Quick feasibility
 
 | Requirement | Qt Quick means |
@@ -150,7 +158,6 @@ GPU-accelerated 2D transforms are therefore expected to be sufficient for a stac
 
 The following requirements are kept open and are not implemented yet.
 
-- Responsive application presentation and spatial, perspective window stacking.
 - Compositor-native rendering as an alternative to capture.
 - Systems components written in Rust.
 - A shared Services backend that provides its non-graphical functionality independently of QML, KWin and any graphical session.

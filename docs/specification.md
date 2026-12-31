@@ -1,6 +1,6 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.7.1. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.8. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference.
 
 Every behaviour names the regression checks that protect it. `tests/desktop/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
@@ -22,6 +22,7 @@ Desktop tests may also write screenshot files. Checks named `*_screenshot_captur
 | `providers` | `m36.py providers` |
 | `experience` | `m37.py test` |
 | `launch` | `m371.py test` |
+| `layout` | `m38.py test` |
 | `boundaries` | `m342.py boundaries` |
 | `unit` | Unit tests run by `tools/build.py tests` |
 | `vm` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle` |
@@ -59,7 +60,9 @@ Checks describe portable behaviour that any platform should provide, except thos
 | Clicking a hover control does not activate or minimize the preview underneath. | `controls:close_control_does_not_toggle_preview` `controls:menu_control_does_not_toggle_preview` `controls:new_window_does_not_toggle_preview` |
 | Close asks the application to close the window and leaves unsaved-document prompts to the application. Cancelling the prompt keeps the window. Discarding the unsaved document closes it. | `controls:menu_close_closes_window` `controls:kate_close_prompts_for_unsaved_document` `controls:kate_unsaved_close_can_be_cancelled` `controls:kate_overlay_close_closes_after_discard` |
 | New Window appears only when the window reports that another instance can be launched. | `controls:new_window_control_shown_when_supported` `controls:new_window_opens_another_instance` `controls:new_window_omitted_when_unsupported` |
-| Narrow cells keep a usable close control and leave secondary actions in the window menu. | `controls:narrow_cell_keeps_close_control` `controls:narrow_cell_controls_do_not_overlap` `controls:narrow_cell_menu_keeps_secondary_actions` |
+| Narrow cells keep a usable close control. When menu or new-window do not fit, a window-actions control opens the window menu so secondary actions remain discoverable. | `controls:narrow_cell_keeps_close_control` `controls:narrow_cell_controls_do_not_overlap` `controls:narrow_cell_menu_keeps_secondary_actions` `layout:narrow_or_overlapped_cell_keeps_menu_access` |
+| Flat remains the default taskbar preview layout. Stacked overlaps live previews; Angled applies a restrained vertical-axis rotation. Layout is independent of Preview, Icon, Hidden and Scale or Reflow. | `layout:layout_defaults_to_flat` `layout:stacked_layout_applies_without_restart` `layout:stacked_previews_overlap` `layout:angled_layout_applies` `layout:flat_layout_can_be_restored` `layout:layout_persists_in_desktop_toml` `unit:layout` `unit:config` |
+| Changing preview layout reuses existing capture streams and keeps one cell per window. | `layout:stacked_keeps_one_cell_per_window` `layout:stacked_reuses_capture_streams` `layout:layout_change_preserves_active_window` |
 | Keyboard focus can move between cells. Enter or Space activates or minimizes. The Menu key opens the window menu. Delete does not close a window. | `controls:keyboard_moves_to_next_cell` `controls:keyboard_space_minimizes_active` `controls:keyboard_return_restores` `controls:keyboard_menu_opens_window_menu` `controls:delete_does_not_close_window` |
 | When more windows are open than the taskbar can show, the window area scrolls. Services stays reachable. Wheel, drag and keyboard focus reveal off-screen cells, and scrolling stops at the ends. | `controls:overflow_starts_when_cells_exceed_bar` `controls:overflow_keeps_services_visible` `controls:overflow_wheel_reveals_later_cells` `controls:overflow_drag_scrolls` `controls:overflow_keyboard_reveals_focused_cell` `controls:overflow_clamps_at_ends` `controls:overflow_absent_when_cells_fit` `tray:overflow_keeps_tray_visible` `tray:overflow_keeps_services_and_tray` |
 | Preview is the default representation. Icon shows a compact icon cell for every window of that application. Hidden removes the application from the taskbar. Widget is omitted until an application exposes a genuine capability. | `controls:preview_is_default_representation` `controls:representation_menu_lists_preview_icon_hidden` `controls:icon_representation_compacts_the_cell` `controls:hidden_removes_application_from_taskbar` |
@@ -95,6 +98,7 @@ Checks describe portable behaviour that any platform should provide, except thos
 | Launching uses a stable application identity. A second window, a preferred terminal, a terminal working directory, a preferred file manager, a resource open and a missing application are reported through the launch contract. | `launch:launch_application_from_services` `launch:launch_second_application_window` `launch:launch_preferred_terminal` `launch:launch_terminal_in_working_directory` `launch:launch_preferred_file_manager` `launch:open_resource_with_preferred_application` `launch:missing_application_is_rejected` `unit:services` |
 | Settings opens Appearance as a panel inside the manager. | `experience:settings_view_opens` `experience:appearance_panel_opens` |
 | Nested sessions report systemd as unavailable rather than touching host services. | `experience:system_units_view_opens` `experience:nested_systemd_does_not_invent_availability` |
+| Overview groups running windows by catalogue identity when that identity is confirmed. Multiple windows of one application stay independently listed. Unresolved identities stay unresolved. Background processes remain separate. Grouped measurements sum unique processes. | `layout:services_groups_multiple_windows_of_one_application` `layout:grouped_measurements_count_unique_processes` `layout:unresolved_windows_are_not_silently_assigned` `layout:background_processes_remain_separate` `layout:services_details_opens` `layout:services_details_shows_application_windows` `unit:relations` |
 
 The historical `ScheduledShell` still uses the compact launcher. PresentationShell now matches Cygnet v0.1 and Cygnet v0.2 by opening the manager directly.
 

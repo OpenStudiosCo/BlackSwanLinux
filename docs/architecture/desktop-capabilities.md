@@ -35,8 +35,9 @@ Presentation does not interpret desktop files, Exec field codes, D-Bus names, KS
 | Launching | Start, new window, resources, terminal, errors | `ApplicationLauncher` | `KioLaunchBackend` | KIO jobs | `libkf6kiogui6`, `libkf6kiocore6` | D-Bus activation | Launch failure is reported | `unit:services` `launch:*` `desktop:services_row_click_launches` | Replace the backend; keep identity and error semantics |
 | Preferred applications | Terminal, file manager, browser, editor | `PreferredApplications` | `KPreferredApplications` | `kdeglobals`, mimeapps, KApplicationTrader | KConfig, KService | User overrides | Missing role is empty; failed provider is unavailable | `unit:services` `launch:launch_preferred_*` | Do not add a competing preference store |
 | Appearance | Scheme, accent, fonts, icons, reduced motion | `ThemeSession` | KConfig, KColorScheme, `plasma-apply-colorscheme` | `kdeglobals` | KConfig, colour-scheme tools | Third-party schemes | Last readable scheme | `theme:*` `persist:*` `launch:konsole_profile_*` | Independent of plasmashell |
-| Black Swan preferences | Taskbar, wallpaper, presentation | `DesktopConfig` | `desktop.toml` | Local file | Qt file I/O | None | Defaults | `unit:config` `controls:*` | Independent of KDE |
+| Black Swan preferences | Taskbar, wallpaper, presentation, preview layout | `DesktopConfig` | `desktop.toml` | Local file | Qt file I/O | None | Defaults; invalid layout falls back to Flat | `unit:config` `controls:*` `layout:layout_persists_in_desktop_toml` | Independent of KDE |
 | Processes and resources | On-demand sampling | `SystemMonitor` | `/proc` | Linux | `/proc` | None | Unreadable `/proc` is unavailable | `unit:capabilities` `experience:overview_reads_processes` | Linux-specific |
+| Application relationships | Join catalogue, windows and processes | `RelationModel` | Existing window adapter, catalogue and `/proc` | Linux process identity | Start time, parent pid | Missing catalogue match | Unresolved rather than guessed | `unit:relations` `layout:services_groups_*` | Black Swan owns matching rules |
 | systemd units | List units; mutation refused when nested | `SystemMonitor` | systemd D-Bus | systemd | systemd user/system bus | Polkit in installed sessions | Nested dummy bus is unavailable | `experience:nested_systemd_does_not_invent_availability` | Installed-session validation outstanding |
 | Startup | Autostart entries | `SystemMonitor` | XDG autostart | Desktop files | XDG directories | User systemd units | Missing files omitted | Services Startup view | FreeDesktop |
 | Users | Process owners | `SystemMonitor` | passwd and `/proc` | Linux | passwd | AccountsService unused | Empty only when processes unreadable | Services Users view | Linux-specific |
@@ -57,6 +58,10 @@ Three identifiers remain distinct:
 - Compositor window handle, the KWin UUID. Capture and window operations may keep this opaque handle. It is not stored as application identity.
 
 `DesktopConfig::applicationId` continues to strip a trailing `.desktop`.
+
+Taskbar preview layout is a Black Swan preference. It is stored as `[taskbar] layout` in `desktop.toml`. It is not written to KDE configuration keys.
+
+Relationship matching uses the window desktop-entry identity, PID and process start identity. Titles and executable basenames are not enough to assign ownership.
 
 ## Application discovery and launching
 
@@ -116,7 +121,7 @@ Fixtures live in `src/platform/fake/`. They replace production adapters in unit 
 
 ## Future capabilities
 
-Bluetooth, a notification daemon, global shortcuts, a Polkit UI, display configuration inside Services, and Inspect remain future work. The [object model](object-model.md) can later treat catalogue IDs as inspectable application objects. M3.7.1 does not add those services to the default session.
+Bluetooth, a notification daemon, global shortcuts, a Polkit UI, display configuration inside Services, and Inspect remain future work. The [object model](object-model.md) can later treat catalogue IDs as inspectable application objects. M3.8 adds relationship grouping for Services and does not add those deferred services to the default session.
 
 ## Remaining coupling
 

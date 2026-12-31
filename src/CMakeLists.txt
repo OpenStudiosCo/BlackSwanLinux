@@ -64,7 +64,7 @@ set(BLACKSWAN_TRAY_SOURCES
     platform/linux/statusnotifier/statusnotifierhost.cpp
     platform/fake/faketray.cpp)
 set(BLACKSWAN_TRAY_INCLUDES
-    lib/capture lib/presentation lib/config lib/capabilities services
+    lib/capture lib/presentation lib/config lib/capabilities lib/relations services
     platform/kde/theme platform/kde/applications
     platform/linux/session platform/linux/audio platform/linux/network
     platform/linux/power platform/linux/statusnotifier platform/fake)
@@ -72,6 +72,7 @@ set(BLACKSWAN_TRAY_INCLUDES
 add_executable(blackswan-shell shell/main.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
                lib/capture/harness.cpp ${BLACKSWAN_SERVICE_SOURCES}
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
+               lib/presentation/taskbarlayout.cpp lib/relations/relationships.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(blackswan-shell PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
 target_link_libraries(blackswan-shell PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire KF6::ConfigCore KF6::ColorScheme KF6::Service KF6::KIOGui ${PIPEWIRE_LIBRARY})
@@ -116,6 +117,18 @@ target_include_directories(test_presentation PRIVATE lib/presentation)
 target_link_libraries(test_presentation PRIVATE blackswan_presentation Qt6::Test)
 add_test(NAME presentation COMMAND test_presentation)
 
+add_executable(test_layout ${BLACKSWAN_TESTS_DIR}/test_layout.cpp lib/presentation/taskbarlayout.cpp)
+target_include_directories(test_layout PRIVATE lib/presentation)
+target_link_libraries(test_layout PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME layout COMMAND test_layout)
+set_tests_properties(layout PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_relations ${BLACKSWAN_TESTS_DIR}/test_relations.cpp lib/relations/relationships.cpp
+               lib/capabilities/applicationidentity.cpp)
+target_include_directories(test_relations PRIVATE lib/relations lib/capabilities)
+target_link_libraries(test_relations PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME relations COMMAND test_relations)
+
 add_executable(test_config ${BLACKSWAN_TESTS_DIR}/test_config.cpp lib/config/desktopconfig.cpp)
 target_include_directories(test_config PRIVATE lib/config)
 target_link_libraries(test_config PRIVATE Qt6::Core Qt6::Test)
@@ -140,6 +153,7 @@ set_tests_properties(capabilities PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscr
 add_executable(test_qml ${BLACKSWAN_TESTS_DIR}/test_qml.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
                lib/capture/harness.cpp ${BLACKSWAN_SERVICE_SOURCES}
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
+               lib/presentation/taskbarlayout.cpp lib/relations/relationships.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(test_qml PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
 target_compile_definitions(test_qml PRIVATE BLACKSWAN_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/..")

@@ -26,7 +26,15 @@ Rectangle {
     readonly property size source: view.sourceSize.width > 0 ? view.sourceSize
                                    : Qt.size(handle.geometry.width || 4, handle.geometry.height || 3)
     readonly property real innerHeight: Math.max(1, height - 8)
+    property real yaw: 0
     readonly property bool onScreen: visible && x + width > bar.viewportX && x < bar.viewportX + bar.width
+    transform: Rotation {
+        origin.x: cell.width / 2
+        origin.y: cell.height / 2
+        axis { x: 0; y: 1; z: 0 }
+        angle: cell.yaw
+        Behavior on angle { enabled: !cell.config || cell.config.animations; NumberAnimation { duration: 90 } }
+    }
 
     width: representation === "icon" ? height
            : Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
@@ -190,7 +198,8 @@ Rectangle {
     function controls() {
         return { shown: controlsShown, focused: activeFocus, can_new: handle.canLaunchNewInstance,
                  coarse: coarsePointer, hover_effects: Qt.styleHints.useHoverEffects,
-                 menu: controlRect(menuButton), close: controlRect(closeButton), add: controlRect(newButton) }
+                 menu: controlRect(menuButton), close: controlRect(closeButton), add: controlRect(newButton),
+                 more: controlRect(moreButton), layout: cell.bar.layoutMode || "flat", yaw: cell.yaw }
     }
 
     function look() {
@@ -243,8 +252,12 @@ Rectangle {
     readonly property bool roomForMenu: width >= controlSize * 2 + 10 && height >= controlSize * 2 + 10
     readonly property bool roomForNew: roomForMenu && handle.canLaunchNewInstance
     readonly property bool roomForClose: width >= controlSize + 6 && height >= controlSize + 6
+    readonly property bool roomForMore: controlsShown && !roomForMenu && width >= controlSize + 6
 
-    HoverHandler { id: hover }
+    HoverHandler {
+        id: hover
+        onHoveredChanged: if (cell.bar.noteHover) cell.bar.noteHover(cell, hovered)
+    }
 
     MouseArea {
         id: pointer
@@ -298,7 +311,23 @@ Rectangle {
         onActivated: cell.handle.newInstance()
     }
 
-    onActiveFocusChanged: if (activeFocus) cell.bar.reveal(cell)
+    WindowControl {
+        id: moreButton
+        visible: cell.roomForMore
+        width: cell.controlSize
+        height: cell.controlSize
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        anchors.margins: 3
+        icon: "application-menu"
+        label: "Window actions"
+        onActivated: cell.openMenu()
+    }
+
+    onActiveFocusChanged: {
+        if (cell.bar.noteFocus) cell.bar.noteFocus(cell, activeFocus)
+        if (activeFocus) cell.bar.reveal(cell)
+    }
     activeFocusOnTab: true
     Keys.onPressed: function(event) {
         if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
@@ -584,7 +613,10 @@ Rectangle {
     }
 
     onXChanged: if (bar) bar.publishLater()
-    onWidthChanged: if (bar) bar.publishLater()
+    onWidthChanged: {
+        if (bar && bar.relayout) bar.relayout()
+        else if (bar) bar.publishLater()
+    }
     Connections {
         target: preview
         function onDrawnRectChanged() { cell.bar.publishLater() }
