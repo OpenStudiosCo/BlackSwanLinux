@@ -1,0 +1,22 @@
+build jobs: 4
+Test project /home/paul/git/openStudiosCo/BlackSwanLinux/build/custom-shell
+    Start 1: capture
+1/8 Test #1: capture ..........................   Passed    0.01 sec
+    Start 2: lock
+2/8 Test #2: lock .............................   Passed    1.61 sec
+    Start 3: kpipewire
+3/8 Test #3: kpipewire ........................   Passed    0.08 sec
+    Start 4: services
+4/8 Test #4: services .........................   Passed    0.08 sec
+    Start 5: presentation
+5/8 Test #5: presentation .....................   Passed    0.02 sec
+    Start 6: config
+6/8 Test #6: config ...........................   Passed    0.02 sec
+    Start 7: capabilities
+7/8 Test #7: capabilities .....................   Passed    0.54 sec
+    Start 8: tray
+8/8 Test #8: tray .............................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   2.38 sec

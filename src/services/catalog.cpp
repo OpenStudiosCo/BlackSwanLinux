@@ -1,6 +1,7 @@
 #include "catalog.h"
 
-#include "desktopfile.h"
+#include "kservicecatalogue.h"
+#include "shortcuts.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -8,27 +9,17 @@
 
 namespace {
 
-struct Candidate {
-    const char *id;
-    QStringList desktopIds;
-};
-
-const Candidate kApplications[] = {
-    {"konsole", {QStringLiteral("org.kde.konsole"), QStringLiteral("konsole")}},
-    {"dolphin", {QStringLiteral("org.kde.dolphin"), QStringLiteral("dolphin")}},
-    {"firefox", {QStringLiteral("firefox"), QStringLiteral("firefox-esr")}},
-    {"systemsettings", {QStringLiteral("systemsettings"), QStringLiteral("kdesystemsettings")}},
-    {"kate", {QStringLiteral("org.kde.kate"), QStringLiteral("kate"), QStringLiteral("org.kde.kwrite"),
-              QStringLiteral("kwrite")}},
-    {"mpv", {QStringLiteral("mpv")}},
-};
-
 QVariantMap listed(const QString &id, const QString &name, const QString &icon, const QVariantMap &launch)
 {
     QVariantMap item = launch;
     item.insert(QStringLiteral("id"), id);
     item.insert(QStringLiteral("name"), name);
     item.insert(QStringLiteral("icon"), icon);
+    item.remove(QStringLiteral("exec"));
+    item.remove(QStringLiteral("path"));
+    item.remove(QStringLiteral("desktopFile"));
+    item.remove(QStringLiteral("workingDirectory"));
+    item.remove(QStringLiteral("command"));
     return item;
 }
 
@@ -40,10 +31,26 @@ ApplicationCatalog::ApplicationCatalog(QObject *parent)
     refresh();
 }
 
+void ApplicationCatalog::setCatalogue(ApplicationCatalogue *catalogue)
+{
+    if (m_catalogue == catalogue)
+        return;
+    if (m_catalogue)
+        disconnect(m_catalogue, &ApplicationCatalogue::changed, this, &ApplicationCatalog::refresh);
+    m_catalogue = catalogue;
+    if (m_catalogue)
+        connect(m_catalogue, &ApplicationCatalogue::changed, this, &ApplicationCatalog::refresh);
+    emit catalogueChanged();
+    refresh();
+}
+
 void ApplicationCatalog::setSearchPaths(const QStringList &paths)
 {
     m_searchPaths = paths;
-    refresh();
+    if (auto *service = qobject_cast<KServiceCatalogue *>(activeCatalogue()))
+        service->setSearchPaths(paths);
+    else
+        refresh();
 }
 
 void ApplicationCatalog::setWorkloadBinary(const QString &path)
@@ -52,48 +59,29 @@ void ApplicationCatalog::setWorkloadBinary(const QString &path)
     refresh();
 }
 
-QStringList ApplicationCatalog::applicationDirs() const
+ApplicationCatalogue *ApplicationCatalog::activeCatalogue() const
 {
-    if (!m_searchPaths.isEmpty())
-        return m_searchPaths;
-    QStringList dirs;
-    const QString dataHome = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
-    if (!dataHome.isEmpty())
-        dirs << dataHome + QStringLiteral("/applications");
-    for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation))
-        dirs << dir + QStringLiteral("/applications");
-    dirs.removeDuplicates();
-    return dirs;
-}
-
-QString ApplicationCatalog::findDesktopFile(const QString &desktopId) const
-{
-    const QString fileName = desktopId.endsWith(QLatin1String(".desktop")) ? desktopId
-                                                                          : desktopId + QStringLiteral(".desktop");
-    for (const QString &dir : applicationDirs()) {
-        const QString path = dir + QLatin1Char('/') + fileName;
-        if (QFileInfo::exists(path))
-            return path;
-    }
-    return {};
+    if (m_catalogue)
+        return m_catalogue;
+    return m_owned;
 }
 
 QVariantMap ApplicationCatalog::desktopApplication(const QString &id, const QStringList &desktopIds) const
 {
+    ApplicationCatalogue *catalogue = activeCatalogue();
+    if (!catalogue)
+        return {};
     for (const QString &desktopId : desktopIds) {
-        const QString path = findDesktopFile(desktopId);
-        if (path.isEmpty())
+        const QVariantMap item = catalogue->application(desktopId);
+        if (item.isEmpty())
             continue;
-        const DesktopEntry entry = readDesktopEntry(path);
-        if (!desktopEntryAvailable(entry))
-            continue;
-        QVariantMap launch;
+        QVariantMap launch = catalogue->launchRecord(desktopId);
         launch.insert(QStringLiteral("kind"), QStringLiteral("desktop"));
-        launch.insert(QStringLiteral("desktopFile"), path);
-        launch.insert(QStringLiteral("exec"), entry.exec);
-        launch.insert(QStringLiteral("workingDirectory"), entry.workingDirectory);
-        return listed(id, entry.name.isEmpty() ? desktopId : entry.name,
-                      entry.icon.isEmpty() ? QStringLiteral("application-x-executable") : entry.icon, launch);
+        launch.insert(QStringLiteral("desktopId"), desktopId);
+        QVariantMap presentation = listed(id, item.value(QStringLiteral("name")).toString(),
+                                          item.value(QStringLiteral("icon")).toString(), launch);
+        presentation.insert(QStringLiteral("comment"), item.value(QStringLiteral("comment")));
+        return presentation;
     }
     return {};
 }
@@ -131,11 +119,32 @@ QVariantMap ApplicationCatalog::workloadApplication(const QString &id, const QSt
 
 void ApplicationCatalog::refresh()
 {
+    if (!m_catalogue && !m_owned) {
+        auto *owned = new KServiceCatalogue(this);
+        m_owned = owned;
+        if (!m_searchPaths.isEmpty())
+            owned->setSearchPaths(m_searchPaths);
+        connect(m_owned, &ApplicationCatalogue::changed, this, &ApplicationCatalog::refresh);
+    }
+
     QVariantList next;
-    for (const Candidate &candidate : kApplications) {
-        const QVariantMap item = desktopApplication(QLatin1String(candidate.id), candidate.desktopIds);
-        if (!item.isEmpty())
-            next << item;
+    QHash<QString, QVariantMap> records;
+    for (const ShortcutCandidate &candidate : shortcutCandidates()) {
+        ApplicationCatalogue *catalogue = activeCatalogue();
+        if (!catalogue)
+            continue;
+        for (const QString &desktopId : candidate.desktopIds) {
+            const QVariantMap item = catalogue->application(desktopId);
+            if (item.isEmpty())
+                continue;
+            QVariantMap launch = catalogue->launchRecord(desktopId);
+            launch.insert(QStringLiteral("kind"), QStringLiteral("desktop"));
+            launch.insert(QStringLiteral("desktopId"), desktopId);
+            records.insert(candidate.id, launch);
+            next << listed(candidate.id, item.value(QStringLiteral("name")).toString(),
+                           item.value(QStringLiteral("icon")).toString(), launch);
+            break;
+        }
     }
     const QVariantMap cube = workloadApplication(QStringLiteral("gl-cube"), QStringLiteral("OpenGL Cube"),
                                                  QStringLiteral("cube"), {});
@@ -147,12 +156,33 @@ void ApplicationCatalog::refresh()
                                                   {QStringLiteral("--complexity"), QStringLiteral("light")});
     const QVariantMap workloads[] = {cube, swarm, field};
     for (const QVariantMap &item : workloads) {
-        if (!item.isEmpty())
-            next << item;
+        if (item.isEmpty())
+            continue;
+        QVariantMap record = item;
+        // listed() already stripped command; recover it from the builder.
+        next << item;
     }
-    if (next == m_applications)
+    // Rebuild workload records with commands intact.
+    auto storeWorkload = [&](const QString &id, const QString &name, const QString &mode, const QStringList &extra) {
+        const QString binary = workloadBinary();
+        if (binary.isEmpty())
+            return;
+        QStringList command{binary, mode, QStringLiteral("--size"), QStringLiteral("640x400")};
+        command += extra;
+        records.insert(id, QVariantMap{{QStringLiteral("kind"), QStringLiteral("command")},
+                                       {QStringLiteral("command"), command},
+                                       {QStringLiteral("name"), name}});
+    };
+    storeWorkload(QStringLiteral("gl-cube"), QStringLiteral("OpenGL Cube"), QStringLiteral("cube"), {});
+    storeWorkload(QStringLiteral("gl-swarm"), QStringLiteral("OpenGL Swarm"), QStringLiteral("swarm"),
+                  {QStringLiteral("--count"), QStringLiteral("2000")});
+    storeWorkload(QStringLiteral("gl-field"), QStringLiteral("OpenGL Field"), QStringLiteral("field"),
+                  {QStringLiteral("--complexity"), QStringLiteral("light")});
+
+    if (next == m_applications && records == m_records)
         return;
     m_applications = next;
+    m_records = records;
     emit applicationsChanged();
 }
 
@@ -164,4 +194,9 @@ QVariantMap ApplicationCatalog::application(const QString &id) const
             return item;
     }
     return {};
+}
+
+QVariantMap ApplicationCatalog::launchRecord(const QString &id) const
+{
+    return m_records.value(id);
 }

@@ -10,7 +10,7 @@ Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md]
 
 **C2 on labwc 0.20 is an optional spike.** C1 inherits every KWin risk, so one small check of the standard `ext-image-copy-capture-v1` path on a non-KDE stacking compositor is worth having. It needs approval because labwc is not installed on the workstation and 0.20 is not in 26.04.
 
-This selects what to test. It does not choose a desktop foundation.
+This note records the candidate C study. The production desktop is now the Qt/QML shell on KWin described in [specification.md](../specification.md) and [desktop-capabilities.md](desktop-capabilities.md).
 
 ## Scope of the engineering
 
@@ -69,7 +69,7 @@ Compatibility verdicts equal those of [KWin 6.6.7](kwin.md#critical-compatibilit
 | Polkit agent, power management, kded | Separate Plasma daemons that can be started independently |
 | Display configuration | `kde_output_management_v2`, usable through kscreen |
 | Notifications | Provided by `plasmashell`. Use a standalone daemon such as mako or a Black Swan server |
-| System tray and clipboard history | `kded` runs the StatusNotifier watcher, but the visible tray host and clipboard history belong to `plasmashell` |
+| System tray and clipboard history | Production Black Swan hosts StatusNotifier items without plasmashell. Clipboard history is still absent |
 | Session startup and crash recovery | Black Swan session entry and a supervisor such as a systemd user unit for the shell |
 | Settings and quick controls | Reuse KDE settings modules or build Black Swan views |
 
@@ -208,8 +208,8 @@ Unless inherited from upstream, a complete C route needs a wallpaper surface, ta
 | Floating taskbar and wallpaper | Black Swan shell surfaces over layer-shell |
 | Live previews | Private KWin protocol through Plasma's wrapper |
 | Window actions | Provided by `TasksModel` |
-| Tray, notifications, quick settings | Reused standalone daemons or Black Swan work |
-| Services | Black Swan work. M3.2.4 adds the application launcher only |
+| Tray, notifications, quick settings | Black Swan hosts StatusNotifier and quick settings. Nested network and power stay unavailable |
+| Services | Production Services manager: Overview, Programs, Settings, Appearance, Performance, System units, Startup, Users and Details |
 | Declarative configuration | Black Swan owns its own file. KWin settings remain KConfig |
 | Session integration | Black Swan session entry and units |
 
@@ -224,7 +224,7 @@ Unless inherited from upstream, a complete C route needs a wallpaper surface, ta
 
 M3.2 adds capture lifecycle management and preview scheduling to C1 in [ScheduledShell.qml](../../src/shell/ScheduledShell.qml). See [scheduling.md](scheduling.md).
 
-M3.2.4 adds a minimal Services launcher to the same shell. Discovery, launching and presentation stay separate. The taskbar remains visible with no windows open, and a left-hand Services button opens a drawer of installed applications. Process management, search and settings panels are not included.
+M3.2.4 added a Services launcher. PresentationShell now opens the Services manager directly, and M3.7 discovers applications through KService behind `ApplicationCatalogue`.
 
 M3.3 to M3.4.1 develop C1 as [PresentationShell.qml](../../src/shell/PresentationShell.qml), which is now the desktop started by the [Ubuntu session](../development/ubuntu-26.04.md#black-swan-session). It combines [presentation](presentation.md), [framework integration](framework-integration.md) and [KDE theming](theming.md). Its behaviour is recorded in the [desktop specification](../specification.md). `ScheduledShell.qml` is kept as a historical reference.
 

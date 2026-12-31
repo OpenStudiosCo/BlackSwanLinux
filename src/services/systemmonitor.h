@@ -14,6 +14,8 @@ class SystemMonitor : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(bool sampling READ sampling WRITE setSampling NOTIFY samplingChanged)
+    Q_PROPERTY(bool processesAvailable READ processesAvailable NOTIFY updated)
+    Q_PROPERTY(bool resourcesAvailable READ resourcesAvailable NOTIFY updated)
     Q_PROPERTY(QVariantMap resources READ resources NOTIFY updated)
     Q_PROPERTY(QVariantList processes READ processes NOTIFY updated)
     Q_PROPERTY(QVariantList units READ units NOTIFY updated)
@@ -27,6 +29,8 @@ public:
 
     bool sampling() const { return m_sampling; }
     void setSampling(bool sampling);
+    bool processesAvailable() const { return m_processesAvailable; }
+    bool resourcesAvailable() const { return m_resourcesAvailable; }
     QVariantMap resources() const { return m_resources; }
     QVariantList processes() const { return m_processes; }
     QVariantList units() const { return m_units; }
@@ -56,6 +60,8 @@ private:
 
     QTimer m_timer;
     bool m_sampling = false;
+    bool m_processesAvailable = false;
+    bool m_resourcesAvailable = false;
     bool m_systemdAvailable = false;
     bool m_systemdMutable = false;
     QVariantMap m_resources;

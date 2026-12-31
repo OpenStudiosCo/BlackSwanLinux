@@ -2,7 +2,7 @@
 
 Black Swan keeps its own visual language and interaction design while using KDE appearance settings, colour schemes, fonts and icons. The desktop continues to run without plasmashell.
 
-This note describes the M3.6.1 integration. M3.6.2 rechecked the same nested appearance paths and left host Plasma unchanged. Host Plasma configuration is never the test target. Checks use isolated nested sessions.
+This note describes the KDE appearance integration. M3.7 keeps that integration and adds optional Konsole schemes, Breeze decoration defaults and one-shot GTK settings in isolated sessions. Host Plasma configuration is never the test target.
 
 ## Supported appearance interfaces
 
@@ -86,29 +86,31 @@ Missing icons fall back through the icon theme inheritance chain. Light and Dark
 
 ## Native applications
 
-Kate, Dolphin, System Settings and KCalc follow the active KDE colour scheme, Breeze widgets, Breeze decorations and the session general font. Konsole 25.12 keeps its own dark profile and does not follow Light schemes.
+Kate, Dolphin, System Settings and KCalc follow the active KDE colour scheme, Breeze widgets, Breeze decorations and the session general font. Konsole uses its own profile. Optional Black Swan Konsole schemes can be installed independently. Nested setup selects a matching scheme only when the user has no `konsolerc` yet.
 
-GTK applications follow the scheme only when the optional GTK integration is installed. This milestone does not add a resident service for that.
+GTK applications can take a one-shot `gtk-3.0/settings.ini` and `gtk-4.0/settings.ini` without a resident service. The nested session still does not start kded6. Live GTK updates would need the optional kded `gtkconfig` module.
 
 The nested sandbox has no journald socket, so Konsole can print `Failed to create stream fd: No such file or directory` from `systemd-cat`. That message is not a PipeWire preview defect.
 
 ## Current limitations
 
 - Native windows keep Breeze title bars, menus and widgets. Identity comes from colour, type and the Black Swan taskbar and Services manager.
-- Konsole does not follow Light or custom Konsole colour schemes yet.
+- An existing Konsole profile is left unchanged, so a personal Konsole scheme continues to override the optional Black Swan schemes.
 - Generic `sans-serif` may still resolve to Noto Sans even when KDE applications use DM Sans.
 - An external `plasma-apply-colorscheme --accent-color` updates `kdeglobals`. The running shell refreshes reliably when Appearance itself applies the accent. External apply without a later shell notify can leave Kirigami on the previous accent until another appearance change.
 - plasmashell Global Themes are not used. System Settings may still show Breeze as the Global Theme.
 - This milestone does not ship a custom Qt widget style, Aurorae theme, complete icon theme or KWin decoration plugin.
 
-## Recommended M3.7 strategy
+## Independent asset installation
 
-Keep Breeze widgets and Breeze decorations. They already follow Black Swan and third-party schemes with a small maintenance cost and no plasmashell requirement.
+Colour schemes, Konsole schemes and fonts can be installed or removed without installing the Black Swan session:
 
-Then, in order:
+```sh
+tools/install-color-schemes.sh
+tools/install-konsole-schemes.sh
+tools/install-fonts.sh
+```
 
-1. Optional Black Swan Konsole colour schemes, with the Konsole limitation documented.
-2. Breeze decoration tuning through existing `kwinrc` keys before any decoration plugin.
-3. Optional GTK integration only where `kded6` is already part of the session.
-4. Independent colour-scheme packages using the existing scheme files.
-5. Defer Aurorae, a custom Qt widget style, a complete icon theme and a Plasma Global Theme unless later evidence shows Breeze cannot carry the selected language.
+Matching `remove-*.sh` scripts delete only those assets. They do not edit `kdeglobals` or personal Konsole profiles.
+
+Breeze decorations stay. Nested setup writes `BorderSize=Tiny` and the default button order only when those `kwinrc` keys are empty.

@@ -137,6 +137,11 @@ void SystemMonitor::sample()
 
 void SystemMonitor::readProcesses()
 {
+    m_processesAvailable = QFileInfo::exists(QStringLiteral("/proc/stat")) && QDir(QStringLiteral("/proc")).exists();
+    if (!m_processesAvailable) {
+        m_processes.clear();
+        return;
+    }
     QVariantList next;
     QHash<int, qint64> cpuNow;
     qint64 totalNow = 0;
@@ -212,6 +217,11 @@ void SystemMonitor::readResources()
     m_lastIdleCpu = idle;
 
     const QString mem = readFile(QStringLiteral("/proc/meminfo"));
+    m_resourcesAvailable = !mem.isEmpty();
+    if (!m_resourcesAvailable) {
+        m_resources = {{QStringLiteral("available"), false}};
+        return;
+    }
     const qint64 memTotal = kilobytes(mem, QStringLiteral("MemTotal:"));
     const qint64 memAvailable = kilobytes(mem, QStringLiteral("MemAvailable:"));
     const qint64 swapTotal = kilobytes(mem, QStringLiteral("SwapTotal:"));
@@ -266,6 +276,7 @@ void SystemMonitor::readResources()
         {QStringLiteral("gpu"), gpu},
         {QStringLiteral("processes"), m_processes.size()},
         {QStringLiteral("sampled"), QDateTime::currentMSecsSinceEpoch()},
+        {QStringLiteral("available"), true},
     };
 }
 

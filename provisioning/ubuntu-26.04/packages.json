@@ -86,6 +86,10 @@
     "media-session": [
       "wireplumber"
     ],
+    "application-cache": [
+      "libkf6service6",
+      "libkf6service-bin"
+    ],
     "cxx-toolchain": [
       "g++",
       "cmake",
@@ -109,6 +113,9 @@
     ],
     "colorscheme-development": [
       "libkf6colorscheme-dev"
+    ],
+    "service-development": [
+      "libkf6service-dev"
     ],
     "test-bus": [
       "dbus-daemon"

@@ -1,6 +1,6 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.6.2. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.7. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference.
 
 Every behaviour names the regression checks that protect it. `tests/desktop/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
@@ -90,6 +90,7 @@ Checks describe portable behaviour that any platform should provide, except thos
 | The taskbar Services button opens the manager directly. Escape closes it. | `experience:launcher_still_opens` `experience:launcher_escape_closes` |
 | The Services manager is one conventional window. Reopening it raises the same instance. | `experience:services_window_is_listed` `experience:services_reopens_without_second_instance` `experience:services_manager_closes` |
 | Programs lists installed desktop entries. Overview reads live processes and samples only while a live view is open. Sampling stays idle until a live view is shown. | `experience:programs_catalogue_lists_entries` `experience:overview_reads_processes` `experience:overview_samples_while_visible` `experience:sampling_stops_when_closed` `experience:sampling_idle_before_manager` |
+| Programs launches an installed application by desktop-entry ID. A failed catalogue load is unavailable, not an empty catalogue. | `boundaries:services_launch_by_id` `unit:services` `unit:capabilities` |
 | Settings opens Appearance as a panel inside the manager. | `experience:settings_view_opens` `experience:appearance_panel_opens` |
 | Nested sessions report systemd as unavailable rather than touching host services. | `experience:system_units_view_opens` `experience:nested_systemd_does_not_invent_availability` |
 
@@ -210,7 +211,7 @@ The historical `ScheduledShell` still uses the compact launcher. PresentationShe
 
 | Behaviour | Checks |
 | --- | --- |
-| Presentation code reaches windows, themes, capture and compositor animation only through their adapters. | `boundaries:window_handle_boundary` `boundaries:cell_theme_boundary` `boundaries:controller_boundary` `boundaries:capture_boundary` `boundaries:tray_presentation_boundary` |
+| Presentation code reaches windows, themes, capture and compositor animation only through their adapters. | `boundaries:window_handle_boundary` `boundaries:cell_theme_boundary` `boundaries:controller_boundary` `boundaries:capture_boundary` `boundaries:tray_presentation_boundary` `boundaries:presentation_capability_boundary` `boundaries:services_launch_by_id` |
 | Every provisioning requirement maps to distribution packages, and one task installs them. | `boundaries:requirements_mapped` `boundaries:single_package_installer` |
 | Virtual machine settings are applied only when requested. | `boundaries:vm_settings_opt_in` |
 | Compilation uses a bounded job count. | `boundaries:build_parallelism_bounded` |

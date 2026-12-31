@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
 import BlackSwan.Theme 1.0
 import "../../platform/kde/theme"
 
@@ -146,7 +145,7 @@ Window {
         var rows = inventory.search(query)
         if (!rows.length)
             return
-        launcher.launchFile(rows[0].path)
+        launcher.launchApplication(rows[0].id)
         manager.dismiss()
     }
 
@@ -398,7 +397,7 @@ Window {
                                 height: parent.height
                                 color: Theme.accent
                             }
-                            Kirigami.Icon {
+                            ThemeIcon {
                                 visible: look.swan
                                 anchors.verticalCenter: parent.verticalCenter
                                 x: 10
@@ -1285,7 +1284,7 @@ Window {
                                 var row = manager.programRows[currentIndex]
                                 var open = manager.windowsForApp(row.id)
                                 if (open.length) manager.activateWindow(open[0].id)
-                                else launcher.launchFile(row.path)
+                                else launcher.launchApplication(row.id)
                             }
                             delegate: Rectangle {
                                 required property var modelData
@@ -1334,7 +1333,7 @@ Window {
                                         onClicked: {
                                             var open = manager.windowsForApp(modelData.id)
                                             if (open.length) manager.activateWindow(open[0].id)
-                                            else launcher.launchFile(modelData.path)
+                                            else launcher.launchApplication(modelData.id)
                                         }
                                     }
                                 }
@@ -1349,7 +1348,7 @@ Window {
                                     onDoubleClicked: {
                                         var open = manager.windowsForApp(modelData.id)
                                         if (open.length) manager.activateWindow(open[0].id)
-                                        else launcher.launchFile(modelData.path)
+                                        else launcher.launchApplication(modelData.id)
                                     }
                                 }
                                 MouseArea {
@@ -1358,7 +1357,7 @@ Window {
                                     onClicked: function(mouse) {
                                         manager.selected = modelData.id
                                         manager.menuActions = [
-                                            { label: "Open", run: function() { launcher.launchFile(modelData.path) } },
+                                            { label: "Open", run: function() { launcher.launchApplication(modelData.id) } },
                                             { label: "Preview", run: function() { config.setPresentation(modelData.id, "preview") } },
                                             { label: "Icon", run: function() { config.setPresentation(modelData.id, "icon") } },
                                             { label: "Hidden", run: function() { config.setPresentation(modelData.id, "hidden") } }

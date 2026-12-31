@@ -33,7 +33,7 @@ flowchart LR
 | [capture/lockstate.cpp](../../src/lib/capture/lockstate.cpp) | Session lock state. Plain C++ |
 | [capture/runtime.cpp](../../src/lib/capture/runtime.cpp) | QML binding and the shared timer |
 | [capture/lockwatcher.cpp](../../src/lib/capture/lockwatcher.cpp) | Follows the lock service on D-Bus |
-| [qml/CaptureStream.qml](../../src/shell/qml/CaptureStream.qml) | One `ScreencastingRequest` and `PipeWireSourceItem` |
+| [platform/kwin/qml/BlackSwan/CaptureStream.qml](../../src/platform/kwin/qml/BlackSwan/CaptureStream.qml) | One `ScreencastingRequest` and `PipeWireSourceItem` |
 | [capture/pipewirebridge.cpp](../../src/lib/capture/pipewirebridge.cpp) | Rate, activity and frame events of the KPipeWire stream |
 | [qml/CaptureView.qml](../../src/shell/qml/CaptureView.qml) | Shows the stream or the cached image |
 | [qml/ScheduledBar.qml](../../src/shell/qml/ScheduledBar.qml), [qml/ScheduledCell.qml](../../src/shell/qml/ScheduledCell.qml) | Experimental taskbar geometry and behaviour |

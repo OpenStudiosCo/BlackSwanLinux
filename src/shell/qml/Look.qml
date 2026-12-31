@@ -1,5 +1,6 @@
 import QtQuick
 import BlackSwan.Config 1.0
+import BlackSwan.Theme 1.0
 import "../../platform/kde/theme"
 
 // Visual tokens for the production desktop. Swan is the Cygnet v0.2 appearance.
@@ -9,7 +10,7 @@ QtObject {
 
     readonly property string treatment: DesktopConfig.treatment
     readonly property bool swan: treatment === "swan"
-    readonly property bool animations: DesktopConfig.animations
+    readonly property bool animations: DesktopConfig.animations && !Theme.session.reducedMotion
     readonly property int duration: animations ? 140 : 0
     readonly property int durationFast: animations ? 90 : 0
     readonly property int durationSlow: animations ? 180 : 0

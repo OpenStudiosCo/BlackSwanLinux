@@ -1,0 +1,44 @@
+********* Start testing of TestQml *********
+Config: Using QtTest library 6.10.2, Qt 6.10.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 26.04
+PASS   : TestQml::initTestCase()
+PASS   : TestQml::loadsComponents(ScheduledShell.qml)
+PASS   : TestQml::loadsComponents(qml/ScheduledBar.qml)
+PASS   : TestQml::loadsComponents(qml/ScheduledCell.qml)
+PASS   : TestQml::loadsComponents(qml/CaptureView.qml)
+PASS   : TestQml::loadsComponents(qml/StreamGraveyard.qml)
+PASS   : TestQml::loadsComponents(qml/TestChannel.qml)
+PASS   : TestQml::loadsComponents(qml/ServicesButton.qml)
+PASS   : TestQml::loadsComponents(qml/ServicesDrawer.qml)
+PASS   : TestQml::loadsComponents(PresentationShell.qml)
+PASS   : TestQml::loadsComponents(qml/PresentationBar.qml)
+PASS   : TestQml::loadsComponents(qml/PresentationCell.qml)
+PASS   : TestQml::loadsComponents(qml/PresentationControls.qml)
+PASS   : TestQml::loadsComponents(qml/WindowControl.qml)
+PASS   : TestQml::loadsComponents(qml/SystemTray.qml)
+PASS   : TestQml::loadsComponents(qml/QuickSettings.qml)
+PASS   : TestQml::loadsComponents(qml/TaskbarConfig.qml)
+PASS   : TestQml::loadsComponents(qml/SwanSurface.qml)
+PASS   : TestQml::loadsComponents(qml/Look.qml)
+PASS   : TestQml::loadsComponents(ThemeIcon.qml)
+PASS   : TestQml::loadsComponents(ThemeMenu.qml)
+PASS   : TestQml::loadsComponents(ThemeReview.qml)
+PASS   : TestQml::loadsComponents(KWinAdapter.qml)
+PASS   : TestQml::loadsComponents(KWinWindow.qml)
+PASS   : TestQml::loadsComponents(KWinPreview.qml)
+PASS   : TestQml::loadsComponents(CaptureStream.qml)
+QWARN  : TestQml::createsShell() org.kde.plasma.libtaskmanager: Could not connect to org.kde.KWin.VirtualDesktopManager.navigationWrappingAroundChanged signal
+QWARN  : TestQml::createsShell() layershellqt: QQuickWindowQmlImpl(0x5e4c8f93a8f0) is not a wayland window. Not creating zwlr_layer_surface
+QWARN  : TestQml::createsShell() layershellqt: ScheduledShell_QMLTYPE_57(0x5e4c8f918390) is not a wayland window. Not creating zwlr_layer_surface
+PASS   : TestQml::createsShell()
+QWARN  : TestQml::createsPresentationShell() org.kde.plasma.libtaskmanager: Could not connect to org.kde.KWin.VirtualDesktopManager.navigationWrappingAroundChanged signal
+QWARN  : TestQml::createsPresentationShell() layershellqt: QQuickWindowQmlImpl_QML_145(0x5e4c8f9ee830) is not a wayland window. Not creating zwlr_layer_surface
+QWARN  : TestQml::createsPresentationShell() layershellqt: PresentationShell_QMLTYPE_143(0x5e4c8f9c2ef0) is not a wayland window. Not creating zwlr_layer_surface
+PASS   : TestQml::createsPresentationShell()
+PASS   : TestQml::createsThemeReview()
+PASS   : TestQml::createsCaptureStream()
+PASS   : TestQml::taskbarFollowsFakeAdapter()
+QWARN  : TestQml::taskModelProvidesUsedMembers() org.kde.plasma.libtaskmanager: Could not connect to org.kde.KWin.VirtualDesktopManager.navigationWrappingAroundChanged signal
+PASS   : TestQml::taskModelProvidesUsedMembers()
+PASS   : TestQml::cleanupTestCase()
+Totals: 33 passed, 0 failed, 0 skipped, 0 blacklisted, 29925ms
+********* Finished testing of TestQml *********

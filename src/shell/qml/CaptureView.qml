@@ -10,6 +10,7 @@ Item {
     id: view
 
     required property PreviewCapture capture
+    property Component streamFactory: null
 
     property Item stream: null
     property Item cache: null
@@ -29,11 +30,6 @@ Item {
         id: holder
         anchors.fill: parent
         opacity: view.live ? 1 : 0
-    }
-
-    Component {
-        id: streamComponent
-        CaptureStream {}
     }
 
     Component {
@@ -64,9 +60,10 @@ Item {
             stream = null
             retireStream(old)
         }
-        if (g !== 0 && !stream && capture.streamWindow) {
-            stream = streamComponent.createObject(holder, { capture: capture, generation: g, windowId: capture.streamWindow })
-            stream.anchors.fill = holder
+        if (g !== 0 && !stream && capture.streamWindow && streamFactory) {
+            stream = streamFactory.createObject(holder, { capture: capture, generation: g, windowId: capture.streamWindow })
+            if (stream)
+                stream.anchors.fill = holder
         }
     }
 

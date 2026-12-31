@@ -49,17 +49,19 @@ Window {
     LayerShell.Window.scope: "dock"
     LayerShell.Window.activateOnShow: false
 
-    ApplicationCatalog {
-        id: catalog
+    ApplicationCatalogue {
+        id: inventory
     }
 
-    ApplicationInventory {
-        id: inventory
+    ApplicationCatalog {
+        id: catalog
+        catalogue: inventory
     }
 
     ApplicationLauncher {
         id: launcher
         catalog: catalog
+        catalogue: inventory
     }
 
     SystemMonitor {
@@ -72,6 +74,10 @@ Window {
 
     Look {
         id: look
+    }
+
+    KWinAdapter {
+        id: kwinAdapter
     }
 
     readonly property var desktopConfig: DesktopConfig
@@ -576,7 +582,8 @@ Window {
             cellSpacing: desktopConfig.cellSpacing
             width: Math.max(0, parent.width - x - tray.width - 16 - chrome.debugWidth)
             availableWidth: shell.width - x - tray.width - 16 - chrome.debugWidth
-            adapter: KWinAdapter {}
+            adapter: kwinAdapter
+
             config: shell.desktopConfig
             output: outputOf(Qt.rect(shell.Screen.virtualX, shell.Screen.virtualY, 0, 0))
             testHarness: shell.testHarness

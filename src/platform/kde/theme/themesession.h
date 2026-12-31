@@ -29,6 +29,8 @@ class ThemeSession : public QObject
     Q_PROPERTY(QColor disabledText READ disabledText NOTIFY changed)
     Q_PROPERTY(QColor linkText READ linkText NOTIFY changed)
     Q_PROPERTY(QColor visitedLinkText READ visitedLinkText NOTIFY changed)
+    Q_PROPERTY(qreal animationDurationFactor READ animationDurationFactor NOTIFY changed)
+    Q_PROPERTY(bool reducedMotion READ reducedMotion NOTIFY changed)
 
 public:
     explicit ThemeSession(QObject *parent = nullptr);
@@ -46,6 +48,8 @@ public:
     QColor disabledText() const { return m_disabledText; }
     QColor linkText() const { return m_linkText; }
     QColor visitedLinkText() const { return m_visitedLinkText; }
+    qreal animationDurationFactor() const { return m_animationDurationFactor; }
+    bool reducedMotion() const { return m_reducedMotion; }
 
     // Apply an installed KDE colour scheme to the whole session.
     Q_INVOKABLE bool applyColorScheme(const QString &id);
@@ -83,6 +87,8 @@ private:
     QColor m_disabledText;
     QColor m_linkText;
     QColor m_visitedLinkText;
+    qreal m_animationDurationFactor = 1.0;
+    bool m_reducedMotion = false;
     int m_revision = 0;
     bool m_pending = false;
 };

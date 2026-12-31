@@ -141,6 +141,13 @@ void ThemeSession::read()
         m_visitedLinkText = visited;
         emit changed();
     }
+    const qreal factor = m_globals->group(QStringLiteral("KDE")).readEntry("AnimationDurationFactor", 1.0);
+    const bool reduced = factor <= 0;
+    if (factor != m_animationDurationFactor || reduced != m_reducedMotion) {
+        m_animationDurationFactor = factor;
+        m_reducedMotion = reduced;
+        emit changed();
+    }
 }
 
 void ThemeSession::iconChanged(int)

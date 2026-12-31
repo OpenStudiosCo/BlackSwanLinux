@@ -32,7 +32,8 @@
         "emoji-font": "Colour emoji font",
         "qt-wayland": "Qt Wayland platform",
         "media-server": "Media server for capture streams",
-        "media-session": "Media session manager"
+        "media-session": "Media session manager",
+        "application-cache": "Desktop application service cache"
       }
     },
     "shell-build": {
@@ -45,7 +46,8 @@
         "capture-development": "Capture library development files",
         "pipewire-development": "PipeWire development files for audio control",
         "config-development": "Desktop configuration development files",
-        "colorscheme-development": "KDE colour scheme development files"
+        "colorscheme-development": "KDE colour scheme development files",
+        "service-development": "Desktop service cache development files"
       }
     },
     "tests": {

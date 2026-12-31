@@ -85,6 +85,7 @@ Rectangle {
         anchors.bottomMargin: (cell.config && cell.config.previewPadding !== undefined ? cell.config.previewPadding : 5)
                               + (cell.handle.active ? 3 : 0)
         capture: cell.capture
+        streamFactory: cell.bar.adapter.captureStream
         visible: cell.representation === "preview"
         opacity: presentation.inFlight ? 0
                         : cell.capture.content === "cached" || cell.capture.content === "stale" ? 0.6 : 1

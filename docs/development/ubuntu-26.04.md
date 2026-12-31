@@ -61,6 +61,8 @@ provisioning/ubuntu-26.04/buildenv.py clean
 | `qt6-wayland` | 6.10.2-4 | Qt Wayland platform |
 | `pipewire` | 1.6.2-1ubuntu1.3 | Capture transport |
 | `wireplumber` | 0.5.13-1ubuntu1.1 | PipeWire session manager |
+| `libkf6service6` | 6.24.0-0ubuntu1 | KService desktop-entry cache |
+| `libkf6service-bin` | 6.24.0-0ubuntu1 | `kbuildsycoca6` |
 
 These pull in the Qt Quick QML modules, `libkscreenlocker6` 6.6.5, `libtaskmanager6` 6.6.7, `libkf6windowsystem6` 6.24.0, `dbus-user-session` and Mesa 26.2.4. The [theme dependency audit](../architecture/theming.md#runtime-dependencies) explains the appearance packages.
 
@@ -68,7 +70,7 @@ These pull in the Qt Quick QML modules, `libkscreenlocker6` 6.6.5, `libtaskmanag
 
 | Group | Packages |
 | --- | --- |
-| Shell build | `g++` 15.2.0, `cmake` 4.2.3, `make` 4.4.1, `python3` 3.14.3, `qt6-base-dev` 6.10.2, `qt6-declarative-dev` 6.10.2, `libkpipewire-dev` 6.6.7, `libpipewire-0.3-dev` 1.6.2, `libkf6config-dev` 6.24.0 |
+| Shell build | `g++` 15.2.0, `cmake` 4.2.3, `make` 4.4.1, `python3` 3.14.3, `qt6-base-dev` 6.10.2, `qt6-declarative-dev` 6.10.2, `libkpipewire-dev` 6.6.7, `libpipewire-0.3-dev` 1.6.2, `libkf6config-dev` 6.24.0, `libkf6colorscheme-dev` 6.24.0, `libkf6service-dev` 6.24.0 |
 | Tests | `dbus-daemon` 1.16.2, `libkf6kcmutils-dev` 6.24.0 |
 | Monitor | `kwin-dev` 6.6.7, `extra-cmake-modules` 6.24.0, `libwayland-dev` 1.24.0, `libdrm-dev` 2.4.134, `pkgconf` 2.5.1 |
 | Workloads | `libgl-dev` 1.7.0 |
@@ -110,7 +112,7 @@ This check has no compositor. Layer shell surfaces, window listing and capture a
 | Interface | Used by | Risk |
 | --- | --- | --- |
 | `PipeWireSourceStream` found as a child of `PipeWireSourceItem` | `PipeWireBridge` | Internal KPipeWire structure. Capture fails with an explicit error if it changes |
-| `org.kde.taskmanager` QML module | `KWinAdapter`, `CaptureStream` | Shipped inside `plasma-workspace` without a separate package |
+| `org.kde.taskmanager` QML module | `KWinAdapter`, `src/platform/kwin/qml/BlackSwan/CaptureStream.qml` | Shipped inside `plasma-workspace` without a separate package |
 | `org_kde_plasma_window_management`, `zkde_screencast_unstable_v1` | Through `org.kde.taskmanager` | KDE protocols that KWin 6.6 restricts to declared executables |
 | KWin C++ effect and window APIs | Benchmark monitor only | Tied to one KWin build |
 

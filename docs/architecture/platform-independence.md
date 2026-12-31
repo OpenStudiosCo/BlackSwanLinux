@@ -24,6 +24,7 @@ Paths below are relative to the repository root unless stated otherwise.
 | systemd user manager and logind | Session services and login session | Portable Linux integration |
 | SDDM and `/usr/share/wayland-sessions` | Login and session selection | Portable Linux integration |
 | KConfig | Appearance settings and animation speed | Desktop environment integration |
+| KService and KSycoca | Installed application discovery | Desktop environment integration |
 | Kirigami | Theme roles and icons | Desktop environment integration |
 | plasma-integration and Breeze | Qt platform theme, control style and widget style | Desktop environment integration |
 | KDE colour schemes and `plasma-apply-colorscheme` | Dark and Light appearance | Desktop environment integration |
@@ -54,9 +55,9 @@ Package management, service management and display configuration have no shell c
 | Cygnet visual presentation | `src/shell/qml/Look.qml`, `src/shell/qml/SwanSurface.qml`, `src/shell/qml/PresentationCell.qml`, `src/shell/qml/PresentationBar.qml`, `src/shell/qml/PresentationControls.qml`, `src/shell/qml/ServicesButton.qml`, `src/shell/qml/SystemTray.qml`, `src/shell/qml/QuickSettings.qml`, `src/shell/qml/TaskbarConfig.qml` | `src/shell/PresentationShell.qml` hosts the surfaces. Colour roles still come from the KDE theme adapter. See [design/implementation.md](../design/implementation.md) |
 | Desktop behaviour and state | `src/lib/presentation/policy.cpp`, `src/lib/presentation/controller.cpp`, `src/lib/capture/scheduler.cpp`, `src/lib/capture/capture.cpp`, `src/lib/capture/lockstate.cpp` | |
 | Window management | The handle contract | `src/platform/kwin/qml/BlackSwan/KWinAdapter.qml`, `KWinWindow.qml`, `src/lib/presentation/geometry.cpp`, `src/platform/kwin/geometry.js` |
-| Compositor effects and capture | `src/shell/qml/CaptureView.qml`, `src/lib/capture/runtime.cpp` | `src/lib/presentation/animation.cpp`, `src/platform/kwin/effects/blackswan-flight`, `src/shell/qml/CaptureStream.qml`, `src/lib/capture/pipewirebridge.cpp` |
+| Compositor effects and capture | `src/shell/qml/CaptureView.qml`, `src/lib/capture/runtime.cpp` | `src/lib/presentation/animation.cpp`, `src/platform/kwin/effects/blackswan-flight`, `src/platform/kwin/qml/BlackSwan/CaptureStream.qml`, `src/lib/capture/pipewirebridge.cpp` |
 | Theme and settings | The roles exposed by `src/platform/kde/theme/Theme.qml` | `src/platform/kde/theme/Theme.qml`, `ThemeIcon.qml`, `ThemeMenu.qml`, `themesession.cpp` |
-| Application discovery | `src/services/desktopfile.cpp`, `src/services/launcher.cpp` | The catalogue in `src/services/catalog.cpp` |
+| Application discovery | `src/lib/capabilities/applicationcatalogue.cpp`, `src/services/launcher.cpp` | `src/platform/kde/applications/kservicecatalogue.cpp` |
 | Operating system services | `src/lib/capture/lockwatcher.cpp` | `session/blackswan-session` and `session/session` |
 | Tray providers | The roles exposed by `AudioProvider`, `NetworkProvider`, `PowerProvider` and `StatusNotifierHost` | `src/platform/linux/audio/pipewireaudio.cpp`, `src/platform/linux/network/networkmanager.cpp`, `src/platform/linux/power/upower.cpp`, `src/platform/linux/statusnotifier/statusnotifierhost.cpp` |
 | Provisioning | `provisioning/requirements.json` | `provisioning/ubuntu-26.04/packages.json`, `provisioning/roles/packages` |
@@ -78,6 +79,7 @@ flowchart TD
   Animation --> KWin
   Capture --> KWin
   Theme --> KDE["KDE appearance settings"]
+  Apps --> KService["KService and KSycoca"]
 ```
 
 | Boundary | Owner | Contract |
@@ -87,7 +89,7 @@ flowchart TD
 | Compositor animation | `CompositorAnimation` | `factor()`, `loaded()`, `apply(duration)`, `animating()` and `verify()`. |
 | Capture | `CaptureStream.qml` | Reports frames to `PreviewCapture` and exposes `source`, `streamSize` and `transport`. |
 | Theme | `theme/` | Colour, font and icon roles, `ThemeIcon` and `ThemeMenu`. Bundled DM Sans, Bodoni Moda and DM Mono are loaded by the shell and copied into the session; they are not Ubuntu packages. |
-| Applications | `services/` | A list of installed applications that can be launched. |
+| Applications | `ApplicationCatalogue` | A list of installed applications that can be launched by desktop-entry ID. See [desktop-capabilities.md](desktop-capabilities.md). |
 | Provisioning | `provisioning/requirements.json` | Named requirements per group, mapped to packages by each distribution. |
 | Test driver | `tools/compositor.py` | Named compositor actions for the M3.4.2 suites. |
 | Tray session | `DesktopSession` | Selects production providers, or isolated fakes only inside the nested sandbox. |
@@ -101,7 +103,7 @@ flowchart TD
 | Compositor animation | `effectLoaded` | Transitions are immediate. |
 | Capture | Each preview's capture state | The cell shows a placeholder. |
 | Lock state | `lock_state` | Capture stays blocked. |
-| Installed applications | The Services list | Missing applications are omitted. |
+| Installed applications | `ApplicationCatalogue.available` | A failed load is unavailable. Missing applications are omitted from a successful catalogue. |
 | Audio output | `AudioProvider.available` | Quick settings report that audio is unavailable. |
 | Network status | `NetworkProvider.available` | The tray shows an offline icon and quick settings report that the network is unavailable. |
 | Power status | `PowerProvider.available` and `present` | Battery is omitted when no battery is present. |
@@ -118,15 +120,15 @@ flowchart TD
 7. Record the dependency in this document and classify its specification checks as portable or platform-specific.
 8. Do not add plugin loading, generic abstraction layers or duplicate Qt and KDE facilities in anticipation of another platform.
 
-`m342.py boundaries` checks the window handle, theme, controller, capture, tray and provisioning boundaries. The [specification](../specification.md#platform-implementation-checks) lists the checks that test the current platform.
+`m342.py boundaries` checks the window handle, theme, controller, capture, tray, presentation capability and provisioning boundaries. The [specification](../specification.md#platform-implementation-checks) lists the checks that test the current platform.
 
 ## Known coupling
 
 - `PresentationShell.qml` combines the desktop layout with layer-shell surfaces, `KWinAdapter` and the path to `kwin/geometry.js`.
 - `PresentationController` owns `GeometryBridge` and `CompositorAnimation` directly, so replacing them needs a rebuild.
-- `CaptureView.qml` creates `CaptureStream` by name.
+- `PresentationShell.qml` still supplies the KWin geometry script path.
 - `ServicesDrawer.qml` still imports Kirigami for the historical `ScheduledShell`, and `ScheduledCell.qml` uses Kirigami directly.
-- `services/catalog.cpp` hard-codes KDE application IDs.
+- Settings module IDs in Services remain KDE implementation names.
 - `main.cpp` falls back to the Breeze icon theme.
 - The shell's desktop entry requests KWin's private Wayland protocols.
 - The session scripts start KWin and select a KDE colour scheme.

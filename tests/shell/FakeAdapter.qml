@@ -15,6 +15,26 @@ QtObject {
     }
     function record(action, id) { actions = actions.concat([action + ":" + id]) }
 
+    readonly property Component captureStream: Component {
+        Item {
+            required property var capture
+            required property int generation
+            required property string windowId
+            readonly property var source: fakeSource
+            readonly property size streamSize: Qt.size(0, 0)
+            readonly property string transport: ""
+            property bool retiring: false
+            Item {
+                id: fakeSource
+                property bool ready: false
+                property bool usingDmaBuf: false
+                property size streamSize: Qt.size(0, 0)
+                function grabToImage(callback, size) { return false }
+            }
+            Component.onCompleted: capture.failed(generation, "fixture capture")
+        }
+    }
+
     readonly property Component windowHandle: Component {
         QtObject {
             id: handle

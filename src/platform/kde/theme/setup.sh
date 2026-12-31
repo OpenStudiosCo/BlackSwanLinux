@@ -46,3 +46,54 @@ if [ -z "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key library
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.breeze
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
 fi
+if [ -z "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize)" ]; then
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize Tiny
+fi
+if [ -z "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft)" ]; then
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft MSE
+fi
+if [ -z "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight)" ]; then
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight HIAX
+fi
+
+mkdir -p "$XDG_DATA_HOME/konsole"
+if [ -n "${BLACKSWAN_REPO:-}" ] && [ -d "$BLACKSWAN_REPO/src/platform/kde/konsole" ]; then
+  cp "$BLACKSWAN_REPO"/src/platform/kde/konsole/*.colorscheme "$XDG_DATA_HOME/konsole/"
+fi
+# Select a matching Konsole scheme only for a user who has no profile yet.
+if [ ! -f "$XDG_CONFIG_HOME/konsolerc" ]; then
+  scheme=BlackSwanDark
+  case "${BLACKSWAN_COLOR_SCHEME:-BlackSwanDark}" in
+    BlackSwanLight|BreezeLight) scheme=BlackSwanLight ;;
+  esac
+  mkdir -p "$XDG_DATA_HOME/konsole"
+  cat > "$XDG_DATA_HOME/konsole/BlackSwan.profile" <<EOF
+[Appearance]
+ColorScheme=$scheme
+Font=DM Mono,10,-1,5,50,0,0,0,0,0
+
+[General]
+Name=BlackSwan
+Parent=FALLBACK/
+EOF
+  kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile BlackSwan.profile
+fi
+
+# One-shot GTK appearance does not need a resident kded module.
+mkdir -p "$XDG_CONFIG_HOME/gtk-3.0" "$XDG_CONFIG_HOME/gtk-4.0"
+if [ ! -f "$XDG_CONFIG_HOME/gtk-3.0/settings.ini" ]; then
+  cat > "$XDG_CONFIG_HOME/gtk-3.0/settings.ini" <<EOF
+[Settings]
+gtk-theme-name=Breeze
+gtk-icon-theme-name=breeze
+gtk-font-name=DM Sans 10
+EOF
+fi
+if [ ! -f "$XDG_CONFIG_HOME/gtk-4.0/settings.ini" ]; then
+  cat > "$XDG_CONFIG_HOME/gtk-4.0/settings.ini" <<EOF
+[Settings]
+gtk-theme-name=Breeze
+gtk-icon-theme-name=breeze
+gtk-font-name=DM Sans 10
+EOF
+fi

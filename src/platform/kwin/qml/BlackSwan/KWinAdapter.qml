@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.taskmanager as TaskManager
 import BlackSwan.Services 1.0
+import "."
 
 // Compositor adapter for KWin.
 //
@@ -32,7 +33,8 @@ QtObject {
     }
 
     readonly property TaskManager.VirtualDesktopInfo desktops: TaskManager.VirtualDesktopInfo {}
-    readonly property ApplicationLauncher launcher: ApplicationLauncher {}
+    readonly property ApplicationCatalogue catalogue: ApplicationCatalogue {}
+    readonly property ApplicationLauncher launcher: ApplicationLauncher { catalogue: adapter.catalogue }
 
     function canOpenNewWindow(appId) { return launcher.canOpenNewWindow(appId) }
     function openNewWindow(appId) { return launcher.openNewWindow(appId) }
@@ -40,6 +42,7 @@ QtObject {
     readonly property var windows: tasks
     readonly property Component windowHandle: Component { KWinWindow {} }
     readonly property Component preview: Component { KWinPreview {} }
+    readonly property Component captureStream: Component { CaptureStream {} }
 
     function desktopNumber(ids) {
         if (!ids || !ids.length) return 0

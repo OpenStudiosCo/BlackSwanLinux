@@ -26,7 +26,7 @@ None of these need plasmashell. They read `kdeglobals` and listen on the session
 | [Breeze](https://invent.kde.org/plasma/breeze/-/tree/v6.6.7/colors) | Source colour schemes and the widget style for KDE applications | `breeze`, `kde-style-breeze` | LGPL-2.0-or-later |
 | [plasma-workspace](https://invent.kde.org/plasma/plasma-workspace/-/blob/v6.6.7/kcms/colors/colorsapplicator.cpp) | `plasma-apply-colorscheme`, which applies a scheme and the accent colour | `plasma-workspace` | LGPL-2.0-or-later |
 
-`XDG_CURRENT_DESKTOP=KDE` selects the platform theme. For a `QGuiApplication` such as the shell it chooses the `org.kde.breeze` Qt Quick Controls style. The `KDE/widgetStyle` setting applies only to Qt Widgets applications.
+`XDG_CURRENT_DESKTOP` containing `KDE` selects the platform theme. Nested and installed Black Swan sessions use `BlackSwan:KDE`. For a `QGuiApplication` such as the shell it chooses the `org.kde.breeze` Qt Quick Controls style. The `KDE/widgetStyle` setting applies only to Qt Widgets applications.
 
 [KColorSchemeManager](https://invent.kde.org/frameworks/kcolorscheme/-/blob/v6.24.0/src/kcolorschememanager.cpp) changes the scheme of one application. A session-wide change goes through `plasma-apply-colorscheme`, so the shell uses that.
 

@@ -16,7 +16,7 @@ Follow the asset policy in [docs/design/assets.md](docs/design/assets.md). Do no
 
 ## Screenshots
 
-Milestones that change the visible desktop must refresh the matching files in `docs/screenshots/` after the new appearance has been reviewed. Keep the stable filenames `desktop.png`, `live-previews.png`, `window-controls.png`, `reflow.png`, `presentation-preferences.png`, `quick-settings.png` and `services.png`. Additional public files may include `desktop-1280x720.png`, `desktop-light.png`, `settings.png` and `performance.png`. M3.6.2 reliability evidence lives under `experiments/m3.6.2-results/`.
+Milestones that change the visible desktop must refresh the matching files in `docs/screenshots/` after the new appearance has been reviewed. Keep the stable filenames `desktop.png`, `live-previews.png`, `window-controls.png`, `reflow.png`, `presentation-preferences.png`, `quick-settings.png` and `services.png`. Additional public files may include `desktop-1280x720.png`, `desktop-light.png`, `settings.png` and `performance.png`. M3.6.2 reliability evidence lives under `experiments/m3.6.2-results/`. M3.7 capability evidence lives under `experiments/m3.7-results/`.
 
 Public product screenshots, acceptance evidence and regression screenshots are separate. Capture public shots from the running native nested desktop with repository content in Kate, Dolphin and Konsole. Do not use mockups, composites, OpenGL workloads, debug badges or invented system information. The capture workflow is in [docs/development/environment.md](docs/development/environment.md#screenshots).
 

@@ -287,7 +287,7 @@ class Session:
             cmd += ["--virtual"] if a.headless else ["--wayland-display", host]
             info = RUNTIME / "session.env"
             cmd += [str(HERE / "lib/report-session.sh")]
-            self.env["XDG_CURRENT_DESKTOP"] = comp_env["XDG_CURRENT_DESKTOP"] = "KDE"
+            self.env["XDG_CURRENT_DESKTOP"] = comp_env["XDG_CURRENT_DESKTOP"] = "BlackSwan:KDE"
             # KWin 6.6 looks up desktop entries through the application menu.
             self.env["XDG_MENU_PREFIX"] = comp_env["XDG_MENU_PREFIX"] = "plasma-"
             proc = self.spawn("compositor", cmd, comp_env)

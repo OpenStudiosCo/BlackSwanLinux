@@ -59,7 +59,7 @@ private Q_SLOTS:
     {
         QTest::addColumn<QString>("path");
         for (const char *name : {"ScheduledShell.qml", "qml/ScheduledBar.qml", "qml/ScheduledCell.qml",
-                                 "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/StreamGraveyard.qml", "qml/TestChannel.qml",
+                                 "qml/CaptureView.qml", "qml/StreamGraveyard.qml", "qml/TestChannel.qml",
                                  "qml/ServicesButton.qml", "qml/ServicesDrawer.qml", "PresentationShell.qml",
                                  "qml/PresentationBar.qml", "qml/PresentationCell.qml",
                                  "qml/PresentationControls.qml", "qml/WindowControl.qml",
@@ -68,7 +68,7 @@ private Q_SLOTS:
             QTest::newRow(name) << Shell + QLatin1Char('/') + QLatin1String(name);
         for (const char *name : {"ThemeIcon.qml", "ThemeMenu.qml", "ThemeReview.qml"})
             QTest::newRow(name) << Theme + QLatin1Char('/') + QLatin1String(name);
-        for (const char *name : {"KWinAdapter.qml", "KWinWindow.qml", "KWinPreview.qml"})
+        for (const char *name : {"KWinAdapter.qml", "KWinWindow.qml", "KWinPreview.qml", "CaptureStream.qml"})
             QTest::newRow(name) << Adapter + QStringLiteral("/BlackSwan/") + QLatin1String(name);
     }
 
@@ -118,7 +118,7 @@ private Q_SLOTS:
     void createsCaptureStream()
     {
         PreviewCapture capture;
-        auto stream = create(Shell + QStringLiteral("/qml/CaptureStream.qml"),
+        auto stream = create(Adapter + QStringLiteral("/BlackSwan/CaptureStream.qml"),
                              {{QStringLiteral("capture"), QVariant::fromValue(&capture)},
                               {QStringLiteral("generation"), 1},
                               {QStringLiteral("windowId"), QString()}});

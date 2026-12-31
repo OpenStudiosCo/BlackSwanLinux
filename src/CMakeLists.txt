@@ -21,6 +21,22 @@ find_path(PIPEWIRE_INCLUDE_DIR pipewire/pipewire.h PATH_SUFFIXES pipewire-0.3 RE
 find_path(SPA_INCLUDE_DIR spa/param/props.h PATH_SUFFIXES spa-0.2 REQUIRED)
 find_library(PIPEWIRE_LIBRARY pipewire-0.3 REQUIRED)
 
+# Host installs of libkf6service-dev place headers in /usr. When those headers
+# are absent, a local extract of the same -dev packages may live in build/kf6-dev.
+if(NOT EXISTS "/usr/include/KF6/KService/KService")
+  set(_blackswan_kservice_dev "${CMAKE_CURRENT_SOURCE_DIR}/../build/kf6-dev/usr")
+  if(EXISTS "${_blackswan_kservice_dev}/include/KF6/KService/KService")
+    list(PREPEND CMAKE_PREFIX_PATH "${_blackswan_kservice_dev}")
+  endif()
+endif()
+find_package(KF6Service REQUIRED)
+
+set(BLACKSWAN_SERVICE_SOURCES
+    services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
+    services/systemmonitor.cpp services/wallpaper.cpp
+    lib/capabilities/applicationidentity.cpp lib/capabilities/applicationcatalogue.cpp
+    platform/kde/applications/kservicecatalogue.cpp platform/kde/applications/shortcuts.cpp
+    platform/fake/fixturecatalogue.cpp platform/fake/fakesystemmonitor.cpp)
 set(BLACKSWAN_TRAY_SOURCES
     platform/linux/session/desktopsession.cpp
     platform/linux/audio/audioprovider.cpp
@@ -32,17 +48,17 @@ set(BLACKSWAN_TRAY_SOURCES
     platform/linux/statusnotifier/statusnotifierhost.cpp
     platform/fake/faketray.cpp)
 set(BLACKSWAN_TRAY_INCLUDES
-    lib/capture lib/presentation lib/config services platform/kde/theme
+    lib/capture lib/presentation lib/config lib/capabilities services
+    platform/kde/theme platform/kde/applications
     platform/linux/session platform/linux/audio platform/linux/network
     platform/linux/power platform/linux/statusnotifier platform/fake)
 
 add_executable(blackswan-shell shell/main.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
-               lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/inventory.cpp
-               services/launcher.cpp services/systemmonitor.cpp services/wallpaper.cpp
+               lib/capture/harness.cpp ${BLACKSWAN_SERVICE_SOURCES}
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(blackswan-shell PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
-target_link_libraries(blackswan-shell PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire KF6::ConfigCore KF6::ColorScheme ${PIPEWIRE_LIBRARY})
+target_link_libraries(blackswan-shell PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire KF6::ConfigCore KF6::ColorScheme KF6::Service ${PIPEWIRE_LIBRARY})
 
 if(NOT BLACKSWAN_TESTS)
   return()
@@ -68,9 +84,12 @@ target_link_libraries(test_kpipewire PRIVATE Qt6::Quick Qt6::Test K::KPipeWire)
 add_test(NAME kpipewire COMMAND test_kpipewire)
 set_tests_properties(kpipewire PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
-add_executable(test_services ${BLACKSWAN_TESTS_DIR}/test_services.cpp services/desktopfile.cpp services/catalog.cpp services/inventory.cpp services/launcher.cpp services/wallpaper.cpp)
-target_include_directories(test_services PRIVATE services)
-target_link_libraries(test_services PRIVATE Qt6::Gui Qt6::Test)
+add_executable(test_services ${BLACKSWAN_TESTS_DIR}/test_services.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp services/wallpaper.cpp
+               lib/capabilities/applicationidentity.cpp lib/capabilities/applicationcatalogue.cpp
+               platform/kde/applications/kservicecatalogue.cpp platform/kde/applications/shortcuts.cpp
+               platform/fake/fixturecatalogue.cpp)
+target_include_directories(test_services PRIVATE ${BLACKSWAN_TRAY_INCLUDES})
+target_link_libraries(test_services PRIVATE Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore KF6::Service)
 add_test(NAME services COMMAND test_services)
 
 add_executable(test_presentation ${BLACKSWAN_TESTS_DIR}/test_presentation.cpp)
@@ -84,15 +103,24 @@ target_link_libraries(test_config PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME config COMMAND test_config)
 set_tests_properties(config PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+add_executable(test_capabilities ${BLACKSWAN_TESTS_DIR}/test_capabilities.cpp
+               lib/capabilities/applicationidentity.cpp lib/capabilities/applicationcatalogue.cpp
+               platform/fake/fixturecatalogue.cpp platform/fake/fakesystemmonitor.cpp
+               services/systemmonitor.cpp services/desktopfile.cpp
+               lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp)
+target_include_directories(test_capabilities PRIVATE ${BLACKSWAN_TRAY_INCLUDES})
+target_link_libraries(test_capabilities PRIVATE Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore KF6::ColorScheme)
+add_test(NAME capabilities COMMAND test_capabilities)
+set_tests_properties(capabilities PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # Needs the installed QML modules, so it is run on request.
 add_executable(test_qml ${BLACKSWAN_TESTS_DIR}/test_qml.cpp lib/capture/runtime.cpp lib/capture/lockwatcher.cpp lib/capture/pipewirebridge.cpp
-               lib/capture/harness.cpp services/desktopfile.cpp services/catalog.cpp services/inventory.cpp
-               services/launcher.cpp services/systemmonitor.cpp services/wallpaper.cpp
+               lib/capture/harness.cpp ${BLACKSWAN_SERVICE_SOURCES}
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(test_qml PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
 target_compile_definitions(test_qml PRIVATE BLACKSWAN_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/..")
-target_link_libraries(test_qml PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire KF6::ConfigCore KF6::ColorScheme ${PIPEWIRE_LIBRARY})
+target_link_libraries(test_qml PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire KF6::ConfigCore KF6::ColorScheme KF6::Service ${PIPEWIRE_LIBRARY})
 
 add_executable(test_tray ${BLACKSWAN_TESTS_DIR}/test_tray.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(test_tray PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})

@@ -1,0 +1,94 @@
+// Checks capability identity, substitutability and missing-provider states.
+#include "applicationidentity.h"
+#include "desktopconfig.h"
+#include "fakesystemmonitor.h"
+#include "fixturecatalogue.h"
+#include "systemmonitor.h"
+#include "themesession.h"
+
+#include <QGuiApplication>
+#include <QTemporaryDir>
+#include <QTest>
+
+class TestCapabilities : public QObject
+{
+    Q_OBJECT
+
+private Q_SLOTS:
+    void desktopEntryIdentityIsDistinctFromHandlesAndShortcuts()
+    {
+        QCOMPARE(applicationIdentity(QStringLiteral("org.kde.konsole.desktop")), QStringLiteral("org.kde.konsole"));
+        QVERIFY(isDesktopEntryIdentity(QStringLiteral("org.kde.konsole")));
+        QVERIFY(isCompositorHandle(QStringLiteral("550e8400-e29b-41d4-a716-446655440000")));
+        QVERIFY(!isDesktopEntryIdentity(QStringLiteral("550e8400-e29b-41d4-a716-446655440000")));
+        QCOMPARE(applicationIdentity(QStringLiteral("konsole")), QStringLiteral("konsole"));
+    }
+
+    void fixtureCatalogueReportsUnavailableRatherThanEmpty()
+    {
+        FixtureCatalogue catalogue;
+        catalogue.setEntries({QVariantMap{{QStringLiteral("id"), QStringLiteral("org.example.app")},
+                                          {QStringLiteral("name"), QStringLiteral("Example")},
+                                          {QStringLiteral("kind"), QStringLiteral("graphical")}}});
+        QVERIFY(catalogue.available());
+        QCOMPARE(catalogue.programs().size(), 1);
+        catalogue.setUnavailable(QStringLiteral("cache failed"));
+        QVERIFY(!catalogue.available());
+        QCOMPARE(catalogue.error(), QStringLiteral("cache failed"));
+        QCOMPARE(catalogue.programs().size(), 1);
+    }
+
+    void fakeSystemMonitorKeepsMissingProvidersDistinct()
+    {
+        FakeSystemMonitor monitor;
+        QVERIFY(!monitor.sampling());
+        monitor.setSampling(true);
+        QVERIFY(monitor.sampling());
+        monitor.setSystemdAvailable(false);
+        QVERIFY(!monitor.systemdAvailable());
+        QVERIFY(monitor.units().isEmpty());
+        monitor.setProcessesAvailable(false);
+        QVERIFY(!monitor.processesAvailable());
+        QVERIFY(monitor.processes().isEmpty());
+    }
+
+    void productionMonitorDoesNotSampleUntilAsked()
+    {
+        SystemMonitor monitor;
+        QVERIFY(!monitor.sampling());
+        QVERIFY(monitor.processes().isEmpty());
+        monitor.refresh();
+        QVERIFY(monitor.processesAvailable());
+        QVERIFY(monitor.resourcesAvailable());
+        QVERIFY(monitor.processes().size() > 0);
+    }
+
+    void configurationOwnershipStaysSplit()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        DesktopConfig config;
+        config.setPath(dir.filePath(QStringLiteral("desktop.toml")));
+        QVERIFY(config.loaded());
+        QCOMPARE(config.applicationId(QStringLiteral("org.kde.kate.desktop")), QStringLiteral("org.kde.kate"));
+        QVERIFY(config.animations());
+        ThemeSession session;
+        QVERIFY(session.animationDurationFactor() >= 0);
+        QCOMPARE(session.reducedMotion(), session.animationDurationFactor() <= 0);
+    }
+};
+
+int main(int argc, char **argv)
+{
+    QTemporaryDir home;
+    qputenv("HOME", home.path().toLocal8Bit());
+    qputenv("XDG_CONFIG_HOME", home.filePath(QStringLiteral("config")).toLocal8Bit());
+    qputenv("XDG_DATA_HOME", home.filePath(QStringLiteral("data")).toLocal8Bit());
+    qputenv("XDG_CACHE_HOME", home.filePath(QStringLiteral("cache")).toLocal8Bit());
+    qputenv("QT_QPA_PLATFORM", "offscreen");
+    QGuiApplication app(argc, argv);
+    TestCapabilities test;
+    return QTest::qExec(&test, argc, argv);
+}
+
+#include "test_capabilities.moc"

@@ -441,6 +441,18 @@ def boundaries():
     check("controller_boundary", not re.search(r"org\.kde|kwinrc|kdeglobals|QDBus", controller))
     view = (shell / "qml/CaptureView.qml").read_text()
     check("capture_boundary", not re.search(r"usingDmaBuf|source\.streamSize|source\.ready", view))
+    presentation_leaks = []
+    for path in [*sorted((shell / "qml").glob("*.qml")), shell / "PresentationShell.qml"]:
+        text = path.read_text()
+        if re.search(r"org\.kde\.taskmanager|org\.kde\.pipewire|KService|KSycoca|systemd1|launchFile\(", text):
+            presentation_leaks.append(path.name)
+        if path.name == "ServicesWindow.qml" and "org.kde.kirigami" in text:
+            presentation_leaks.append(path.name + ":kirigami")
+        if path.name == "CaptureView.qml" and "CaptureStream" in text:
+            presentation_leaks.append("CaptureView.qml:CaptureStream")
+    check("presentation_capability_boundary", not presentation_leaks, leaks=presentation_leaks)
+    services = (shell / "qml/ServicesWindow.qml").read_text()
+    check("services_launch_by_id", "launchApplication" in services and "launchFile" not in services)
     tray_leaks = []
     for path in (shell / "qml/SystemTray.qml", shell / "qml/QuickSettings.qml", shell / "qml/TaskbarConfig.qml"):
         text = path.read_text()

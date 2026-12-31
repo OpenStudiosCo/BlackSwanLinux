@@ -43,6 +43,7 @@ Rectangle {
         anchors.fill: parent
         anchors.margins: 4
         capture: cell.capture
+        streamFactory: cell.bar.adapter.captureStream
         opacity: cell.capture.content === "cached" || cell.capture.content === "stale" ? 0.6 : 1
     }
 

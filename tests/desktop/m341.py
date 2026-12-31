@@ -546,7 +546,7 @@ def regression(args):
     m32.result_files.reserve_or_exit(out, "regression.json")
     summary = {}
     units = {}
-    for name in ("capture", "lock", "kpipewire", "services", "presentation", "config", "tray"):
+    for name in ("capture", "lock", "kpipewire", "services", "presentation", "config", "tray", "capabilities"):
         r = subprocess.run([str(ROOT / f"build/custom-shell/test_{name}")], capture_output=True, text=True,
                            env=dict(os.environ, QT_QPA_PLATFORM="offscreen"))
         units[name] = {"ok": r.returncode == 0}
