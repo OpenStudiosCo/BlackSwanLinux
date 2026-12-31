@@ -20,6 +20,8 @@ Window {
     property bool managerOpen: false
     readonly property var session: DesktopSession
     readonly property var desktopSurface: desktop
+    // Composition supplies the window adapter. Tests inject a fixture adapter.
+    property var adapter: null
 
     visible: true
     flags: Qt.FramelessWindowHint
@@ -76,9 +78,13 @@ Window {
         id: look
     }
 
-    KWinAdapter {
-        id: kwinAdapter
+    Loader {
+        id: platformAdapter
+        active: shell.adapter === null
+        source: Qt.resolvedUrl("../platform/kwin/qml/BlackSwan/KWinAdapter.qml")
     }
+
+    readonly property var windowAdapter: adapter !== null ? adapter : platformAdapter.item
 
     readonly property var desktopConfig: DesktopConfig
 
@@ -136,13 +142,31 @@ Window {
         return rows
     }
 
+    function launchOperation(kind, id, arg) {
+        var ok = false
+        if (kind === "application") ok = launcher.launchApplication(id)
+        else if (kind === "terminal") ok = launcher.launchTerminal(id || "")
+        else if (kind === "preferred") ok = launcher.launchPreferred(id, arg || "")
+        else if (kind === "resource") ok = launcher.openResource(id)
+        else if (kind === "new") ok = launcher.openNewWindow(id)
+        else if (kind === "action") ok = launcher.invokeAction(id, arg)
+        return {
+            ok: ok,
+            kind: kind,
+            id: id,
+            preferred: launcher.preferredApplication(id || kind),
+            terminal: launcher.preferredApplication("terminal"),
+            files: launcher.preferredApplication("filemanager")
+        }
+    }
+
     function desktopAction(id) {
         if (id === "wallpaper") { openManager("Settings"); manager.panel = "Wallpaper" }
         else if (id === "appearance") { openManager("Settings"); manager.panel = "Appearance" }
         else if (id === "display") session.openSettings("kcm_kscreen")
         else if (id === "taskbar") { openManager("Settings"); manager.panel = "Taskbar" }
-        else if (id === "terminal") launchApplication("konsole")
-        else if (id === "files") launchApplication("dolphin")
+        else if (id === "terminal") launcher.launchTerminal()
+        else if (id === "files") launcher.launchPreferred("filemanager")
         else if (id === "services") openManager("Overview")
         desktop.desktopMenu.visible = false
     }
@@ -582,7 +606,7 @@ Window {
             cellSpacing: desktopConfig.cellSpacing
             width: Math.max(0, parent.width - x - tray.width - 16 - chrome.debugWidth)
             availableWidth: shell.width - x - tray.width - 16 - chrome.debugWidth
-            adapter: kwinAdapter
+            adapter: shell.windowAdapter
 
             config: shell.desktopConfig
             output: outputOf(Qt.rect(shell.Screen.virtualX, shell.Screen.virtualY, 0, 0))

@@ -90,6 +90,10 @@
       "libkf6service6",
       "libkf6service-bin"
     ],
+    "application-launch": [
+      "libkf6kiogui6",
+      "libkf6kiocore6"
+    ],
     "cxx-toolchain": [
       "g++",
       "cmake",
@@ -116,6 +120,9 @@
     ],
     "service-development": [
       "libkf6service-dev"
+    ],
+    "launch-development": [
+      "libkf6kio-dev"
     ],
     "test-bus": [
       "dbus-daemon"

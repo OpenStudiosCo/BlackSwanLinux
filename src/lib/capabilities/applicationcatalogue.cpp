@@ -11,6 +11,10 @@ void ApplicationCatalogue::refresh()
 {
 }
 
+void ApplicationCatalogue::setSearchPaths(const QStringList &)
+{
+}
+
 QVariantMap ApplicationCatalogue::application(const QString &id) const
 {
     const QString key = applicationIdentity(id);
@@ -38,6 +42,11 @@ QVariantList ApplicationCatalogue::search(const QString &query) const
             matched << item;
     }
     return matched;
+}
+
+bool ApplicationCatalogue::contains(const QString &id) const
+{
+    return !application(id).isEmpty();
 }
 
 QVariantMap ApplicationCatalogue::launchRecord(const QString &id) const

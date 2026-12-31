@@ -109,6 +109,10 @@ ScheduledBar {
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
             return { ok: true, menu: bar.servicesHost.desktopSurface.desktopMenu.visible, treatment: bar.servicesHost.desktopConfig.treatment,
                      height: bar.servicesHost.desktopConfig.taskbarHeight }
+        case "launch":
+            if (!bar.servicesHost || !bar.servicesHost.launchOperation)
+                return { ok: false, error: "launch unavailable" }
+            return bar.servicesHost.launchOperation(id, arg, "")
         case "theme":
             var applied = true
             if (id === "scheme") applied = Theme.session.applyColorScheme(arg)

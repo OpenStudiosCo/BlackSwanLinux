@@ -5,8 +5,9 @@
 #include "pipewirebridge.h"
 #include "runtime.h"
 #include "catalog.h"
+#include "kpreferredapplications.h"
 #include "kservicecatalogue.h"
-#include "launcher.h"
+#include "productionlauncher.h"
 #include "systemmonitor.h"
 #include "wallpaper.h"
 #include "controller.h"
@@ -30,7 +31,8 @@ inline void registerCaptureTypes()
     qmlRegisterType<ApplicationCatalog>("BlackSwan.Services", 1, 0, "ApplicationCatalog");
     qmlRegisterType<KServiceCatalogue>("BlackSwan.Services", 1, 0, "ApplicationCatalogue");
     qmlRegisterType<KServiceCatalogue>("BlackSwan.Services", 1, 0, "ApplicationInventory");
-    qmlRegisterType<ApplicationLauncher>("BlackSwan.Services", 1, 0, "ApplicationLauncher");
+    qmlRegisterType<ProductionLauncher>("BlackSwan.Services", 1, 0, "ApplicationLauncher");
+    qmlRegisterType<KPreferredApplications>("BlackSwan.Services", 1, 0, "PreferredApplications");
     qmlRegisterType<SystemMonitor>("BlackSwan.Services", 1, 0, "SystemMonitor");
     qmlRegisterType<WallpaperLibrary>("BlackSwan.Services", 1, 0, "WallpaperLibrary");
     qmlRegisterType<PresentationController>("BlackSwan.Presentation", 1, 0, "PresentationController");

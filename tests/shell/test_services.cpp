@@ -2,12 +2,17 @@
 #include "catalog.h"
 #include "desktopfile.h"
 #include "fixturecatalogue.h"
+#include "fixturelaunchbackend.h"
+#include "fixturepreferredapplications.h"
+#include "kiolaunchbackend.h"
+#include "kpreferredapplications.h"
 #include "kservicecatalogue.h"
 #include "launcher.h"
 
 #include <QDir>
 #include <QFile>
 #include <QGuiApplication>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -40,6 +45,9 @@ private Q_SLOTS:
         qputenv("XDG_DATA_HOME", m_data.path().toUtf8());
         qputenv("XDG_DATA_DIRS", m_data.path().toUtf8());
         qputenv("XDG_CACHE_HOME", m_data.filePath(QStringLiteral("cache")).toUtf8());
+        qputenv("XDG_CONFIG_HOME", m_data.filePath(QStringLiteral("config")).toUtf8());
+        writeEntry(QStringLiteral("org.example.cli"),
+                   QStringLiteral("[Desktop Entry]\nType=Application\nName=CLI\nExec=/usr/bin/true\nTerminal=true\n"));
     }
 
     void parsesExecFieldCodes()
@@ -82,6 +90,7 @@ private Q_SLOTS:
                 || !catalogue.application(QStringLiteral("kde-org.example.nested")).isEmpty());
         QVERIFY(!catalogue.application(QStringLiteral("org.kde.konsole")).contains(QStringLiteral("path")));
         QVERIFY(!catalogue.application(QStringLiteral("org.kde.konsole")).contains(QStringLiteral("exec")));
+        QVERIFY(!catalogue.launchRecord(QStringLiteral("org.kde.konsole")).contains(QStringLiteral("exec")));
 
         ApplicationCatalog catalog;
         catalog.setCatalogue(&catalogue);
@@ -91,6 +100,7 @@ private Q_SLOTS:
         for (const QVariant &value : catalog.applications())
             ids << value.toMap().value(QStringLiteral("id")).toString();
         QCOMPARE(ids, QStringList({QStringLiteral("konsole"), QStringLiteral("systemsettings"), QStringLiteral("kate")}));
+        QVERIFY(!catalogue.application(QStringLiteral("org.example.cli")).isEmpty());
         QCOMPARE(catalog.application(QStringLiteral("konsole")).value(QStringLiteral("name")).toString(), QStringLiteral("Konsole"));
         QCOMPARE(catalog.application(QStringLiteral("kate")).value(QStringLiteral("name")).toString(), QStringLiteral("KWrite"));
         QVERIFY(catalog.application(QStringLiteral("dolphin")).isEmpty());
@@ -98,6 +108,16 @@ private Q_SLOTS:
         QVERIFY(catalog.application(QStringLiteral("mpv")).isEmpty());
         QVERIFY(catalog.application(QStringLiteral("gl-cube")).isEmpty());
         QVERIFY(!catalog.application(QStringLiteral("konsole")).contains(QStringLiteral("exec")));
+        QCOMPARE(catalog.desktopIdentity(QStringLiteral("konsole")), QStringLiteral("org.kde.konsole"));
+    }
+
+    void listsTerminalApplicationsWithoutRequiringKonsole()
+    {
+        KServiceCatalogue catalogue;
+        catalogue.setSearchPaths({m_data.filePath(QStringLiteral("applications"))});
+        QVERIFY(!catalogue.application(QStringLiteral("org.example.cli")).isEmpty());
+        QCOMPARE(catalogue.application(QStringLiteral("org.example.cli")).value(QStringLiteral("kind")).toString(),
+                 QStringLiteral("terminal"));
     }
 
     void readsNewWindowActions()
@@ -114,8 +134,10 @@ private Q_SLOTS:
 
         KServiceCatalogue catalogue;
         catalogue.setSearchPaths({m_data.filePath(QStringLiteral("applications"))});
+        KioLaunchBackend backend;
         ApplicationLauncher launcher;
         launcher.setCatalogue(&catalogue);
+        launcher.setBackend(&backend);
         QVERIFY(launcher.canOpenNewWindow(QStringLiteral("org.kde.konsole")));
         QVERIFY(!launcher.canOpenNewWindow(QStringLiteral("org.example.single")));
     }
@@ -129,36 +151,96 @@ private Q_SLOTS:
         ApplicationCatalog catalog;
         catalog.setCatalogue(&catalogue);
         catalog.setWorkloadBinary(QStringLiteral("/no/such/glwork"));
+        KioLaunchBackend backend;
         ApplicationLauncher launcher;
         launcher.setCatalog(&catalog);
         launcher.setCatalogue(&catalogue);
+        launcher.setBackend(&backend);
         QVERIFY(!launcher.launch(QStringLiteral("firefox")));
         QVERIFY(launcher.launch(QStringLiteral("konsole")));
         QVERIFY(launcher.launchApplication(QStringLiteral("org.kde.konsole")));
     }
 
-    void fixtureCatalogueCanReplaceProductionAdapter()
+    void fixtureCatalogueAndLauncherReplaceIndependently()
     {
         FixtureCatalogue fixture;
         fixture.setEntries({QVariantMap{{QStringLiteral("id"), QStringLiteral("org.example.fixture")},
                                         {QStringLiteral("name"), QStringLiteral("Fixture")},
                                         {QStringLiteral("comment"), QString()},
                                         {QStringLiteral("icon"), QStringLiteral("application-x-executable")},
-                                        {QStringLiteral("kind"), QStringLiteral("graphical")}}},
-                           {{QStringLiteral("org.example.fixture"),
-                             QVariantMap{{QStringLiteral("kind"), QStringLiteral("desktop")},
-                                         {QStringLiteral("exec"), QStringLiteral("/bin/true")},
-                                         {QStringLiteral("terminal"), false}}}});
+                                        {QStringLiteral("kind"), QStringLiteral("graphical")}}});
+        FixtureLaunchBackend backend;
+        backend.setLaunchable({QStringLiteral("org.example.fixture")});
         ApplicationCatalog catalog;
         catalog.setCatalogue(&fixture);
         catalog.setWorkloadBinary(QStringLiteral("/no/such/glwork"));
         QCOMPARE(fixture.search(QStringLiteral("fix")).size(), 1);
         ApplicationLauncher launcher;
         launcher.setCatalogue(&fixture);
+        launcher.setBackend(&backend);
         QVERIFY(launcher.launchApplication(QStringLiteral("org.example.fixture")));
+        QCOMPARE(backend.launched(), QStringList({QStringLiteral("org.example.fixture")}));
         fixture.setUnavailable(QStringLiteral("fixture failed"));
         QVERIFY(!fixture.available());
         QVERIFY(!launcher.launchApplication(QStringLiteral("org.example.fixture")));
+        QVERIFY(fixture.error() == QLatin1String("fixture failed"));
+    }
+
+    void preferredTerminalHonoursFixtureAndUnavailableState()
+    {
+        FixturePreferredApplications preferred;
+        preferred.setApplication(QStringLiteral("terminal"), QStringLiteral("org.example.term"));
+        preferred.setApplication(QStringLiteral("filemanager"), QStringLiteral("org.example.files"));
+        FixtureLaunchBackend backend;
+        backend.setLaunchable({QStringLiteral("org.example.term"), QStringLiteral("org.example.files")});
+        FixtureCatalogue fixture;
+        fixture.setEntries({QVariantMap{{QStringLiteral("id"), QStringLiteral("org.example.term")},
+                                        {QStringLiteral("name"), QStringLiteral("Term")},
+                                        {QStringLiteral("kind"), QStringLiteral("graphical")}},
+                            QVariantMap{{QStringLiteral("id"), QStringLiteral("org.example.files")},
+                                        {QStringLiteral("name"), QStringLiteral("Files")},
+                                        {QStringLiteral("kind"), QStringLiteral("graphical")}}});
+        ApplicationLauncher launcher;
+        launcher.setCatalogue(&fixture);
+        launcher.setPreferred(&preferred);
+        launcher.setBackend(&backend);
+        QCOMPARE(launcher.preferredApplication(QStringLiteral("terminal")), QStringLiteral("org.example.term"));
+        QVERIFY(launcher.launchTerminal(QStringLiteral("/tmp")));
+        QCOMPARE(backend.lastTerminalDirectory(), QStringLiteral("/tmp"));
+        QVERIFY(launcher.launchPreferred(QStringLiteral("filemanager")));
+        preferred.setUnavailable(QStringLiteral("preferences failed"));
+        QVERIFY(!launcher.launchTerminal());
+        QVERIFY(!preferred.available());
+        QCOMPARE(preferred.application(QStringLiteral("terminal")), QString());
+    }
+
+    void kdePreferredTerminalReadsNativeConfiguration()
+    {
+        QDir().mkpath(m_data.filePath(QStringLiteral("config")));
+        QFile globals(m_data.filePath(QStringLiteral("config/kdeglobals")));
+        QVERIFY(globals.open(QIODevice::WriteOnly | QIODevice::Text));
+        globals.write("[General]\nTerminalApplication=org.example.term\n");
+        globals.close();
+        KPreferredApplications preferred;
+        QCOMPARE(preferred.application(QStringLiteral("terminal")), QStringLiteral("org.example.term"));
+    }
+
+    void launchFailuresAreReported()
+    {
+        FixtureCatalogue fixture;
+        fixture.setEntries({QVariantMap{{QStringLiteral("id"), QStringLiteral("org.example.fixture")},
+                                        {QStringLiteral("name"), QStringLiteral("Fixture")},
+                                        {QStringLiteral("kind"), QStringLiteral("graphical")}}});
+        FixtureLaunchBackend backend;
+        backend.setLaunchable({QStringLiteral("org.example.fixture")});
+        backend.setFailing(QStringLiteral("org.example.fixture"), QStringLiteral("activation failed"));
+        ApplicationLauncher launcher;
+        launcher.setCatalogue(&fixture);
+        launcher.setBackend(&backend);
+        QSignalSpy failed(&launcher, &ApplicationLauncher::failed);
+        QVERIFY(launcher.launchApplication(QStringLiteral("org.example.fixture")));
+        QCOMPARE(failed.size(), 1);
+        QCOMPARE(failed.constFirst().at(1).toString(), QStringLiteral("activation failed"));
     }
 };
 

@@ -4,8 +4,6 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QLocale>
-#include <QProcess>
-#include <QProcessEnvironment>
 #include <QStandardPaths>
 #include <QTextStream>
 
@@ -231,71 +229,4 @@ QString findDesktopFile(const QString &desktopId)
             return path;
     }
     return {};
-}
-
-namespace {
-
-bool newWindowActionName(const QString &name)
-{
-    return name.compare(QLatin1String("WindowNew"), Qt::CaseInsensitive) == 0
-           || (name.startsWith(QLatin1String("new"), Qt::CaseInsensitive)
-               && name.endsWith(QLatin1String("window"), Qt::CaseInsensitive));
-}
-
-bool commandAvailable(const QString &exec)
-{
-    const QStringList command = desktopExecCommand(exec);
-    return !command.isEmpty() && !findExecutable(command.constFirst()).isEmpty();
-}
-
-} // namespace
-
-QString desktopNewWindowExec(const DesktopEntry &entry)
-{
-    for (const QString &action : entry.actions) {
-        if (newWindowActionName(action) && entry.actionExec.contains(action))
-            return entry.actionExec.value(action);
-    }
-    for (auto it = entry.actionExec.constBegin(); it != entry.actionExec.constEnd(); ++it) {
-        if (newWindowActionName(it.key()))
-            return it.value();
-    }
-    return {};
-}
-
-bool desktopCanOpenNewWindow(const DesktopEntry &entry)
-{
-    if (entry.path.isEmpty() || entry.hidden || entry.noDisplay || entry.singleMainWindow)
-        return false;
-    if (!entry.type.isEmpty() && entry.type != QLatin1String("Application"))
-        return false;
-    const QString action = desktopNewWindowExec(entry);
-    if (!action.isEmpty())
-        return commandAvailable(action);
-    return commandAvailable(entry.exec);
-}
-
-bool startCommand(const QStringList &command, const QString &workingDirectory)
-{
-    QStringList args = command;
-    if (args.isEmpty())
-        return false;
-    const QString program = findExecutable(args.takeFirst());
-    if (program.isEmpty())
-        return false;
-    QProcess process;
-    process.setProgram(program);
-    process.setArguments(args);
-    if (!workingDirectory.isEmpty())
-        process.setWorkingDirectory(workingDirectory);
-    QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-    if (env.value(QStringLiteral("QT_QPA_PLATFORM")).isEmpty())
-        env.insert(QStringLiteral("QT_QPA_PLATFORM"), QStringLiteral("wayland"));
-    process.setProcessEnvironment(env);
-    return process.startDetached();
-}
-
-bool startDesktopCommand(const QString &exec, const QString &workingDirectory)
-{
-    return startCommand(desktopExecCommand(exec), workingDirectory);
 }

@@ -1,10 +1,10 @@
 # Desktop capabilities
 
-M3.7 draws a Black Swan boundary around the desktop functions the production shell already uses. Presentation and domain code consume Black Swan contracts. KDE, KWin, Qt, PipeWire, FreeDesktop, systemd and Ubuntu implement those contracts.
+M3.7 drew a Black Swan boundary around the desktop functions the production shell already uses. M3.7.1 completes the remaining launch, preference and composition work. Presentation and domain code consume Black Swan contracts. KDE, KWin, Qt, PipeWire, FreeDesktop, systemd and Ubuntu implement those contracts.
 
 The principle is: custom experience, native infrastructure, replaceable integrations.
 
-Cygnet presentation, capture scheduling, Services UX and `desktop.toml` stay Black Swan responsibilities. Discovery, appearance, tray providers, window listing and capture streams go through adapters.
+Cygnet presentation, capture scheduling, Services UX and `desktop.toml` stay Black Swan responsibilities. Discovery, launching, preferred applications, appearance, tray providers, window listing and capture streams go through adapters.
 
 ```mermaid
 flowchart TD
@@ -15,14 +15,26 @@ flowchart TD
   Native --> Distro["Ubuntu packages and provisioning"]
 ```
 
+## Dependency direction
+
+1. Black Swan presentation consumes identities, roles and adapter objects.
+2. Domain models and policies own shortcuts, workloads, Services UX and `desktop.toml`.
+3. Capability contracts define unavailable states and operation results.
+4. Platform implementations live under `src/platform/`.
+5. Native ecosystem infrastructure provides KService, KIO, KWin and FreeDesktop services.
+6. Distribution provisioning maps named requirements to Ubuntu packages.
+
+Presentation does not interpret desktop files, Exec field codes, D-Bus names, KService objects or Ubuntu package names.
+
 ## Capability matrix
 
 | Capability | Responsibilities | Contract | Adapter | Provider | Required | Optional | Unavailable | Tests | Portability |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Installed applications | Discover, search, identity | `ApplicationCatalogue` | `KServiceCatalogue` | KService / KSycoca | `libkf6service6`, `kbuildsycoca6` | kded for live cache updates | Failed load is unavailable, not empty | `unit:services` `unit:capabilities` `experience:programs_catalogue_lists_entries` | Replace the adapter; keep desktop-entry IDs |
 | Curated shortcuts | Black Swan shortcuts and workloads | `ApplicationCatalog` | Shortcut map | Catalogue | Catalogue | Workload binaries | Missing apps omitted | `unit:services` `capture:services_lists_available_apps` | Policy stays in Black Swan |
-| Launching | Start, new window, errors | `ApplicationLauncher` | QProcess + D-Bus activation | Session bus, Konsole | `konsole` for terminal apps | `org.freedesktop.Application` | Launch failure is reported | `unit:services` `desktop:services_row_click_launches` | Keep identity and error semantics |
-| Appearance | Scheme, accent, fonts, icons, reduced motion | `ThemeSession` | KConfig, KColorScheme, `plasma-apply-colorscheme` | `kdeglobals` | KConfig, colour-scheme tools | Third-party schemes | Last readable scheme | `theme:*` `persist:*` | Independent of plasmashell |
+| Launching | Start, new window, resources, terminal, errors | `ApplicationLauncher` | `KioLaunchBackend` | KIO jobs | `libkf6kiogui6`, `libkf6kiocore6` | D-Bus activation | Launch failure is reported | `unit:services` `launch:*` `desktop:services_row_click_launches` | Replace the backend; keep identity and error semantics |
+| Preferred applications | Terminal, file manager, browser, editor | `PreferredApplications` | `KPreferredApplications` | `kdeglobals`, mimeapps, KApplicationTrader | KConfig, KService | User overrides | Missing role is empty; failed provider is unavailable | `unit:services` `launch:launch_preferred_*` | Do not add a competing preference store |
+| Appearance | Scheme, accent, fonts, icons, reduced motion | `ThemeSession` | KConfig, KColorScheme, `plasma-apply-colorscheme` | `kdeglobals` | KConfig, colour-scheme tools | Third-party schemes | Last readable scheme | `theme:*` `persist:*` `launch:konsole_profile_*` | Independent of plasmashell |
 | Black Swan preferences | Taskbar, wallpaper, presentation | `DesktopConfig` | `desktop.toml` | Local file | Qt file I/O | None | Defaults | `unit:config` `controls:*` | Independent of KDE |
 | Processes and resources | On-demand sampling | `SystemMonitor` | `/proc` | Linux | `/proc` | None | Unreadable `/proc` is unavailable | `unit:capabilities` `experience:overview_reads_processes` | Linux-specific |
 | systemd units | List units; mutation refused when nested | `SystemMonitor` | systemd D-Bus | systemd | systemd user/system bus | Polkit in installed sessions | Nested dummy bus is unavailable | `experience:nested_systemd_does_not_invent_availability` | Installed-session validation outstanding |
@@ -48,35 +60,32 @@ Three identifiers remain distinct:
 
 ## Application discovery and launching
 
-Production discovery uses KService. The adapter still applies Black Swan listing policy: NoDisplay, Hidden, TryExec, missing executables, `X-BlackSwan-Internal`, terminal applications that need Konsole, and session visibility. Nested KWin and the installed session both expose KDE in `XDG_CURRENT_DESKTOP`; nested sessions now use `BlackSwan:KDE`, matching the installed session. KService splits that value on `:`, so `OnlyShowIn=KDE` remains visible.
+Production discovery uses KService. The adapter still applies Black Swan listing policy: NoDisplay, Hidden, TryExec, missing executables, `X-BlackSwan-Internal` and session visibility. Nested KWin and the installed session both expose KDE in `XDG_CURRENT_DESKTOP`; nested sessions use `BlackSwan:KDE`. Terminal applications are listed when their own executable is present. Listing no longer requires Konsole.
 
 The catalogue includes subdirectory desktop IDs and refreshes when KSycoca changes. `kbuildsycoca6` rebuilds the cache on demand. The nested session still does not start kded6.
 
-Launching stays in the Black Swan adapter. It resolves identity, wraps terminal applications in Konsole, honours new-window actions, and uses `org.freedesktop.Application` activation when a desktop entry is D-Bus activatable. Services launches Programs by application ID.
+Launching is a Black Swan capability. Consumers pass a stable identity, optional resources, a desktop action, a preferred role or a working directory. Production launching uses:
 
-`desktopfile.cpp` remains for Exec field-code expansion, executable lookup and TryExec checks. The custom top-level `applications/*.desktop` scan is gone.
+- `KIO::ApplicationLauncherJob` for applications, resources and desktop actions
+- `KIO::OpenUrlJob` for preferred resource handlers
+- `KTerminalLauncherJob` for a terminal, including a working directory
+- `KIO::CommandLauncherJob` for Black Swan workload commands
 
-KIO `ApplicationLauncherJob` was not adopted. The extra `-dev` surface was not justified for the nested isolated session.
+These jobs start asynchronously. A slow activation service cannot block the desktop event loop. Failures are reported through `ApplicationLauncher::failed`.
 
-## Configuration ownership
+`ApplicationCatalog` remains the curated shortcut and workload policy over `ApplicationCatalogue`. The two types are distinct: the catalogue discovers installed applications; the catalog maps Black Swan shortcuts and optional workloads onto those identities. The catalog does not construct a KService catalogue of its own. Composition supplies the catalogue.
 
-KDE remains the source of truth for colour scheme, accent, fonts, icon theme and compositor animation speed.
+`launchRecord()` remains adapter-internal metadata. Presentation maps omit Exec, desktop paths and D-Bus names.
 
-Black Swan remains the source of truth for taskbar geometry and opacity, wallpaper, treatment, Preview / Icon / Hidden, overlay controls and per-application presentation.
+`ApplicationLauncher` consumes `ApplicationLaunchBackend` and `PreferredApplications`. QML registers `ProductionLauncher`, which supplies the KIO backend and KDE preferred-application adapter. Tests inject fixture backends. `launcher.cpp` does not include KIO or KService headers.
 
-`desktop.toml` is not migrated to KConfig. Shell chrome follows `desktop.toml` `animations` and also honours a KDE `AnimationDurationFactor` of 0 as reduced motion. The two stores are not merged.
+`desktopfile.cpp` remains for autostart reading and the historical Exec field-code tests. The superseded QProcess launch helpers were removed. Production launching no longer expands Exec lines or wraps commands in `konsole -e`.
 
-## Providers, kded and plasmashell
+## Preferred applications
 
-| Capability | Needs kded6 | Needs plasmashell | Independent operation |
-| --- | --- | --- | --- |
-| Application catalogue | No; `kbuildsycoca6` on demand | No | Yes, with KService runtime |
-| Appearance | No | No | Yes, with KDE config tools |
-| Tray host | No; Black Swan hosts StatusNotifier | No | Yes |
-| Audio / network / power | No | No | Yes when the provider is on the bus |
-| systemd | No | No | Nested sessions report unavailable |
-| GTK live updates | Yes, `gtkconfig` | No | One-shot `settings.ini` without kded |
-| Notifications, global shortcuts | Typical | Typical | Not in the default session |
+Konsole remains the Black Swan default terminal when the user has not chosen another. The runtime reads `TerminalApplication` and `TerminalService` from `kdeglobals`. File manager, browser and editor roles come from KApplicationTrader and mimeapps configuration. Changing those native preferences changes the next Black Swan launch.
+
+Black Swan does not keep a second preferred-application database.
 
 ## Replacement guide
 
@@ -84,14 +93,22 @@ A contributor replacing one integration should:
 
 1. Keep the Black Swan contract and the unavailable behaviour.
 2. Put the new implementation under `src/platform/`.
-3. Leave presentation QML free of KService, KWin, systemd and Ubuntu package names.
-4. Prove the change with the fixture catalogue or fake system monitor, then with the nested suites.
+3. Leave presentation QML free of KService, KIO, KWin, systemd and Ubuntu package names.
+4. Prove the change with the fixture catalogue, fixture launcher or fake system monitor, then with the nested suites.
+
+Examples:
+
+- **Application discovery:** implement `ApplicationCatalogue`, publish IDs, names, comments, icons and kinds, report a failed load as unavailable. `ApplicationCatalog`, Services and stored presentation preferences stay unchanged.
+- **Application launching:** implement `ApplicationLaunchBackend` and inject it into `ApplicationLauncher`. Consumers keep calling `launchApplication`, `launchTerminal` and `openResource`.
+- **Terminal resolution:** implement `PreferredApplications`. Desktop menu actions and `KTerminalLauncherJob` continue to ask for the terminal role.
+- **Appearance integration:** keep `ThemeSession` as the shell-facing contract. A different appearance backend would still write or observe the session colour scheme, fonts and icons.
+- **Window management:** reimplement the `KWinAdapter` handle contract. `PresentationBar`, capture scheduling and Services stay. `PresentationShell.qml` remains the composition root that supplies the adapter and layer-shell surfaces. Tests already inject `FakeAdapter.qml` without constructing `KWinAdapter`.
 
 Fixtures live in `src/platform/fake/`. They replace production adapters in unit tests. They are not a second desktop backend.
 
 ## Portability
 
-- **Debian-like distributions:** keep `provisioning/requirements.json` and write a new `packages.json`. Discovery needs the KService runtime and `kbuildsycoca6`.
+- **Debian-like distributions:** keep `provisioning/requirements.json` and write a new `packages.json`. Discovery needs the KService runtime and `kbuildsycoca6`. Launching needs the KIO GUI libraries.
 - **Another Wayland compositor:** reimplement window listing, activation, geometry/Reflow, screencast, lock, fractional scale and flight effects. Capture scheduling and Services stay.
 - **Replacing one Frameworks integration:** swap the adapter. Do not leak the new upstream types into QML maps.
 - **Missing optional providers:** network, power, systemd and audio already report unavailable.
@@ -99,12 +116,12 @@ Fixtures live in `src/platform/fake/`. They replace production adapters in unit 
 
 ## Future capabilities
 
-Bluetooth, a notification daemon, global shortcuts, a Polkit UI, display configuration inside Services, and Inspect remain future work. The [object model](object-model.md) can later treat catalogue IDs as inspectable application objects. M3.7 does not add those services to the default session.
+Bluetooth, a notification daemon, global shortcuts, a Polkit UI, display configuration inside Services, and Inspect remain future work. The [object model](object-model.md) can later treat catalogue IDs as inspectable application objects. M3.7.1 does not add those services to the default session.
 
 ## Remaining coupling
 
-- `PresentationShell.qml` still hosts layer-shell surfaces and the KWin geometry script path.
+- `PresentationShell.qml` still hosts layer-shell surfaces and the KWin geometry script path. It is the composition root: it can load `KWinAdapter` or accept an injected adapter.
 - `PresentationController` still owns `GeometryBridge` and `CompositorAnimation`.
 - Settings module IDs in Services remain KDE implementation names.
 - `ScheduledShell` and `ServicesDrawer` keep historical Kirigami use.
-- Launch still expands desktop Exec field codes in Black Swan code.
+- Host development on this Yoga still used a local `build/kf6-dev` extract because authenticated package installation was unavailable. Documented builds use `libkf6service-dev` and `libkf6kio-dev`.

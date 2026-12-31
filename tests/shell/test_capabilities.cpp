@@ -3,10 +3,15 @@
 #include "desktopconfig.h"
 #include "fakesystemmonitor.h"
 #include "fixturecatalogue.h"
+#include "fixturelaunchbackend.h"
+#include "fixturepreferredapplications.h"
+#include "applicationlaunchbackend.h"
+#include "launcher.h"
 #include "systemmonitor.h"
 #include "themesession.h"
 
 #include <QGuiApplication>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -75,6 +80,54 @@ private Q_SLOTS:
         ThemeSession session;
         QVERIFY(session.animationDurationFactor() >= 0);
         QCOMPARE(session.reducedMotion(), session.animationDurationFactor() <= 0);
+    }
+
+    void catalogueAndLauncherStayReplaceable()
+    {
+        FixtureCatalogue first;
+        first.setEntries({QVariantMap{{QStringLiteral("id"), QStringLiteral("org.example.one")},
+                                      {QStringLiteral("name"), QStringLiteral("One")},
+                                      {QStringLiteral("kind"), QStringLiteral("graphical")}}});
+        FixtureCatalogue second;
+        second.setEntries({QVariantMap{{QStringLiteral("id"), QStringLiteral("org.example.one")},
+                                       {QStringLiteral("name"), QStringLiteral("One")},
+                                       {QStringLiteral("kind"), QStringLiteral("graphical")}}});
+        FixtureLaunchBackend backend;
+        backend.setLaunchable({QStringLiteral("org.example.one")});
+        ApplicationLauncher launcher;
+        launcher.setBackend(&backend);
+        launcher.setCatalogue(&first);
+        QVERIFY(launcher.launchApplication(QStringLiteral("org.example.one")));
+        launcher.setCatalogue(&second);
+        QVERIFY(launcher.launchApplication(QStringLiteral("org.example.one")));
+        QCOMPARE(first.application(QStringLiteral("org.example.one")).value(QStringLiteral("id")).toString(),
+                 QStringLiteral("org.example.one"));
+        QVERIFY(!first.application(QStringLiteral("org.example.one")).contains(QStringLiteral("exec")));
+    }
+
+    void missingPreferredProviderIsNotAnEmptyRole()
+    {
+        FixturePreferredApplications preferred;
+        preferred.setUnavailable(QStringLiteral("preferences failed"));
+        QVERIFY(!preferred.available());
+        QCOMPARE(preferred.error(), QStringLiteral("preferences failed"));
+        QCOMPARE(preferred.application(QStringLiteral("terminal")), QString());
+        preferred.setApplication(QStringLiteral("terminal"), QString());
+        QVERIFY(preferred.available());
+        QCOMPARE(preferred.application(QStringLiteral("terminal")), QString());
+    }
+
+    void delayedLaunchReportsStaleAndCurrentResults()
+    {
+        FixtureLaunchBackend backend;
+        backend.setLaunchable({QStringLiteral("org.example.one")});
+        backend.setDelayMs(30);
+        QSignalSpy started(&backend, &ApplicationLaunchBackend::started);
+        QSignalSpy failed(&backend, &ApplicationLaunchBackend::failed);
+        QVERIFY(backend.launchApplication(QStringLiteral("org.example.one")));
+        QVERIFY(backend.launchApplication(QStringLiteral("org.example.one")));
+        QTRY_VERIFY(started.size() + failed.size() >= 1);
+        QVERIFY(started.size() >= 1);
     }
 };
 

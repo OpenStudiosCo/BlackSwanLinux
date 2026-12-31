@@ -4,7 +4,10 @@
 #include <KConfig>
 #include <KConfigGroup>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QDBusInterface>
 #include <QDBusMessage>
+#include <QRegularExpression>
 #include <QDir>
 #include <QEvent>
 #include <QFile>
@@ -17,6 +20,7 @@
 #include <QIcon>
 #include <QMap>
 #include <QStandardPaths>
+#include <QTextStream>
 #include <QTimer>
 
 namespace {
@@ -121,6 +125,7 @@ void ThemeSession::read()
     const QString icons = m_globals->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("breeze"));
     if (scheme != m_scheme) {
         m_scheme = scheme;
+        syncKonsoleProfile();
         emit changed();
     }
     if (icons != m_icons) {
@@ -302,6 +307,61 @@ bool ThemeSession::applyAccentColor(const QString &color)
     // accent has to be passed explicitly when only the accent changes.
     m_apply.start(tool, {QStringLiteral("--accent-color"), parsed.name(QColor::HexRgb), scheme});
     return true;
+}
+
+void ThemeSession::syncKonsoleProfile()
+{
+    KConfig konsolerc(QStringLiteral("konsolerc"), KConfig::SimpleConfig);
+    const QString profile = konsolerc.group(QStringLiteral("Desktop Entry")).readEntry("DefaultProfile", QString());
+    if (profile != QLatin1String("BlackSwan.profile"))
+        return;
+
+    const QString scheme = m_scheme.contains(QLatin1String("Light"), Qt::CaseInsensitive)
+        ? QStringLiteral("BlackSwanLight")
+        : QStringLiteral("BlackSwanDark");
+    const QString path = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+        + QStringLiteral("/konsole/BlackSwan.profile");
+    QDir().mkpath(QFileInfo(path).absolutePath());
+
+    QString existing;
+    QFile in(path);
+    if (in.open(QIODevice::ReadOnly | QIODevice::Text))
+        existing = QString::fromUtf8(in.readAll());
+    in.close();
+    if (!existing.isEmpty()) {
+        const QRegularExpression colour(QStringLiteral("^ColorScheme=(.*)$"), QRegularExpression::MultilineOption);
+        const QRegularExpressionMatch match = colour.match(existing);
+        if (match.hasMatch()) {
+            const QString current = match.captured(1).trimmed();
+            if (current != QLatin1String("BlackSwanDark") && current != QLatin1String("BlackSwanLight")
+                && current != scheme)
+                return;
+        }
+    }
+
+    QFile out(path);
+    if (!out.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
+        return;
+    QTextStream stream(&out);
+    stream << "[Appearance]\n"
+           << "ColorScheme=" << scheme << "\n"
+           << "Font=DM Mono,10,-1,5,50,0,0,0,0,0\n\n"
+           << "[General]\n"
+           << "Name=BlackSwan\n"
+           << "Parent=FALLBACK/\n";
+    out.close();
+
+    const QStringList services = QDBusConnection::sessionBus().interface()
+        ? QDBusConnection::sessionBus().interface()->registeredServiceNames().value()
+        : QStringList{};
+    for (const QString &service : services) {
+        if (!service.startsWith(QLatin1String("org.kde.konsole")))
+            continue;
+        QDBusInterface iface(service, QStringLiteral("/Sessions/1"), QStringLiteral("org.kde.konsole.Session"),
+                             QDBusConnection::sessionBus());
+        if (iface.isValid())
+            iface.call(QStringLiteral("setProfile"), QStringLiteral("BlackSwan"));
+    }
 }
 
 QString ThemeSession::symbolicIcon(const QString &name, int) const

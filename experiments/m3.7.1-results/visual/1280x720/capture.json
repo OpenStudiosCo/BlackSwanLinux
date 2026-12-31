@@ -1,0 +1,221 @@
+{
+  "size": "1280x720",
+  "label": "m371",
+  "scale": 1.0,
+  "shots": [
+    "/run/blackswan/m36-capture/empty-dark.png",
+    "/run/blackswan/m36-capture/desktop-context-menu.png",
+    "/run/blackswan/m36-capture/populated-dark.png",
+    "/run/blackswan/m36-capture/active-window-preview.png",
+    "/run/blackswan/m36-capture/hovered-preview.png",
+    "/run/blackswan/m36-capture/window-context-menu.png",
+    "/run/blackswan/m36-capture/direct-services.png",
+    "/run/blackswan/m36-capture/services-overview.png",
+    "/run/blackswan/m36-capture/programs.png",
+    "/run/blackswan/m36-capture/settings.png",
+    "/run/blackswan/m36-capture/performance.png",
+    "/run/blackswan/m36-capture/appearance.png",
+    "/run/blackswan/m36-capture/wallpaper.png",
+    "/run/blackswan/m36-capture/taskbar-settings.png",
+    "/run/blackswan/m36-capture/quick-settings.png",
+    "/run/blackswan/m36-capture/icon-presentation.png",
+    "/run/blackswan/m36-capture/taskbar-overflow.png",
+    "/run/blackswan/m36-capture/populated-light.png",
+    "/run/blackswan/m36-capture/services-overview-light.png",
+    "/run/blackswan/m36-capture/empty-light.png",
+    "/run/blackswan/m36-capture/solid-background.png",
+    "/run/blackswan/m36-capture/populated-solid.png",
+    "/run/blackswan/m36-capture/breeze-dark.png",
+    "/run/blackswan/m36-capture/breeze-light.png",
+    "/run/blackswan/m36-capture/custom-accent.png",
+    "/run/blackswan/m36-capture/custom-font.png",
+    "/run/blackswan/m36-capture/large-font.png"
+  ],
+  "error": null,
+  "windows": {
+    "kate": "{4b260597-01e6-41c0-b19f-d26b91b67cc6}",
+    "konsole": "{c482cfe9-4502-4caa-bd3f-b12c6a205f1f}",
+    "dolphin": "{178726d3-7edb-48aa-beab-027255f8741b}",
+    "settings": "{7afd4452-2b80-4426-aee9-4a53f3be3f91}"
+  },
+  "theme_after_accent": {
+    "applying": false,
+    "colors": {
+      "accent": [
+        50,
+        97,
+        188
+      ],
+      "accent_text": [
+        255,
+        255,
+        255
+      ],
+      "control": [
+        22,
+        25,
+        28
+      ],
+      "desktop": [
+        54,
+        57,
+        59
+      ],
+      "focus": [
+        61,
+        126,
+        255
+      ],
+      "muted": [
+        183,
+        189,
+        189
+      ],
+      "raised": [
+        53,
+        59,
+        62
+      ],
+      "secondary": [
+        92,
+        200,
+        188
+      ],
+      "sunken": [
+        25,
+        30,
+        33
+      ],
+      "surface": [
+        32,
+        36,
+        39
+      ],
+      "text": [
+        247,
+        243,
+        234
+      ]
+    },
+    "display_font": "Bodoni Moda",
+    "fixed_font": "DM Mono",
+    "font": "DM Sans",
+    "font_points": 10,
+    "icon_revision": 1,
+    "icons": "breeze",
+    "mono_font": "DM Mono",
+    "scheme": "BlackSwanDark",
+    "small_points": 8,
+    "swan_fonts": true
+  },
+  "layout": {
+    "chrome": [
+      135,
+      6,
+      986.5,
+      124
+    ],
+    "chrome_color": [
+      32,
+      36,
+      39
+    ],
+    "controls": [],
+    "desktop": [
+      1280,
+      720
+    ],
+    "desktop_color": [
+      54,
+      57,
+      59
+    ],
+    "ok": true,
+    "taskbar": [
+      1256,
+      136
+    ],
+    "tray": [
+      962,
+      10,
+      151.5,
+      116
+    ],
+    "treatment": "swan",
+    "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+  },
+  "theme": {
+    "ok": true,
+    "theme": {
+      "applying": false,
+      "colors": {
+        "accent": [
+          50,
+          97,
+          188
+        ],
+        "accent_text": [
+          255,
+          255,
+          255
+        ],
+        "control": [
+          22,
+          25,
+          28
+        ],
+        "desktop": [
+          54,
+          57,
+          59
+        ],
+        "focus": [
+          61,
+          126,
+          255
+        ],
+        "muted": [
+          183,
+          189,
+          189
+        ],
+        "raised": [
+          53,
+          59,
+          62
+        ],
+        "secondary": [
+          92,
+          200,
+          188
+        ],
+        "sunken": [
+          25,
+          30,
+          33
+        ],
+        "surface": [
+          32,
+          36,
+          39
+        ],
+        "text": [
+          247,
+          243,
+          234
+        ]
+      },
+      "display_font": "Noto Sans",
+      "fixed_font": "DM Mono",
+      "font": "Noto Sans",
+      "font_points": 11,
+      "icon_revision": 1,
+      "icons": "breeze",
+      "mono_font": "DM Mono",
+      "scheme": "BlackSwanDark",
+      "small_points": 8,
+      "swan_fonts": false
+    }
+  },
+  "qml": []
+}

@@ -60,14 +60,22 @@ mkdir -p "$XDG_DATA_HOME/konsole"
 if [ -n "${BLACKSWAN_REPO:-}" ] && [ -d "$BLACKSWAN_REPO/src/platform/kde/konsole" ]; then
   cp "$BLACKSWAN_REPO"/src/platform/kde/konsole/*.colorscheme "$XDG_DATA_HOME/konsole/"
 fi
-# Select a matching Konsole scheme only for a user who has no profile yet.
-if [ ! -f "$XDG_CONFIG_HOME/konsolerc" ]; then
-  scheme=BlackSwanDark
-  case "${BLACKSWAN_COLOR_SCHEME:-BlackSwanDark}" in
-    BlackSwanLight|BreezeLight) scheme=BlackSwanLight ;;
-  esac
+# Select a matching Konsole scheme for a fresh profile, and refresh the
+# Black Swan profile when the user is still using it. Personal profiles stay.
+scheme=BlackSwanDark
+current=$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)
+case "${BLACKSWAN_COLOR_SCHEME:-$current}" in
+  *Light*) scheme=BlackSwanLight ;;
+esac
+profile=$(kreadconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile)
+if [ ! -f "$XDG_CONFIG_HOME/konsolerc" ] || [ "$profile" = "BlackSwan.profile" ]; then
   mkdir -p "$XDG_DATA_HOME/konsole"
-  cat > "$XDG_DATA_HOME/konsole/BlackSwan.profile" <<EOF
+  current_scheme=""
+  if [ -f "$XDG_DATA_HOME/konsole/BlackSwan.profile" ]; then
+    current_scheme=$(sed -n 's/^ColorScheme=//p' "$XDG_DATA_HOME/konsole/BlackSwan.profile" | head -1)
+  fi
+  if [ -z "$current_scheme" ] || [ "$current_scheme" = "BlackSwanDark" ] || [ "$current_scheme" = "BlackSwanLight" ]; then
+    cat > "$XDG_DATA_HOME/konsole/BlackSwan.profile" <<EOF
 [Appearance]
 ColorScheme=$scheme
 Font=DM Mono,10,-1,5,50,0,0,0,0,0
@@ -76,7 +84,10 @@ Font=DM Mono,10,-1,5,50,0,0,0,0,0
 Name=BlackSwan
 Parent=FALLBACK/
 EOF
-  kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile BlackSwan.profile
+  fi
+  if [ ! -f "$XDG_CONFIG_HOME/konsolerc" ]; then
+    kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile BlackSwan.profile
+  fi
 fi
 
 # One-shot GTK appearance does not need a resident kded module.

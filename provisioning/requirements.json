@@ -33,7 +33,8 @@
         "qt-wayland": "Qt Wayland platform",
         "media-server": "Media server for capture streams",
         "media-session": "Media session manager",
-        "application-cache": "Desktop application service cache"
+        "application-cache": "Desktop application service cache",
+        "application-launch": "Desktop application launching libraries"
       }
     },
     "shell-build": {
@@ -47,7 +48,8 @@
         "pipewire-development": "PipeWire development files for audio control",
         "config-development": "Desktop configuration development files",
         "colorscheme-development": "KDE colour scheme development files",
-        "service-development": "Desktop service cache development files"
+        "service-development": "Desktop service cache development files",
+        "launch-development": "Desktop application launching development files"
       }
     },
     "tests": {

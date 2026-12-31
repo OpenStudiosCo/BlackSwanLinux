@@ -1,6 +1,5 @@
 #include "catalog.h"
 
-#include "kservicecatalogue.h"
 #include "shortcuts.h"
 
 #include <QDir>
@@ -9,17 +8,15 @@
 
 namespace {
 
-QVariantMap listed(const QString &id, const QString &name, const QString &icon, const QVariantMap &launch)
+QVariantMap listed(const QString &id, const QString &name, const QString &icon, const QString &comment = {})
 {
-    QVariantMap item = launch;
-    item.insert(QStringLiteral("id"), id);
-    item.insert(QStringLiteral("name"), name);
-    item.insert(QStringLiteral("icon"), icon);
-    item.remove(QStringLiteral("exec"));
-    item.remove(QStringLiteral("path"));
-    item.remove(QStringLiteral("desktopFile"));
-    item.remove(QStringLiteral("workingDirectory"));
-    item.remove(QStringLiteral("command"));
+    QVariantMap item{
+        {QStringLiteral("id"), id},
+        {QStringLiteral("name"), name},
+        {QStringLiteral("icon"), icon},
+    };
+    if (!comment.isEmpty())
+        item.insert(QStringLiteral("comment"), comment);
     return item;
 }
 
@@ -47,8 +44,8 @@ void ApplicationCatalog::setCatalogue(ApplicationCatalogue *catalogue)
 void ApplicationCatalog::setSearchPaths(const QStringList &paths)
 {
     m_searchPaths = paths;
-    if (auto *service = qobject_cast<KServiceCatalogue *>(activeCatalogue()))
-        service->setSearchPaths(paths);
+    if (ApplicationCatalogue *catalogue = activeCatalogue())
+        catalogue->setSearchPaths(paths);
     else
         refresh();
 }
@@ -61,9 +58,7 @@ void ApplicationCatalog::setWorkloadBinary(const QString &path)
 
 ApplicationCatalogue *ApplicationCatalog::activeCatalogue() const
 {
-    if (m_catalogue)
-        return m_catalogue;
-    return m_owned;
+    return m_catalogue;
 }
 
 QVariantMap ApplicationCatalog::desktopApplication(const QString &id, const QStringList &desktopIds) const
@@ -75,13 +70,8 @@ QVariantMap ApplicationCatalog::desktopApplication(const QString &id, const QStr
         const QVariantMap item = catalogue->application(desktopId);
         if (item.isEmpty())
             continue;
-        QVariantMap launch = catalogue->launchRecord(desktopId);
-        launch.insert(QStringLiteral("kind"), QStringLiteral("desktop"));
-        launch.insert(QStringLiteral("desktopId"), desktopId);
-        QVariantMap presentation = listed(id, item.value(QStringLiteral("name")).toString(),
-                                          item.value(QStringLiteral("icon")).toString(), launch);
-        presentation.insert(QStringLiteral("comment"), item.value(QStringLiteral("comment")));
-        return presentation;
+        return listed(id, item.value(QStringLiteral("name")).toString(), item.value(QStringLiteral("icon")).toString(),
+                      item.value(QStringLiteral("comment")).toString());
     }
     return {};
 }
@@ -109,69 +99,39 @@ QVariantMap ApplicationCatalog::workloadApplication(const QString &id, const QSt
     const QString binary = workloadBinary();
     if (binary.isEmpty())
         return {};
-    QStringList command{binary, mode, QStringLiteral("--size"), QStringLiteral("640x400")};
-    command += extra;
-    QVariantMap launch;
-    launch.insert(QStringLiteral("kind"), QStringLiteral("command"));
-    launch.insert(QStringLiteral("command"), command);
-    return listed(id, name, QStringLiteral("applications-graphics"), launch);
+    Q_UNUSED(mode);
+    Q_UNUSED(extra);
+    return listed(id, name, QStringLiteral("applications-graphics"));
 }
 
 void ApplicationCatalog::refresh()
 {
-    if (!m_catalogue && !m_owned) {
-        auto *owned = new KServiceCatalogue(this);
-        m_owned = owned;
-        if (!m_searchPaths.isEmpty())
-            owned->setSearchPaths(m_searchPaths);
-        connect(m_owned, &ApplicationCatalogue::changed, this, &ApplicationCatalog::refresh);
-    }
-
     QVariantList next;
-    QHash<QString, QVariantMap> records;
+    QHash<QString, QString> identities;
+    QHash<QString, QStringList> commands;
     for (const ShortcutCandidate &candidate : shortcutCandidates()) {
         ApplicationCatalogue *catalogue = activeCatalogue();
-        if (!catalogue)
+        if (!catalogue || !catalogue->available())
             continue;
         for (const QString &desktopId : candidate.desktopIds) {
             const QVariantMap item = catalogue->application(desktopId);
             if (item.isEmpty())
                 continue;
-            QVariantMap launch = catalogue->launchRecord(desktopId);
-            launch.insert(QStringLiteral("kind"), QStringLiteral("desktop"));
-            launch.insert(QStringLiteral("desktopId"), desktopId);
-            records.insert(candidate.id, launch);
+            identities.insert(candidate.id, desktopId);
             next << listed(candidate.id, item.value(QStringLiteral("name")).toString(),
-                           item.value(QStringLiteral("icon")).toString(), launch);
+                           item.value(QStringLiteral("icon")).toString(),
+                           item.value(QStringLiteral("comment")).toString());
             break;
         }
     }
-    const QVariantMap cube = workloadApplication(QStringLiteral("gl-cube"), QStringLiteral("OpenGL Cube"),
-                                                 QStringLiteral("cube"), {});
-    const QVariantMap swarm = workloadApplication(QStringLiteral("gl-swarm"), QStringLiteral("OpenGL Swarm"),
-                                                  QStringLiteral("swarm"),
-                                                  {QStringLiteral("--count"), QStringLiteral("2000")});
-    const QVariantMap field = workloadApplication(QStringLiteral("gl-field"), QStringLiteral("OpenGL Field"),
-                                                  QStringLiteral("field"),
-                                                  {QStringLiteral("--complexity"), QStringLiteral("light")});
-    const QVariantMap workloads[] = {cube, swarm, field};
-    for (const QVariantMap &item : workloads) {
-        if (item.isEmpty())
-            continue;
-        QVariantMap record = item;
-        // listed() already stripped command; recover it from the builder.
-        next << item;
-    }
-    // Rebuild workload records with commands intact.
     auto storeWorkload = [&](const QString &id, const QString &name, const QString &mode, const QStringList &extra) {
         const QString binary = workloadBinary();
         if (binary.isEmpty())
             return;
         QStringList command{binary, mode, QStringLiteral("--size"), QStringLiteral("640x400")};
         command += extra;
-        records.insert(id, QVariantMap{{QStringLiteral("kind"), QStringLiteral("command")},
-                                       {QStringLiteral("command"), command},
-                                       {QStringLiteral("name"), name}});
+        commands.insert(id, command);
+        next << listed(id, name, QStringLiteral("applications-graphics"));
     };
     storeWorkload(QStringLiteral("gl-cube"), QStringLiteral("OpenGL Cube"), QStringLiteral("cube"), {});
     storeWorkload(QStringLiteral("gl-swarm"), QStringLiteral("OpenGL Swarm"), QStringLiteral("swarm"),
@@ -179,10 +139,11 @@ void ApplicationCatalog::refresh()
     storeWorkload(QStringLiteral("gl-field"), QStringLiteral("OpenGL Field"), QStringLiteral("field"),
                   {QStringLiteral("--complexity"), QStringLiteral("light")});
 
-    if (next == m_applications && records == m_records)
+    if (next == m_applications && identities == m_identities && commands == m_commands)
         return;
     m_applications = next;
-    m_records = records;
+    m_identities = identities;
+    m_commands = commands;
     emit applicationsChanged();
 }
 
@@ -196,7 +157,17 @@ QVariantMap ApplicationCatalog::application(const QString &id) const
     return {};
 }
 
-QVariantMap ApplicationCatalog::launchRecord(const QString &id) const
+QString ApplicationCatalog::desktopIdentity(const QString &id) const
 {
-    return m_records.value(id);
+    if (m_identities.contains(id))
+        return m_identities.value(id);
+    ApplicationCatalogue *catalogue = activeCatalogue();
+    if (catalogue && catalogue->contains(id))
+        return id;
+    return {};
+}
+
+QStringList ApplicationCatalog::workloadCommand(const QString &id) const
+{
+    return m_commands.value(id);
 }

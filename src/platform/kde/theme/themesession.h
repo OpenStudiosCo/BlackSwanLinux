@@ -78,6 +78,7 @@ private Q_SLOTS:
 
 private:
     QString resolvedColorScheme() const;
+    void syncKonsoleProfile();
     KSharedConfigPtr m_globals;
     KConfigWatcher::Ptr m_watcher;
     QProcess m_apply;

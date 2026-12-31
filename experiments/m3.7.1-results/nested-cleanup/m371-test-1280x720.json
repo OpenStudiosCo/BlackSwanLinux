@@ -1,0 +1,270 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "programs_open_for_launch": {
+      "ok": true,
+      "programs": {
+        "frames": 0,
+        "ok": true,
+        "open": true,
+        "panel": "",
+        "processes": 0,
+        "programs": 160,
+        "query": "",
+        "sampling": false,
+        "searchFocused": false,
+        "selected": "",
+        "systemd": false,
+        "view": "Programs"
+      }
+    },
+    "launch_application_from_services": {
+      "ok": true,
+      "launched": {
+        "applications": [
+          {
+            "comment": "Command line access",
+            "icon": "utilities-terminal",
+            "id": "konsole",
+            "name": "Konsole"
+          },
+          {
+            "comment": "Manage your files",
+            "icon": "org.kde.dolphin",
+            "id": "dolphin",
+            "name": "Dolphin"
+          },
+          {
+            "comment": "Configure the system\u2019s behavior and appearance",
+            "icon": "preferences-system",
+            "id": "systemsettings",
+            "name": "System Settings"
+          },
+          {
+            "comment": "KDE Advanced Text Editor",
+            "icon": "kate",
+            "id": "kate",
+            "name": "Kate"
+          },
+          {
+            "icon": "applications-graphics",
+            "id": "gl-cube",
+            "name": "OpenGL Cube"
+          },
+          {
+            "icon": "applications-graphics",
+            "id": "gl-swarm",
+            "name": "OpenGL Swarm"
+          },
+          {
+            "icon": "applications-graphics",
+            "id": "gl-field",
+            "name": "OpenGL Field"
+          }
+        ],
+        "button": [
+          513,
+          44,
+          48,
+          48
+        ],
+        "drawer": [],
+        "height": 136,
+        "hidden": [],
+        "ok": true,
+        "open": false,
+        "rows": []
+      },
+      "windows": [
+        "Kate"
+      ]
+    },
+    "launch_preferred_terminal": {
+      "ok": true,
+      "terminal": {
+        "files": "org.kde.dolphin",
+        "id": "",
+        "kind": "terminal",
+        "ok": true,
+        "preferred": "org.kde.konsole",
+        "terminal": "org.kde.konsole"
+      },
+      "preferred": "org.kde.konsole"
+    },
+    "launch_terminal_in_working_directory": {
+      "ok": true,
+      "terminal": {
+        "files": "org.kde.dolphin",
+        "id": "/home/repo",
+        "kind": "terminal",
+        "ok": true,
+        "preferred": "",
+        "terminal": "org.kde.konsole"
+      }
+    },
+    "launch_preferred_file_manager": {
+      "ok": true,
+      "files": {
+        "files": "org.kde.dolphin",
+        "id": "filemanager",
+        "kind": "preferred",
+        "ok": true,
+        "preferred": "org.kde.dolphin",
+        "terminal": "org.kde.konsole"
+      },
+      "preferred": "org.kde.dolphin"
+    },
+    "open_resource_with_preferred_application": {
+      "ok": true,
+      "opened": {
+        "files": "org.kde.dolphin",
+        "id": "/home/repo/README.md",
+        "kind": "resource",
+        "ok": true,
+        "preferred": "",
+        "terminal": "org.kde.konsole"
+      }
+    },
+    "launch_second_application_window": {
+      "ok": true,
+      "launched": {
+        "files": "org.kde.dolphin",
+        "id": "org.kde.konsole",
+        "kind": "application",
+        "ok": true,
+        "preferred": "",
+        "terminal": "org.kde.konsole"
+      }
+    },
+    "missing_application_is_rejected": {
+      "ok": true,
+      "missing": {
+        "files": "org.kde.dolphin",
+        "id": "org.example.missing",
+        "kind": "application",
+        "ok": false,
+        "preferred": "",
+        "terminal": "org.kde.konsole"
+      }
+    },
+    "hidden_applications_stay_omitted": {
+      "ok": true,
+      "applications": [
+        "konsole",
+        "dolphin",
+        "systemsettings",
+        "kate",
+        "gl-cube",
+        "gl-swarm",
+        "gl-field"
+      ],
+      "programs": 160
+    },
+    "desktop_menu_opens_preferred_terminal": {
+      "ok": true,
+      "menu": {
+        "height": 136,
+        "menu": false,
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "desktop_menu_opens_preferred_file_manager": {
+      "ok": true,
+      "menu": {
+        "height": 136,
+        "menu": false,
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "konsole_profile_follows_light_scheme": {
+      "ok": true,
+      "profile": "[Appearance]\nColorScheme=BlackSwanLight\nFont=DM Mono,10,-1,5,50,0,0,0,0,0\n\n[General]\nName=BlackSwan\nParent=FALLBACK/\n",
+      "scheme": {
+        "ok": true,
+        "theme": {
+          "applying": true,
+          "colors": {
+            "accent": [
+              255,
+              121,
+              103
+            ],
+            "accent_text": [
+              22,
+              25,
+              28
+            ],
+            "control": [
+              22,
+              25,
+              28
+            ],
+            "desktop": [
+              54,
+              57,
+              59
+            ],
+            "focus": [
+              255,
+              121,
+              103
+            ],
+            "muted": [
+              183,
+              189,
+              189
+            ],
+            "raised": [
+              53,
+              59,
+              62
+            ],
+            "secondary": [
+              92,
+              200,
+              188
+            ],
+            "sunken": [
+              25,
+              30,
+              33
+            ],
+            "surface": [
+              32,
+              36,
+              39
+            ],
+            "text": [
+              247,
+              243,
+              234
+            ]
+          },
+          "display_font": "Bodoni Moda",
+          "fixed_font": "DM Mono",
+          "font": "DM Sans",
+          "font_points": 10,
+          "icon_revision": 1,
+          "icons": "breeze",
+          "mono_font": "DM Mono",
+          "scheme": "BlackSwanDark",
+          "small_points": 8,
+          "swan_fonts": true
+        }
+      },
+      "kde": "rameContrast=0.2\nwidgetStyle=Breeze\n\n[WM]\nactiveBackground=255,254,249\nactiveBlend=28,38,39\nactiveForeground=28,38,39\ninactiveBackground=250,249,245\ninactiveBlend=80,92,92\ninactiveForeground=80,92,92\n"
+    },
+    "konsole_profile_follows_dark_scheme": {
+      "ok": true,
+      "profile": "[Appearance]\nColorScheme=BlackSwanDark\nFont=DM Mono,10,-1,5,50,0,0,0,0,0\n\n[General]\nName=BlackSwan\nParent=FALLBACK/\n"
+    },
+    "test_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

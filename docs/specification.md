@@ -1,6 +1,6 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.7. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.7.1. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference.
 
 Every behaviour names the regression checks that protect it. `tests/desktop/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
@@ -21,6 +21,7 @@ Desktop tests may also write screenshot files. Checks named `*_screenshot_captur
 | `tray` | `m36.py test` |
 | `providers` | `m36.py providers` |
 | `experience` | `m37.py test` |
+| `launch` | `m371.py test` |
 | `boundaries` | `m342.py boundaries` |
 | `unit` | Unit tests run by `tools/build.py tests` |
 | `vm` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle` |
@@ -91,6 +92,7 @@ Checks describe portable behaviour that any platform should provide, except thos
 | The Services manager is one conventional window. Reopening it raises the same instance. | `experience:services_window_is_listed` `experience:services_reopens_without_second_instance` `experience:services_manager_closes` |
 | Programs lists installed desktop entries. Overview reads live processes and samples only while a live view is open. Sampling stays idle until a live view is shown. | `experience:programs_catalogue_lists_entries` `experience:overview_reads_processes` `experience:overview_samples_while_visible` `experience:sampling_stops_when_closed` `experience:sampling_idle_before_manager` |
 | Programs launches an installed application by desktop-entry ID. A failed catalogue load is unavailable, not an empty catalogue. | `boundaries:services_launch_by_id` `unit:services` `unit:capabilities` |
+| Launching uses a stable application identity. A second window, a preferred terminal, a terminal working directory, a preferred file manager, a resource open and a missing application are reported through the launch contract. | `launch:launch_application_from_services` `launch:launch_second_application_window` `launch:launch_preferred_terminal` `launch:launch_terminal_in_working_directory` `launch:launch_preferred_file_manager` `launch:open_resource_with_preferred_application` `launch:missing_application_is_rejected` `unit:services` |
 | Settings opens Appearance as a panel inside the manager. | `experience:settings_view_opens` `experience:appearance_panel_opens` |
 | Nested sessions report systemd as unavailable rather than touching host services. | `experience:system_units_view_opens` `experience:nested_systemd_does_not_invent_availability` |
 
@@ -102,6 +104,8 @@ The historical `ScheduledShell` still uses the compact launcher. PresentationShe
 | --- | --- |
 | A missing wallpaper is reported and restore returns the default image and fill mode. | `experience:missing_wallpaper_is_reported` `experience:wallpaper_restore_defaults` `experience:wallpaper_mode_persists` |
 | Right-clicking the desktop opens a menu of implemented actions, including Services. | `experience:desktop_menu_opens` `experience:desktop_menu_closes` `experience:desktop_menu_opens_services` |
+| Desktop terminal and file-manager actions use the preferred applications. | `launch:desktop_menu_opens_preferred_terminal` `launch:desktop_menu_opens_preferred_file_manager` `boundaries:preferred_terminal_launch` |
+| A fresh Black Swan Konsole profile follows Dark and Light scheme changes. Personal Konsole profiles stay unchanged. | `launch:konsole_profile_follows_light_scheme` `launch:konsole_profile_follows_dark_scheme` |
 
 ## Previews and capture
 
@@ -211,7 +215,7 @@ The historical `ScheduledShell` still uses the compact launcher. PresentationShe
 
 | Behaviour | Checks |
 | --- | --- |
-| Presentation code reaches windows, themes, capture and compositor animation only through their adapters. | `boundaries:window_handle_boundary` `boundaries:cell_theme_boundary` `boundaries:controller_boundary` `boundaries:capture_boundary` `boundaries:tray_presentation_boundary` `boundaries:presentation_capability_boundary` `boundaries:services_launch_by_id` |
+| Presentation code reaches windows, themes, capture and compositor animation only through their adapters. | `boundaries:window_handle_boundary` `boundaries:cell_theme_boundary` `boundaries:controller_boundary` `boundaries:capture_boundary` `boundaries:tray_presentation_boundary` `boundaries:presentation_capability_boundary` `boundaries:services_launch_by_id` `boundaries:preferred_terminal_launch` `boundaries:preferred_file_manager_launch` `boundaries:presentation_adapter_injection` |
 | Every provisioning requirement maps to distribution packages, and one task installs them. | `boundaries:requirements_mapped` `boundaries:single_package_installer` |
 | Virtual machine settings are applied only when requested. | `boundaries:vm_settings_opt_in` |
 | Compilation uses a bounded job count. | `boundaries:build_parallelism_bounded` |

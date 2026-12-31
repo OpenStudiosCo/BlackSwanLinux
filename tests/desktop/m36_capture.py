@@ -196,6 +196,15 @@ def inner(args):
 
         s.control("theme", "scheme", "BlackSwanLight")
         time.sleep(0.7)
+        # A running Konsole keeps its current scheme until it reloads the profile.
+        if windows.get("konsole"):
+            s.apps.stop("konsole")
+            wait_for(lambda: not any("Konsole" in str(w.get("title", "")) for w in s.control.windows()), 6)
+            windows["konsole"] = launch_named(s, "konsole",
+                                              ["konsole", "--separate", "--hide-menubar", "-e", "bash", "-lc",
+                                               "cd /home/repo && printf 'Black Swan Linux\\n'; exec bash"])
+            if windows["konsole"]:
+                place(windows["konsole"], 640, 20, 600, 300)
         wait_live(s)
         result["shots"].append(str(shot(dest, "populated-light")))
         s.control("manager", "view", "Overview")

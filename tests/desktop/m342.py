@@ -453,6 +453,19 @@ def boundaries():
     check("presentation_capability_boundary", not presentation_leaks, leaks=presentation_leaks)
     services = (shell / "qml/ServicesWindow.qml").read_text()
     check("services_launch_by_id", "launchApplication" in services and "launchFile" not in services)
+    presentation = (shell / "PresentationShell.qml").read_text()
+    check("preferred_terminal_launch", "launchTerminal" in presentation and 'launchApplication("konsole")' not in presentation)
+    check("preferred_file_manager_launch", 'launchPreferred("filemanager")' in presentation
+          and 'launchApplication("dolphin")' not in presentation)
+    check("presentation_adapter_injection", "property var adapter" in presentation and "windowAdapter" in presentation)
+    catalogue_header = (ROOT / "src/lib/capabilities/applicationcatalogue.h").read_text()
+    check("catalogue_hides_exec", "Exec" in catalogue_header and "launchRecord" in catalogue_header)
+    launcher_source = (ROOT / "src/services/launcher.cpp").read_text()
+    catalog_source = (ROOT / "src/services/catalog.cpp").read_text()
+    check("launcher_hides_kde_backend", "kiolaunchbackend" not in launcher_source and "KIO/" not in launcher_source)
+    check("catalog_hides_kservice", "kservicecatalogue" not in catalog_source and "KService" not in catalog_source)
+    desktopfile = (ROOT / "src/services/desktopfile.cpp").read_text()
+    check("desktopfile_no_launch", "startCommand" not in desktopfile and "startDetached" not in desktopfile)
     tray_leaks = []
     for path in (shell / "qml/SystemTray.qml", shell / "qml/QuickSettings.qml", shell / "qml/TaskbarConfig.qml"):
         text = path.read_text()

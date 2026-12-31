@@ -13,7 +13,7 @@ public:
     void refresh() override;
 
     // Tests point discovery at isolated XDG directories before the first refresh.
-    void setSearchPaths(const QStringList &paths);
+    void setSearchPaths(const QStringList &paths) override;
 
 private:
     QStringList m_searchPaths;

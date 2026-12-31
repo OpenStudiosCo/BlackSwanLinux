@@ -1,8 +1,9 @@
 // Discovers the curated set of launchable applications.
 //
 // Presentation asks this object for names and icons. Launching asks it for
-// the resolved command. Unavailable entries are omitted. Shortcut IDs remain
-// a Black Swan policy mapped onto desktop-entry IDs.
+// the desktop-entry identity behind a shortcut. Unavailable entries are
+// omitted. Shortcut IDs remain a Black Swan policy mapped onto desktop-entry
+// IDs.
 #pragma once
 
 #include "applicationcatalogue.h"
@@ -28,8 +29,9 @@ public:
     void setCatalogue(ApplicationCatalogue *catalogue);
 
     Q_INVOKABLE QVariantMap application(const QString &id) const;
-    QVariantMap launchRecord(const QString &id) const;
     Q_INVOKABLE void refresh();
+    QString desktopIdentity(const QString &id) const;
+    QStringList workloadCommand(const QString &id) const;
 
     void setSearchPaths(const QStringList &paths);
     void setWorkloadBinary(const QString &path);
@@ -46,9 +48,9 @@ private:
     ApplicationCatalogue *activeCatalogue() const;
 
     ApplicationCatalogue *m_catalogue = nullptr;
-    ApplicationCatalogue *m_owned = nullptr;
     QStringList m_searchPaths;
     QString m_workloadBinary;
     QVariantList m_applications;
-    QHash<QString, QVariantMap> m_records;
+    QHash<QString, QString> m_identities;
+    QHash<QString, QStringList> m_commands;
 };

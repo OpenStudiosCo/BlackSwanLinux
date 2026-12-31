@@ -28,13 +28,19 @@ Window {
     LayerShell.Window.scope: "dock"
     LayerShell.Window.activateOnShow: false
 
+    ApplicationCatalogue {
+        id: inventory
+    }
+
     ApplicationCatalog {
         id: catalog
+        catalogue: inventory
     }
 
     ApplicationLauncher {
         id: launcher
         catalog: catalog
+        catalogue: inventory
     }
 
     function setServicesOpen(open) {

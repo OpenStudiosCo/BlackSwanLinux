@@ -1,45 +1,9 @@
 #include "launcher.h"
 
 #include "applicationidentity.h"
-#include "desktopfile.h"
 
-#include <QDBusConnection>
-#include <QDBusConnectionInterface>
-#include <QDBusInterface>
-#include <QDBusReply>
-#include <QStringList>
-
-namespace {
-
-QString dbusPath(const QString &desktopId)
-{
-    QString path = QLatin1Char('/') + applicationIdentity(desktopId);
-    path.replace(QLatin1Char('.'), QLatin1Char('/'));
-    path.replace(QLatin1Char('-'), QLatin1Char('_'));
-    return path;
-}
-
-bool dbusActivate(const QString &desktopId)
-{
-    const QString id = applicationIdentity(desktopId);
-    if (id.isEmpty())
-        return false;
-    QDBusConnection bus = QDBusConnection::sessionBus();
-    if (!bus.interface() || !bus.interface()->isServiceRegistered(id)) {
-        if (!bus.interface())
-            return false;
-        const QDBusReply<void> started = bus.interface()->startService(id);
-        if (!started.isValid())
-            return false;
-    }
-    QDBusInterface application(id, dbusPath(id), QStringLiteral("org.freedesktop.Application"), bus);
-    if (!application.isValid())
-        return false;
-    const QDBusReply<void> reply = application.call(QStringLiteral("Activate"), QVariantMap{});
-    return reply.isValid() || application.lastError().type() == QDBusError::NoError;
-}
-
-} // namespace
+#include <QFileInfo>
+#include <QUrl>
 
 ApplicationLauncher::ApplicationLauncher(QObject *parent)
     : QObject(parent)
@@ -62,6 +26,27 @@ void ApplicationLauncher::setCatalogue(ApplicationCatalogue *catalogue)
     emit catalogueChanged();
 }
 
+void ApplicationLauncher::setPreferred(PreferredApplications *preferred)
+{
+    if (m_preferred == preferred)
+        return;
+    m_preferred = preferred;
+    emit preferredChanged();
+}
+
+void ApplicationLauncher::setBackend(ApplicationLaunchBackend *backend)
+{
+    if (m_backend == backend)
+        return;
+    if (m_backend)
+        disconnect(m_backend, nullptr, this, nullptr);
+    m_backend = backend;
+    if (m_backend) {
+        connect(m_backend, &ApplicationLaunchBackend::started, this, &ApplicationLauncher::launched);
+        connect(m_backend, &ApplicationLaunchBackend::failed, this, &ApplicationLauncher::failed);
+    }
+}
+
 ApplicationCatalogue *ApplicationLauncher::activeCatalogue() const
 {
     if (m_catalogue)
@@ -71,38 +56,65 @@ ApplicationCatalogue *ApplicationLauncher::activeCatalogue() const
     return nullptr;
 }
 
-bool ApplicationLauncher::startRecord(const QString &id, const QVariantMap &record, const QString &execOverride)
+ApplicationLaunchBackend *ApplicationLauncher::activeBackend()
 {
-    if (record.value(QStringLiteral("kind")).toString() == QLatin1String("command"))
-        return startCommand(record.value(QStringLiteral("command")).toStringList());
+    return m_backend;
+}
 
-    const QString desktopId = record.value(QStringLiteral("desktopId")).toString().isEmpty()
-                                  ? applicationIdentity(id)
-                                  : record.value(QStringLiteral("desktopId")).toString();
-    if (execOverride.isEmpty() && record.value(QStringLiteral("dbusActivatable")).toBool() && dbusActivate(desktopId))
-        return true;
+PreferredApplications *ApplicationLauncher::activePreferred()
+{
+    return m_preferred;
+}
 
-    const QString exec = execOverride.isEmpty() ? record.value(QStringLiteral("exec")).toString() : execOverride;
-    if (record.value(QStringLiteral("terminal")).toBool()) {
-        QStringList command{QStringLiteral("konsole"), QStringLiteral("-e")};
-        command += desktopExecCommand(exec);
-        return startCommand(command, record.value(QStringLiteral("workingDirectory")).toString());
+QString ApplicationLauncher::resolveIdentity(const QString &id) const
+{
+    if (m_catalog) {
+        const QString desktopId = m_catalog->desktopIdentity(id);
+        if (!desktopId.isEmpty())
+            return desktopId;
     }
-    return startDesktopCommand(exec, record.value(QStringLiteral("workingDirectory")).toString());
+    return applicationIdentity(id);
+}
+
+bool ApplicationLauncher::startIdentity(const QString &id, const QList<QUrl> &urls, const QString &action)
+{
+    if (!activeBackend()) {
+        emit failed(id, QStringLiteral("no launch backend"));
+        return false;
+    }
+    ApplicationCatalogue *catalogue = activeCatalogue();
+    if (catalogue && !catalogue->available()) {
+        emit failed(id, catalogue->error().isEmpty() ? QStringLiteral("catalogue unavailable") : catalogue->error());
+        return false;
+    }
+    const QString identity = resolveIdentity(id);
+    if (catalogue && !catalogue->contains(identity) && !catalogue->contains(id)) {
+        emit failed(id, QStringLiteral("unavailable"));
+        return false;
+    }
+    if (!activeBackend()->launchApplication(identity, urls, action)) {
+        return false;
+    }
+    return true;
 }
 
 bool ApplicationLauncher::launch(const QString &id)
 {
     if (m_catalog) {
-        const QVariantMap record = m_catalog->launchRecord(id);
-        if (!record.isEmpty()) {
-            if (!startRecord(id, record)) {
+        const QStringList command = m_catalog->workloadCommand(id);
+        if (!command.isEmpty()) {
+            if (!activeBackend()) {
+                emit failed(id, QStringLiteral("no launch backend"));
+                return false;
+            }
+            if (!activeBackend()->launchCommand(command)) {
                 emit failed(id, QStringLiteral("start failed"));
                 return false;
             }
-            emit launched(id);
             return true;
         }
+        if (!m_catalog->application(id).isEmpty() || !m_catalog->desktopIdentity(id).isEmpty())
+            return startIdentity(id);
         if (!m_catalog->application(id).isEmpty()) {
             emit failed(id, QStringLiteral("unavailable"));
             return false;
@@ -118,50 +130,107 @@ bool ApplicationLauncher::launchApplication(const QString &id)
         emit failed(id, QStringLiteral("no catalogue"));
         return false;
     }
-    if (!catalogue->available()) {
-        emit failed(id, catalogue->error().isEmpty() ? QStringLiteral("catalogue unavailable") : catalogue->error());
+    return startIdentity(id);
+}
+
+bool ApplicationLauncher::launchWithResources(const QString &id, const QStringList &resources)
+{
+    QList<QUrl> urls;
+    for (const QString &resource : resources) {
+        const QUrl url = QUrl::fromUserInput(resource);
+        if (url.isValid())
+            urls << url;
+    }
+    return startIdentity(id, urls);
+}
+
+bool ApplicationLauncher::invokeAction(const QString &id, const QString &action)
+{
+    if (action.isEmpty()) {
+        emit failed(id, QStringLiteral("action unavailable"));
         return false;
     }
-    const QVariantMap record = catalogue->launchRecord(id);
-    if (record.isEmpty()) {
-        emit failed(id, QStringLiteral("unavailable"));
-        return false;
-    }
-    if (!startRecord(id, record)) {
-        emit failed(id, QStringLiteral("start failed"));
-        return false;
-    }
-    emit launched(id);
-    return true;
+    return startIdentity(id, {}, action);
 }
 
 bool ApplicationLauncher::canOpenNewWindow(const QString &appId) const
 {
-    ApplicationCatalogue *catalogue = activeCatalogue();
-    if (!catalogue)
-        return false;
-    const QVariantMap record = catalogue->launchRecord(appId);
-    if (record.isEmpty() || record.value(QStringLiteral("singleMainWindow")).toBool())
-        return false;
-    const QString action = record.value(QStringLiteral("newWindowExec")).toString();
-    const QString exec = action.isEmpty() ? record.value(QStringLiteral("exec")).toString() : action;
-    const QStringList command = desktopExecCommand(exec);
-    return !command.isEmpty() && !findExecutable(command.constFirst()).isEmpty();
+    auto *self = const_cast<ApplicationLauncher *>(this);
+    ApplicationLaunchBackend *backend = self->activeBackend();
+    return backend && backend->canOpenNewWindow(self->resolveIdentity(appId));
 }
 
 bool ApplicationLauncher::openNewWindow(const QString &appId)
 {
-    if (!canOpenNewWindow(appId)) {
-        emit failed(appId, QStringLiteral("new window unavailable"));
+    if (!activeBackend()) {
+        emit failed(appId, QStringLiteral("no launch backend"));
         return false;
     }
-    ApplicationCatalogue *catalogue = activeCatalogue();
-    const QVariantMap record = catalogue->launchRecord(appId);
-    const QString action = record.value(QStringLiteral("newWindowExec")).toString();
-    if (!startRecord(appId, record, action)) {
-        emit failed(appId, QStringLiteral("start failed"));
+    const QString identity = resolveIdentity(appId);
+    if (!activeBackend()->openNewWindow(identity))
         return false;
-    }
-    emit launched(appId);
     return true;
+}
+
+bool ApplicationLauncher::openResource(const QString &resource)
+{
+    if (!activeBackend()) {
+        emit failed(resource, QStringLiteral("no launch backend"));
+        return false;
+    }
+    const QUrl url = QUrl::fromUserInput(resource, QFileInfo(resource).absolutePath());
+    if (!activeBackend()->openResource(url)) {
+        emit failed(resource, QStringLiteral("unavailable"));
+        return false;
+    }
+    return true;
+}
+
+bool ApplicationLauncher::launchTerminal(const QString &workingDirectory)
+{
+    PreferredApplications *preferred = activePreferred();
+    if (preferred && !preferred->available()) {
+        emit failed(QStringLiteral("terminal"),
+                    preferred->error().isEmpty() ? QStringLiteral("preferred applications unavailable") : preferred->error());
+        return false;
+    }
+    if (preferred && preferred->application(QStringLiteral("terminal")).isEmpty()) {
+        emit failed(QStringLiteral("terminal"), QStringLiteral("terminal unavailable"));
+        return false;
+    }
+    if (!activeBackend()) {
+        emit failed(QStringLiteral("terminal"), QStringLiteral("no launch backend"));
+        return false;
+    }
+    return activeBackend()->launchTerminal(workingDirectory);
+}
+
+bool ApplicationLauncher::launchPreferred(const QString &role, const QString &workingDirectory)
+{
+    const QString key = role.trimmed().toLower();
+    if (key == QLatin1String("terminal"))
+        return launchTerminal(workingDirectory);
+    PreferredApplications *preferred = activePreferred();
+    if (!preferred || !preferred->available()) {
+        emit failed(role, preferred && !preferred->error().isEmpty() ? preferred->error()
+                                                                    : QStringLiteral("preferred applications unavailable"));
+        return false;
+    }
+    const QString id = preferred->application(key);
+    if (id.isEmpty()) {
+        emit failed(role, QStringLiteral("unavailable"));
+        return false;
+    }
+    if (key == QLatin1String("filemanager") || key == QLatin1String("files")) {
+        if (!workingDirectory.isEmpty())
+            return launchWithResources(id, {workingDirectory});
+    }
+    return launchApplication(id);
+}
+
+QString ApplicationLauncher::preferredApplication(const QString &role) const
+{
+    auto *self = const_cast<ApplicationLauncher *>(this);
+    PreferredApplications *preferred = self->activePreferred();
+    return preferred ? preferred->application(role) : QString();
 }

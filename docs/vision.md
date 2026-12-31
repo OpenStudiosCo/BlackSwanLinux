@@ -31,7 +31,7 @@ The principles behind these goals are set out in [philosophy.md](philosophy.md).
 
 The production desktop is a Qt/QML shell on KWin without plasmashell. Earlier candidate studies remain in the architecture notes. Enlightenment is paused. Plasma remains the reference session. The independent shell is the functioning implementation.
 
-The [desktop specification](specification.md) records established behaviour. Capability ownership is in [architecture/desktop-capabilities.md](architecture/desktop-capabilities.md). Preview scheduling is covered in [architecture/scheduling.md](architecture/scheduling.md).
+The [desktop specification](specification.md) records established behaviour. Capability ownership is in [architecture/desktop-capabilities.md](architecture/desktop-capabilities.md). M3.7.1 completed native launching, preferred applications and the remaining catalogue boundary. Preview scheduling is covered in [architecture/scheduling.md](architecture/scheduling.md).
 
 The behaviour established so far is in the [desktop specification](specification.md). Workloads are covered in [architecture/workloads.md](architecture/workloads.md). The development setup is in [development/environment.md](development/environment.md).
 

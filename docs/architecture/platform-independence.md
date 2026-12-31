@@ -25,6 +25,7 @@ Paths below are relative to the repository root unless stated otherwise.
 | SDDM and `/usr/share/wayland-sessions` | Login and session selection | Portable Linux integration |
 | KConfig | Appearance settings and animation speed | Desktop environment integration |
 | KService and KSycoca | Installed application discovery | Desktop environment integration |
+| KIO ApplicationLauncherJob, OpenUrlJob and KTerminalLauncherJob | Application launching, resource opening and preferred terminals | Desktop environment integration |
 | Kirigami | Theme roles and icons | Desktop environment integration |
 | plasma-integration and Breeze | Qt platform theme, control style and widget style | Desktop environment integration |
 | KDE colour schemes and `plasma-apply-colorscheme` | Dark and Light appearance | Desktop environment integration |
@@ -57,7 +58,9 @@ Package management, service management and display configuration have no shell c
 | Window management | The handle contract | `src/platform/kwin/qml/BlackSwan/KWinAdapter.qml`, `KWinWindow.qml`, `src/lib/presentation/geometry.cpp`, `src/platform/kwin/geometry.js` |
 | Compositor effects and capture | `src/shell/qml/CaptureView.qml`, `src/lib/capture/runtime.cpp` | `src/lib/presentation/animation.cpp`, `src/platform/kwin/effects/blackswan-flight`, `src/platform/kwin/qml/BlackSwan/CaptureStream.qml`, `src/lib/capture/pipewirebridge.cpp` |
 | Theme and settings | The roles exposed by `src/platform/kde/theme/Theme.qml` | `src/platform/kde/theme/Theme.qml`, `ThemeIcon.qml`, `ThemeMenu.qml`, `themesession.cpp` |
-| Application discovery | `src/lib/capabilities/applicationcatalogue.cpp`, `src/services/launcher.cpp` | `src/platform/kde/applications/kservicecatalogue.cpp` |
+| Application discovery | `src/lib/capabilities/applicationcatalogue.cpp` | `src/platform/kde/applications/kservicecatalogue.cpp` |
+| Application launching | `src/services/launcher.cpp`, `src/lib/capabilities/applicationlaunchbackend.h` | `src/platform/kde/applications/kiolaunchbackend.cpp` |
+| Preferred applications | `src/lib/capabilities/preferredapplications.cpp` | `src/platform/kde/applications/kpreferredapplications.cpp` |
 | Operating system services | `src/lib/capture/lockwatcher.cpp` | `session/blackswan-session` and `session/session` |
 | Tray providers | The roles exposed by `AudioProvider`, `NetworkProvider`, `PowerProvider` and `StatusNotifierHost` | `src/platform/linux/audio/pipewireaudio.cpp`, `src/platform/linux/network/networkmanager.cpp`, `src/platform/linux/power/upower.cpp`, `src/platform/linux/statusnotifier/statusnotifierhost.cpp` |
 | Provisioning | `provisioning/requirements.json` | `provisioning/ubuntu-26.04/packages.json`, `provisioning/roles/packages` |
@@ -104,6 +107,8 @@ flowchart TD
 | Capture | Each preview's capture state | The cell shows a placeholder. |
 | Lock state | `lock_state` | Capture stays blocked. |
 | Installed applications | `ApplicationCatalogue.available` | A failed load is unavailable. Missing applications are omitted from a successful catalogue. |
+| Application launching | `ApplicationLauncher.failed` | Missing applications and activation failures are reported. |
+| Preferred applications | `PreferredApplications.available` | A missing provider is unavailable. An unset role is empty. Konsole remains the Black Swan terminal default when the user has not chosen another. |
 | Audio output | `AudioProvider.available` | Quick settings report that audio is unavailable. |
 | Network status | `NetworkProvider.available` | The tray shows an offline icon and quick settings report that the network is unavailable. |
 | Power status | `PowerProvider.available` and `present` | Battery is omitted when no battery is present. |
@@ -124,7 +129,7 @@ flowchart TD
 
 ## Known coupling
 
-- `PresentationShell.qml` combines the desktop layout with layer-shell surfaces, `KWinAdapter` and the path to `kwin/geometry.js`.
+- `PresentationShell.qml` is the composition root. It still hosts layer-shell surfaces and the path to `kwin/geometry.js`, and it loads `KWinAdapter` unless a fixture adapter is injected.
 - `PresentationController` owns `GeometryBridge` and `CompositorAnimation` directly, so replacing them needs a rebuild.
 - `PresentationShell.qml` still supplies the KWin geometry script path.
 - `ServicesDrawer.qml` still imports Kirigami for the historical `ScheduledShell`, and `ScheduledCell.qml` uses Kirigami directly.
@@ -139,7 +144,7 @@ flowchart TD
 
 These are proposals for later review.
 
-1. Split `PresentationShell.qml` into a portable desktop and a platform host that creates the surfaces and supplies the adapters.
+1. Keep `PresentationShell.qml` as the composition root that creates layer-shell surfaces and supplies adapters. Tests already inject a fixture adapter.
 2. Make the geometry and animation backends replaceable at build time, keeping the controller unchanged.
 3. Move the Services catalogue into configuration, with roles such as terminal, file manager and settings.
 4. Move the existing test suites onto the compositor test driver.

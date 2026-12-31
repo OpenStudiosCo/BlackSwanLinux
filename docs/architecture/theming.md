@@ -202,7 +202,7 @@ Cell labels and placeholders are limited to the cell and elided. The menu is no 
 | `xdg-desktop-portal` | Unnecessary alone | Needs a backend |
 | `xdg-desktop-portal-kde` | Optional | In the `integration` group with the frontend |
 | `kde-config-gtk-style`, `breeze-gtk-theme` | Optional | In the `integration` group; needs `kded6` running |
-| Konsole colour sync | Deferred | Konsole 25.12 cannot follow the system theme |
+| Konsole colour sync | Optional Black Swan profile | Fresh configurations use `BlackSwan.profile`; a personal profile stays unchanged |
 
 Costs are recorded in [m3.4.2-results](../../experiments/m3.4.2-results/README.md).
 
@@ -212,7 +212,7 @@ Verified on KWin 6.8.4, Qt 6.12.1 and KDE Frameworks 6.33, and in the [Ubuntu 26
 
 - Menu and Services manager layout are verified for fonts from 6 to 72 pt. System Settings allows sizes up to 999 pt, which are untested.
 - The taskbar height is fixed, so labels on cells grow with the font inside a cell of constant height.
-- Konsole's terminal colours come from its own profile and stay dark in Light.
+- Konsole's terminal colours come from its own profile. A fresh Black Swan profile follows Dark and Light. A personal profile is left unchanged, and a running Konsole keeps its current scheme until it reloads the profile.
 - GTK applications follow the scheme only where the GTK integration is installed.
 - Without `qqc2-breeze-style`, Qt Quick Controls fall back to another style.
 

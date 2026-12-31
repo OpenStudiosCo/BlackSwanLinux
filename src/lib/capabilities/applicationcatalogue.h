@@ -8,6 +8,7 @@
 #include <QHash>
 #include <QObject>
 #include <QString>
+#include <QStringList>
 #include <QVariantList>
 #include <QVariantMap>
 
@@ -28,7 +29,11 @@ public:
     Q_INVOKABLE virtual void refresh();
     Q_INVOKABLE QVariantMap application(const QString &id) const;
     Q_INVOKABLE QVariantList search(const QString &query) const;
+    Q_INVOKABLE bool contains(const QString &id) const;
+    virtual void setSearchPaths(const QStringList &paths);
 
+    // Adapter-internal launch metadata. Presentation and catalogue consumers
+    // must not interpret these records. Launching uses a stable identity.
     QVariantMap launchRecord(const QString &id) const;
 
 Q_SIGNALS:

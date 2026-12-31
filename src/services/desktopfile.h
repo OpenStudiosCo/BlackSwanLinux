@@ -1,4 +1,4 @@
-// Minimal XDG desktop-entry reader used by discovery and launching.
+// Minimal XDG desktop-entry reader used by autostart listing and historical field-code tests.
 #pragma once
 
 #include <QHash>
@@ -33,7 +33,3 @@ QStringList desktopExecCommand(const QString &exec);
 QString findExecutable(const QString &name);
 QStringList currentDesktops();
 QString findDesktopFile(const QString &desktopId);
-QString desktopNewWindowExec(const DesktopEntry &entry);
-bool desktopCanOpenNewWindow(const DesktopEntry &entry);
-bool startCommand(const QStringList &command, const QString &workingDirectory = {});
-bool startDesktopCommand(const QString &exec, const QString &workingDirectory = {});

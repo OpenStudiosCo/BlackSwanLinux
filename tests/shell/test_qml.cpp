@@ -105,6 +105,18 @@ private Q_SLOTS:
         QVERIFY(shell->findChild<ApplicationLauncher *>());
     }
 
+    void presentationRunsWithFixtureAdapter()
+    {
+        auto adapter = create(FakeAdapter);
+        QVERIFY(adapter);
+        auto shell = create(Shell + QStringLiteral("/PresentationShell.qml"),
+                            {{QStringLiteral("adapter"), QVariant::fromValue(adapter.get())}});
+        QVERIFY(shell);
+        QCOMPARE(shell->property("adapter").value<QObject *>(), adapter.get());
+        QVERIFY(shell->findChild<ApplicationLauncher *>());
+        QVERIFY(shell->findChild<PresentationController *>());
+    }
+
     void createsThemeReview()
     {
         auto review = create(Theme + QStringLiteral("/ThemeReview.qml"));

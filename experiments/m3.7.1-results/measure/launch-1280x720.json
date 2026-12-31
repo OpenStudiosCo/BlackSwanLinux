@@ -1,0 +1,51 @@
+{
+  "size": "1280x720",
+  "launches": {
+    "kate": {
+      "ok": true,
+      "seconds": 0.808,
+      "launched": {
+        "files": "org.kde.dolphin",
+        "id": "org.kde.kate",
+        "kind": "application",
+        "ok": true,
+        "preferred": "",
+        "terminal": "org.kde.konsole"
+      },
+      "windows": [
+        "Welcome \u2014 Kate"
+      ]
+    },
+    "konsole": {
+      "ok": true,
+      "seconds": 0.709,
+      "launched": {
+        "files": "org.kde.dolphin",
+        "id": "",
+        "kind": "terminal",
+        "ok": true,
+        "preferred": "org.kde.konsole",
+        "terminal": "org.kde.konsole"
+      },
+      "windows": [
+        "BlackSwan \u2014 Konsole"
+      ]
+    },
+    "dolphin": {
+      "ok": true,
+      "seconds": 0.864,
+      "launched": {
+        "files": "org.kde.dolphin",
+        "id": "filemanager",
+        "kind": "preferred",
+        "ok": true,
+        "preferred": "org.kde.dolphin",
+        "terminal": "org.kde.konsole"
+      },
+      "windows": [
+        "Home \u2014 Dolphin"
+      ]
+    }
+  },
+  "ok": true
+}

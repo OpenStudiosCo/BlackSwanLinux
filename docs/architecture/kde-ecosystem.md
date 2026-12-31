@@ -86,7 +86,7 @@ Missing icons fall back through the icon theme inheritance chain. Light and Dark
 
 ## Native applications
 
-Kate, Dolphin, System Settings and KCalc follow the active KDE colour scheme, Breeze widgets, Breeze decorations and the session general font. Konsole uses its own profile. Optional Black Swan Konsole schemes can be installed independently. Nested setup selects a matching scheme only when the user has no `konsolerc` yet.
+Kate, Dolphin, System Settings and KCalc follow the active KDE colour scheme, Breeze widgets, Breeze decorations and the session general font. Konsole uses its own profile. Optional Black Swan Konsole schemes can be installed independently. Nested setup creates `BlackSwan.profile` when the user has no `konsolerc` yet. If the default profile is still `BlackSwan.profile`, a later Dark or Light scheme change updates that profile. A personal Konsole profile is left unchanged.
 
 GTK applications can take a one-shot `gtk-3.0/settings.ini` and `gtk-4.0/settings.ini` without a resident service. The nested session still does not start kded6. Live GTK updates would need the optional kded `gtkconfig` module.
 
@@ -95,7 +95,8 @@ The nested sandbox has no journald socket, so Konsole can print `Failed to creat
 ## Current limitations
 
 - Native windows keep Breeze title bars, menus and widgets. Identity comes from colour, type and the Black Swan taskbar and Services manager.
-- An existing Konsole profile is left unchanged, so a personal Konsole scheme continues to override the optional Black Swan schemes.
+- A personal Konsole profile is left unchanged, so a deliberate Konsole scheme continues to override the optional Black Swan schemes.
+- An already running Konsole window keeps its current scheme until it reloads the Black Swan profile. New windows use the updated profile.
 - Generic `sans-serif` may still resolve to Noto Sans even when KDE applications use DM Sans.
 - An external `plasma-apply-colorscheme --accent-color` updates `kdeglobals`. The running shell refreshes reliably when Appearance itself applies the accent. External apply without a later shell notify can leave Kirigami on the previous accent until another appearance change.
 - plasmashell Global Themes are not used. System Settings may still show Breeze as the Global Theme.

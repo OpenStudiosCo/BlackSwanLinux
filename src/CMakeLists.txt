@@ -21,22 +21,38 @@ find_path(PIPEWIRE_INCLUDE_DIR pipewire/pipewire.h PATH_SUFFIXES pipewire-0.3 RE
 find_path(SPA_INCLUDE_DIR spa/param/props.h PATH_SUFFIXES spa-0.2 REQUIRED)
 find_library(PIPEWIRE_LIBRARY pipewire-0.3 REQUIRED)
 
-# Host installs of libkf6service-dev place headers in /usr. When those headers
-# are absent, a local extract of the same -dev packages may live in build/kf6-dev.
-if(NOT EXISTS "/usr/include/KF6/KService/KService")
-  set(_blackswan_kservice_dev "${CMAKE_CURRENT_SOURCE_DIR}/../build/kf6-dev/usr")
-  if(EXISTS "${_blackswan_kservice_dev}/include/KF6/KService/KService")
-    list(PREPEND CMAKE_PREFIX_PATH "${_blackswan_kservice_dev}")
+# Prefer system KF6 development files. A documented local extract may be
+# supplied with BLACKSWAN_KF6_DEV_PREFIX or the environment variable of the
+# same name. The historical build/kf6-dev fallback remains only when system
+# headers are absent.
+set(_blackswan_kf6_prefix "")
+if(DEFINED BLACKSWAN_KF6_DEV_PREFIX AND NOT BLACKSWAN_KF6_DEV_PREFIX STREQUAL "")
+  set(_blackswan_kf6_prefix "${BLACKSWAN_KF6_DEV_PREFIX}")
+elseif(DEFINED ENV{BLACKSWAN_KF6_DEV_PREFIX} AND NOT "$ENV{BLACKSWAN_KF6_DEV_PREFIX}" STREQUAL "")
+  set(_blackswan_kf6_prefix "$ENV{BLACKSWAN_KF6_DEV_PREFIX}")
+elseif(NOT EXISTS "/usr/include/KF6/KService/KService" OR NOT EXISTS "/usr/include/KF6/KIOGui/KIO/ApplicationLauncherJob")
+  set(_blackswan_kf6_candidate "${CMAKE_CURRENT_SOURCE_DIR}/../build/kf6-dev/usr")
+  if(EXISTS "${_blackswan_kf6_candidate}/include/KF6/KService/KService")
+    set(_blackswan_kf6_prefix "${_blackswan_kf6_candidate}")
+    message(WARNING "Using local KF6 development extract at ${_blackswan_kf6_prefix}. Install libkf6service-dev and libkf6kio-dev for a documented system build.")
   endif()
 endif()
+if(NOT _blackswan_kf6_prefix STREQUAL "")
+  list(PREPEND CMAKE_PREFIX_PATH "${_blackswan_kf6_prefix}")
+endif()
 find_package(KF6Service REQUIRED)
+find_package(KF6KIO REQUIRED)
 
 set(BLACKSWAN_SERVICE_SOURCES
     services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
     services/systemmonitor.cpp services/wallpaper.cpp
     lib/capabilities/applicationidentity.cpp lib/capabilities/applicationcatalogue.cpp
+    lib/capabilities/preferredapplications.cpp lib/capabilities/applicationlaunchbackend.cpp
     platform/kde/applications/kservicecatalogue.cpp platform/kde/applications/shortcuts.cpp
-    platform/fake/fixturecatalogue.cpp platform/fake/fakesystemmonitor.cpp)
+    platform/kde/applications/kpreferredapplications.cpp platform/kde/applications/kiolaunchbackend.cpp
+    platform/kde/applications/productionlauncher.cpp
+    platform/fake/fixturecatalogue.cpp platform/fake/fakesystemmonitor.cpp
+    platform/fake/fixturelaunchbackend.cpp platform/fake/fixturepreferredapplications.cpp)
 set(BLACKSWAN_TRAY_SOURCES
     platform/linux/session/desktopsession.cpp
     platform/linux/audio/audioprovider.cpp
@@ -58,7 +74,7 @@ add_executable(blackswan-shell shell/main.cpp lib/capture/runtime.cpp lib/captur
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(blackswan-shell PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
-target_link_libraries(blackswan-shell PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire KF6::ConfigCore KF6::ColorScheme KF6::Service ${PIPEWIRE_LIBRARY})
+target_link_libraries(blackswan-shell PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus K::KPipeWire KF6::ConfigCore KF6::ColorScheme KF6::Service KF6::KIOGui ${PIPEWIRE_LIBRARY})
 
 if(NOT BLACKSWAN_TESTS)
   return()
@@ -86,10 +102,13 @@ set_tests_properties(kpipewire PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen
 
 add_executable(test_services ${BLACKSWAN_TESTS_DIR}/test_services.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp services/wallpaper.cpp
                lib/capabilities/applicationidentity.cpp lib/capabilities/applicationcatalogue.cpp
+               lib/capabilities/preferredapplications.cpp lib/capabilities/applicationlaunchbackend.cpp
                platform/kde/applications/kservicecatalogue.cpp platform/kde/applications/shortcuts.cpp
-               platform/fake/fixturecatalogue.cpp)
+               platform/kde/applications/kpreferredapplications.cpp platform/kde/applications/kiolaunchbackend.cpp
+               platform/fake/fixturecatalogue.cpp platform/fake/fixturelaunchbackend.cpp
+               platform/fake/fixturepreferredapplications.cpp)
 target_include_directories(test_services PRIVATE ${BLACKSWAN_TRAY_INCLUDES})
-target_link_libraries(test_services PRIVATE Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore KF6::Service)
+target_link_libraries(test_services PRIVATE Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore KF6::Service KF6::KIOGui)
 add_test(NAME services COMMAND test_services)
 
 add_executable(test_presentation ${BLACKSWAN_TESTS_DIR}/test_presentation.cpp)
@@ -105,11 +124,15 @@ set_tests_properties(config PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_capabilities ${BLACKSWAN_TESTS_DIR}/test_capabilities.cpp
                lib/capabilities/applicationidentity.cpp lib/capabilities/applicationcatalogue.cpp
+               lib/capabilities/preferredapplications.cpp lib/capabilities/applicationlaunchbackend.cpp
                platform/fake/fixturecatalogue.cpp platform/fake/fakesystemmonitor.cpp
-               services/systemmonitor.cpp services/desktopfile.cpp
+               platform/fake/fixturelaunchbackend.cpp platform/fake/fixturepreferredapplications.cpp
+               services/systemmonitor.cpp services/desktopfile.cpp services/catalog.cpp services/launcher.cpp
+               platform/kde/applications/kservicecatalogue.cpp platform/kde/applications/shortcuts.cpp
+               platform/kde/applications/kpreferredapplications.cpp platform/kde/applications/kiolaunchbackend.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp)
 target_include_directories(test_capabilities PRIVATE ${BLACKSWAN_TRAY_INCLUDES})
-target_link_libraries(test_capabilities PRIVATE Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore KF6::ColorScheme)
+target_link_libraries(test_capabilities PRIVATE Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore KF6::ColorScheme KF6::Service KF6::KIOGui)
 add_test(NAME capabilities COMMAND test_capabilities)
 set_tests_properties(capabilities PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
@@ -120,7 +143,7 @@ add_executable(test_qml ${BLACKSWAN_TESTS_DIR}/test_qml.cpp lib/capture/runtime.
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(test_qml PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
 target_compile_definitions(test_qml PRIVATE BLACKSWAN_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/..")
-target_link_libraries(test_qml PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire KF6::ConfigCore KF6::ColorScheme KF6::Service ${PIPEWIRE_LIBRARY})
+target_link_libraries(test_qml PRIVATE blackswan_capture blackswan_presentation Qt6::Quick Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test K::KPipeWire KF6::ConfigCore KF6::ColorScheme KF6::Service KF6::KIOGui ${PIPEWIRE_LIBRARY})
 
 add_executable(test_tray ${BLACKSWAN_TESTS_DIR}/test_tray.cpp ${BLACKSWAN_TRAY_SOURCES})
 target_include_directories(test_tray PRIVATE ${BLACKSWAN_TRAY_INCLUDES} ${PIPEWIRE_INCLUDE_DIR} ${SPA_INCLUDE_DIR})
