@@ -59,7 +59,7 @@ private Q_SLOTS:
     {
         QTest::addColumn<QString>("path");
         for (const char *name : {"ScheduledShell.qml", "qml/ScheduledBar.qml", "qml/ScheduledCell.qml",
-                                 "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/TestChannel.qml",
+                                 "qml/CaptureView.qml", "qml/CaptureStream.qml", "qml/StreamGraveyard.qml", "qml/TestChannel.qml",
                                  "qml/ServicesButton.qml", "qml/ServicesDrawer.qml", "PresentationShell.qml",
                                  "qml/PresentationBar.qml", "qml/PresentationCell.qml",
                                  "qml/PresentationControls.qml", "qml/WindowControl.qml",

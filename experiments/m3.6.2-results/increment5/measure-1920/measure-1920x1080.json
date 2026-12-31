@@ -1,0 +1,2458 @@
+{
+  "size": "1920x1080",
+  "label": "m362",
+  "runs": [
+    {
+      "run": 1,
+      "idle_closed": {
+        "shell_pid": 66,
+        "shell_pss_mib": 104.89,
+        "session_pss_mib": 223.08,
+        "idle_shell_cpu_percent": 1.0,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.47
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.05
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.41
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 81.68
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.31
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.7
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 104.89
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 0,
+          "previews": [],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 0,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690413626
+        }
+      },
+      "open_programs_s": 0.206,
+      "programs_open": {
+        "shell_pid": 66,
+        "shell_pss_mib": 124.95,
+        "session_pss_mib": 246.88,
+        "idle_shell_cpu_percent": 24.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.73
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.05
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.42
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 85.17
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.31
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.71
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 124.94
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "age_kind": "measured",
+              "age_ms": 3,
+              "cached": false,
+              "captured": 36,
+              "content": "live",
+              "discarded": 0,
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 1,
+              "mode": "limited",
+              "negotiation_ms": 189,
+              "period_ms": 0,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 36,
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": -1,
+              "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 1,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690416626
+        }
+      },
+      "settings_open": {
+        "shell_pid": 66,
+        "shell_pss_mib": 125.65,
+        "session_pss_mib": 247.49,
+        "idle_shell_cpu_percent": 2.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.73
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.06
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.42
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 85.17
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.19
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.71
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 125.65
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "age_kind": "measured",
+              "age_ms": 33,
+              "cached": false,
+              "captured": 44,
+              "content": "live",
+              "discarded": 0,
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 1,
+              "mode": "limited",
+              "negotiation_ms": 189,
+              "period_ms": 0,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 44,
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": -1,
+              "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 1,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690419626
+        }
+      },
+      "settings_capture_excluded": {
+        "shell_pid": 66,
+        "shell_pss_mib": 120.37,
+        "session_pss_mib": 239.54,
+        "idle_shell_cpu_percent": 2.0,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.58
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.06
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.42
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 82.57
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.29
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.71
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 120.37
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "cached": false,
+              "captured": 46,
+              "content": "none",
+              "discarded": 1,
+              "eligible": false,
+              "failures": 0,
+              "fps": 0,
+              "generation": 2,
+              "mode": "suspended",
+              "negotiation_ms": 189,
+              "period_ms": 0,
+              "reason": "excluded from capture",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 46,
+              "stale_refreshes": 0,
+              "state": "idle",
+              "stream": false,
+              "stream_active": false,
+              "streams": 1,
+              "wakeup_ms": -1,
+              "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 0,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690422625
+        }
+      },
+      "open_overview_s": 0.215,
+      "overview_open": {
+        "shell_pid": 66,
+        "shell_pss_mib": 125.7,
+        "session_pss_mib": 245.41,
+        "idle_shell_cpu_percent": 4.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 3.15
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.06
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.44
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.07
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.29
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.71
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 125.14
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "age_kind": "measured",
+              "age_ms": 31,
+              "cached": false,
+              "captured": 59,
+              "content": "live",
+              "discarded": 1,
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 3,
+              "mode": "limited",
+              "negotiation_ms": 42,
+              "period_ms": 0,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 59,
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 2,
+              "wakeup_ms": -1,
+              "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 1,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690427625
+        }
+      },
+      "performance_open": {
+        "shell_pid": 66,
+        "shell_pss_mib": 126.02,
+        "session_pss_mib": 246.31,
+        "idle_shell_cpu_percent": 3.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 3.15
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.05
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.44
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.07
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.31
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.71
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 126.02
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "age_kind": "measured",
+              "age_ms": 48,
+              "cached": false,
+              "captured": 70,
+              "content": "live",
+              "discarded": 1,
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 3,
+              "mode": "limited",
+              "negotiation_ms": 42,
+              "period_ms": 0,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 70,
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 2,
+              "wakeup_ms": -1,
+              "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 1,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690431640
+        }
+      },
+      "closed_again": {
+        "shell_pid": 66,
+        "shell_pss_mib": 124.29,
+        "session_pss_mib": 243.31,
+        "idle_shell_cpu_percent": 1.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.62
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.06
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.44
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 82.3
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.33
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.71
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 124.29
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 0,
+          "previews": [],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 0,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690434626
+        }
+      },
+      "reopen_s": 0.246,
+      "open_close_cycles": [
+        {
+          "cycle": 1,
+          "shell_pss_mib": 124.7
+        },
+        {
+          "cycle": 2,
+          "shell_pss_mib": 124.99
+        },
+        {
+          "cycle": 3,
+          "shell_pss_mib": 125.26
+        },
+        {
+          "cycle": 4,
+          "shell_pss_mib": 124.48
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "idle_closed": {
+        "shell_pid": 66,
+        "shell_pss_mib": 124.48,
+        "session_pss_mib": 243.55,
+        "idle_shell_cpu_percent": 1.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.63
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.06
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.48
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 82.52
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.11
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.71
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 124.48
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 0,
+          "previews": [],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 0,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690442625
+        }
+      },
+      "open_programs_s": 0.217,
+      "programs_open": {
+        "shell_pid": 66,
+        "shell_pss_mib": 125.07,
+        "session_pss_mib": 246.48,
+        "idle_shell_cpu_percent": 2.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 3.79
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.05
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.49
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.42
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.39
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.71
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 125.07
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "age_kind": "measured",
+              "age_ms": 113,
+              "cached": false,
+              "captured": 7,
+              "content": "live",
+              "discarded": 0,
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 1,
+              "mode": "limited",
+              "negotiation_ms": 50,
+              "period_ms": 0,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 7,
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": -1,
+              "window": "{7b3aeef4-e647-40d0-8386-53de686c3709}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 1,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690445626
+        }
+      },
+      "settings_open": {
+        "shell_pid": 66,
+        "shell_pss_mib": 125.13,
+        "session_pss_mib": 246.28,
+        "idle_shell_cpu_percent": 2.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 3.79
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.05
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.49
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.42
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.12
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.72
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 125.13
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "age_kind": "measured",
+              "age_ms": 114,
+              "cached": false,
+              "captured": 16,
+              "content": "live",
+              "discarded": 0,
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 1,
+              "mode": "limited",
+              "negotiation_ms": 50,
+              "period_ms": 0,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 16,
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": -1,
+              "window": "{7b3aeef4-e647-40d0-8386-53de686c3709}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 1,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690449626
+        }
+      },
+      "settings_capture_excluded": {
+        "shell_pid": 66,
+        "shell_pss_mib": 124.44,
+        "session_pss_mib": 244.0,
+        "idle_shell_cpu_percent": 2.0,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.6
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.05
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.49
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 82.84
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.29
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.73
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 124.44
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "cached": false,
+              "captured": 17,
+              "content": "none",
+              "discarded": 1,
+              "eligible": false,
+              "failures": 0,
+              "fps": 0,
+              "generation": 2,
+              "mode": "suspended",
+              "negotiation_ms": 50,
+              "period_ms": 0,
+              "reason": "excluded from capture",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 17,
+              "stale_refreshes": 0,
+              "state": "idle",
+              "stream": false,
+              "stream_active": false,
+              "streams": 1,
+              "wakeup_ms": -1,
+              "window": "{7b3aeef4-e647-40d0-8386-53de686c3709}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 0,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690452626
+        }
+      },
+      "open_overview_s": 0.164,
+      "overview_open": {
+        "shell_pid": 66,
+        "shell_pss_mib": 125.79,
+        "session_pss_mib": 247.13,
+        "idle_shell_cpu_percent": 3.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 3.8
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.06
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.49
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.35
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.36
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.73
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 125.79
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "age_kind": "measured",
+              "age_ms": 113,
+              "cached": false,
+              "captured": 31,
+              "content": "live",
+              "discarded": 1,
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 3,
+              "mode": "limited",
+              "negotiation_ms": 30,
+              "period_ms": 0,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 31,
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 2,
+              "wakeup_ms": -1,
+              "window": "{7b3aeef4-e647-40d0-8386-53de686c3709}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 1,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690457626
+        }
+      },
+      "performance_open": {
+        "shell_pid": 66,
+        "shell_pss_mib": 126.27,
+        "session_pss_mib": 247.38,
+        "idle_shell_cpu_percent": 4.0,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 3.79
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.06
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.49
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 83.35
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.33
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.74
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 126.07
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 1,
+          "previews": [
+            {
+              "age_kind": "measured",
+              "age_ms": 113,
+              "cached": false,
+              "captured": 43,
+              "content": "live",
+              "discarded": 1,
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 3,
+              "mode": "limited",
+              "negotiation_ms": 30,
+              "period_ms": 0,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 43,
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 2,
+              "wakeup_ms": -1,
+              "window": "{7b3aeef4-e647-40d0-8386-53de686c3709}"
+            }
+          ],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 1,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690461625
+        }
+      },
+      "closed_again": {
+        "shell_pid": 66,
+        "shell_pss_mib": 125.47,
+        "session_pss_mib": 244.91,
+        "idle_shell_cpu_percent": 0.5,
+        "processes": [
+          {
+            "pid": 2,
+            "comm": "python3",
+            "pss_mib": 10.06
+          },
+          {
+            "pid": 5,
+            "comm": "pipewire",
+            "pss_mib": 2.63
+          },
+          {
+            "pid": 8,
+            "comm": "pipewire-pulse",
+            "pss_mib": 2.06
+          },
+          {
+            "pid": 9,
+            "comm": "wireplumber",
+            "pss_mib": 4.49
+          },
+          {
+            "pid": 49,
+            "comm": "kwin_wayland",
+            "pss_mib": 82.57
+          },
+          {
+            "pid": 62,
+            "comm": "sleep",
+            "pss_mib": 3.39
+          },
+          {
+            "pid": 64,
+            "comm": "python3",
+            "pss_mib": 12.75
+          },
+          {
+            "pid": 66,
+            "comm": "blackswan-shell",
+            "pss_mib": 125.47
+          }
+        ],
+        "runtime": {
+          "bar_hidden": {
+            "mode": "suspended"
+          },
+          "budget": 120,
+          "failed": 0,
+          "fullscreen": {
+            "mode": "suspended"
+          },
+          "hidden": {
+            "mode": "intermittent",
+            "period_ms": 2000
+          },
+          "hold_for_ms": 1500,
+          "lock_state": "unlocked",
+          "offscreen": {
+            "mode": "cached"
+          },
+          "per_window_limit": 30,
+          "preview_count": 0,
+          "previews": [],
+          "priority": {
+            "mode": "live"
+          },
+          "recent": {
+            "fps": 15,
+            "mode": "limited"
+          },
+          "recent_for_ms": 5000,
+          "retain_stream": true,
+          "streams": 0,
+          "taskbar_visible": true,
+          "visible": {
+            "fps": 10,
+            "mode": "limited"
+          },
+          "wall_ms": 1798690464626
+        }
+      },
+      "reopen_s": 0.247,
+      "open_close_cycles": [
+        {
+          "cycle": 1,
+          "shell_pss_mib": 125.35
+        },
+        {
+          "cycle": 2,
+          "shell_pss_mib": 125.36
+        },
+        {
+          "cycle": 3,
+          "shell_pss_mib": 125.36
+        },
+        {
+          "cycle": 4,
+          "shell_pss_mib": 125.36
+        }
+      ]
+    }
+  ],
+  "startup_s": 1.846,
+  "solid_background": {
+    "shell_pid": 66,
+    "shell_pss_mib": 125.36,
+    "session_pss_mib": 244.74,
+    "idle_shell_cpu_percent": 1.5,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.06
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.63
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.06
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.49
+      },
+      {
+        "pid": 49,
+        "comm": "kwin_wayland",
+        "pss_mib": 82.75
+      },
+      {
+        "pid": 62,
+        "comm": "sleep",
+        "pss_mib": 3.12
+      },
+      {
+        "pid": 64,
+        "comm": "python3",
+        "pss_mib": 12.76
+      },
+      {
+        "pid": 66,
+        "comm": "blackswan-shell",
+        "pss_mib": 125.36
+      }
+    ],
+    "runtime": {
+      "bar_hidden": {
+        "mode": "suspended"
+      },
+      "budget": 120,
+      "failed": 0,
+      "fullscreen": {
+        "mode": "suspended"
+      },
+      "hidden": {
+        "mode": "intermittent",
+        "period_ms": 2000
+      },
+      "hold_for_ms": 1500,
+      "lock_state": "unlocked",
+      "offscreen": {
+        "mode": "cached"
+      },
+      "per_window_limit": 30,
+      "preview_count": 0,
+      "previews": [],
+      "priority": {
+        "mode": "live"
+      },
+      "recent": {
+        "fps": 15,
+        "mode": "limited"
+      },
+      "recent_for_ms": 5000,
+      "retain_stream": true,
+      "streams": 0,
+      "taskbar_visible": true,
+      "visible": {
+        "fps": 10,
+        "mode": "limited"
+      },
+      "wall_ms": 1798690472625
+    }
+  },
+  "wallpaper_restored": {
+    "shell_pid": 66,
+    "shell_pss_mib": 137.1,
+    "session_pss_mib": 258.26,
+    "idle_shell_cpu_percent": 2.0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.06
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.63
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.05
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.49
+      },
+      {
+        "pid": 49,
+        "comm": "kwin_wayland",
+        "pss_mib": 82.75
+      },
+      {
+        "pid": 62,
+        "comm": "sleep",
+        "pss_mib": 4.89
+      },
+      {
+        "pid": 64,
+        "comm": "python3",
+        "pss_mib": 12.77
+      },
+      {
+        "pid": 66,
+        "comm": "blackswan-shell",
+        "pss_mib": 137.1
+      }
+    ],
+    "runtime": {
+      "bar_hidden": {
+        "mode": "suspended"
+      },
+      "budget": 120,
+      "failed": 0,
+      "fullscreen": {
+        "mode": "suspended"
+      },
+      "hidden": {
+        "mode": "intermittent",
+        "period_ms": 2000
+      },
+      "hold_for_ms": 1500,
+      "lock_state": "unlocked",
+      "offscreen": {
+        "mode": "cached"
+      },
+      "per_window_limit": 30,
+      "preview_count": 0,
+      "previews": [],
+      "priority": {
+        "mode": "live"
+      },
+      "recent": {
+        "fps": 15,
+        "mode": "limited"
+      },
+      "recent_for_ms": 5000,
+      "retain_stream": true,
+      "streams": 0,
+      "taskbar_visible": true,
+      "visible": {
+        "fps": 10,
+        "mode": "limited"
+      },
+      "wall_ms": 1798690475626
+    }
+  },
+  "gpu": {
+    "available": false,
+    "busy": null
+  },
+  "qml": [],
+  "idle_closed": {
+    "shell_pid": 66,
+    "shell_pss_mib": 104.89,
+    "session_pss_mib": 223.08,
+    "idle_shell_cpu_percent": 1.0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.06
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.47
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.05
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.41
+      },
+      {
+        "pid": 49,
+        "comm": "kwin_wayland",
+        "pss_mib": 81.68
+      },
+      {
+        "pid": 62,
+        "comm": "sleep",
+        "pss_mib": 3.31
+      },
+      {
+        "pid": 64,
+        "comm": "python3",
+        "pss_mib": 12.7
+      },
+      {
+        "pid": 66,
+        "comm": "blackswan-shell",
+        "pss_mib": 104.89
+      }
+    ],
+    "runtime": {
+      "bar_hidden": {
+        "mode": "suspended"
+      },
+      "budget": 120,
+      "failed": 0,
+      "fullscreen": {
+        "mode": "suspended"
+      },
+      "hidden": {
+        "mode": "intermittent",
+        "period_ms": 2000
+      },
+      "hold_for_ms": 1500,
+      "lock_state": "unlocked",
+      "offscreen": {
+        "mode": "cached"
+      },
+      "per_window_limit": 30,
+      "preview_count": 0,
+      "previews": [],
+      "priority": {
+        "mode": "live"
+      },
+      "recent": {
+        "fps": 15,
+        "mode": "limited"
+      },
+      "recent_for_ms": 5000,
+      "retain_stream": true,
+      "streams": 0,
+      "taskbar_visible": true,
+      "visible": {
+        "fps": 10,
+        "mode": "limited"
+      },
+      "wall_ms": 1798690413626
+    }
+  },
+  "open_programs_s": 0.206,
+  "programs_open": {
+    "shell_pid": 66,
+    "shell_pss_mib": 124.95,
+    "session_pss_mib": 246.88,
+    "idle_shell_cpu_percent": 24.5,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.06
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.73
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.05
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.42
+      },
+      {
+        "pid": 49,
+        "comm": "kwin_wayland",
+        "pss_mib": 85.17
+      },
+      {
+        "pid": 62,
+        "comm": "sleep",
+        "pss_mib": 3.31
+      },
+      {
+        "pid": 64,
+        "comm": "python3",
+        "pss_mib": 12.71
+      },
+      {
+        "pid": 66,
+        "comm": "blackswan-shell",
+        "pss_mib": 124.94
+      }
+    ],
+    "runtime": {
+      "bar_hidden": {
+        "mode": "suspended"
+      },
+      "budget": 120,
+      "failed": 0,
+      "fullscreen": {
+        "mode": "suspended"
+      },
+      "hidden": {
+        "mode": "intermittent",
+        "period_ms": 2000
+      },
+      "hold_for_ms": 1500,
+      "lock_state": "unlocked",
+      "offscreen": {
+        "mode": "cached"
+      },
+      "per_window_limit": 30,
+      "preview_count": 1,
+      "previews": [
+        {
+          "age_kind": "measured",
+          "age_ms": 3,
+          "cached": false,
+          "captured": 36,
+          "content": "live",
+          "discarded": 0,
+          "eligible": true,
+          "failures": 0,
+          "fps": 30,
+          "generation": 1,
+          "mode": "limited",
+          "negotiation_ms": 189,
+          "period_ms": 0,
+          "reason": "focused",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 36,
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 1,
+          "wakeup_ms": -1,
+          "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+        }
+      ],
+      "priority": {
+        "mode": "live"
+      },
+      "recent": {
+        "fps": 15,
+        "mode": "limited"
+      },
+      "recent_for_ms": 5000,
+      "retain_stream": true,
+      "streams": 1,
+      "taskbar_visible": true,
+      "visible": {
+        "fps": 10,
+        "mode": "limited"
+      },
+      "wall_ms": 1798690416626
+    }
+  },
+  "settings_open": {
+    "shell_pid": 66,
+    "shell_pss_mib": 125.65,
+    "session_pss_mib": 247.49,
+    "idle_shell_cpu_percent": 2.5,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.06
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.73
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.06
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.42
+      },
+      {
+        "pid": 49,
+        "comm": "kwin_wayland",
+        "pss_mib": 85.17
+      },
+      {
+        "pid": 62,
+        "comm": "sleep",
+        "pss_mib": 3.19
+      },
+      {
+        "pid": 64,
+        "comm": "python3",
+        "pss_mib": 12.71
+      },
+      {
+        "pid": 66,
+        "comm": "blackswan-shell",
+        "pss_mib": 125.65
+      }
+    ],
+    "runtime": {
+      "bar_hidden": {
+        "mode": "suspended"
+      },
+      "budget": 120,
+      "failed": 0,
+      "fullscreen": {
+        "mode": "suspended"
+      },
+      "hidden": {
+        "mode": "intermittent",
+        "period_ms": 2000
+      },
+      "hold_for_ms": 1500,
+      "lock_state": "unlocked",
+      "offscreen": {
+        "mode": "cached"
+      },
+      "per_window_limit": 30,
+      "preview_count": 1,
+      "previews": [
+        {
+          "age_kind": "measured",
+          "age_ms": 33,
+          "cached": false,
+          "captured": 44,
+          "content": "live",
+          "discarded": 0,
+          "eligible": true,
+          "failures": 0,
+          "fps": 30,
+          "generation": 1,
+          "mode": "limited",
+          "negotiation_ms": 189,
+          "period_ms": 0,
+          "reason": "focused",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 44,
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 1,
+          "wakeup_ms": -1,
+          "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+        }
+      ],
+      "priority": {
+        "mode": "live"
+      },
+      "recent": {
+        "fps": 15,
+        "mode": "limited"
+      },
+      "recent_for_ms": 5000,
+      "retain_stream": true,
+      "streams": 1,
+      "taskbar_visible": true,
+      "visible": {
+        "fps": 10,
+        "mode": "limited"
+      },
+      "wall_ms": 1798690419626
+    }
+  },
+  "settings_capture_excluded": {
+    "shell_pid": 66,
+    "shell_pss_mib": 120.37,
+    "session_pss_mib": 239.54,
+    "idle_shell_cpu_percent": 2.0,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.06
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.58
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.06
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.42
+      },
+      {
+        "pid": 49,
+        "comm": "kwin_wayland",
+        "pss_mib": 82.57
+      },
+      {
+        "pid": 62,
+        "comm": "sleep",
+        "pss_mib": 3.29
+      },
+      {
+        "pid": 64,
+        "comm": "python3",
+        "pss_mib": 12.71
+      },
+      {
+        "pid": 66,
+        "comm": "blackswan-shell",
+        "pss_mib": 120.37
+      }
+    ],
+    "runtime": {
+      "bar_hidden": {
+        "mode": "suspended"
+      },
+      "budget": 120,
+      "failed": 0,
+      "fullscreen": {
+        "mode": "suspended"
+      },
+      "hidden": {
+        "mode": "intermittent",
+        "period_ms": 2000
+      },
+      "hold_for_ms": 1500,
+      "lock_state": "unlocked",
+      "offscreen": {
+        "mode": "cached"
+      },
+      "per_window_limit": 30,
+      "preview_count": 1,
+      "previews": [
+        {
+          "cached": false,
+          "captured": 46,
+          "content": "none",
+          "discarded": 1,
+          "eligible": false,
+          "failures": 0,
+          "fps": 0,
+          "generation": 2,
+          "mode": "suspended",
+          "negotiation_ms": 189,
+          "period_ms": 0,
+          "reason": "excluded from capture",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 46,
+          "stale_refreshes": 0,
+          "state": "idle",
+          "stream": false,
+          "stream_active": false,
+          "streams": 1,
+          "wakeup_ms": -1,
+          "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+        }
+      ],
+      "priority": {
+        "mode": "live"
+      },
+      "recent": {
+        "fps": 15,
+        "mode": "limited"
+      },
+      "recent_for_ms": 5000,
+      "retain_stream": true,
+      "streams": 0,
+      "taskbar_visible": true,
+      "visible": {
+        "fps": 10,
+        "mode": "limited"
+      },
+      "wall_ms": 1798690422625
+    }
+  },
+  "open_overview_s": 0.215,
+  "overview_open": {
+    "shell_pid": 66,
+    "shell_pss_mib": 125.7,
+    "session_pss_mib": 245.41,
+    "idle_shell_cpu_percent": 4.5,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.06
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 3.15
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.06
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.44
+      },
+      {
+        "pid": 49,
+        "comm": "kwin_wayland",
+        "pss_mib": 83.07
+      },
+      {
+        "pid": 62,
+        "comm": "sleep",
+        "pss_mib": 3.29
+      },
+      {
+        "pid": 64,
+        "comm": "python3",
+        "pss_mib": 12.71
+      },
+      {
+        "pid": 66,
+        "comm": "blackswan-shell",
+        "pss_mib": 125.14
+      }
+    ],
+    "runtime": {
+      "bar_hidden": {
+        "mode": "suspended"
+      },
+      "budget": 120,
+      "failed": 0,
+      "fullscreen": {
+        "mode": "suspended"
+      },
+      "hidden": {
+        "mode": "intermittent",
+        "period_ms": 2000
+      },
+      "hold_for_ms": 1500,
+      "lock_state": "unlocked",
+      "offscreen": {
+        "mode": "cached"
+      },
+      "per_window_limit": 30,
+      "preview_count": 1,
+      "previews": [
+        {
+          "age_kind": "measured",
+          "age_ms": 31,
+          "cached": false,
+          "captured": 59,
+          "content": "live",
+          "discarded": 1,
+          "eligible": true,
+          "failures": 0,
+          "fps": 30,
+          "generation": 3,
+          "mode": "limited",
+          "negotiation_ms": 42,
+          "period_ms": 0,
+          "reason": "focused",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 59,
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 2,
+          "wakeup_ms": -1,
+          "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+        }
+      ],
+      "priority": {
+        "mode": "live"
+      },
+      "recent": {
+        "fps": 15,
+        "mode": "limited"
+      },
+      "recent_for_ms": 5000,
+      "retain_stream": true,
+      "streams": 1,
+      "taskbar_visible": true,
+      "visible": {
+        "fps": 10,
+        "mode": "limited"
+      },
+      "wall_ms": 1798690427625
+    }
+  },
+  "performance_open": {
+    "shell_pid": 66,
+    "shell_pss_mib": 126.02,
+    "session_pss_mib": 246.31,
+    "idle_shell_cpu_percent": 3.5,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.06
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 3.15
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.05
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.44
+      },
+      {
+        "pid": 49,
+        "comm": "kwin_wayland",
+        "pss_mib": 83.07
+      },
+      {
+        "pid": 62,
+        "comm": "sleep",
+        "pss_mib": 3.31
+      },
+      {
+        "pid": 64,
+        "comm": "python3",
+        "pss_mib": 12.71
+      },
+      {
+        "pid": 66,
+        "comm": "blackswan-shell",
+        "pss_mib": 126.02
+      }
+    ],
+    "runtime": {
+      "bar_hidden": {
+        "mode": "suspended"
+      },
+      "budget": 120,
+      "failed": 0,
+      "fullscreen": {
+        "mode": "suspended"
+      },
+      "hidden": {
+        "mode": "intermittent",
+        "period_ms": 2000
+      },
+      "hold_for_ms": 1500,
+      "lock_state": "unlocked",
+      "offscreen": {
+        "mode": "cached"
+      },
+      "per_window_limit": 30,
+      "preview_count": 1,
+      "previews": [
+        {
+          "age_kind": "measured",
+          "age_ms": 48,
+          "cached": false,
+          "captured": 70,
+          "content": "live",
+          "discarded": 1,
+          "eligible": true,
+          "failures": 0,
+          "fps": 30,
+          "generation": 3,
+          "mode": "limited",
+          "negotiation_ms": 42,
+          "period_ms": 0,
+          "reason": "focused",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 70,
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 2,
+          "wakeup_ms": -1,
+          "window": "{5fc13743-a1aa-43e7-a655-46d51027e139}"
+        }
+      ],
+      "priority": {
+        "mode": "live"
+      },
+      "recent": {
+        "fps": 15,
+        "mode": "limited"
+      },
+      "recent_for_ms": 5000,
+      "retain_stream": true,
+      "streams": 1,
+      "taskbar_visible": true,
+      "visible": {
+        "fps": 10,
+        "mode": "limited"
+      },
+      "wall_ms": 1798690431640
+    }
+  },
+  "closed_again": {
+    "shell_pid": 66,
+    "shell_pss_mib": 124.29,
+    "session_pss_mib": 243.31,
+    "idle_shell_cpu_percent": 1.5,
+    "processes": [
+      {
+        "pid": 2,
+        "comm": "python3",
+        "pss_mib": 10.06
+      },
+      {
+        "pid": 5,
+        "comm": "pipewire",
+        "pss_mib": 2.62
+      },
+      {
+        "pid": 8,
+        "comm": "pipewire-pulse",
+        "pss_mib": 2.06
+      },
+      {
+        "pid": 9,
+        "comm": "wireplumber",
+        "pss_mib": 4.44
+      },
+      {
+        "pid": 49,
+        "comm": "kwin_wayland",
+        "pss_mib": 82.3
+      },
+      {
+        "pid": 62,
+        "comm": "sleep",
+        "pss_mib": 3.33
+      },
+      {
+        "pid": 64,
+        "comm": "python3",
+        "pss_mib": 12.71
+      },
+      {
+        "pid": 66,
+        "comm": "blackswan-shell",
+        "pss_mib": 124.29
+      }
+    ],
+    "runtime": {
+      "bar_hidden": {
+        "mode": "suspended"
+      },
+      "budget": 120,
+      "failed": 0,
+      "fullscreen": {
+        "mode": "suspended"
+      },
+      "hidden": {
+        "mode": "intermittent",
+        "period_ms": 2000
+      },
+      "hold_for_ms": 1500,
+      "lock_state": "unlocked",
+      "offscreen": {
+        "mode": "cached"
+      },
+      "per_window_limit": 30,
+      "preview_count": 0,
+      "previews": [],
+      "priority": {
+        "mode": "live"
+      },
+      "recent": {
+        "fps": 15,
+        "mode": "limited"
+      },
+      "recent_for_ms": 5000,
+      "retain_stream": true,
+      "streams": 0,
+      "taskbar_visible": true,
+      "visible": {
+        "fps": 10,
+        "mode": "limited"
+      },
+      "wall_ms": 1798690434626
+    }
+  },
+  "reopen_s": 0.246,
+  "open_close_cycles": [
+    {
+      "cycle": 1,
+      "shell_pss_mib": 124.7
+    },
+    {
+      "cycle": 2,
+      "shell_pss_mib": 124.99
+    },
+    {
+      "cycle": 3,
+      "shell_pss_mib": 125.26
+    },
+    {
+      "cycle": 4,
+      "shell_pss_mib": 124.48
+    }
+  ]
+}

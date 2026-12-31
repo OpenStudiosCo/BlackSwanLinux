@@ -1,0 +1,5 @@
+Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {b8e2da5b-22a9-47f6-88e8-c95ed74d20fd}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {4f2a9b40-4262-4282-b0d4-997433dd5c6a}"

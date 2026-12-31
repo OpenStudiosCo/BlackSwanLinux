@@ -26,12 +26,22 @@ The swan graphic on the Services launcher is a temporary placeholder, not the ap
 
 ## Production desktop
 
+The production desktop is a nested Qt/QML shell. Application windows are real. The HTML prototype above is a separate design reference.
+
 ![Black Swan desktop at 1920×1080 with Kate, Konsole, Dolphin and System Settings, and live window previews in the floating taskbar](docs/screenshots/desktop.png)
+
+![The same production desktop at 1280×720](docs/screenshots/desktop-1280x720.png)
+
+![Light production desktop](docs/screenshots/desktop-light.png)
 
 ## What the desktop does today
 
-- Each window has its own taskbar cell. The cell is a live preview of that window.
-- Hovering or focusing a preview reveals close, and when they fit, menu and new-window controls.
+Each window has its own taskbar cell. The cell is a live preview of that window. Hovering a preview reveals window controls without covering the miniature.
+
+![Live previews of Kate, Dolphin, Konsole and System Settings, with hover controls on the Konsole preview](docs/screenshots/live-previews.png)
+
+![Hover controls on a Konsole preview](docs/screenshots/window-controls.png)
+
 - Preview, Icon and Hidden are available for each application. Hidden applications stay reachable from Services.
 - Scale keeps a window’s size and shrinks the preview. Reflow resizes a minimized window so the preview stays readable.
 - When more windows are open than the bar can show, the window area scrolls. Services and the tray stay reachable.
@@ -39,13 +49,7 @@ The swan graphic on the Services launcher is a temporary placeholder, not the ap
 - Taskbar configuration and per-application presentation preferences persist in `~/.config/blackswan/desktop.toml`.
 - Light and dark Black Swan colour schemes follow KDE appearance settings.
 
-The nested desktop uses the Cygnet v0.2 Black Swan appearance: Dark and Light schemes, DM Sans, Bodoni Moda, DM Mono, the raised-corner taskbar silhouette and a restrained red accent. Public production screenshots still show the previously approved set until the new appearance has been reviewed. Inspect, Widget/MPRIS controls and a full object model remain later work. [Cygnet v0.1](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference. Both prototypes and production open the Services manager directly.
-
-![Live previews of Kate, Dolphin, Konsole and System Settings in the floating taskbar](docs/screenshots/live-previews.png)
-
-Hovering a preview reveals window controls without covering the miniature.
-
-![Hover controls on a Konsole preview](docs/screenshots/window-controls.png)
+The nested desktop uses the Cygnet v0.2 Black Swan appearance: Dark and Light schemes, DM Sans, Bodoni Moda, DM Mono, the raised-corner taskbar silhouette and a restrained red accent. Inspect, Widget/MPRIS controls and a full object model remain later work. [Cygnet v0.1](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference. Both prototypes and production open the Services manager directly.
 
 Reflow resizes a minimized window so the taskbar preview stays readable.
 
@@ -61,7 +65,15 @@ Quick settings show live audio and report nested network and power as unavailabl
 
 Services opens the manager directly. Search can launch an installed application. Hidden windows remain reachable there. The manager shows programs, running software, settings and live measurements.
 
-![Services drawer listing installed applications](docs/screenshots/services.png)
+![Services Overview listing running software](docs/screenshots/services.png)
+
+Settings groups appearance, wallpaper, taskbar and the remaining KDE modules.
+
+![Services Settings](docs/screenshots/settings.png)
+
+Performance reports measured CPU, memory, swap and disk. Unavailable GPU counters stay labelled unavailable.
+
+![Services Performance](docs/screenshots/performance.png)
 
 ## Philosophy
 
@@ -69,7 +81,7 @@ The design borrows responsive layout from the web, spatial rendering and budgeti
 
 ## Status
 
-This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. M3.5 established window controls, presentation preferences, overflow, the system tray, wallpaper, a desktop menu and the Services manager. M3.6 applies the Cygnet v0.2 visual identity to that desktop. M3.6.1 refines that production appearance, KDE interoperability and Services idle cost. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). Public production screenshots remain the previously approved set; see [screenshot maintenance](docs/development/environment.md#screenshots). Design methodology, the historical studies and the selected Cygnet v0.2 visual reference are in [docs/design](docs/design/README.md).
+This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. M3.5 established window controls, presentation preferences, overflow, the system tray, wallpaper, a desktop menu and the Services manager. M3.6 applies the Cygnet v0.2 visual identity to that desktop. M3.6.1 refines that production appearance, KDE interoperability and Services idle cost. M3.6.2 concentrates on capture reliability, resource use and regression evidence. The behaviour established so far is recorded in the [desktop specification](docs/specification.md). See [screenshot maintenance](docs/development/environment.md#screenshots). Design methodology, the historical studies and the selected Cygnet v0.2 visual reference are in [docs/design](docs/design/README.md).
 
 ## Architecture
 
@@ -143,7 +155,7 @@ benchmarks/scripts/bench.py run representative --warmup 1.5 --duration 4 --resul
 benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results benchmarks/results/raw/m32
 ```
 
-[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results), [experiments/m3.2.4-results](experiments/m3.2.4-results), [experiments/m3.3-results](experiments/m3.3-results), [experiments/m3.3.1-results](experiments/m3.3.1-results), [experiments/m3.4.0-results](experiments/m3.4.0-results), [experiments/m3.4.1-results](experiments/m3.4.1-results), [experiments/m3.4.2-results](experiments/m3.4.2-results) and [experiments/m3.5-results](experiments/m3.5-results).
+[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results), [experiments/m3.2.4-results](experiments/m3.2.4-results), [experiments/m3.3-results](experiments/m3.3-results), [experiments/m3.3.1-results](experiments/m3.3.1-results), [experiments/m3.4.0-results](experiments/m3.4.0-results), [experiments/m3.4.1-results](experiments/m3.4.1-results), [experiments/m3.4.2-results](experiments/m3.4.2-results), [experiments/m3.5-results](experiments/m3.5-results), [experiments/m3.6-results](experiments/m3.6-results), [experiments/m3.6.1-results](experiments/m3.6.1-results) and [experiments/m3.6.2-results](experiments/m3.6.2-results).
 
 ## Roadmap
 

@@ -2,7 +2,7 @@
 
 Black Swan keeps its own visual language and interaction design while using KDE appearance settings, colour schemes, fonts and icons. The desktop continues to run without plasmashell.
 
-This note describes the M3.6.1 integration. Host Plasma configuration is never the test target. Checks use isolated nested sessions.
+This note describes the M3.6.1 integration. M3.6.2 rechecked the same nested appearance paths and left host Plasma unchanged. Host Plasma configuration is never the test target. Checks use isolated nested sessions.
 
 ## Supported appearance interfaces
 

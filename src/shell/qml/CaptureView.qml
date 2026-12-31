@@ -42,7 +42,19 @@ Item {
             fillMode: Image.Stretch
             cache: false
             visible: false
+            source: ""
         }
+    }
+
+    function retireStream(item) {
+        if (!item)
+            return
+        var cell = capture.parent
+        var yard = cell && cell.bar ? cell.bar.graveyard : null
+        if (yard)
+            yard.retire(item)
+        else
+            item.destroy()
     }
 
     function syncStream() {
@@ -50,8 +62,7 @@ Item {
         if (stream && stream.generation !== g) {
             var old = stream
             stream = null
-            old.visible = false
-            old.destroy()
+            retireStream(old)
         }
         if (g !== 0 && !stream && capture.streamWindow) {
             stream = streamComponent.createObject(holder, { capture: capture, generation: g, windowId: capture.streamWindow })
@@ -117,4 +128,11 @@ Item {
     }
 
     Component.onCompleted: syncStream()
+    Component.onDestruction: {
+        if (stream) {
+            var old = stream
+            stream = null
+            retireStream(old)
+        }
+    }
 }

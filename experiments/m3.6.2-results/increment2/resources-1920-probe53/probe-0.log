@@ -1,0 +1,16 @@
+{"windowSystem":"wayland","graphicsApi":"OpenGL","animated":true,"event":"ready","id":0,"t":0.077,"wall":1798689495.403,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"event":"focus","id":0,"t":0.292,"wall":1798689495.618,"visibility":"windowed","active":true,"minimizeRequested":false}
+{"fps":47.1,"phase":56,"event":"frames","id":0,"t":1.083,"wall":1798689496.409,"visibility":"windowed","active":true,"minimizeRequested":false}
+{"event":"focus","id":0,"t":1.558,"wall":1798689496.884,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":57.1,"phase":116,"event":"frames","id":0,"t":2.081,"wall":1798689497.407,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":60,"phase":179,"event":"frames","id":0,"t":3.081,"wall":1798689498.407,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":60.9,"phase":241,"event":"frames","id":0,"t":4.083,"wall":1798689499.409,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":60.1,"phase":304,"event":"frames","id":0,"t":5.081,"wall":1798689500.407,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":59,"phase":366,"event":"frames","id":0,"t":6.081,"wall":1798689501.407,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":60.9,"phase":429,"event":"frames","id":0,"t":7.082,"wall":1798689502.408,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":59.1,"phase":491,"event":"frames","id":0,"t":8.081,"wall":1798689503.407,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":58,"phase":554,"event":"frames","id":0,"t":9.081,"wall":1798689504.407,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":61,"phase":616,"event":"frames","id":0,"t":10.081,"wall":1798689505.407,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":57,"phase":679,"event":"frames","id":0,"t":11.081,"wall":1798689506.407,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":60,"phase":741,"event":"frames","id":0,"t":12.081,"wall":1798689507.407,"visibility":"windowed","active":false,"minimizeRequested":false}
+{"fps":5.4,"phase":792,"event":"frames","id":0,"t":20.303,"wall":1798689515.629,"visibility":"windowed","active":false,"minimizeRequested":false}

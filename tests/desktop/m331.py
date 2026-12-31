@@ -89,11 +89,20 @@ def flight(s, wid, verb):
     t0 = time.time() * 1000
     s.control(verb, wid)
     wait_for(lambda: s.pres(wid).get("in_flight"), 3, 0.01)
+    t_settle = time.time() * 1000
     p = s.settle(wid, timeout=8)
+    settle_ms = round(time.time() * 1000 - t_settle, 1)
+    t_elev = time.time() * 1000
     wait_for(lambda: not compositor(wid)["elevated"], 3, 0.01)
+    elevated_wait_ms = round(time.time() * 1000 - t_elev, 1)
     h = handover(trace(), p)
     if h and h.get("start"):
         h["latency_ms"] = round(h["start"] - t0)
+        h["settle_ms"] = settle_ms
+        h["elevated_wait_ms"] = elevated_wait_ms
+        h["presentation"] = {k: p.get(k) for k in ("busy", "in_flight", "mode", "reason", "fallback")}
+        h["compositor"] = compositor(wid)
+        h["effect"] = animated()[:200]
     return p, h
 
 
@@ -201,7 +210,10 @@ def lifecycle(s):
     mg = geometry(wa)
     c("choice", wa, "reflow")
     p, h = flight(s, wa, "minimize")
-    s.check("maximized_flies_in_compositor", h is not None and h["span_ms"] and h["span_ms"] <= 600, handover=h)
+    flew = h is not None and h["span_ms"] and h["span_ms"] <= 600
+    s.check("maximized_flies_in_compositor", flew, handover=h,
+            **({} if flew else {"compositor": compositor(wa), "effect": animated()[:400],
+                                "presentation": p, "geometry": geometry(wa)}))
     check_released(s, "maximized_minimize_releases", wa, True)
     s.check("maximized_geometry_unchanged", same(geometry(wa), mg) and p["fallback"], reason=p["reason"])
     p, h = flight(s, wa, "restore")

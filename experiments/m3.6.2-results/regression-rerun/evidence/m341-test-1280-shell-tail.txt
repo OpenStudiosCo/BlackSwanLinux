@@ -1,0 +1,40 @@
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {3c397f60-f989-434b-8ce0-28a5e3e5b2b7}"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {91eae3a8-b4a6-405c-984f-9ce4e4d1cdcf}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {0d94a5c9-3620-4040-9755-958c5f74c939}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {0d401c77-b3ea-4c5e-a7bc-483ad10cdd29}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {1658422d-3bf4-47d2-ad4b-46dbe6c94eec}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {d170b9eb-ca1f-46d2-92b4-b99e1526a718}"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {9d94ef61-8eac-46df-912d-08bf88617054}"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {9c8436c0-859f-4384-b4cd-9f363f43d485}"
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")

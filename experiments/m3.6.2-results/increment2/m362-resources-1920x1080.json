@@ -1,0 +1,6 @@
+{
+  "size": "1920x1080",
+  "mode": "resources",
+  "ok": false,
+  "error": "AttributeError: 'tuple' object has no attribute 'stop'"
+}

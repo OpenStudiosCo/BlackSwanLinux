@@ -31,6 +31,11 @@ Item {
         taskbarOutput: bar.output
     }
 
+    StreamGraveyard {
+        id: graveyard
+    }
+    readonly property alias graveyard: graveyard
+
     Connections {
         target: bar.Window.window
         function onFrameSwapped() { runtime.swapped() }

@@ -33,8 +33,17 @@ class Control:
                 reply.unlink()
                 return data
             time.sleep(0.01)
-        (self.dir / "command").unlink(missing_ok=True)
-        raise TimeoutError(f"taskbar did not answer {line!r}")
+        leftover = ""
+        command = self.dir / "command"
+        if command.exists():
+            leftover = command.read_text(errors="replace").strip()
+        runtime = Path(os.environ.get("BLACKSWAN_RUN", "/run/blackswan")) / "runtime.json"
+        runtime_age = "absent"
+        if runtime.exists():
+            runtime_age = f"{time.time() - runtime.stat().st_mtime:.1f}s"
+        raise TimeoutError(
+            f"taskbar did not answer {line!r}; leftover_command={leftover!r}; runtime_age={runtime_age}"
+        )
 
     def wait_ready(self, timeout=30.0):
         deadline = time.monotonic() + timeout

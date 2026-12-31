@@ -115,6 +115,21 @@ private Q_SLOTS:
         QCOMPARE(f.open_g, Generation(0));
     }
 
+    void deferredStartDoesNotOpen()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        c.setDeferred(true, 0);
+        c.setPolicy(live(), 0);
+        QCOMPARE(f.open_g, Generation(0));
+        QCOMPARE(c.state(), State::Idle);
+        QVERIFY(c.wantsStream());
+        c.setDeferred(false, 10);
+        QVERIFY(f.open_g != 0);
+        QCOMPARE(c.state(), State::Requesting);
+    }
+
     void eligibilityOverridesPolicy()
     {
         Fake f;
@@ -631,6 +646,29 @@ private Q_SLOTS:
         c.snapshotted(f.open_g, f.snap, 20);
         QCOMPARE(c.state(), State::Cached);
         QCOMPARE(f.open_g, Generation(0));
+    }
+
+    void offscreenCachedDestroysRetainedStream()
+    {
+        Fake f;
+        Capture c(f);
+        c.bind("a", 0);
+        cache(c, f, 0);
+        QCOMPARE(c.state(), State::Paused);
+        QVERIFY(c.hasStream());
+        c.setPreviewVisible(false, 40);
+        QVERIFY(!c.hasStream());
+        QCOMPARE(c.state(), State::Cached);
+        QVERIFY(c.hasCache());
+        QVERIFY(!c.wantsStream());
+        c.setPreviewVisible(true, 50);
+        QVERIFY(c.hasStream());
+        QCOMPARE(c.state(), State::Requesting);
+        stream(c, f, 50);
+        c.snapshotted(f.open_g, f.snap, 70);
+        QCOMPARE(c.state(), State::Paused);
+        QVERIFY(c.hasStream());
+        QVERIFY(f.active == false);
     }
 
     void repeatedSuspendResume()

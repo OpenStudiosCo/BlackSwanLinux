@@ -236,6 +236,8 @@ void Capture::apply(Millis now)
     }
     if (m_retryAt >= 0)
         return;
+    if (m_deferred && !m_stream)
+        return;
 
     if (continuous()) {
         if (!m_stream) {
@@ -264,6 +266,14 @@ void Capture::apply(Millis now)
         return;
     if (m_policy.mode == Mode::Cached && m_cache) {
         m_content = Content::Cached;
+        // Visible cached previews keep a paused stream. Off-screen cells
+        // destroy it, including when the policy stays cached while scrolling.
+        if (!m_stream && m_previewVisible && m_config.retainStream) {
+            if (m_deferred)
+                return;
+            wake(now);
+            return;
+        }
         release();
         return;
     }
@@ -481,6 +491,35 @@ void Capture::tick(Millis now)
     }
     if (m_nextRefresh >= 0 && now >= m_nextRefresh && m_policy.mode == Mode::Intermittent && m_refresh == Refresh::None)
         wake(now);
+}
+
+void Capture::setPreviewVisible(bool visible, Millis now)
+{
+    if (m_previewVisible == visible)
+        return;
+    m_previewVisible = visible;
+    apply(now);
+}
+
+void Capture::setDeferred(bool deferred, Millis now)
+{
+    if (m_deferred == deferred)
+        return;
+    m_deferred = deferred;
+    if (!m_deferred)
+        apply(now);
+}
+
+bool Capture::wantsStream() const
+{
+    if (m_state == State::Closed || m_state == State::Failed || m_stream)
+        return false;
+    if (m_window.empty() || !m_eligibility.allowed() || m_policy.mode == Mode::Suspended)
+        return false;
+    // An off-screen cached preview keeps its image and does not reopen a stream.
+    if (m_policy.mode == Mode::Cached && m_cache && !m_previewVisible)
+        return false;
+    return true;
 }
 
 Millis Capture::deadline() const

@@ -70,7 +70,9 @@ Exclusion relies on the shell honouring `IsExcludedFromCapture`. Enforcement ins
 | `failed` | Retries exhausted |
 | `closed` | The preview is gone |
 
-KWin can list a window before its screencast interface can find that window id. `CaptureStream` therefore repeats an unanswered `ScreencastingRequest` every 250 ms, up to four times, within the same capture generation. A request that is still unanswered after 1 second, a new or resumed stream that delivers no frame within 3 seconds, a stream error and a snapshot that fails or takes longer than 500 ms are retried by opening a new generation. Attempts are counted until a stream completes what its policy needs: a frame for continuous capture, or a stored snapshot for cached and intermittent capture. After four attempts the capture reports `failed` and stays there until `retry()` is called or the window changes. The scheduler treats a failed capture as unavailable and suspends it. Suspension releases any cached image of a failed capture, which then shows `failed`, and later policy changes do not restart it. A change of window identity discards the old stream and cache and starts again.
+KWin can list a window before its screencast interface can find that window id. `CaptureStream` therefore repeats an unanswered `ScreencastingRequest` every 250 ms, up to four times, within the same capture generation. Empty, malformed and null window identifiers are not sent to KWin; they fail locally as `invalid window identifier`. A request is cancelled by destroying it, not by assigning an empty uuid. A request that is still unanswered after 1.6 seconds, a new or resumed stream that delivers no frame within 3 seconds, a stream error and a snapshot that fails or takes longer than 500 ms are retried by opening a new generation. The 1.6 second request timeout covers the four inner lookups. Attempts are counted until a stream completes what its policy needs: a frame for continuous capture, or a stored snapshot for cached and intermittent capture. After four attempts the capture reports `failed` and stays there until `retry()` is called or the window changes. The scheduler treats a failed capture as unavailable and suspends it.
+
+The runtime opens at most three new streams every 40 ms. A capture that is eligible but not yet allowed to open stays deferred and does not create a `CaptureStream`. Retired streams move to `StreamGraveyard` and disconnect one PipeWire node every 80 ms. Destroying dozens of DMA-BUF streams in one frame has aborted nested PipeWire on this host; once that daemon is gone, later screencast requests fail until the nested session is restarted. `runtime.json` is written while `BLACKSWAN_RUN` is set. Detailed `capture-diag.jsonl` records are written only when `BLACKSWAN_CAPTURE_DIAG` is set. Suspension releases any cached image of a failed capture, which then shows `failed`, and later policy changes do not restart it. A change of window identity discards the old stream and cache and starts again.
 
 ### KPipeWire dependency
 
@@ -147,7 +149,9 @@ KWin releases its offscreen rendering reference when a window stream is paused, 
 | Wake-up | 31 ms | 36 ms |
 | PipeWire nodes held while cached | 2 | 0 |
 
-Both stop the hidden client. A visible cached preview still pauses and retains the stream when `retainStream` is set, because the next restore can reuse it. The retained stream keeps its buffers, so a visible cached preview holds about as much memory as a live one. An off-screen cached preview destroys the stream instead. Overflow can leave dozens of cells off screen, and retaining every paused stream held GPU buffers and produced `EGL_BAD_ALLOC` under those bursts. Returning on screen recreates the stream and waits for a current frame.
+Both stop the hidden client. A visible cached preview still pauses and retains the stream when `retainStream` is set, because the next restore can reuse it. The retained stream keeps its buffers, so a visible cached preview holds about as much memory as a live one. An off-screen cached preview destroys the stream instead, including when overflow scrolling leaves the policy cached. Overflow can leave dozens of cells off screen, and retaining every paused stream held GPU buffers and produced `EGL_BAD_ALLOC` under those bursts. Returning on screen recreates the stream and waits for a current frame.
+
+The runtime opens at most three new streams every 40 ms. Retired `CaptureStream` items release their PipeWire nodes one at a time, 80 ms apart. A burst of overflow windows therefore cannot create or destroy every DMA-BUF stream in one frame. Eligibility, generation checks and lock handling are unchanged: a deferred start still waits until the window is eligible, and a retired stream ignores late frames.
 
 ### Refresh
 
@@ -174,6 +178,7 @@ Live content has no label. Intermittent content is labelled `periodic`. Cached a
 - [test_kpipewire.cpp](../../tests/shell/test_kpipewire.cpp) checks the stream lookup.
 - [benchmarks/tests/test_bench.py](../../benchmarks/tests/test_bench.py) covers validation, window identity, accounting, schema compatibility and result protection.
 - `m32.py test` runs 52 checks with real windows. They cover exclusion while streaming and while cached, identity replacement, closure during negotiation, failure and recovery, simulated locking, fullscreen, taskbar visibility, off-screen previews, the budget, repeated suspension and repeated shell restarts. [scheduled-test.json](../../experiments/m3.2-results/scheduled-test.json) records the 45 checks of M3.2. The later checks cover an unknown lock state, restarting while locked, loss of the lock service and resuming a static window.
+- `m362.py resources`, `stress` and `endurance` repeat overflow teardown, capture restore cycles and a populated idle session. Results are in [experiments/m3.6.2-results](../../experiments/m3.6.2-results).
 
 ## Measurements
 

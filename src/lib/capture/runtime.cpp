@@ -2,6 +2,14 @@
 
 #include "lockwatcher.h"
 
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QSaveFile>
+
 #include <algorithm>
 #include <cmath>
 
@@ -123,7 +131,7 @@ void PreviewCapture::setPreviewVisible(bool v)
     if (m_previewVisible == v)
         return;
     m_previewVisible = v;
-    m_capture.setPreviewVisible(v);
+    m_capture.setPreviewVisible(v, now());
     if (m_runtime)
         m_runtime->invalidate();
 }
@@ -353,8 +361,10 @@ void PreviewCapture::settle()
     if (m_capture.state() != m_lastState || m_capture.content() != m_lastContent || r != m_lastReason || ready != m_lastReady) {
         const bool became = ready && !m_lastReady;
         m_lastReady = ready;
-        if (m_capture.state() == State::Failed && m_lastState != State::Failed && m_runtime)
+        if (m_capture.state() == State::Failed && m_lastState != State::Failed && m_runtime) {
             m_runtime->invalidate();
+            m_runtime->note(QStringLiteral("capture-failed"), this);
+        }
         m_lastState = m_capture.state();
         m_lastContent = m_capture.content();
         m_lastReason = r;
@@ -424,7 +434,13 @@ CaptureRuntime::CaptureRuntime(const QDBusConnection &bus, bool sandbox, QObject
     m_clock.start();
     m_timer.setSingleShot(true);
     connect(&m_timer, &QTimer::timeout, this, &CaptureRuntime::run);
+    m_diagnostics = qEnvironmentVariableIsSet("BLACKSWAN_CAPTURE_DIAG");
+    m_publish.setInterval(1000);
+    connect(&m_publish, &QTimer::timeout, this, &CaptureRuntime::publishRuntime);
+    if (!qEnvironmentVariable("BLACKSWAN_RUN").isEmpty())
+        m_publish.start();
     new LockWatcher(bus, m_lock, [this] { lockChanged(); }, this);
+    note(QStringLiteral("runtime-start"));
 }
 
 CaptureRuntime::~CaptureRuntime()
@@ -437,6 +453,7 @@ CaptureRuntime::~CaptureRuntime()
 void CaptureRuntime::add(PreviewCapture *p)
 {
     m_previews.append(p);
+    note(QStringLiteral("preview-add"), p);
     invalidate();
 }
 
@@ -457,10 +474,18 @@ void CaptureRuntime::arm()
     if (m_dirty)
         return;
     Millis next = m_override ? -1 : m_schedule.nextDeadline;
+    bool deferred = false;
     for (PreviewCapture *p : std::as_const(m_previews)) {
+        if (p->capture().deferred())
+            deferred = true;
         for (Millis d : {p->capture().deadline(), p->refreshDeadline()})
             if (d >= 0 && (next < 0 || d < next))
                 next = d;
+    }
+    if (deferred) {
+        const Millis wake = now() + 40;
+        if (next < 0 || wake < next)
+            next = wake;
     }
     if (next < 0) {
         m_timer.stop();
@@ -478,12 +503,15 @@ void CaptureRuntime::run()
         p->expireRefresh(t);
     if (m_dirty || (!m_override && m_schedule.nextDeadline >= 0 && t >= m_schedule.nextDeadline))
         reschedule();
+    else
+        paceStarts();
     const auto previews = m_previews;
     for (PreviewCapture *p : previews) {
         p->capture().tick(t);
         p->settle();
     }
     arm();
+    publishRuntime();
 }
 
 void CaptureRuntime::reschedule()
@@ -491,7 +519,15 @@ void CaptureRuntime::reschedule()
     m_dirty = false;
     const Millis t = now();
     if (m_override) {
+        int started = 0;
+        constexpr int kStarts = 3;
         for (PreviewCapture *p : std::as_const(m_previews)) {
+            const bool needs = !p->capture().hasStream() && p->eligible()
+                               && m_override->mode != blackswan::Mode::Suspended
+                               && p->capture().state() != blackswan::State::Failed;
+            p->capture().setDeferred(needs && started >= kStarts, t);
+            if (needs && started < kStarts)
+                started++;
             p->setGranted(true);
             p->capture().setPolicy(*m_override, t, false);
         }
@@ -507,11 +543,40 @@ void CaptureRuntime::reschedule()
     session.batterySaving = m_batterySaving;
     session.pressure = m_pressure;
     m_schedule = schedule(windows, session, m_config, m_schedule.decisions, t);
+    // Defer new streams before setPolicy so a burst of overflow windows cannot
+    // open every PipeWire capture at once.
+    int started = 0;
+    constexpr int kStarts = 3;
     for (PreviewCapture *p : std::as_const(m_previews)) {
         auto it = m_schedule.decisions.find(p->capture().window());
-        if (it != m_schedule.decisions.end()) {
-            p->setGranted(it->second.refresh);
-            p->capture().setPolicy(it->second.policy, t, it->second.refresh);
+        if (it == m_schedule.decisions.end())
+            continue;
+        const bool needs = !p->capture().hasStream() && p->eligible()
+                           && it->second.policy.mode != blackswan::Mode::Suspended
+                           && p->capture().state() != blackswan::State::Failed;
+        p->capture().setDeferred(needs && started >= kStarts, t);
+        if (needs && started < kStarts)
+            started++;
+        p->setGranted(it->second.refresh);
+        p->capture().setPolicy(it->second.policy, t, it->second.refresh);
+    }
+}
+
+void CaptureRuntime::paceStarts()
+{
+    constexpr int kStarts = 3;
+    const Millis t = now();
+    int released = 0;
+    for (PreviewCapture *p : std::as_const(m_previews)) {
+        if (!p->capture().deferred())
+            continue;
+        if (p->capture().hasStream() || !p->capture().wantsStream()) {
+            p->capture().setDeferred(false, t);
+            continue;
+        }
+        if (released < kStarts) {
+            p->capture().setDeferred(false, t);
+            released++;
         }
     }
 }
@@ -553,7 +618,74 @@ void CaptureRuntime::lockChanged()
     for (PreviewCapture *p : std::as_const(m_previews))
         p->updateEligibility();
     invalidate();
+    note(QStringLiteral("lock"));
     Q_EMIT sessionChanged();
+}
+
+QVariantMap CaptureRuntime::snapshot() const
+{
+    QVariantMap m = describe();
+    m[QStringLiteral("taskbar_visible")] = m_taskbarVisible;
+    m[QStringLiteral("preview_count")] = m_previews.size();
+    int streams = 0;
+    int failed = 0;
+    QVariantList previews;
+    for (PreviewCapture *p : m_previews) {
+        const QVariantMap report = p->report();
+        if (report.value(QStringLiteral("stream")).toBool())
+            streams++;
+        if (report.value(QStringLiteral("state")).toString() == QLatin1String("failed"))
+            failed++;
+        QVariantMap row = report;
+        row[QStringLiteral("window")] = p->windowId();
+        previews.append(row);
+    }
+    m[QStringLiteral("streams")] = streams;
+    m[QStringLiteral("failed")] = failed;
+    m[QStringLiteral("previews")] = previews;
+    m[QStringLiteral("wall_ms")] = QDateTime::currentMSecsSinceEpoch();
+    return m;
+}
+
+void CaptureRuntime::publishRuntime()
+{
+    const QString run = qEnvironmentVariable("BLACKSWAN_RUN");
+    if (run.isEmpty())
+        return;
+    const Millis t = now();
+    if (m_published >= 0 && t - m_published < 200)
+        return;
+    m_published = t;
+    QDir().mkpath(run);
+    QSaveFile file(run + QStringLiteral("/runtime.json"));
+    if (!file.open(QIODevice::WriteOnly))
+        return;
+    file.write(QJsonDocument::fromVariant(snapshot()).toJson(QJsonDocument::Compact));
+    file.commit();
+}
+
+void CaptureRuntime::note(const QString &event, PreviewCapture *preview)
+{
+    if (!m_diagnostics)
+        return;
+    const QString run = qEnvironmentVariable("BLACKSWAN_RUN");
+    if (run.isEmpty())
+        return;
+    QDir().mkpath(run);
+    QFile file(run + QStringLiteral("/capture-diag.jsonl"));
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Append))
+        return;
+    QJsonObject row{{QStringLiteral("wall_ms"), QDateTime::currentMSecsSinceEpoch()},
+                    {QStringLiteral("t_ms"), qint64(now())},
+                    {QStringLiteral("event"), event},
+                    {QStringLiteral("lock"), lockState()},
+                    {QStringLiteral("taskbar_visible"), m_taskbarVisible}};
+    if (preview) {
+        row[QStringLiteral("window")] = preview->windowId();
+        row[QStringLiteral("preview")] = QJsonObject::fromVariantMap(preview->report());
+    }
+    file.write(QJsonDocument(row).toJson(QJsonDocument::Compact));
+    file.write("\n");
 }
 
 void CaptureRuntime::setRetainStream(bool v)

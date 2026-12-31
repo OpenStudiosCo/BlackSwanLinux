@@ -100,6 +100,11 @@ Window {
         manager.panel = name || ""
     }
 
+    function setManagerQuery(text) {
+        openManager(manager.view || "Programs")
+        manager.query = text || ""
+    }
+
     function closeManager() {
         manager.visible = false
         managerOpen = false

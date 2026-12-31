@@ -1,0 +1,118 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "error": "RuntimeError: probe 0 did not start; exit=None events=0 log=''",
+  "checks": {
+    "controls_hidden_until_hover": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [],
+        "coarse": false,
+        "focused": false,
+        "hover_effects": true,
+        "menu": [],
+        "shown": false
+      }
+    },
+    "overflow_absent_when_cells_fit": {
+      "ok": true,
+      "overflow": {
+        "active": false,
+        "area": [
+          422,
+          10,
+          317,
+          116
+        ],
+        "left": false,
+        "max": 0,
+        "right": false,
+        "viewport": 0
+      }
+    },
+    "hover_reveals_close": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          568.5,
+          17,
+          22,
+          22
+        ],
+        "coarse": false,
+        "focused": false,
+        "hover_effects": true,
+        "menu": [
+          431.5,
+          97,
+          22,
+          22
+        ],
+        "shown": true
+      }
+    },
+    "hover_controls_do_not_overlap": {
+      "ok": true,
+      "controls": {
+        "add": [],
+        "can_new": false,
+        "close": [
+          568.5,
+          17,
+          22,
+          22
+        ],
+        "coarse": false,
+        "focused": false,
+        "hover_effects": true,
+        "menu": [
+          431.5,
+          97,
+          22,
+          22
+        ],
+        "shown": true
+      }
+    },
+    "hover_controls_leave_preview_visible": {
+      "ok": true,
+      "close": [
+        568.5,
+        17,
+        22,
+        22
+      ],
+      "cell": [
+        428.5,
+        14,
+        165,
+        108
+      ]
+    },
+    "close_control_does_not_toggle_preview": {
+      "ok": false,
+      "close": [
+        568.5,
+        17,
+        22,
+        22
+      ],
+      "cell": [
+        428.5,
+        14,
+        165,
+        108
+      ],
+      "windows": [
+        "{b8e2da5b-22a9-47f6-88e8-c95ed74d20fd}",
+        "{4f2a9b40-4262-4282-b0d4-997433dd5c6a}"
+      ],
+      "probe_alive": true
+    }
+  }
+}

@@ -21,4 +21,8 @@ for candidate in qml6 /usr/lib/qt6/bin/qml /usr/lib/qt-6/bin/qml /usr/libexec/qt
 done
 [ -n "$runner" ] || { echo "probe: Qt 6 QML runtime not found" >&2; exit 127; }
 
-QT_FORCE_STDERR_LOGGING=1 QT_MESSAGE_PATTERN='%{message}' exec "$runner" "$dir/Probe.qml" -- "$@" 2>&1
+QT_FORCE_STDERR_LOGGING=1 QT_MESSAGE_PATTERN='%{message}'
+if command -v stdbuf >/dev/null 2>&1; then
+  exec stdbuf -oL -eL "$runner" "$dir/Probe.qml" -- "$@" 2>&1
+fi
+exec "$runner" "$dir/Probe.qml" -- "$@" 2>&1

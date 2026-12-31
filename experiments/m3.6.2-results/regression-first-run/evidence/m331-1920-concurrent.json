@@ -1,0 +1,41 @@
+{
+  "check": {
+    "ok": false,
+    "failures": [
+      {
+        "round": 0,
+        "pulse": true,
+        "reason": "override",
+        "refresh": "frame",
+        "rgb": [
+          1,
+          1,
+          1
+        ],
+        "source": [
+          480,
+          300
+        ],
+        "mode": "intermittent"
+      }
+    ],
+    "refresh_ms": [
+      77,
+      77,
+      43,
+      57,
+      96,
+      51,
+      57,
+      30,
+      35,
+      60,
+      56,
+      24
+    ]
+  },
+  "passed": 64,
+  "failed": [
+    "concurrent_static_and_slow_reflow"
+  ]
+}

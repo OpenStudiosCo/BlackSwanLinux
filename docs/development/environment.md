@@ -83,7 +83,7 @@ On 30 December 2026 this Yoga host completed that baseline. Nested sessions comp
 
 ## Screenshots
 
-Public product screenshots live in [`docs/screenshots/`](../screenshots/) under stable names: `desktop.png`, `live-previews.png`, `window-controls.png`, `reflow.png`, `presentation-preferences.png`, `quick-settings.png` and `services.png`. A milestone that changes the visible desktop must refresh the files that changed.
+Public product screenshots live in [`docs/screenshots/`](../screenshots/) under stable names: `desktop.png`, `live-previews.png`, `window-controls.png`, `reflow.png`, `presentation-preferences.png`, `quick-settings.png` and `services.png`. Additional public files may include `desktop-1280x720.png`, `desktop-light.png`, `settings.png` and `performance.png`. A milestone that changes the visible desktop must refresh the files that changed.
 
 Keep four kinds of image separate:
 
@@ -92,9 +92,9 @@ Keep four kinds of image separate:
 - **Acceptance evidence** in `experiments/m3.5-results/acceptance/` records a review of the current desktop.
 - **Regression screenshots** are taskbar or suite grabs written by the desktop tests.
 
-Capture public and acceptance shots with `spectacle` inside the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The nested desktop now paints a wallpaper. Public screenshots still show the previously approved solid-colour desktop.
+Capture public and acceptance shots with `spectacle` inside the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The nested desktop paints a wallpaper. Nested quick settings still report network and power as unavailable.
 
-Refresh `docs/screenshots/` when the approved default appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. M3.6 acceptance captures are in `experiments/m3.6-results/`. M3.6.1 acceptance captures and proposed public shots are in `experiments/m3.6.1-results/` and do not replace the public files until review. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
+Refresh `docs/screenshots/` when the approved default appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. M3.6 acceptance captures are in `experiments/m3.6-results/`. M3.6.1 acceptance captures are in `experiments/m3.6.1-results/`. The approved M3.6.1 public shots now live in `docs/screenshots/`. M3.6.2 reliability evidence is in `experiments/m3.6.2-results/`. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
 
 ## Portability issues
 
@@ -178,9 +178,12 @@ tests/desktop/m36.py providers --headless
 python3 tests/desktop/m36_capture.py --size 1280x720 --label after --no-build --out experiments/m3.6.1-results/visual/1280x720
 python3 tests/desktop/m36_measure.py --size 1280x720 --label after --no-build --out experiments/m3.6.1-results/measure
 python3 tests/desktop/m361.py apps --headless --no-build
-python3 tools/sandbox.py kwin --name m361-review-1280x720 --size 1280x720 \
+python3 tests/desktop/m362.py resources --size 1280x720 --headless
+python3 tests/desktop/m362.py stress --size 1280x720 --cycles 20 --headless
+python3 tests/desktop/m362.py endurance --size 1280x720 --minutes 30 --headless
+python3 tools/sandbox.py kwin --name m362-review-1280x720 --size 1280x720 \
   --env KDE_FULL_SESSION=true --setup src/platform/kwin/setup.sh \
-  -- python3 /home/repo/experiments/m3.6.1-results/review_session.py
+  -- python3 /home/repo/experiments/m3.6.2-results/review_session.py
 tests/desktop/m33.py run --demo --debug
 ```
 

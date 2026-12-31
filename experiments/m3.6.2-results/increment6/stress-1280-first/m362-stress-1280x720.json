@@ -1,0 +1,142 @@
+{
+  "size": "1280x720",
+  "mode": "stress",
+  "taskbar_hide_show": {
+    "ok": true,
+    "cycles": 20,
+    "wanted": 20,
+    "failure": null
+  },
+  "suspend_resume": {
+    "ok": true,
+    "cycles": 20,
+    "wanted": 20,
+    "failure": null
+  },
+  "pause_resume": {
+    "ok": true,
+    "cycles": 20,
+    "wanted": 20,
+    "failure": null
+  },
+  "minimize_restore": {
+    "ok": true,
+    "cycles": 20,
+    "wanted": 20,
+    "failure": null
+  },
+  "overflow_scroll": {
+    "ok": true,
+    "cycles": 20,
+    "wanted": 20
+  },
+  "rapid_switch": {
+    "ok": true,
+    "cycles": 20,
+    "wanted": 20
+  },
+  "window_launch_close": {
+    "ok": true,
+    "cycles": 20,
+    "wanted": 20
+  },
+  "animation_interrupt": {
+    "ok": true,
+    "cycles": 20,
+    "wanted": 20
+  },
+  "reflow_cycles": {
+    "ok": true,
+    "cycles": 8,
+    "wanted": 8
+  },
+  "scale_cycles": {
+    "ok": true,
+    "cycles": 8,
+    "wanted": 8
+  },
+  "services_open_close": {
+    "ok": true,
+    "cycles": 8,
+    "wanted": 8
+  },
+  "search_focus_typing": {
+    "ok": true,
+    "cycles": 8,
+    "wanted": 8
+  },
+  "services_view_switch": {
+    "ok": true,
+    "cycles": 8,
+    "wanted": 8
+  },
+  "theme_changes": {
+    "ok": true,
+    "cycles": 8,
+    "wanted": 8
+  },
+  "previews_after_switch": {
+    "ok": true,
+    "preview": {
+      "age_kind": "measured",
+      "age_ms": 4,
+      "cached": false,
+      "captured": 1571,
+      "content": "live",
+      "discarded": 40,
+      "drawn": [
+        433.0869565217391,
+        18,
+        151.82608695652175,
+        97
+      ],
+      "eligible": true,
+      "failures": 0,
+      "fps": 30,
+      "generation": 81,
+      "mode": "limited",
+      "negotiation_ms": 37,
+      "path": "pipewire-shm",
+      "period_ms": 0,
+      "ready": true,
+      "reason": "focused",
+      "refreshes": 14,
+      "refreshing": false,
+      "shown": 1572,
+      "source": [
+        720,
+        460
+      ],
+      "stale_refreshes": 0,
+      "state": "streaming",
+      "stream": true,
+      "stream_active": true,
+      "streams": 41,
+      "wakeup_ms": -1
+    }
+  },
+  "sample": {
+    "label": "after_stress",
+    "wall": 1798690867.989881,
+    "shell_pid": 68,
+    "shell_pss_mib": 132.24,
+    "session_pss_mib": 289.15,
+    "shell_cpu_percent": 1.0,
+    "shell_fds": 37,
+    "shell_dmabuf_fds": 0,
+    "process_count": 12,
+    "available_mib": 6760.3,
+    "runtime": {
+      "streams": 0,
+      "failed": 0,
+      "preview_count": 0,
+      "lock_state": "unlocked"
+    },
+    "egl_bad_alloc": 22,
+    "missing_window_id": 22,
+    "null_uuid": 0,
+    "gpu": null
+  },
+  "ok": true,
+  "completed_primary_cycles": true
+}

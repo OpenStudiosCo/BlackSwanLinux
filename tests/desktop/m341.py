@@ -394,16 +394,34 @@ def debug_controls(s, wid):
     c.wait_ready(20)
     c("pointer", 0)
     wait_for(lambda: s.win(wid), 8)
+    previous = None
     controls = c("layout")["controls"]
-    s.check("debug_badges_and_controls", s.settings()["debug"] and controls and s.win(wid)["look"]["badge"])
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        current = c("layout")["controls"]
+        if current and current == previous:
+            controls = current
+            break
+        previous = current
+        time.sleep(0.1)
+    else:
+        controls = c("layout")["controls"]
+    s.check("debug_badges_and_controls", s.settings()["debug"] and controls and s.win(wid)["look"]["badge"],
+            controls=controls)
     if controls:
         x, y, w, _ = controls
         click(s, [x, y, w, 32])
-        s.check("debug_default_mode_toggle", s.settings()["default"] == "reflow")
+        settings = s.settings()
+        s.check("debug_default_mode_toggle", settings["default"] == "reflow",
+                controls=controls, settings=settings)
         click(s, [x, y + 36, w, 32])
-        s.check("debug_animations_toggle", not s.settings()["animations"])
+        settings = s.settings()
+        s.check("debug_animations_toggle", not settings["animations"],
+                controls=controls, settings=settings)
         click(s, [x, y + 72, w, 32])
-        s.check("debug_slow_motion_toggle", s.settings()["duration"] >= 2000, settings=s.settings())
+        settings = s.settings()
+        s.check("debug_slow_motion_toggle", settings["duration"] >= 2000,
+                controls=controls, settings=settings)
     log = (RUN / "logs/shell.log").read_text(errors="replace")
     errors = [line for line in log.splitlines() if re.search(r"\.qml:\d+", line)]
     s.check("no_debug_qml_warnings", not errors, warnings=errors[:10])

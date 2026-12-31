@@ -199,8 +199,10 @@ public:
     Q_INVOKABLE bool setOverride(const QString &mode, double value = 0);
     Q_INVOKABLE bool configure(const QString &key, const QVariant &value);
     Q_INVOKABLE QVariantMap describe() const;
+    Q_INVOKABLE QVariantMap snapshot() const;
     // Called after the shell window swaps a frame, to count preview updates.
     Q_INVOKABLE void swapped();
+    void note(const QString &event, PreviewCapture *preview = nullptr);
 
 Q_SIGNALS:
     void sessionChanged();
@@ -209,6 +211,8 @@ private:
     void run();
     void reschedule();
     void lockChanged();
+    void publishRuntime();
+    void paceStarts();
 
     QElapsedTimer m_clock;
     QTimer m_timer;
@@ -223,4 +227,7 @@ private:
     double m_pressure = 0;
     blackswan::LockTracker m_lock;
     bool m_retain = true;
+    QTimer m_publish;
+    bool m_diagnostics = false;
+    blackswan::Millis m_published = -1;
 };

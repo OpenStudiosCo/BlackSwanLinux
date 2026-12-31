@@ -369,9 +369,11 @@ def integration(s):
             break
         time.sleep(0.1)
     s.check("overflow_offscreen_previews_stay_cached",
-            bool(hidden) and all(w["preview"]["mode"] == "cached" for w in hidden),
+            bool(hidden) and all(w["preview"]["mode"] == "cached" and not w["preview"].get("stream")
+                                 for w in hidden),
             hidden=len(hidden),
-            modes=[w["preview"]["mode"] for w in hidden])
+            modes=[w["preview"]["mode"] for w in hidden],
+            streams=[w["preview"].get("stream") for w in hidden])
     labelled = [w for w in hidden if w.get("look") and w["cell"][2] >= 36]
     if labelled:
         deadline = time.monotonic() + 3

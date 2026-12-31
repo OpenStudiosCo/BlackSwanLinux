@@ -1,4 +1,10 @@
-"""Inject keyboard and pointer events into a nested KWin session through EIS."""
+"""Inject keyboard and pointer events into a nested KWin session through EIS.
+
+libei development headers are not installed on the Ubuntu host, so this helper
+uses ctypes. Every function that receives a libei object declares argtypes.
+`ei_seat_bind_capabilities` is variadic and is called with an explicit 0
+terminator. Device pointers are referenced for the lifetime of the helper.
+"""
 
 import ctypes
 import time
@@ -26,7 +32,7 @@ class NestedEis:
         index, self.serial = reply.unpack()
         self.fd = self.fdlist.get(index)
         self.ctx = self.ei.ei_new_sender(None)
-        if self.ei.ei_setup_backend_fd(self.ctx, self.fd) != 0:
+        if not self.ctx or self.ei.ei_setup_backend_fd(self.ctx, self.fd) != 0:
             raise RuntimeError("KWin EIS backend setup failed")
         self.keyboard = None
         self.pointer = None
@@ -41,6 +47,7 @@ class NestedEis:
         ei.ei_setup_backend_fd.argtypes = [ctypes.c_void_p, ctypes.c_int]
         ei.ei_setup_backend_fd.restype = ctypes.c_int
         ei.ei_dispatch.argtypes = [ctypes.c_void_p]
+        ei.ei_dispatch.restype = None
         ei.ei_get_event.argtypes = [ctypes.c_void_p]
         ei.ei_get_event.restype = ctypes.c_void_p
         ei.ei_event_get_type.argtypes = [ctypes.c_void_p]
@@ -54,17 +61,28 @@ class NestedEis:
         ei.ei_seat_has_capability.argtypes = [ctypes.c_void_p, ctypes.c_int]
         ei.ei_seat_has_capability.restype = ctypes.c_bool
         ei.ei_event_unref.argtypes = [ctypes.c_void_p]
+        ei.ei_event_unref.restype = ctypes.c_void_p
         ei.ei_device_ref.argtypes = [ctypes.c_void_p]
         ei.ei_device_ref.restype = ctypes.c_void_p
+        ei.ei_device_unref.argtypes = [ctypes.c_void_p]
+        ei.ei_device_unref.restype = ctypes.c_void_p
+        ei.ei_unref.argtypes = [ctypes.c_void_p]
+        ei.ei_unref.restype = ctypes.c_void_p
+        # Variadic: capability values followed by 0.
         ei.ei_seat_bind_capabilities.restype = None
-        ei.ei_seat_bind_capabilities.argtypes = None
+        ei.ei_seat_bind_capabilities.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
         ei.ei_device_start_emulating.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+        ei.ei_device_start_emulating.restype = None
         ei.ei_device_keyboard_key.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_bool]
+        ei.ei_device_keyboard_key.restype = None
         ei.ei_device_frame.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
+        ei.ei_device_frame.restype = None
         ei.ei_now.argtypes = [ctypes.c_void_p]
         ei.ei_now.restype = ctypes.c_uint64
         ei.ei_device_pointer_motion_absolute.argtypes = [ctypes.c_void_p, ctypes.c_double, ctypes.c_double]
+        ei.ei_device_pointer_motion_absolute.restype = None
         ei.ei_device_button_button.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_bool]
+        ei.ei_device_button_button.restype = None
 
     def pump(self, seconds=0.05):
         deadline = time.monotonic() + seconds
@@ -79,7 +97,7 @@ class NestedEis:
                     seat = self.ei.ei_event_get_seat(event)
                     for capability in range(1, 12):
                         if self.ei.ei_seat_has_capability(seat, capability):
-                            self.ei.ei_seat_bind_capabilities(seat, ctypes.c_int(capability), ctypes.c_int(0))
+                            self.ei.ei_seat_bind_capabilities(seat, capability, 0)
                 if kind == 8:
                     device = self.ei.ei_event_get_device(event)
                     if self.ei.ei_device_has_capability(device, self.KEYBOARD):
@@ -105,10 +123,14 @@ class NestedEis:
             raise RuntimeError("nested KWin did not offer an EIS keyboard")
 
     def _frame(self, device):
+        if not device:
+            raise RuntimeError("EIS device is not available")
         self.ei.ei_device_frame(device, self.ei.ei_now(self.ctx))
         self.pump(0.02)
 
     def tap(self, *codes):
+        if not self.keyboard:
+            raise RuntimeError("nested KWin did not offer an EIS keyboard")
         self.pump(0.05)
         for code in codes:
             self.ei.ei_device_keyboard_key(self.keyboard, code, True)
@@ -135,3 +157,12 @@ class NestedEis:
         self._frame(button)
         self.ei.ei_device_button_button(button, self.BTN_LEFT, False)
         self._frame(button)
+
+    def close(self):
+        for device in (self.keyboard, self.pointer, self.absolute):
+            if device:
+                self.ei.ei_device_unref(device)
+        self.keyboard = self.pointer = self.absolute = None
+        if self.ctx:
+            self.ei.ei_unref(self.ctx)
+            self.ctx = None

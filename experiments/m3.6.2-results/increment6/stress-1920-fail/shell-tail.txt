@@ -1,0 +1,72 @@
+Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {86e332f7-5b7e-45ca-8151-a7f3e7ca5bee}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {7b0a6f84-b18b-412d-8f35-46f68406582b}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {a933d52e-d295-4cc8-b022-b4dcd627470b}"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {b717f726-5bc5-4a58-bb5f-201be19037c7}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {b9822de6-7ecf-4518-859c-6c51e8b54cc4}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {e1b23807-322b-4412-b988-3d4cc88c5271}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {502d4b52-ecbd-474c-9f01-438aad221dea}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {1273c86a-78fa-4a33-8f71-d31c7b6109d9}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {e81f4b85-c887-4aa4-909d-5328a9d56e38}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {612ea55c-f4fb-4790-8e3a-2a19519c3a7b}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {cbc53573-8655-4b21-8fe1-aa2424f7045a}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {40506b65-f0b1-4bcc-895e-f5b419a6c9a8}"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {b9e4e39f-3727-49b8-b3ac-5218a14bddb6}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {59ecfe59-b642-494a-ab69-c5e928c6ab75}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {960ce897-55ad-4280-86fc-4e606b30317b}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {bc4e56ee-4c13-4009-9e93-e20ed0d92355}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {7ffd89f8-b88b-4677-be67-1f3880f47e81}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {0522e642-e376-465f-be36-dc1e1df89f47}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {b1ec3557-b0f9-4dcb-b3f6-0a68942f06a0}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {bbee4e57-13c2-43d2-9ee5-daff125fde57}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {542712b5-0921-4c1e-ad94-54861df4ff57}"
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+<input>:1:14095: Could not resolve property: #linearGradient10962
+invalid image "EGL_BAD_ALLOC"

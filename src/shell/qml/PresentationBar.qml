@@ -81,6 +81,7 @@ ScheduledBar {
             else if (id === "close") bar.servicesHost.closeManager()
             else if (id === "view") bar.servicesHost.openManager(arg)
             else if (id === "panel") bar.servicesHost.setManagerPanel(arg)
+            else if (id === "query") bar.servicesHost.setManagerQuery(arg)
             return bar.servicesHost.managerState()
         case "wallpaper":
             if (!bar.servicesHost || !bar.servicesHost.wallpaperState) return { ok: false, error: "wallpaper unavailable" }

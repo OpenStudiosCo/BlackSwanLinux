@@ -1,0 +1,1921 @@
+{
+  "size": "1280x720",
+  "mode": "endurance",
+  "ok": true,
+  "minutes_requested": 30.0,
+  "elapsed_s": 1825.6,
+  "samples": [
+    {
+      "label": "t0",
+      "wall": 1798691701.559543,
+      "shell_pid": 69,
+      "shell_pss_mib": 99.34,
+      "session_pss_mib": 407.16,
+      "shell_cpu_percent": 10.5,
+      "shell_fds": 115,
+      "shell_dmabuf_fds": 33,
+      "process_count": 19,
+      "available_mib": 6986.4,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 1,
+      "missing_window_id": 2,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 30,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t27",
+      "wall": 1798691728.6688945,
+      "shell_pid": 69,
+      "shell_pss_mib": 124.4,
+      "session_pss_mib": 428.88,
+      "shell_cpu_percent": 11.5,
+      "shell_fds": 117,
+      "shell_dmabuf_fds": 33,
+      "process_count": 18,
+      "available_mib": 6929.3,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 1,
+      "missing_window_id": 2,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 23,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t53",
+      "wall": 1798691755.4509602,
+      "shell_pid": 69,
+      "shell_pss_mib": 121.2,
+      "session_pss_mib": 423.89,
+      "shell_cpu_percent": 10.0,
+      "shell_fds": 117,
+      "shell_dmabuf_fds": 33,
+      "process_count": 18,
+      "available_mib": 6858.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 1,
+      "missing_window_id": 2,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 22,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t80",
+      "wall": 1798691782.2680647,
+      "shell_pid": 69,
+      "shell_pss_mib": 122.08,
+      "session_pss_mib": 456.19,
+      "shell_cpu_percent": 11.5,
+      "shell_fds": 117,
+      "shell_dmabuf_fds": 33,
+      "process_count": 20,
+      "available_mib": 6933.6,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 1,
+      "missing_window_id": 2,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 34,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t107",
+      "wall": 1798691809.1322372,
+      "shell_pid": 69,
+      "shell_pss_mib": 125.96,
+      "session_pss_mib": 460.13,
+      "shell_cpu_percent": 11.5,
+      "shell_fds": 117,
+      "shell_dmabuf_fds": 33,
+      "process_count": 20,
+      "available_mib": 6925.6,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 1,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 18,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t134",
+      "wall": 1798691835.9674296,
+      "shell_pid": 69,
+      "shell_pss_mib": 127.41,
+      "session_pss_mib": 465.47,
+      "shell_cpu_percent": 18.0,
+      "shell_fds": 114,
+      "shell_dmabuf_fds": 27,
+      "process_count": 20,
+      "available_mib": 7094.5,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 5,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 34,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t161",
+      "wall": 1798691862.8778315,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.09,
+      "session_pss_mib": 468.09,
+      "shell_cpu_percent": 17.5,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 20,
+      "available_mib": 7065.6,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 6,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 20,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t188",
+      "wall": 1798691889.710362,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.64,
+      "session_pss_mib": 469.0,
+      "shell_cpu_percent": 18.0,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 20,
+      "available_mib": 6936.7,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 6,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 13,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t214",
+      "wall": 1798691916.5499346,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.63,
+      "session_pss_mib": 469.06,
+      "shell_cpu_percent": 16.0,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 20,
+      "available_mib": 6959.1,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 6,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 13,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t241",
+      "wall": 1798691943.4908938,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.54,
+      "session_pss_mib": 466.69,
+      "shell_cpu_percent": 16.5,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 20,
+      "available_mib": 6930.7,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 6,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 30,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t268",
+      "wall": 1798691970.3073444,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.17,
+      "session_pss_mib": 453.94,
+      "shell_cpu_percent": 16.0,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 17,
+      "available_mib": 7022.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 6,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 7,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t295",
+      "wall": 1798691997.0777621,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.14,
+      "session_pss_mib": 456.75,
+      "shell_cpu_percent": 18.0,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 18,
+      "available_mib": 7084.1,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 6,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 1,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t322",
+      "wall": 1798692023.97078,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.04,
+      "session_pss_mib": 458.86,
+      "shell_cpu_percent": 18.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7047.1,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 7,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 35,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t349",
+      "wall": 1798692050.799475,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.63,
+      "session_pss_mib": 458.9,
+      "shell_cpu_percent": 17.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7074.1,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 7,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 3,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t376",
+      "wall": 1798692077.5819957,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.68,
+      "session_pss_mib": 457.81,
+      "shell_cpu_percent": 16.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7073.1,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 7,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 32,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t402",
+      "wall": 1798692104.436007,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.84,
+      "session_pss_mib": 456.1,
+      "shell_cpu_percent": 16.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 17,
+      "available_mib": 7052.3,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 7,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 37,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t429",
+      "wall": 1798692131.1901233,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.19,
+      "session_pss_mib": 456.44,
+      "shell_cpu_percent": 17.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 17,
+      "available_mib": 7052.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 7,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 16,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t456",
+      "wall": 1798692158.0407498,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.2,
+      "session_pss_mib": 459.98,
+      "shell_cpu_percent": 20.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7043.5,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 7,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 30,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t483",
+      "wall": 1798692184.9368095,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.61,
+      "session_pss_mib": 460.04,
+      "shell_cpu_percent": 19.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7008.4,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 8,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 36,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t510",
+      "wall": 1798692211.7497716,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.54,
+      "session_pss_mib": 456.39,
+      "shell_cpu_percent": 20.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 17,
+      "available_mib": 7044.5,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 8,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 11,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t536",
+      "wall": 1798692238.518973,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.95,
+      "session_pss_mib": 459.78,
+      "shell_cpu_percent": 18.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7055.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 8,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 5,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t563",
+      "wall": 1798692265.4058104,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.98,
+      "session_pss_mib": 460.85,
+      "shell_cpu_percent": 17.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 6991.2,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 8,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 21,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t590",
+      "wall": 1798692292.126923,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.92,
+      "session_pss_mib": 459.63,
+      "shell_cpu_percent": 19.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7024.7,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 8,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 23,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t617",
+      "wall": 1798692318.941608,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.81,
+      "session_pss_mib": 461.36,
+      "shell_cpu_percent": 21.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7060.3,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 8,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 35,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t644",
+      "wall": 1798692345.8324957,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.23,
+      "session_pss_mib": 460.35,
+      "shell_cpu_percent": 17.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7028.2,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 8,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 16,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t671",
+      "wall": 1798692372.6488771,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.77,
+      "session_pss_mib": 459.15,
+      "shell_cpu_percent": 16.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7063.2,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 9,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 12,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t697",
+      "wall": 1798692399.4690244,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.63,
+      "session_pss_mib": 459.05,
+      "shell_cpu_percent": 17.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7040.3,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 9,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 31,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t724",
+      "wall": 1798692426.360923,
+      "shell_pid": 69,
+      "shell_pss_mib": 129.86,
+      "session_pss_mib": 457.41,
+      "shell_cpu_percent": 17.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 17,
+      "available_mib": 7057.6,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 10,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 23,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t751",
+      "wall": 1798692453.2269094,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.49,
+      "session_pss_mib": 457.27,
+      "shell_cpu_percent": 16.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 17,
+      "available_mib": 7020.9,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 10,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 17,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t778",
+      "wall": 1798692480.0694308,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.39,
+      "session_pss_mib": 460.23,
+      "shell_cpu_percent": 16.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 7040.4,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 10,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 8,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t805",
+      "wall": 1798692506.9842904,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.93,
+      "session_pss_mib": 461.71,
+      "shell_cpu_percent": 17.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 6899.9,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 11,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 31,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t832",
+      "wall": 1798692533.7931423,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.68,
+      "session_pss_mib": 460.67,
+      "shell_cpu_percent": 16.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 18,
+      "available_mib": 6954.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 11,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 31,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t859",
+      "wall": 1798692560.579645,
+      "shell_pid": 69,
+      "shell_pss_mib": 130.35,
+      "session_pss_mib": 458.3,
+      "shell_cpu_percent": 20.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 21,
+      "process_count": 17,
+      "available_mib": 7014.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 11,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 13,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t885",
+      "wall": 1798692587.4219072,
+      "shell_pid": 69,
+      "shell_pss_mib": 132.27,
+      "session_pss_mib": 465.3,
+      "shell_cpu_percent": 13.0,
+      "shell_fds": 114,
+      "shell_dmabuf_fds": 27,
+      "process_count": 18,
+      "available_mib": 6970.1,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 12,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 10,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t912",
+      "wall": 1798692614.2259881,
+      "shell_pid": 69,
+      "shell_pss_mib": 132.87,
+      "session_pss_mib": 463.28,
+      "shell_cpu_percent": 13.0,
+      "shell_fds": 114,
+      "shell_dmabuf_fds": 27,
+      "process_count": 17,
+      "available_mib": 6993.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 12,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 21,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t939",
+      "wall": 1798692641.026498,
+      "shell_pid": 69,
+      "shell_pss_mib": 132.74,
+      "session_pss_mib": 465.96,
+      "shell_cpu_percent": 13.5,
+      "shell_fds": 114,
+      "shell_dmabuf_fds": 27,
+      "process_count": 18,
+      "available_mib": 6966.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 12,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 25,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t966",
+      "wall": 1798692667.8898702,
+      "shell_pid": 69,
+      "shell_pss_mib": 132.75,
+      "session_pss_mib": 467.14,
+      "shell_cpu_percent": 13.5,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 18,
+      "available_mib": 6987.4,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 13,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 10,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t993",
+      "wall": 1798692694.653998,
+      "shell_pid": 69,
+      "shell_pss_mib": 132.36,
+      "session_pss_mib": 465.74,
+      "shell_cpu_percent": 12.5,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 18,
+      "available_mib": 6961.2,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 13,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 31,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1019",
+      "wall": 1798692721.4564645,
+      "shell_pid": 69,
+      "shell_pss_mib": 132.37,
+      "session_pss_mib": 466.42,
+      "shell_cpu_percent": 14.5,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 18,
+      "available_mib": 6995.3,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 13,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 7,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1046",
+      "wall": 1798692748.3587592,
+      "shell_pid": 69,
+      "shell_pss_mib": 132.88,
+      "session_pss_mib": 467.07,
+      "shell_cpu_percent": 12.5,
+      "shell_fds": 111,
+      "shell_dmabuf_fds": 24,
+      "process_count": 18,
+      "available_mib": 6940.1,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 13,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 14,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1073",
+      "wall": 1798692775.1455696,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.77,
+      "session_pss_mib": 471.85,
+      "shell_cpu_percent": 20.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6995.2,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 7,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1100",
+      "wall": 1798692802.0207174,
+      "shell_pid": 69,
+      "shell_pss_mib": 134.08,
+      "session_pss_mib": 471.66,
+      "shell_cpu_percent": 19.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6980.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 14,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1127",
+      "wall": 1798692828.941303,
+      "shell_pid": 69,
+      "shell_pss_mib": 134.16,
+      "session_pss_mib": 472.79,
+      "shell_cpu_percent": 20.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6970.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 10,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1154",
+      "wall": 1798692855.7452867,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.56,
+      "session_pss_mib": 469.22,
+      "shell_cpu_percent": 17.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6966.2,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 8,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1181",
+      "wall": 1798692882.6009192,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.41,
+      "session_pss_mib": 468.56,
+      "shell_cpu_percent": 20.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6919.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 29,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1207",
+      "wall": 1798692909.5185864,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.31,
+      "session_pss_mib": 471.88,
+      "shell_cpu_percent": 21.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6940.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 21,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1234",
+      "wall": 1798692936.4146335,
+      "shell_pid": 69,
+      "shell_pss_mib": 132.93,
+      "session_pss_mib": 471.1,
+      "shell_cpu_percent": 18.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6971.9,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 24,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1261",
+      "wall": 1798692963.285676,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.16,
+      "session_pss_mib": 471.46,
+      "shell_cpu_percent": 18.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6968.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 6,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1288",
+      "wall": 1798692990.2616863,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.47,
+      "session_pss_mib": 470.18,
+      "shell_cpu_percent": 18.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6960.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 7,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1315",
+      "wall": 1798693017.0948975,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.4,
+      "session_pss_mib": 471.65,
+      "shell_cpu_percent": 16.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6939.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 8,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1342",
+      "wall": 1798693043.897812,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.63,
+      "session_pss_mib": 472.03,
+      "shell_cpu_percent": 19.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6925.1,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 23,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1369",
+      "wall": 1798693070.758955,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.69,
+      "session_pss_mib": 472.86,
+      "shell_cpu_percent": 17.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6937.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 12,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1396",
+      "wall": 1798693097.5895069,
+      "shell_pid": 69,
+      "shell_pss_mib": 134.05,
+      "session_pss_mib": 473.17,
+      "shell_cpu_percent": 18.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6943.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 16,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1422",
+      "wall": 1798693124.3945427,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.9,
+      "session_pss_mib": 471.9,
+      "shell_cpu_percent": 19.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6962.7,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 22,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1449",
+      "wall": 1798693151.3009386,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.54,
+      "session_pss_mib": 472.31,
+      "shell_cpu_percent": 19.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6933.2,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 19,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1476",
+      "wall": 1798693178.113387,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.12,
+      "session_pss_mib": 469.64,
+      "shell_cpu_percent": 16.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6939.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 20,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1503",
+      "wall": 1798693204.8817174,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.14,
+      "session_pss_mib": 472.94,
+      "shell_cpu_percent": 20.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6940.8,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 11,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1530",
+      "wall": 1798693231.7694473,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.42,
+      "session_pss_mib": 473.55,
+      "shell_cpu_percent": 19.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6914.5,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 34,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1557",
+      "wall": 1798693258.5591724,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.45,
+      "session_pss_mib": 472.71,
+      "shell_cpu_percent": 18.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6964.7,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 29,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1583",
+      "wall": 1798693285.3929307,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.56,
+      "session_pss_mib": 469.58,
+      "shell_cpu_percent": 18.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6930.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 4,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1610",
+      "wall": 1798693312.359848,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.6,
+      "session_pss_mib": 474.57,
+      "shell_cpu_percent": 22.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6957.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 9,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1637",
+      "wall": 1798693339.1829965,
+      "shell_pid": 69,
+      "shell_pss_mib": 134.36,
+      "session_pss_mib": 472.68,
+      "shell_cpu_percent": 19.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6937.3,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 15,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1664",
+      "wall": 1798693365.963216,
+      "shell_pid": 69,
+      "shell_pss_mib": 134.3,
+      "session_pss_mib": 474.79,
+      "shell_cpu_percent": 18.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6951.0,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 20,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1691",
+      "wall": 1798693392.8511426,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.88,
+      "session_pss_mib": 474.72,
+      "shell_cpu_percent": 21.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6923.5,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 6,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1718",
+      "wall": 1798693419.6878452,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.52,
+      "session_pss_mib": 472.52,
+      "shell_cpu_percent": 19.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6947.5,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 26,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1745",
+      "wall": 1798693446.5634615,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.4,
+      "session_pss_mib": 470.99,
+      "shell_cpu_percent": 21.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6974.2,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 6,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1771",
+      "wall": 1798693473.4838605,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.44,
+      "session_pss_mib": 472.61,
+      "shell_cpu_percent": 19.5,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 17,
+      "available_mib": 6941.2,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 33,
+        "failures": 0
+      }
+    },
+    {
+      "label": "t1798",
+      "wall": 1798693500.3102198,
+      "shell_pid": 69,
+      "shell_pss_mib": 133.31,
+      "session_pss_mib": 474.01,
+      "shell_cpu_percent": 20.0,
+      "shell_fds": 108,
+      "shell_dmabuf_fds": 18,
+      "process_count": 18,
+      "available_mib": 6977.7,
+      "runtime": {
+        "streams": 4,
+        "failed": 0,
+        "preview_count": 4,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 18,
+      "missing_window_id": 3,
+      "null_uuid": 0,
+      "gpu": null,
+      "preview": {
+        "state": "streaming",
+        "content": "live",
+        "age_ms": 12,
+        "failures": 0
+      }
+    }
+  ],
+  "preview_live_at_end": true,
+  "shell_fd_start": 115,
+  "shell_fd_end": 108,
+  "shell_pss_start": 99.34,
+  "shell_pss_end": 133.31,
+  "unexpected": [],
+  "gpu": null,
+  "gpu_unavailable": "Intel GPU busy counters were not available"
+}

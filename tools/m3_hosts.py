@@ -35,6 +35,10 @@ def qml_env(test):
 
 def spawn(name, cmd, env):
     log = open(RUN / "logs" / f"{name}.log", "ab")
+    # Nested logs are otherwise fully buffered when redirected to a file, which
+    # left failing capture and m35 runs with only a few lines.
+    if shutil.which("stdbuf") and (not cmd or cmd[0] != "stdbuf"):
+        cmd = ["stdbuf", "-oL", "-eL", *cmd]
     proc = subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     log.close()
     return proc

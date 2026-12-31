@@ -155,8 +155,8 @@ Rectangle {
         y: cell.representation === "icon" ? (cell.height - height) / 2 - (cell.handle.active ? 1 : 0) : 6
         width: cell.representation === "icon" ? Math.min(52, cell.height - 36) : 18
         height: width
-        source: cell.handle.icon
-        visible: !presentation.inFlight
+        source: cell.handle.icon || ""
+        visible: !presentation.inFlight && cell.handle.icon
     }
 
     Rectangle {

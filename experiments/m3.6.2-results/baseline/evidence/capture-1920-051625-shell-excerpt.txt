@@ -1,0 +1,182 @@
+source: .sandbox/m341-capture-1920x1080-20261231-051625/logs/shell.log
+lines: 178
+Could not find window id: 44
+EGL_BAD_ALLOC: 83
+error creating screencast: 44
+Host is down: 0
+PipeWire: 0
+invalid image: 83
+QFSFileEngine: 44
+
+--- matching lines ---
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {80d1aa5f-b36e-4365-9e5f-2114d546efe1}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+error creating screencast "Could not find window id {00000000-0000-0000-0000-000000000000}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {aff73fb0-3b51-4eca-b17a-cae5aa73ffaa}"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {3573015c-d8d0-4335-8097-57103b868ea0}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {3529b027-fe73-4cd7-a2b9-4ede020967bc}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {3c2bb8c5-a6c1-4807-92b2-6a58ffe483ff}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {4757c494-3019-48c8-88ba-ec0dd6c8eede}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {13839520-fbf8-4292-b740-a11c66d8de9f}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {805f84ee-6a7e-4c7f-bdf0-f537d59dfadb}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {99dd977a-21b0-4086-86f3-d84d1bcfa1f3}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {d9978ed6-292d-4888-a4b9-7fde42beed03}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {b47825ef-724c-4c74-b83f-b26af740ec7c}"
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {04efaaa4-4af8-450e-8b6f-c84b9a2ab326}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {b27ecc96-30f7-4113-a928-a526b0375463}"
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {1fcc0a5e-dd1b-4e09-8d66-a4966b0b2ca0}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {93decebc-7031-4b49-bc68-ea026288c87a}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {71ff7eec-1918-46bd-9ae3-a122626867b9}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {327a5cee-0f96-49ef-8083-c0c62e370b36}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {098404de-8cc6-49d0-818e-1e64335da191}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {f5763e07-8824-4ba1-b8c8-664104ba07ec}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {6ea7e47a-873c-4b9c-911f-da09ec54d1ca}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {d57d1bd3-a216-4f61-a747-4505c309a69d}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {da1b5771-33ec-4aa1-b621-553b2d53b720}"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {97324c82-2a12-4d2c-aa39-5ca2ad8d768d}"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {177725a4-7f18-49dc-8aab-2817845957e7}"
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+invalid image "EGL_BAD_ALLOC"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {e12c85da-b448-4d14-9ca9-4a99caf17a8b}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {80608fcb-af55-49c9-b516-6ff630a95796}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {d1ab527f-d756-46ee-931d-ce647e39386e}"
+QFSFileEngine::open: No file name specified
+error creating screencast "Could not find window id {9f393673-1662-4a30-b1db-2978591bc5e4}"
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified
+QFSFileEngine::open: No file name specified

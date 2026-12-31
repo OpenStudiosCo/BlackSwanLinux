@@ -62,7 +62,15 @@ class Probe:
             if self.proc.poll() is not None:
                 break
             time.sleep(0.05)
-        raise RuntimeError(f"probe {self.id} did not start")
+        tail = ""
+        try:
+            self.log.flush()
+            tail = Path(self.log.name).read_text()[-400:]
+        except OSError:
+            pass
+        raise RuntimeError(
+            f"probe {self.id} did not start; exit={self.proc.poll()} events={len(self.events)} log={tail!r}"
+        )
 
     def info(self):
         event = self.ready()

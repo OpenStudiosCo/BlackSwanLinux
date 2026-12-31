@@ -1,0 +1,15 @@
+[W][11:48:33.276479] mod.rt       | [     module-rt.c:  624 set_nice()] could not set nice-level to -11: Permission denied
+[W][11:48:33.283523] mod.rt       | [     module-rt.c:  329 translate_error()] RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[W][11:48:33.283585] mod.rt       | [     module-rt.c:  993 do_rtkit_setup()] RTKit does not give us MaxRealtimePriority, using 1
+[W][11:48:33.283871] mod.rt       | [     module-rt.c:  329 translate_error()] RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[W][11:48:33.283917] mod.rt       | [     module-rt.c:  998 do_rtkit_setup()] RTKit does not give us MinNiceLevel, using 0
+[W][11:48:33.284154] mod.rt       | [     module-rt.c:  329 translate_error()] RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[W][11:48:33.284180] mod.rt       | [     module-rt.c: 1003 do_rtkit_setup()] RTKit does not give us RTTimeUSecMax, using -1
+[E][11:49:02.884028][   client-node.c:  906 do_port_use_buffers()] invalid memory type 4
+[E][11:49:02.884125][   client-node.c:  906 do_port_use_buffers()] invalid memory type 4
+[E][11:49:02.884142][   client-node.c:  906 do_port_use_buffers()] invalid memory type 4
+[E][11:49:03.077649][   client-node.c:  906 do_port_use_buffers()] invalid memory type 4
+[E][11:49:03.077826][   client-node.c:  906 do_port_use_buffers()] invalid memory type 4
+[E][11:49:03.077876][   client-node.c:  906 do_port_use_buffers()] invalid memory type 4
+[W][11:49:05.352225] mod.client-node | [   client-node.c: 1310 node_peer_removed()] 0x5b3b0dffe300: unknown peer 0x5b3b0e024820 fd:47
+double free or corruption (!prev)

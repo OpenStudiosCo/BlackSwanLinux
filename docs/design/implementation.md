@@ -27,7 +27,7 @@ The selected synthesis provides Dark and Light token sets, DM Sans, Bodoni Moda,
 ## Remaining integration
 
 - Native Kate, Dolphin, Konsole and System Settings windows keep Breeze decorations and palettes. Black Swan identity has to survive mixed native windows.
-- Public production screenshots still show the previously approved appearance. Proposed M3.6.1 captures are in `experiments/m3.6.1-results/proposed/`.
+- Public production screenshots in `docs/screenshots/` show the reviewed M3.6.1 appearance.
 - Konsole keeps its own profile colours. Wallpaper is a separate Settings panel. Appearance at 1280×720 still scrolls when the remaining controls exceed the manager height. Large fonts can clip native application chrome.
 - App history, Inspect and the shared object model remain deferred.
 - The production taskbar stays 136 px tall because live window previews need that height.

@@ -1,0 +1,155 @@
+{
+  "size": "1280x720",
+  "mode": "resources",
+  "ok": false,
+  "error": "preview did not restore after taskbar show",
+  "cycle": 0,
+  "preview": {
+    "cached": false,
+    "captured": 159,
+    "content": "none",
+    "discarded": 1,
+    "drawn": [
+      429.57142857142856,
+      18,
+      142.85714285714286,
+      100
+    ],
+    "eligible": true,
+    "error": "no capture stream was offered",
+    "failures": 1,
+    "fps": 0,
+    "generation": 10,
+    "mode": "suspended",
+    "negotiation_ms": 328,
+    "path": "none",
+    "period_ms": 0,
+    "ready": false,
+    "reason": "capture failed: no capture stream was offered",
+    "refreshes": 2,
+    "refreshing": false,
+    "shown": 161,
+    "source": [
+      400,
+      280
+    ],
+    "stale_refreshes": 0,
+    "state": "failed",
+    "stream": false,
+    "stream_active": false,
+    "streams": 5,
+    "wakeup_ms": -1
+  },
+  "samples": [
+    {
+      "label": "idle",
+      "wall": 1798688921.0625186,
+      "shell_pid": 66,
+      "shell_pss_mib": 102.84,
+      "session_pss_mib": 224.58,
+      "shell_cpu_percent": 92.5,
+      "shell_fds": 38,
+      "shell_dmabuf_fds": 0,
+      "process_count": 11,
+      "available_mib": 7165.8,
+      "runtime": {
+        "streams": 0,
+        "failed": 0,
+        "preview_count": 0,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 0,
+      "missing_window_id": 0,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "two_windows",
+      "wall": 1798688925.5186393,
+      "shell_pid": 66,
+      "shell_pss_mib": 100.5,
+      "session_pss_mib": 314.01,
+      "shell_cpu_percent": 12.0,
+      "shell_fds": 82,
+      "shell_dmabuf_fds": 18,
+      "process_count": 13,
+      "available_mib": 7039.9,
+      "runtime": {
+        "streams": 2,
+        "failed": 0,
+        "preview_count": 2,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 0,
+      "missing_window_id": 2,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "overflow",
+      "wall": 1798688939.9735835,
+      "shell_pid": 66,
+      "shell_pss_mib": 110.12,
+      "session_pss_mib": 1004.38,
+      "shell_cpu_percent": 14.5,
+      "shell_fds": 397,
+      "shell_dmabuf_fds": 168,
+      "process_count": 31,
+      "available_mib": 5868.4,
+      "runtime": {
+        "streams": 20,
+        "failed": 0,
+        "preview_count": 20,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 3,
+      "missing_window_id": 14,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "overflow_restored",
+      "wall": 1798688942.559804,
+      "shell_pid": 66,
+      "shell_pss_mib": 110.13,
+      "session_pss_mib": 1004.82,
+      "shell_cpu_percent": 4.0,
+      "shell_fds": 397,
+      "shell_dmabuf_fds": 168,
+      "process_count": 31,
+      "available_mib": 5874.8,
+      "runtime": {
+        "streams": 20,
+        "failed": 0,
+        "preview_count": 20,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 3,
+      "missing_window_id": 14,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "after_overflow_closed",
+      "wall": 1798688945.317478,
+      "shell_pid": 66,
+      "shell_pss_mib": 105.94,
+      "session_pss_mib": 330.0,
+      "shell_cpu_percent": 11.0,
+      "shell_fds": 71,
+      "shell_dmabuf_fds": 0,
+      "process_count": 13,
+      "available_mib": 6982.8,
+      "runtime": {
+        "streams": 2,
+        "failed": 0,
+        "preview_count": 2,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 59,
+      "missing_window_id": 14,
+      "null_uuid": 0,
+      "gpu": null
+    }
+  ]
+}

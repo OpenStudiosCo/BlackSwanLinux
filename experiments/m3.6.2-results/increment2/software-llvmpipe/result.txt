@@ -1,0 +1,7 @@
+Nested KWin with MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+Compositing Type: OpenGL
+OpenGL renderer string: llvmpipe (LLVM 22.1.2, 256 bits)
+preview state streaming, content live, path pipewire-shm, failures 0
+
+LIBGL_ALWAYS_SOFTWARE=1 alone left nested KWin on Mesa Intel Iris Xe.
+KWIN_COMPOSE=Q used QPainter; KWin then rejected screencast with "Unsupported compositing type".

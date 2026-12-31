@@ -116,9 +116,15 @@ def test(s):
     before = s.win(wa)
     if shown.get("close"):
         click(s, shown["close"])
+        closed = wait_for(lambda: s.win(wa) is None, 5)
         s.check("close_control_does_not_toggle_preview",
-                wait_for(lambda: s.win(wa) is None, 5) and before is not None)
-    s.drop(s.probes[0])
+                bool(closed) and before is not None,
+                close=shown["close"], cell=cell, windows=[w["id"] for w in c.windows()],
+                probe_alive=s.probes[0].proc.poll() is None)
+    leftover = s.probes[0]
+    s.drop(leftover)
+    wait_for(lambda: leftover.proc.poll() is not None, 5)
+    wait_for(lambda: not any(w["title"] == "BlackSwanProbe 0" for w in c.windows()), 5)
     _, wa = s.window_probe(0, rect)
 
     c("activate", wa)
@@ -287,9 +293,11 @@ def test(s):
         if cell[2] < 56 or len(extras) >= 18:
             break
     c("reveal", extras[-1][1])
+    wait_for(lambda: s.win(extras[-1][1]) and s.win(extras[-1][1])["cell"], 3)
     narrow = s.win(extras[-1][1])
     move(s, narrow["cell"])
     narrow_controls = wait_for(lambda: controls(s, narrow["id"]).get("shown") and controls(s, narrow["id"]), 3) or {}
+    narrow = s.win(extras[-1][1]) or narrow
     s.check("narrow_cell_keeps_close_control", bool(narrow_controls.get("close"))
             and inside(narrow_controls["close"], narrow["cell"]),
             cell=narrow["cell"], controls=narrow_controls)
@@ -416,6 +424,7 @@ def test(s):
                 bool(dialogs) and wait_for(lambda: s.win(kate_id) is None, 6),
                 dialogs=[{"id": w.get("id"), "title": w.get("title")} for w in dialogs],
                 windows=[{"id": w["id"], "title": w["title"]} for w in c.windows()])
+        eis.close()
     if kate.poll() is None:
         kate.terminate()
         try:

@@ -1,0 +1,9 @@
+{
+  "sandbox_pid": 789292,
+  "kwin_pid": 789367,
+  "shell_pid": 789404,
+  "kwin_pss_kib": 90504,
+  "shell_pss_kib": 165772,
+  "kwin_fds": 184,
+  "shell_fds": 98
+}

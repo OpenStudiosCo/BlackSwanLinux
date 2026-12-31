@@ -53,7 +53,7 @@ public:
 struct CaptureConfig {
     int attempts = 4;
     Millis retryDelay = 250;
-    Millis requestTimeout = 1000;
+    Millis requestTimeout = 1600; // covers four 250 ms screencast lookups
     Millis negotiationTimeout = 3000;
     Millis resumeTimeout = 3000;  // longest wait for a resumed stream to confirm
     Millis refreshTimeout = 400;  // longest wait for a new frame during an intermittent refresh
@@ -112,7 +112,10 @@ public:
     bool streamActive() const { return m_stream && m_active; }
     int attempts() const { return m_attempt; }
     void setRetainStream(bool retain) { m_config.retainStream = retain; }
-    void setPreviewVisible(bool visible) { m_previewVisible = visible; }
+    void setPreviewVisible(bool visible, Millis now);
+    void setDeferred(bool deferred, Millis now);
+    bool deferred() const { return m_deferred; }
+    bool wantsStream() const;
     // Apply a policy. When a bounded refresh ends, the frame it leaves is
     // stored without renegotiating the stream rate first.
     void setPolicy(const Policy &p, Millis now, bool refreshing);
@@ -162,6 +165,7 @@ private:
     Refresh m_refresh = Refresh::None;
     bool m_refreshing = false;
     bool m_previewVisible = true;
+    bool m_deferred = false;
     bool m_storeAsIs = false;
     int m_refreshFrames = 0;
     Millis m_refreshStart = 0;

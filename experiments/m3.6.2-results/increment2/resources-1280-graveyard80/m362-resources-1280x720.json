@@ -1,0 +1,164 @@
+{
+  "size": "1280x720",
+  "mode": "resources",
+  "ok": true,
+  "samples": [
+    {
+      "label": "idle",
+      "wall": 1798689846.4916077,
+      "shell_pid": 67,
+      "shell_pss_mib": 98.9,
+      "session_pss_mib": 217.67,
+      "shell_cpu_percent": 99.0,
+      "shell_fds": 38,
+      "shell_dmabuf_fds": 0,
+      "process_count": 11,
+      "available_mib": 6955.0,
+      "runtime": {
+        "streams": 0,
+        "failed": 0,
+        "preview_count": 0,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 0,
+      "missing_window_id": 0,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "two_windows",
+      "wall": 1798689850.9498208,
+      "shell_pid": 67,
+      "shell_pss_mib": 98.37,
+      "session_pss_mib": 308.84,
+      "shell_cpu_percent": 11.0,
+      "shell_fds": 79,
+      "shell_dmabuf_fds": 15,
+      "process_count": 13,
+      "available_mib": 6825.3,
+      "runtime": {
+        "streams": 2,
+        "failed": 0,
+        "preview_count": 2,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 1,
+      "missing_window_id": 2,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "overflow",
+      "wall": 1798689865.6370287,
+      "shell_pid": 67,
+      "shell_pss_mib": 107.64,
+      "session_pss_mib": 999.11,
+      "shell_cpu_percent": 12.0,
+      "shell_fds": 397,
+      "shell_dmabuf_fds": 171,
+      "process_count": 31,
+      "available_mib": 5662.8,
+      "runtime": {
+        "streams": 20,
+        "failed": 0,
+        "preview_count": 20,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 3,
+      "missing_window_id": 15,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "overflow_restored",
+      "wall": 1798689868.1855288,
+      "shell_pid": 67,
+      "shell_pss_mib": 107.64,
+      "session_pss_mib": 999.55,
+      "shell_cpu_percent": 4.0,
+      "shell_fds": 397,
+      "shell_dmabuf_fds": 171,
+      "process_count": 31,
+      "available_mib": 5662.3,
+      "runtime": {
+        "streams": 20,
+        "failed": 0,
+        "preview_count": 20,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 3,
+      "missing_window_id": 15,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "after_overflow_closed",
+      "wall": 1798689872.0243597,
+      "shell_pid": 67,
+      "shell_pss_mib": 105.42,
+      "session_pss_mib": 324.46,
+      "shell_cpu_percent": 13.0,
+      "shell_fds": 71,
+      "shell_dmabuf_fds": 0,
+      "process_count": 13,
+      "available_mib": 6815.1,
+      "runtime": {
+        "streams": 2,
+        "failed": 0,
+        "preview_count": 2,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 55,
+      "missing_window_id": 15,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "after_taskbar_cycles",
+      "wall": 1798689875.1699266,
+      "shell_pid": 67,
+      "shell_pss_mib": 102.35,
+      "session_pss_mib": 320.47,
+      "shell_cpu_percent": 12.5,
+      "shell_fds": 82,
+      "shell_dmabuf_fds": 18,
+      "process_count": 13,
+      "available_mib": 6869.1,
+      "runtime": {
+        "streams": 2,
+        "failed": 0,
+        "preview_count": 2,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 55,
+      "missing_window_id": 15,
+      "null_uuid": 0,
+      "gpu": null
+    },
+    {
+      "label": "after_close",
+      "wall": 1798689877.2965462,
+      "shell_pid": 67,
+      "shell_pss_mib": 104.19,
+      "session_pss_mib": 232.11,
+      "shell_cpu_percent": 1.0,
+      "shell_fds": 32,
+      "shell_dmabuf_fds": 0,
+      "process_count": 11,
+      "available_mib": 7008.4,
+      "runtime": {
+        "streams": 0,
+        "failed": 0,
+        "preview_count": 0,
+        "lock_state": "unlocked"
+      },
+      "egl_bad_alloc": 55,
+      "missing_window_id": 15,
+      "null_uuid": 0,
+      "gpu": null
+    }
+  ],
+  "fd_growth": -6,
+  "gpu": null,
+  "gpu_unavailable": "Intel GPU busy and memory counters were not available without extra host tooling"
+}

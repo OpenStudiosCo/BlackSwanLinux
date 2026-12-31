@@ -79,7 +79,8 @@ Rectangle {
         y: 4
         width: 20
         height: 20
-        source: cell.handle.icon
+        source: cell.handle.icon || ""
+        visible: !!cell.handle.icon
     }
 
     Rectangle {
