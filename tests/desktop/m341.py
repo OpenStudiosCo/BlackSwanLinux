@@ -39,7 +39,8 @@ SUITES = (("m32", "test"), ("m33", "test"), ("m331", "test"), ("m340", "test"),
           ("m342", "scripts"), ("m342", "animations"), ("m342", "display"),
           ("m35", "test"), ("m36", "test"), ("m36", "providers"),
           ("m37", "test"), ("m371", "test"), ("m38", "test"), ("m39", "test"),
-          ("m391", "test"), ("m392", "test"), ("m394", "test"), ("m395", "test"))
+          ("m391", "test"), ("m392", "test"), ("m394", "test"), ("m395", "test"),
+          ("m396", "test"))
 FONT_SIZES = (6, 8, 10, 14, 20, 26, 32)
 ACCENT = (60, 140, 230)
 
@@ -521,6 +522,7 @@ SPEC_SUITES = {"capture": "m341-capture-{}.json", "presentation": "presentation-
                "compose": "m392-test-{}.json",
                "inventory": "m394-test-{}.json",
                "angled": "m395-test-{}.json",
+               "place": "m396-test-{}.json",
                "boundaries": "m342-boundaries.json"}
 PLATFORM_SECTION = "## Platform implementation checks"
 

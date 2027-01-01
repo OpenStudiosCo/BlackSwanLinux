@@ -15,5 +15,6 @@ dest="$prefix/color-schemes"
 mkdir -p "$dest"
 cp "$repo"/src/platform/kde/theme/color-schemes/BlackSwanDark.colors \
    "$repo"/src/platform/kde/theme/color-schemes/BlackSwanLight.colors \
+   "$repo"/src/platform/kde/theme/color-schemes/BlackSwanNeon.colors \
    "$dest/"
-printf 'Installed BlackSwanDark and BlackSwanLight in %s\n' "$dest"
+printf 'Installed BlackSwanDark, BlackSwanLight and BlackSwanNeon in %s\n' "$dest"

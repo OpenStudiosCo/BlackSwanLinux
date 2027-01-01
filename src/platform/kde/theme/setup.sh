@@ -66,6 +66,7 @@ scheme=BlackSwanDark
 current=$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)
 case "${BLACKSWAN_COLOR_SCHEME:-$current}" in
   *Light*) scheme=BlackSwanLight ;;
+  *Neon*) scheme=BlackSwanNeon ;;
 esac
 profile=$(kreadconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile)
 if [ ! -f "$XDG_CONFIG_HOME/konsolerc" ] || [ "$profile" = "BlackSwan.profile" ]; then
@@ -74,7 +75,7 @@ if [ ! -f "$XDG_CONFIG_HOME/konsolerc" ] || [ "$profile" = "BlackSwan.profile" ]
   if [ -f "$XDG_DATA_HOME/konsole/BlackSwan.profile" ]; then
     current_scheme=$(sed -n 's/^ColorScheme=//p' "$XDG_DATA_HOME/konsole/BlackSwan.profile" | head -1)
   fi
-  if [ -z "$current_scheme" ] || [ "$current_scheme" = "BlackSwanDark" ] || [ "$current_scheme" = "BlackSwanLight" ]; then
+  if [ -z "$current_scheme" ] || [ "$current_scheme" = "BlackSwanDark" ] || [ "$current_scheme" = "BlackSwanLight" ] || [ "$current_scheme" = "BlackSwanNeon" ]; then
     cat > "$XDG_DATA_HOME/konsole/BlackSwan.profile" <<EOF
 [Appearance]
 ColorScheme=$scheme

@@ -45,6 +45,15 @@ class DesktopConfig : public QObject
     Q_PROPERTY(qreal taskbarIsometricHoverLift READ taskbarIsometricHoverLift WRITE setTaskbarIsometricHoverLift NOTIFY changed)
     Q_PROPERTY(qreal taskbarIsometricHoverForward READ taskbarIsometricHoverForward WRITE setTaskbarIsometricHoverForward NOTIFY changed)
     Q_PROPERTY(qreal taskbarIsometricEdge READ taskbarIsometricEdge WRITE setTaskbarIsometricEdge NOTIFY changed)
+    Q_PROPERTY(QString taskbarEdge READ taskbarEdge WRITE setTaskbarEdge NOTIFY changed)
+    Q_PROPERTY(QString taskbarSizing READ taskbarSizing WRITE setTaskbarSizing NOTIFY changed)
+    Q_PROPERTY(QString appearanceMode READ appearanceMode WRITE setAppearanceMode NOTIFY changed)
+    Q_PROPERTY(QString effectsLevel READ effectsLevel WRITE setEffectsLevel NOTIFY changed)
+    Q_PROPERTY(qreal glowIntensity READ glowIntensity WRITE setGlowIntensity NOTIFY changed)
+    Q_PROPERTY(bool reactiveIllumination READ reactiveIllumination WRITE setReactiveIllumination NOTIFY changed)
+    Q_PROPERTY(bool materialisation READ materialisation WRITE setMaterialisation NOTIFY changed)
+    Q_PROPERTY(bool stackTransitions READ stackTransitions WRITE setStackTransitions NOTIFY changed)
+    Q_PROPERTY(qreal motionIntensity READ motionIntensity WRITE setMotionIntensity NOTIFY changed)
 
 public:
     static constexpr int CurrentVersion = 1;
@@ -122,6 +131,24 @@ public:
     Q_INVOKABLE void restoreIsometricDefaults();
     QString taskbarComposition() const { return m_taskbarComposition; }
     void setTaskbarComposition(const QString &value);
+    QString taskbarEdge() const { return m_taskbarEdge; }
+    void setTaskbarEdge(const QString &value);
+    QString taskbarSizing() const { return m_taskbarSizing; }
+    void setTaskbarSizing(const QString &value);
+    QString appearanceMode() const { return m_appearanceMode; }
+    void setAppearanceMode(const QString &value);
+    QString effectsLevel() const { return m_effectsLevel; }
+    void setEffectsLevel(const QString &value);
+    qreal glowIntensity() const { return m_glowIntensity; }
+    void setGlowIntensity(qreal value);
+    bool reactiveIllumination() const { return m_reactiveIllumination; }
+    void setReactiveIllumination(bool value);
+    bool materialisation() const { return m_materialisation; }
+    void setMaterialisation(bool value);
+    bool stackTransitions() const { return m_stackTransitions; }
+    void setStackTransitions(bool value);
+    qreal motionIntensity() const { return m_motionIntensity; }
+    void setMotionIntensity(qreal value);
 
     Q_INVOKABLE QString applicationId(const QString &appId) const;
     Q_INVOKABLE QString presentation(const QString &appId) const;
@@ -162,6 +189,10 @@ private:
     static QString normalizeTaskbarIsometricPreset(const QString &value);
     static QString normalizeTaskbarIsometricMaterial(const QString &value);
     static QString normalizeTaskbarComposition(const QString &value);
+    static QString normalizeTaskbarEdge(const QString &value);
+    static QString normalizeTaskbarSizing(const QString &value);
+    static QString normalizeAppearanceMode(const QString &value);
+    static QString normalizeEffectsLevel(const QString &value);
 
     QString m_path;
     int m_version = CurrentVersion;
@@ -197,6 +228,15 @@ private:
     qreal m_taskbarIsometricHoverForward = 0;
     qreal m_taskbarIsometricEdge = 0;
     QString m_taskbarComposition = QStringLiteral("compact");
+    QString m_taskbarEdge = QStringLiteral("bottom");
+    QString m_taskbarSizing = QStringLiteral("manual");
+    QString m_appearanceMode = QStringLiteral("dark");
+    QString m_effectsLevel = QStringLiteral("subtle");
+    qreal m_glowIntensity = 0.55;
+    bool m_reactiveIllumination = true;
+    bool m_materialisation = true;
+    bool m_stackTransitions = true;
+    qreal m_motionIntensity = 1.0;
     QHash<QString, AppPrefs> m_apps;
     QStringList m_presentationExtra;
     QStringList m_wallpaperExtra;

@@ -76,9 +76,37 @@ Rectangle {
             spacing: 8
 
             Text {
-                text: "Taskbar"
+                text: "Appearance and taskbar"
                 color: Theme.text
                 font: Theme.text13
+            }
+
+            Text {
+                text: "Appearance"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            ThemeComboBox {
+                width: parent.width
+                model: ["Dark", "Light", "Neon"]
+                currentIndex: config && config.appearanceMode === "light" ? 1
+                              : config && config.appearanceMode === "neon" ? 2 : 0
+                onActivated: if (config) config.appearanceMode = currentText.toLowerCase()
+            }
+
+            Text {
+                text: "Placement"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            ThemeComboBox {
+                width: parent.width
+                model: ["Bottom", "Top", "Left", "Right"]
+                currentIndex: {
+                    var edge = config ? config.taskbarEdge : "bottom"
+                    return edge === "top" ? 1 : edge === "left" ? 2 : edge === "right" ? 3 : 0
+                }
+                onActivated: if (config) config.taskbarEdge = currentText.toLowerCase()
             }
 
             Text {
@@ -98,7 +126,7 @@ Rectangle {
                 Repeater {
                     model: [
                         { id: "compact", label: "Compact" },
-                        { id: "full-width", label: "Full Width" },
+                        { id: "full-width", label: config && (config.taskbarEdge === "left" || config.taskbarEdge === "right") ? "Full Height" : "Full Width" },
                         { id: "floating-islands", label: "Islands" }
                     ]
                     Rectangle {
@@ -151,7 +179,7 @@ Rectangle {
             ThemeComboBox {
                 id: compositionBox
                 width: parent.width
-                model: ["Compact", "Full Width", "Floating Islands"]
+                model: ["Compact", config && (config.taskbarEdge === "left" || config.taskbarEdge === "right") ? "Full Height" : "Full Width", "Floating Islands"]
                 currentIndex: panel.compositionIndex()
                 onActivated: if (config) {
                     config.taskbarComposition = currentIndex === 1 ? "full-width"
@@ -160,26 +188,63 @@ Rectangle {
             }
 
             Text {
-                text: "Size"
+                text: "Thickness"
                 color: Theme.textMuted
                 font: Theme.text10
             }
             Text {
                 width: parent.width
                 wrapMode: Text.WordWrap
-                text: "Small 80 px, Medium 104 px, Large 136 px, Spacious 168 px. Size changes launcher, previews, clock and tray together."
+                text: "Small 80 px, Medium 104 px, Large 136 px, Spacious 168 px. Adaptive follows the logical desktop size. Thickness changes launcher, previews, clock and tray together."
                 color: Theme.textMuted
                 font: Theme.text10
             }
             ThemeComboBox {
                 id: heightBox
                 width: parent.width
-                model: ["Small (80 px)", "Medium (104 px)", "Large (136 px)", "Spacious (168 px)"]
-                currentIndex: panel.heightIndex()
+                model: ["Small (80 px)", "Medium (104 px)", "Large (136 px)", "Spacious (168 px)", "Adaptive"]
+                currentIndex: config && config.taskbarSizing === "adaptive" ? 4 : panel.heightIndex()
                 onActivated: if (config) {
-                    config.taskbarHeight = currentIndex === 0 ? 80 : currentIndex === 1 ? 104
-                                           : currentIndex === 3 ? 168 : 136
+                    if (currentIndex === 4) {
+                        config.taskbarSizing = "adaptive"
+                    } else {
+                        config.taskbarSizing = "manual"
+                        config.taskbarHeight = currentIndex === 0 ? 80 : currentIndex === 1 ? 104
+                                               : currentIndex === 3 ? 168 : 136
+                    }
                 }
+            }
+
+            Text { text: "Visual effects"; color: Theme.textMuted; font: Theme.text10 }
+            ThemeComboBox {
+                width: parent.width
+                model: ["Off", "Subtle", "Cinematic"]
+                currentIndex: config && config.effectsLevel === "off" ? 0 : config && config.effectsLevel === "cinematic" ? 2 : 1
+                onActivated: if (config) config.effectsLevel = currentText.toLowerCase()
+            }
+            Text { text: "Glow intensity"; color: Theme.textMuted; font: Theme.text10 }
+            Slider {
+                width: parent.width
+                from: 0
+                to: 1
+                stepSize: 0.05
+                value: config ? config.glowIntensity : 0.55
+                onMoved: if (config) config.glowIntensity = value
+            }
+            CheckBox {
+                text: "Reactive illumination"
+                checked: config ? config.reactiveIllumination : true
+                onToggled: if (config) config.reactiveIllumination = checked
+            }
+            CheckBox {
+                text: "Application materialisation"
+                checked: config ? config.materialisation : true
+                onToggled: if (config) config.materialisation = checked
+            }
+            CheckBox {
+                text: "Spatial stack transitions"
+                checked: config ? config.stackTransitions : true
+                onToggled: if (config) config.stackTransitions = checked
             }
 
             Text {

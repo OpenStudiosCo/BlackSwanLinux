@@ -1,6 +1,6 @@
 # Theming
 
-M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. M3.6 maps those schemes and the shell chrome onto the Cygnet v0.2 Dark and Light tokens. See [design](../design/README.md) and [implementation](../design/implementation.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration). M3.6.1 records shared settings, independent scheme installation and native-application limits in [KDE ecosystem integration](kde-ecosystem.md).
+M3.4.0 connects the [presentation shell](presentation.md) to KDE's own appearance settings and adds two Black Swan colour schemes. M3.6 maps those schemes and the shell chrome onto the Cygnet v0.2 Dark and Light tokens. See [design](../design/README.md) and [implementation](../design/implementation.md). M3.4.1 installs this integration in the Ubuntu session and verifies it through KDE System Settings; see [M3.4.1 integration](#m341-integration). M3.6.1 records shared settings, independent scheme installation and native-application limits in [KDE ecosystem integration](kde-ecosystem.md). M3.9.6 adds a Neon scheme and three selectable appearance modes that share one shell architecture.
 
 ```sh
 tests/desktop/m340.py run                         # interactive review
@@ -57,6 +57,12 @@ None of these need plasmashell. They read `kdeglobals` and listen on the session
 | `separator` | `surface` mixed with `text` by `frameContrast` |
 
 `controlHover`, `rowHover` and `desktop` are fixed mixes of those roles. Any KDE colour scheme therefore works, including third-party ones.
+
+M3.9.6 appearance modes select `BlackSwanDark`, `BlackSwanLight` or `BlackSwanNeon`. `Theme.qml` adds shared tokens for illumination, glow, display substrate and desktop colour. Dark keeps graphite and smoked-glass surfaces with restrained silver and vermilion accents. Light uses porcelain, pearl and cool white surfaces rather than an inverted Dark palette. Neon uses deep violet surfaces and selective pink and cyan illumination. Neon is an original Black Swan treatment inspired by SynthWave '84 by Robb Owen; no external theme files, shaders or assets are copied. See [BlackSwanNeon.colors](../../src/platform/kde/theme/color-schemes/BlackSwanNeon.colors).
+
+Black Swan shell theming, KDE application colour schemes, GTK integration and self-themed applications remain distinct. Ordinary KDE applications in the isolated session follow the selected scheme. GTK and self-themed applications are not claimed as fully themed. Host application preferences are left unchanged.
+
+Visual effects are independent of the colour theme. Off, Subtle and Cinematic control glow, reactive illumination, application materialisation and spatial stack transitions. Neon keeps its colour identity when glow is disabled. Reduced-motion preferences still suppress animation.
 
 The presentation menu now uses the platform Qt Quick Controls style. The KDE style settles its height after opening, so the menu keeps itself anchored above its cell. The Services button takes an optional `theme`. The historical `ScheduledShell` still uses the compact drawer.
 

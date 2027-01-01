@@ -15,5 +15,6 @@ dest="$prefix/konsole"
 mkdir -p "$dest"
 cp "$repo"/src/platform/kde/konsole/BlackSwanDark.colorscheme \
    "$repo"/src/platform/kde/konsole/BlackSwanLight.colorscheme \
+   "$repo"/src/platform/kde/konsole/BlackSwanNeon.colorscheme \
    "$dest/"
-printf 'Installed BlackSwanDark and BlackSwanLight Konsole schemes in %s\n' "$dest"
+printf 'Installed BlackSwanDark, BlackSwanLight and BlackSwanNeon Konsole schemes in %s\n' "$dest"

@@ -24,6 +24,8 @@ class TaskbarLayout : public QObject
     Q_PROPERTY(qreal perspectiveYaw READ perspectiveYaw WRITE setPerspectiveYaw NOTIFY tuningChanged)
     Q_PROPERTY(qreal perspectivePitch READ perspectivePitch WRITE setPerspectivePitch NOTIFY tuningChanged)
     Q_PROPERTY(qreal cameraDistance READ cameraDistance WRITE setCameraDistance NOTIFY tuningChanged)
+    Q_PROPERTY(QString orientation READ orientation WRITE setOrientation NOTIFY tuningChanged)
+    Q_PROPERTY(bool mirror READ mirror WRITE setMirror NOTIFY tuningChanged)
 
 public:
     explicit TaskbarLayout(QObject *parent = nullptr);
@@ -62,6 +64,10 @@ public:
     void setPerspectivePitch(qreal value);
     qreal cameraDistance() const { return m_cameraDistance; }
     void setCameraDistance(qreal value);
+    QString orientation() const { return m_orientation; }
+    void setOrientation(const QString &value);
+    bool mirror() const { return m_mirror; }
+    void setMirror(bool value);
 
     Q_INVOKABLE void applyIsometricPreset(const QString &value);
     Q_INVOKABLE QVariantList place(const QString &mode, const QVariantList &widths,
@@ -91,4 +97,6 @@ private:
     qreal m_perspectiveYaw = 42;
     qreal m_perspectivePitch = 10;
     qreal m_cameraDistance = 520;
+    QString m_orientation = QStringLiteral("horizontal");
+    bool m_mirror = false;
 };

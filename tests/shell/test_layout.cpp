@@ -30,6 +30,20 @@ private Q_SLOTS:
         QCOMPARE(placed[1].toMap().value(QStringLiteral("pitch")).toDouble(), 0.0);
     }
 
+    void verticalPlacesAlongHeight()
+    {
+        TaskbarLayout layout;
+        layout.setOrientation(QStringLiteral("vertical"));
+        QVariantList heights{80, 80, 80};
+        const QVariantList placed = layout.placeCards(QStringLiteral("flat"), QStringLiteral("isometric"),
+                                                      {120, 120, 120}, heights, 4, 800, -1, -1);
+        QCOMPARE(placed.size(), 3);
+        QCOMPARE(placed[0].toMap().value(QStringLiteral("along")).toDouble(), 0.0);
+        QCOMPARE(placed[1].toMap().value(QStringLiteral("along")).toDouble(), 84.0);
+        QVERIFY(placed[2].toMap().value(QStringLiteral("y")).toDouble()
+                > placed[1].toMap().value(QStringLiteral("y")).toDouble());
+    }
+
     void stackedOverlapsAndRaisesFocus()
     {
         TaskbarLayout layout;

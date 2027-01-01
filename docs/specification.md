@@ -1,6 +1,6 @@
 # Desktop specification
 
-This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.9.5.1. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference. Popup containment is in [architecture/popup-placement.md](architecture/popup-placement.md). Taskbar order and manual stacks are in [architecture/taskbar-organisation.md](architecture/taskbar-organisation.md). Window inventory is in [architecture/window-inventory.md](architecture/window-inventory.md). The expanded-stack flyout presents each member from reusable preview content. The taskbar count badge stays on the taskbar anchor.
+This is the canonical record of the behaviour established by the Black Swan desktop. It describes [PresentationShell.qml](../src/shell/PresentationShell.qml) as of M3.9.6. The architecture notes explain how each part works, and the [vision](vision.md) describes what is still intended. Visual design references are recorded separately in [design](design/README.md). Cygnet v0.2 is the production visual reference. Popup containment is in [architecture/popup-placement.md](architecture/popup-placement.md). Taskbar order and manual stacks are in [architecture/taskbar-organisation.md](architecture/taskbar-organisation.md). Window inventory is in [architecture/window-inventory.md](architecture/window-inventory.md). The expanded-stack flyout presents each member from reusable preview content. The taskbar count badge stays on the taskbar anchor.
 
 Every behaviour names the regression checks that protect it. `tests/desktop/m341.py regression` runs all suites at 1280x720 and 1920x1080 and fails if a check named here is missing or fails. A change to established behaviour updates this document and its checks together.
 
@@ -28,6 +28,7 @@ Desktop tests may also write screenshot files. Checks named `*_screenshot_captur
 | `compose` | `m392.py test` |
 | `inventory` | `m394.py test` |
 | `angled` | `m395.py test` |
+| `place` | `m396.py test` |
 | `boundaries` | `m342.py boundaries` |
 | `unit` | Isolated unit tests run by `tools/build.py tests` and `tools/isolated.py` |
 | `vm` | `provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle` |
@@ -45,6 +46,9 @@ Checks describe portable behaviour that any platform should provide, except thos
 | The desktop surface fills the output. It shows the selected wallpaper, or the theme desktop colour when no image is available. | `desktop:desktop_fills_output` `experience:wallpaper_resolves_default` `vm:desktop_surface` `vm:desktop_rendered` |
 | Taskbar height changes update the closed taskbar surface and restore to 136 px. | `experience:taskbar_height_updates_closed_geometry` `experience:taskbar_height_restores_default` |
 | The default Compact taskbar sits centred at the bottom edge. Its layer surface is 136 px tall and 24 px narrower than the output. Full Width and Floating Islands remain optional arrangements. The default height stays 136 px so live previews remain readable. | `desktop:taskbar_centred_at_bottom` `desktop:taskbar_closed_height` `vm:taskbar_surface` `vm:taskbar_at_bottom` |
+| The taskbar can be placed on the bottom, top, left or right edge. Orientation follows that edge. Runtime placement changes keep open applications, stacks and presentation. Bottom remains the default. | `place:default_edge_bottom` `place:top_edge_applies` `place:left_edge_applies` `place:right_edge_applies` `place:bottom_edge_applies` |
+| Dark, Light and Neon appearance modes share one shell. Dark remains the compatibility default. Effects can be disabled without changing the selected theme. | `place:default_appearance_dark` `place:appearance_light` `place:appearance_neon` `place:effects_can_disable` |
+| Adaptive thickness is optional and does not replace an explicit manual preference. | `place:adaptive_reports_thickness` `unit:metrics` |
 | Compact remains the default arrangement. Full Width and Floating Islands are selectable at runtime. Arrangement, height and preview presentation stay independent. | `compose:default_composition_is_compact` `compose:default_height_is_136` `compose:presentation_changes_independently` `compose:arrangement_does_not_reset_presentation` `compose:runtime_preferences_apply_without_restart` |
 | Compact chrome stays centred and inside its surface, grows with windows and contracts after a close. | `compose:compact_is_centred` `compose:compact_stays_inside_surface` `compose:compact_grows_with_windows` `compose:compact_contracts_after_close` |
 | Full Width uses the output width and anchors Services left and System right. | `compose:full_width_uses_output_width` `compose:full_width_anchors_services_left` `compose:full_width_anchors_system_right` |

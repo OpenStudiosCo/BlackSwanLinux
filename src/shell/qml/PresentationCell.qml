@@ -26,7 +26,11 @@ Rectangle {
     }
     readonly property size source: view.sourceSize.width > 0 ? view.sourceSize
                                    : Qt.size(handle.geometry.width || 4, handle.geometry.height || 3)
-    readonly property real faceHeight: flyoutMember ? 108 : Math.max(24, bar.height - 8)
+    readonly property bool verticalBar: !!(cell.bar && cell.bar.vertical)
+    readonly property real barThickness: bar && bar.chromeCross > 0 ? bar.chromeCross : 136
+    readonly property real faceHeight: flyoutMember ? 108
+                                       : verticalBar ? Math.max(24, Math.round(Math.max(28, barThickness - 16) * 0.62))
+                                       : Math.max(24, barThickness - 8)
     readonly property real innerHeight: Math.max(1, faceHeight - 8)
     property real yaw: 0
     property real pitch: 0
@@ -36,6 +40,7 @@ Rectangle {
     property real layoutProjectedWidth: 0
     property real layoutProjectedHeight: 0
     property real layoutRise: 0
+    property var layoutHitPolygon: []
     readonly property bool angledCard: !flyoutMember && cell.bar.layoutMode === "angled"
     readonly property bool isometricCard: angledCard && cell.bar.angledStyle !== "perspective"
     readonly property bool perspectiveCard: angledCard && cell.bar.angledStyle === "perspective"
@@ -47,7 +52,7 @@ Rectangle {
     readonly property real displayThickness: isometricCard
         ? (thickness > 0 ? thickness
            : (config && config.taskbarIsometricThickness > 0 ? config.taskbarIsometricThickness
-              : (bar.height >= 160 ? 5 : bar.height >= 128 ? 4 : bar.height >= 96 ? 3 : 2)))
+              : (barThickness >= 160 ? 5 : barThickness >= 128 ? 4 : barThickness >= 96 ? 3 : 2)))
         : 0
     readonly property real hoverLift: config && config.taskbarIsometricHoverLift > 0 ? config.taskbarIsometricHoverLift
                                       : Math.max(8, Math.min(16, Math.round(faceHeight * 0.1)))
@@ -60,7 +65,9 @@ Rectangle {
     readonly property real edgeGain: config && config.taskbarIsometricEdge > 0 ? config.taskbarIsometricEdge
                                      : (illuminated ? 0.92 : 0.55)
     readonly property bool onScreen: visible && (flyoutMember
-                                                || (x + width > bar.viewportX && x < bar.viewportX + bar.width))
+                                                || (verticalBar
+                                                    ? (y + height > bar.viewportX && y < bar.viewportX + bar.height)
+                                                    : (x + width > bar.viewportX && x < bar.viewportX + bar.width)))
 
     property bool flyoutMember: false
     onFlyoutMemberChanged: if (flyoutMember) {
@@ -72,8 +79,10 @@ Rectangle {
         layoutProjectedWidth = 0
         layoutProjectedHeight = 0
         layoutRise = 0
+        layoutHitPolygon = []
     }
     readonly property real cardWidth: flyoutMember ? 140
+           : verticalBar ? Math.max(28, barThickness - 16)
            : representation === "icon" ? faceHeight
            : Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
     width: flyoutMember ? 140
@@ -82,10 +91,16 @@ Rectangle {
            : cardWidth
     height: flyoutMember ? 108
             : isometricCard && layoutProjectedHeight > 0 ? layoutProjectedHeight
-            : bar.height - 8
-    y: flyoutMember ? 0
-       : isometricCard ? Math.min(4, (bar.height - 8) - height) + layoutRise
-       : 4
+            : verticalBar ? faceHeight
+            : Math.max(24, barThickness - 8)
+    Binding {
+        target: cell
+        property: "y"
+        when: cell.flyoutMember || !cell.verticalBar
+        value: cell.flyoutMember ? 0
+               : cell.isometricCard ? Math.min(4, (cell.bar.height - 8) - cell.height) + cell.layoutRise
+               : 4
+    }
     radius: cell.config && cell.config.treatment === "classic" ? 0
             : cell.config && cell.config.treatment === "glass" ? 8
             : cell.config && cell.config.treatment === "cygnet" ? 5
@@ -104,7 +119,120 @@ Rectangle {
            : handle.minimized ? Theme.surfaceSunken
            : handle.active ? Theme.surface
            : Theme.surfaceRaised
-    opacity: cell.bar.dragCell === cell ? 0.5 : 1
+    opacity: (cell.bar.dragCell === cell ? 0.5 : 1) * cell.arrive
+    property real arrive: 1
+    property bool arrived: false
+    property color sampledColor: Theme.accent
+    readonly property color reactiveColor: {
+        if (cell.bar && cell.bar.runtime && cell.bar.runtime.locked)
+            return Theme.accent
+        var look = cell.bar && cell.bar.servicesHost ? cell.bar.servicesHost.look : null
+        if (look && look.reactive)
+            return Theme.mix(Theme.accent, sampledColor, 0.55)
+        return Theme.neon && look && look.effectsOn ? Theme.illumination : Theme.accent
+    }
+    SequentialAnimation {
+        id: arriveAnim
+        NumberAnimation { target: cell; property: "arrive"; from: 0.15; to: 1; duration: 150; easing.type: Easing.OutCubic }
+    }
+    function beginArrival() {
+        var host = cell.bar && cell.bar.servicesHost
+        var look = host ? host.look : null
+        var known = cell.bar && cell.bar.arrivedIds && cell.handle && cell.bar.arrivedIds[cell.handle.id]
+        if (cell.arrived || known || cell.flyoutMember || !look || !look.materialise) {
+            cell.arrive = 1
+            cell.arrived = true
+            if (cell.bar && cell.handle)
+                cell.bar.arrivedIds[cell.handle.id] = true
+            return
+        }
+        cell.arrive = 0.15
+        arriveAnim.duration = look.materialiseMs
+        arriveAnim.restart()
+        cell.arrived = true
+        if (cell.bar && cell.handle)
+            cell.bar.arrivedIds[cell.handle.id] = true
+    }
+    Timer {
+        id: glowSample
+        interval: 720
+        repeat: true
+        running: {
+            var host = cell.bar && cell.bar.servicesHost
+            var look = host ? host.look : null
+            return !!(look && look.reactive && cell.onScreen && cell.representation === "preview"
+                      && view.live && cell.bar.runtime && !cell.bar.runtime.locked
+                      && capture.mode !== "suspended")
+        }
+        onTriggered: cell.samplePreview()
+        onRunningChanged: if (!running) cell.sampledColor = Theme.accent
+    }
+    function samplePreview() {
+        var source = view.stream && view.stream.source ? view.stream.source : null
+        if (!source)
+            return
+        source.grabToImage(function(result) {
+            if (!result || String(result.url) === "")
+                return
+            glowProbe.source = result.url
+        }, Qt.size(12, 8))
+    }
+    Image {
+        id: glowProbe
+        visible: false
+        cache: false
+        onStatusChanged: if (status === Image.Ready) glowCanvas.requestPaint()
+    }
+    Canvas {
+        id: glowCanvas
+        visible: false
+        width: 12
+        height: 8
+        onPaint: {
+            var ctx = getContext("2d")
+            ctx.clearRect(0, 0, width, height)
+            ctx.drawImage(glowProbe, 0, 0, width, height)
+            var data = ctx.getImageData(0, 0, width, height).data
+            var r = 0, g = 0, b = 0, n = 0
+            for (var i = 0; i < data.length; i += 4) {
+                r += data[i]
+                g += data[i + 1]
+                b += data[i + 2]
+                n++
+            }
+            if (n > 0)
+                cell.sampledColor = Qt.rgba(r / n / 255, g / n / 255, b / n / 255, 1)
+        }
+    }
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: -5
+        visible: {
+            var host = cell.bar && cell.bar.servicesHost
+            var look = host ? host.look : null
+            return !!(look && look.effectsOn && look.glow > 0.05 && !cell.flyoutMember)
+        }
+        color: "transparent"
+        radius: cell.radius + 2
+        border.width: 2
+        border.color: {
+            var host = cell.bar && cell.bar.servicesHost
+            var look = host ? host.look : null
+            var gain = look ? look.glow : 0.4
+            return Qt.rgba(cell.reactiveColor.r, cell.reactiveColor.g, cell.reactiveColor.b,
+                           Math.min(0.85, 0.18 + gain * (Theme.neon ? 0.7 : 0.35)))
+        }
+        z: -3
+    }
+    Rectangle {
+        id: materialSweep
+        visible: cell.arrive < 0.98 && cell.arrive > 0.2
+        width: 10
+        height: parent.height
+        x: (parent.width + width) * cell.arrive - width
+        color: Qt.rgba(Theme.illumination.r, Theme.illumination.g, Theme.illumination.b, 0.28)
+        z: 8
+    }
     border.width: angledCard ? 0
                   : cell.bar.dropTarget === cell ? 3
                   : cell.stackExpanded && cell.stackAnchor ? 2
@@ -119,12 +247,20 @@ Rectangle {
         id: card
         width: cell.cardWidth
         height: cell.isometricCard ? cell.faceHeight : cell.height
-        x: cell.isometricCard ? (cell.hoverMotion ? -cell.hoverForward * Math.cos(cell.faceRad) : 0)
+        x: cell.isometricCard
+           ? (cell.bar && cell.bar.screenEdge === "right" ? cell.width - cell.cardWidth : 0)
+             + (cell.hoverMotion ? (cell.bar && cell.bar.screenEdge === "right" ? cell.hoverForward : -cell.hoverForward) * Math.cos(cell.faceRad) : 0)
+             + (cell.hoverMotion && cell.verticalBar
+                ? (cell.bar.screenEdge === "left" ? cell.hoverLift : -cell.hoverLift) : 0)
            : (cell.width - width) / 2
         y: cell.isometricCard
-           ? cell.displayThickness * Math.sin(cell.faceRad) + (cell.hoverMotion ? -cell.hoverLift : 0)
+           ? cell.displayThickness * Math.sin(cell.faceRad)
+             + (cell.hoverMotion && !cell.verticalBar
+                ? (cell.bar && cell.bar.screenEdge === "top" ? cell.hoverLift : -cell.hoverLift) : 0)
            : (cell.angledCard && cell.hovered && (!cell.config || cell.config.taskbarAngledHover !== false)
-              && (!cell.config || cell.config.animations) ? -4 : 0)
+              && (!cell.config || cell.config.animations)
+              ? (cell.verticalBar ? 0 : (cell.bar && cell.bar.screenEdge === "top" ? 4 : -4)) : 0)
+        // Vertical hover emphasis travels toward the desktop interior.
         transformOrigin: cell.isometricCard ? Item.TopLeft : Item.Center
         Behavior on y {
             enabled: !cell.config || cell.config.animations
@@ -138,10 +274,11 @@ Rectangle {
                    ? [isoProjection]
                    : cell.perspectiveCard ? [perspectiveYaw, perspectivePitch]
                    : []
+        readonly property real isoShear: (cell.bar && cell.bar.screenEdge === "right" ? -1 : 1) * Math.sin(cell.faceRad)
         Matrix4x4 {
             id: isoProjection
             matrix: Qt.matrix4x4(Math.cos(cell.faceRad), 0, 0, 0,
-                                 Math.sin(cell.faceRad), 1, 0, 0,
+                                 card.isoShear, 1, 0, 0,
                                  0, 0, 1, 0,
                                  0, 0, 0, 1)
         }
@@ -206,7 +343,7 @@ Rectangle {
             border.color: cell.bar.dropTarget === cell ? Theme.accent
                           : cell.stackExpanded && cell.stackAnchor ? Theme.accent
                           : cell.activeFocus ? Theme.focusRing
-                          : cell.handle.active ? Theme.mix(Theme.accent, Theme.surface, 1 - cell.edgeGain)
+                          : cell.handle.active ? Theme.mix(cell.reactiveColor, Theme.surface, 1 - cell.edgeGain)
                           : cell.hovered ? Theme.mix(Theme.accent, Theme.text, cell.illuminated ? 0.15 : 0.45)
                           : Theme.mix(Theme.separator, Theme.text, cell.isometricCard ? 0.12 : 0)
             opacity: cell.isometricCard ? 0.98 : 1
@@ -224,13 +361,13 @@ Rectangle {
         visible: cell.isometricCard
         width: cell.cardWidth
         height: cell.faceHeight
-        x: card.x + cell.displayThickness * Math.cos(cell.faceRad)
+        x: card.x + (cell.bar && cell.bar.screenEdge === "right" ? -1 : 1) * cell.displayThickness * Math.cos(cell.faceRad)
         y: card.y - cell.displayThickness * Math.sin(cell.faceRad)
         z: -2
         transformOrigin: Item.TopLeft
         transform: Matrix4x4 {
             matrix: Qt.matrix4x4(Math.cos(cell.faceRad), 0, 0, 0,
-                                 Math.sin(cell.faceRad), 1, 0, 0,
+                                 card.isoShear, 1, 0, 0,
                                  0, 0, 1, 0,
                                  0, 0, 0, 1)
         }
@@ -445,21 +582,22 @@ Rectangle {
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         onPressed: function(mouse) {
             cell.dragMoved = false
-            cell.dragOrigin = mouse.x
+            cell.dragOrigin = cell.verticalBar ? mouse.y : mouse.x
             cell.forceActiveFocus()
         }
         onPositionChanged: function(mouse) {
             if (!pressed || !(mouse.buttons & Qt.LeftButton))
                 return
             var threshold = Qt.styleHints.startDragDistance || 10
-            if (!cell.dragMoved && Math.abs(mouse.x - cell.dragOrigin) < threshold)
+            var delta = cell.verticalBar ? Math.abs(mouse.y - cell.dragOrigin) : Math.abs(mouse.x - cell.dragOrigin)
+            if (!cell.dragMoved && delta < threshold)
                 return
             cell.dragMoved = true
             if (cell.bar.beginDrag && !cell.bar.dragCell)
                 cell.bar.beginDrag(cell)
             var global = cell.mapToItem(null, mouse.x, mouse.y)
             if (cell.bar.updateDrag)
-                cell.bar.updateDrag(cell, global.x)
+                cell.bar.updateDrag(cell, cell.verticalBar ? global.y : global.x)
         }
         onReleased: function(mouse) {
             if (cell.dragMoved && cell.bar.dragCell === cell && cell.bar.endDrag)
@@ -903,6 +1041,7 @@ Rectangle {
     Component.onCompleted: {
         presentation.observe()
         applyStoredPreview()
+        beginArrival()
         bar.publishLater()
     }
     Connections {

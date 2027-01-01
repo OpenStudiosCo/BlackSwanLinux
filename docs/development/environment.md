@@ -83,6 +83,9 @@ tests/desktop/m394.py test --size 1280x720
 tests/desktop/m394.py stress --headless --size 1280x720 --seed 1 --operations 200
 tests/desktop/m394.py matrix --headless --size 1280x720
 tests/desktop/m395.py test --size 1280x720
+python3 tests/desktop/m396.py quick
+python3 tests/desktop/m396.py standard
+python3 tests/desktop/m396.py extended
 ```
 
 On 30 December 2026 this Yoga host completed that baseline. Nested sessions composited with OpenGL on Mesa Intel Iris Xe, and live previews used `pipewire-dmabuf`. The second full regression matched the committed M3.4.2 suite counts at 1280x720 and 1920x1080. An earlier run of the same suite failed `lifecycle` concurrent reflow and `capture:repeated_suspend_resume` at 1280x720; both checks passed on an isolated rerun and on the second full run. Those first-run failures were not treated as assertion changes.
@@ -100,7 +103,7 @@ Keep four kinds of image separate:
 
 Capture public and acceptance shots from the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The nested desktop paints a wallpaper. Nested quick settings still report network and power as unavailable.
 
-Refresh `docs/screenshots/` when the approved appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. M3.6 acceptance captures are in `experiments/m3.6-results/`. M3.6.1 acceptance captures are in `experiments/m3.6.1-results/`. M3.6.2 reliability evidence is in `experiments/m3.6.2-results/`. M3.7 capability evidence is in `experiments/m3.7-results/`. M3.7.1 integration evidence is in `experiments/m3.7.1-results/`. M3.8 presentation and relationship evidence is in `experiments/m3.8-results/`. M3.9 organisation evidence is in `experiments/m3.9-results/`. M3.9.1 stack usability evidence is in `experiments/m3.9.1-results/`. M3.9.2 composition evidence is in `experiments/m3.9.2-results/`. M3.9.3 promoted selected M3.9.2 captures into the public screenshot set. M3.9.5 Angled comparison captures are in `experiments/m3.9.5-results/`. M3.9.5.1 Isometric geometry captures and the local gallery are in `experiments/m3.9.5.1-results/`. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
+Refresh `docs/screenshots/` when the approved appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. M3.6 acceptance captures are in `experiments/m3.6-results/`. M3.6.1 acceptance captures are in `experiments/m3.6.1-results/`. M3.6.2 reliability evidence is in `experiments/m3.6.2-results/`. M3.7 capability evidence is in `experiments/m3.7-results/`. M3.7.1 integration evidence is in `experiments/m3.7.1-results/`. M3.8 presentation and relationship evidence is in `experiments/m3.8-results/`. M3.9 organisation evidence is in `experiments/m3.9-results/`. M3.9.1 stack usability evidence is in `experiments/m3.9.1-results/`. M3.9.2 composition evidence is in `experiments/m3.9.2-results/`. M3.9.3 promoted selected M3.9.2 captures into the public screenshot set. M3.9.5 Angled comparison captures are in `experiments/m3.9.5-results/`. M3.9.5.1 Isometric geometry captures and the local gallery are in `experiments/m3.9.5.1-results/`. M3.9.6 placement, theme and curated identity captures are in `experiments/m3.9.6-results/`. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
 
 ## Portability issues
 
@@ -216,6 +219,9 @@ python3 tests/desktop/m395.py run --size 1920x1080
 python3 tests/desktop/m395.py run --size 1280x720
 python3 tests/desktop/m395.py run --size 1920x1200
 python3 tests/desktop/m395.py run --size 3840x2160
+python3 tests/desktop/m396.py test --size 1920x1080
+python3 tests/desktop/m396.py showcase --size 1920x1080
+python3 tests/desktop/m396.py run --size 1920x1080
 python3 tools/desktop-showcase/run.py --matrix
 python3 tools/desktop-showcase/run.py --scaled
 python3 tools/desktop-showcase/run.py --gallery

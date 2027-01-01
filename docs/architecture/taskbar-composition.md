@@ -1,17 +1,23 @@
 # Taskbar composition
 
-M3.9.2 separates three independent taskbar preferences: arrangement, height and preview presentation. Changing one does not reset another.
+M3.9.2 separates three independent taskbar preferences: arrangement, height and preview presentation. M3.9.6 adds placement, Adaptive sizing, appearance and effects as further independent preferences. Changing one does not reset another.
 
-The production shell remains [`PresentationShell.qml`](../../src/shell/PresentationShell.qml). Compact is the default arrangement and 136 px remains the default height until a later review chooses otherwise.
+The production shell remains [`PresentationShell.qml`](../../src/shell/PresentationShell.qml). Compact is the default arrangement, Bottom is the default edge, manual Large 136 px remains the default thickness, and Dark remains the default appearance until a later review chooses otherwise.
 
 ## Preferences
 
 Stored in `~/.config/blackswan/desktop.toml`:
 
 ```toml
+[appearance]
+mode = "dark"
+effects = "subtle"
+
 [taskbar]
 composition = "compact"
 height = 136
+edge = "bottom"
+sizing = "manual"
 layout = "flat"
 angled_style = "isometric"
 ```
@@ -19,9 +25,15 @@ angled_style = "isometric"
 | Key | Values | Default |
 | --- | --- | --- |
 | `composition` | `compact`, `full-width`, `floating-islands` | `compact` |
-| `height` | `80`, `104`, `136`, `168` presets; other values from 72 to 220 still load | `136` |
+| `height` / `thickness` | `80`, `104`, `136`, `168` presets; other values from 72 to 220 still load | `136` |
+| `edge` | `bottom`, `top`, `left`, `right` | `bottom` |
+| `sizing` | `manual`, `adaptive` | `manual` |
 | `layout` | `flat`, `stacked`, `angled` | `flat` |
 | `angled_style` | `isometric`, `perspective` | `isometric` |
+| `appearance.mode` | `dark`, `light`, `neon` | `dark` |
+| `appearance.effects` | `off`, `subtle`, `cinematic` | `subtle` |
+
+Orientation follows the selected edge. Bottom and Top are horizontal. Left and Right are vertical. There is no separate orientation setting. `height` remains the stored thickness key; `thickness` is accepted as an alias. Missing M3.9.6 keys keep Bottom, Dark, manual sizing and Subtle effects.
 
 When Angled is selected, Taskbar settings offer the style choice. Perspective still uses optional `angled_yaw`, `angled_pitch`, `angled_depth` and `angled_hover`. Isometric uses `isometric_preset` (`taskbar` or `reference`), `isometric_material` (`restrained` or `illuminated`) and optional face, thickness, depth, rise, overlap, hover and edge values. Missing or invalid values use the safe defaults. Switching style does not clear stacks or other preferences.
 
@@ -53,6 +65,14 @@ The implementation uses one layer-shell surface. Compact and Full Width mask inp
 
 A full-width exclusive zone is still reserved for Floating Islands because the layer-shell protocol used here takes one rectangular exclusion. Maximised windows therefore stop above the island row even where wallpaper is visible between islands.
 
+## Placement
+
+The selected edge sets the reserved work area, popup direction and hover emphasis. Horizontal bars keep Services on the left, Tasks in the centre and System on the right. Vertical bars place Services at the top, Tasks in the centre and System at the bottom. Popups open toward the desktop interior. Compact stays content-sized along the primary axis. Full Length spans that axis. Floating Islands keep three separate regions and the same gaps, centring and overflow rules.
+
+Vertical layout is designed for a sidebar. Icons, preview contents, clock text, menus and tray items stay upright. The System region reflows into a compact column.
+
+[`TaskbarMetrics`](../../src/lib/presentation/taskbarmetrics.cpp) reports primary extent, thickness, orientation and inward direction. [`TaskbarLayout`](../../src/lib/presentation/taskbarlayout.cpp) places cards along the primary axis. The shell maps those values onto layer-shell anchors rather than duplicating the taskbar.
+
 ## Height
 
 | Preset | Logical height |
@@ -61,6 +81,9 @@ A full-width exclusive zone is still reserved for Floating Islands because the l
 | Medium | 104 px |
 | Large | 136 px |
 | Spacious | 168 px |
+| Adaptive | Derived from logical screen height and orientation; optional |
+
+Adaptive sizing is off unless the user selects it. The scale signal is logical screen height, interpolated between the starting 720p, 1080p, 1200p, 1440p and 4K targets. A vertical bar then receives a modest extra width for landscape previews. Display scale is already present in those logical dimensions, so Adaptive does not apply a second scale factor. A manual thickness preference is left unchanged.
 
 Height drives launcher size, preview inner height, clock and date type, tray hit targets, Show Desktop, padding and split length. Compact and Islands keep a 12 px difference between the closed surface and the visible chrome so the dock can float; Full Width uses the full closed height. Spacious uses a two-row System layout. Smaller presets keep a single row so existing tray geometry stays stable.
 
@@ -70,7 +93,7 @@ Geometry is computed from the actual output size. Screen height is never derived
 
 ## Popups
 
-Menus, the stack flyout, quick settings and taskbar settings are contained with `PopupPlacement`. After arrangement or height changes, open transients are dismissed so they cannot remain attached to a stale anchor. The closed bar stays bottom-anchored when the layer surface grows for an overlay.
+Menus, the stack flyout, quick settings and taskbar settings are contained with `PopupPlacement`. After arrangement, placement or thickness changes, open transients are dismissed so they cannot remain attached to a stale anchor. The closed bar stays on the selected edge when the layer surface grows for an overlay. Popups open toward the desktop interior and stay inside the logical output.
 
 ## Capture
 
@@ -78,7 +101,19 @@ Arrangement and height change presentation geometry only. They do not create a s
 
 ## Testing and demonstration
 
-[`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py) captures the nested desktop, rebuilds a local gallery and can leave one review session running. The primary matrix is 4 resolutions × 3 arrangements × 4 heights × 4 treatments = 192 configurations. Generated screenshots stay under `experiments/m3.9.5-results/desktop-showcase/` and are not production source.
+[`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py) captures the nested desktop, rebuilds a local gallery and can leave one review session running. M3.9.6 also uses [`tests/desktop/m396.py`](../../tests/desktop/m396.py) for placement, theme and showcase captures.
+
+Ordinary development uses three tiers:
+
+```sh
+python3 tests/desktop/m396.py quick
+python3 tests/desktop/m396.py standard
+python3 tests/desktop/m396.py extended
+```
+
+Quick runs isolated unit checks and the 1920×1080 feature suite. Standard adds representative 1280×720, 1920×1200 and 3840×2160 coverage plus inventory, composition, Isometric and maximised-work-area checks. Extended keeps the historical full regression, 192-configuration matrix and seeded stress tests. The older primary matrix remains 4 resolutions × 3 arrangements × 4 heights × 4 treatments = 192 configurations. Placement, appearance and effects make a larger theoretical matrix; that rendered matrix is optional and is not required for ordinary feature work. Cheap unit tests may still enumerate configuration combinations.
+
+Generated screenshots stay under the matching `experiments/` results directory and are not production source.
 
 ```sh
 python3 tools/desktop-showcase/run.py --matrix

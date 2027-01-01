@@ -145,6 +145,51 @@ private Q_SLOTS:
         QCOMPARE(TaskbarMetrics::normalizeComposition(QStringLiteral("Floating-Islands")),
                  QStringLiteral("floating-islands"));
     }
+
+    void edgeDerivesOrientation()
+    {
+        QCOMPARE(TaskbarMetrics::normalizeEdge(QStringLiteral("Left")), QStringLiteral("left"));
+        QVERIFY(TaskbarMetrics::verticalEdge(QStringLiteral("right")));
+        QVERIFY(!TaskbarMetrics::verticalEdge(QStringLiteral("top")));
+        TaskbarMetrics metrics;
+        QVariantMap input;
+        input.insert(QStringLiteral("composition"), QStringLiteral("compact"));
+        input.insert(QStringLiteral("height"), 136);
+        input.insert(QStringLiteral("screenWidth"), 1920);
+        input.insert(QStringLiteral("screenHeight"), 1080);
+        input.insert(QStringLiteral("edge"), QStringLiteral("left"));
+        const QVariantMap layout = metrics.compute(input);
+        QVERIFY(layout.value(QStringLiteral("vertical")).toBool());
+        QCOMPARE(layout.value(QStringLiteral("orientation")).toString(), QStringLiteral("vertical"));
+        QCOMPARE(layout.value(QStringLiteral("thickness")).toInt(), 136);
+        QCOMPARE(layout.value(QStringLiteral("workAreaWidth")).toDouble(), 1784.0);
+        QCOMPARE(layout.value(QStringLiteral("workAreaHeight")).toDouble(), 1080.0);
+    }
+
+    void adaptiveThicknessFollowsLogicalSize()
+    {
+        QCOMPARE(TaskbarMetrics::adaptiveThickness(1280, 720, false), 80);
+        QVERIFY(TaskbarMetrics::adaptiveThickness(1920, 1080, false) >= 100);
+        QVERIFY(TaskbarMetrics::adaptiveThickness(1920, 1080, false) <= 112);
+        QCOMPARE(TaskbarMetrics::adaptiveThickness(1920, 1200, false), 120);
+        QVERIFY(TaskbarMetrics::adaptiveThickness(3840, 2160, false) >= 200);
+        QVERIFY(TaskbarMetrics::adaptiveThickness(1920, 1200, true)
+                < TaskbarMetrics::adaptiveThickness(1920, 2160, true));
+        QVERIFY(TaskbarMetrics::adaptiveThickness(1920, 1080, true)
+                > TaskbarMetrics::adaptiveThickness(1920, 1080, false));
+        TaskbarMetrics metrics;
+        QVariantMap input;
+        input.insert(QStringLiteral("height"), 136);
+        input.insert(QStringLiteral("screenWidth"), 3840);
+        input.insert(QStringLiteral("screenHeight"), 2160);
+        input.insert(QStringLiteral("sizing"), QStringLiteral("adaptive"));
+        const QVariantMap layout = metrics.compute(input);
+        QVERIFY(layout.value(QStringLiteral("adaptive")).toBool());
+        QVERIFY(layout.value(QStringLiteral("thickness")).toInt() > 136);
+        input.insert(QStringLiteral("sizing"), QStringLiteral("manual"));
+        const QVariantMap manual = metrics.compute(input);
+        QCOMPARE(manual.value(QStringLiteral("thickness")).toInt(), 136);
+    }
 };
 
 QTEST_MAIN(TestMetrics)

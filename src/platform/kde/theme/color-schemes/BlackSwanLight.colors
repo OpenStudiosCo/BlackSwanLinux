@@ -5,7 +5,7 @@
 # SPDX-FileCopyrightText: Neal Gompa <ngompa@kde.org>
 # SPDX-FileCopyrightText: David Redondo <kde@david-redondo.de>
 # SPDX-License-Identifier: LGPL-2.0-or-later
-# Modified for Black Swan Linux on 2026-12-31: Cygnet v0.2 Light palette. Derived from BreezeLight (Breeze 6.6.7).
+# Modified for Black Swan Linux on 2027-01-01: porcelain Light palette. Derived from BreezeLight (Breeze 6.6.7).
 
 [ColorEffects:Disabled]
 Color=56,56,56
@@ -126,8 +126,8 @@ ForegroundPositive=14,107,102
 ForegroundVisited=107,79,134
 
 [Colors:Window]
-BackgroundAlternate=224,228,223
-BackgroundNormal=250,249,245
+BackgroundAlternate=226,232,234
+BackgroundNormal=247,248,246
 DecorationFocus=179,39,25
 DecorationHover=179,39,25
 ForegroundActive=179,39,25

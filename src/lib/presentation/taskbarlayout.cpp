@@ -335,10 +335,31 @@ void TaskbarLayout::setCameraDistance(qreal value)
     emit tuningChanged();
 }
 
+void TaskbarLayout::setOrientation(const QString &value)
+{
+    const QString name = value.trimmed().toLower() == QLatin1String("vertical")
+                             ? QStringLiteral("vertical")
+                             : QStringLiteral("horizontal");
+    if (name == m_orientation)
+        return;
+    m_orientation = name;
+    emit tuningChanged();
+}
+
+void TaskbarLayout::setMirror(bool value)
+{
+    if (value == m_mirror)
+        return;
+    m_mirror = value;
+    emit tuningChanged();
+}
+
 qreal TaskbarLayout::projectedOverflow(qreal faceHeight, qreal faceWidth) const
 {
     const QVariantMap projected = projectIsometric(faceWidth, faceHeight, m_isometricFace, m_isometricThickness);
-    const qreal extra = projected.value(QStringLiteral("height")).toDouble() - faceHeight;
+    const qreal extraH = projected.value(QStringLiteral("height")).toDouble() - faceHeight;
+    const qreal extraW = projected.value(QStringLiteral("width")).toDouble() - faceWidth;
+    const qreal extra = m_orientation == QLatin1String("vertical") ? extraW : extraH;
     const qreal rise = m_isometricRise * qMax(0, m_isometricRiseCap);
     return qMax<qreal>(0, extra + rise + 16);
 }
@@ -405,6 +426,16 @@ QVariantList TaskbarLayout::placeCards(const QString &mode, const QString &style
             height = projected.value(QStringLiteral("height")).toDouble();
             pitch = m_isometricFace;
             polygon = projected.value(QStringLiteral("polygon")).toList();
+            if (m_mirror) {
+                QVariantList flipped;
+                for (const QVariant &value : polygon) {
+                    const QVariantList pair = value.toList();
+                    if (pair.size() < 2)
+                        continue;
+                    flipped << QVariant(point(width - pair[0].toDouble(), pair[1].toDouble()));
+                }
+                polygon = flipped;
+            }
         } else if (angledLayout) {
             const int centre = focused >= 0 ? focused : (count - 1) / 2;
             yaw = qBound(-m_perspectiveYaw, 12.0 * (i - centre), m_perspectiveYaw);
@@ -424,11 +455,14 @@ QVariantList TaskbarLayout::placeCards(const QString &mode, const QString &style
         polygons.push_back(polygon);
     }
 
+    const bool vertical = m_orientation == QLatin1String("vertical");
     qreal x = 0;
     for (int i = 0; i < count; ++i) {
-        const qreal span = angledLayout ? projectedW[i] : w[i];
+        const qreal span = vertical ? (angledLayout ? projectedH[i] : h[i])
+                                    : (angledLayout ? projectedW[i] : w[i]);
         if (i > 0) {
-            const qreal previous = angledLayout ? projectedW[i - 1] : w[i - 1];
+            const qreal previous = vertical ? (angledLayout ? projectedH[i - 1] : h[i - 1])
+                                            : (angledLayout ? projectedW[i - 1] : w[i - 1]);
             qreal step = previous + spacing;
             if (compact) {
                 step = qMax(minStrip, previous * (1.0 - overlap));
@@ -455,11 +489,15 @@ QVariantList TaskbarLayout::placeCards(const QString &mode, const QString &style
             const QVariantList pair = value.toList();
             if (pair.size() < 2)
                 continue;
-            hitPolygon << QVariant(point(x + pair[0].toDouble(), pair[1].toDouble() - rise));
+            if (vertical)
+                hitPolygon << QVariant(point(pair[0].toDouble() + (m_mirror ? -rise : rise),
+                                             x + pair[1].toDouble()));
+            else
+                hitPolygon << QVariant(point(x + pair[0].toDouble(), pair[1].toDouble() - rise));
         }
         QVariantMap cell;
-        cell.insert(QStringLiteral("x"), x);
-        cell.insert(QStringLiteral("y"), -rise);
+        cell.insert(QStringLiteral("x"), vertical ? (m_mirror ? -rise : rise) : x);
+        cell.insert(QStringLiteral("y"), vertical ? x : -rise);
         cell.insert(QStringLiteral("z"), z);
         cell.insert(QStringLiteral("yaw"), yaws[i]);
         cell.insert(QStringLiteral("pitch"), pitches[i]);
@@ -471,11 +509,13 @@ QVariantList TaskbarLayout::placeCards(const QString &mode, const QString &style
         cell.insert(QStringLiteral("cardHeight"), h[i]);
         cell.insert(QStringLiteral("projectedWidth"), projectedW[i]);
         cell.insert(QStringLiteral("projectedHeight"), projectedH[i]);
-        cell.insert(QStringLiteral("hitX"), x);
-        cell.insert(QStringLiteral("hitY"), -rise);
-        cell.insert(QStringLiteral("hitWidth"), span);
-        cell.insert(QStringLiteral("hitHeight"), projectedH[i]);
+        cell.insert(QStringLiteral("hitX"), vertical ? (m_mirror ? -rise : rise) : x);
+        cell.insert(QStringLiteral("hitY"), vertical ? x : -rise);
+        cell.insert(QStringLiteral("hitWidth"), vertical ? projectedW[i] : span);
+        cell.insert(QStringLiteral("hitHeight"), vertical ? span : projectedH[i]);
         cell.insert(QStringLiteral("hitPolygon"), hitPolygon);
+        cell.insert(QStringLiteral("along"), x);
+        cell.insert(QStringLiteral("span"), span);
         placed.push_back(cell);
         if (i == count - 1)
             x += span;

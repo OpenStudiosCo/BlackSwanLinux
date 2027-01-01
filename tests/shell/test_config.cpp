@@ -171,6 +171,38 @@ private Q_SLOTS:
         QCOMPARE(again.wallpaperMode(), QStringLiteral("fill"));
         QCOMPARE(again.taskbarHeight(), 136);
         QCOMPARE(again.treatment(), QStringLiteral("swan"));
+        QCOMPARE(again.taskbarEdge(), QStringLiteral("bottom"));
+        QCOMPARE(again.taskbarSizing(), QStringLiteral("manual"));
+        QCOMPARE(again.appearanceMode(), QStringLiteral("dark"));
+    }
+
+    void persistsPlacementAppearanceAndEffects()
+    {
+        QFile::remove(path());
+        DesktopConfig config;
+        config.setPath(path());
+        config.setTaskbarEdge(QStringLiteral("left"));
+        config.setTaskbarSizing(QStringLiteral("adaptive"));
+        config.setAppearanceMode(QStringLiteral("neon"));
+        config.setEffectsLevel(QStringLiteral("cinematic"));
+        config.setGlowIntensity(0.8);
+        config.setReactiveIllumination(false);
+        DesktopConfig again;
+        again.setPath(path());
+        QVERIFY(again.loaded());
+        QCOMPARE(again.taskbarEdge(), QStringLiteral("left"));
+        QCOMPARE(again.taskbarSizing(), QStringLiteral("adaptive"));
+        QCOMPARE(again.appearanceMode(), QStringLiteral("neon"));
+        QCOMPARE(again.effectsLevel(), QStringLiteral("cinematic"));
+        QCOMPARE(again.glowIntensity(), 0.8);
+        QVERIFY(!again.reactiveIllumination());
+        write(QStringLiteral("version = 1\n\n[taskbar]\nheight = 136\n"));
+        DesktopConfig legacy;
+        legacy.setPath(path());
+        QVERIFY(legacy.loaded());
+        QCOMPARE(legacy.taskbarEdge(), QStringLiteral("bottom"));
+        QCOMPARE(legacy.appearanceMode(), QStringLiteral("dark"));
+        QCOMPARE(legacy.taskbarHeight(), 136);
     }
 
     void persistsTaskbarLayoutAndFallsBackFromInvalidValues()

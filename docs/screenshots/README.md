@@ -2,7 +2,7 @@
 
 This page is a visual tour of the current Black Swan desktop. The root [README](../../README.md) stays shorter and uses a subset of these images.
 
-All public production captures here are genuine nested-desktop screenshots. Arrangement, Flat and Stacked captures remain the M3.9.2 set. Angled captures were refreshed in M3.9.5.1 after Isometric cards were reprojected as upright display planes. They were taken with repository content in Kate, Konsole, Dolphin and System Settings, Black Swan Dark, and the Perth dusk wallpaper. They are not mockups, composites or prototype captures. Static images illustrate the interface; live previews continue to update in the running shell.
+All public production captures here are genuine nested-desktop screenshots. Arrangement, Flat and Stacked captures remain the M3.9.2 set. The signature, appearance and placement captures were refreshed in M3.9.6. They were taken with repository content in Kate, Konsole and Dolphin, the Perth dusk wallpaper, and the named appearance mode. They are not mockups, composites or prototype captures. Static images illustrate the interface; live previews continue to update in the running shell. OpenGL workload identities stay in the generated showcase output and are not public product screenshots.
 
 Click an image to open the full-resolution WebP.
 
@@ -10,7 +10,7 @@ The HTML prototype gallery remains in [docs/design/gallery.md](../design/gallery
 
 ## How the screenshots were generated
 
-M3.9.2, M3.9.5 and M3.9.5.1 captured the nested desktop with [`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py). The generated matrix, curated scenarios, JSON metadata and local gallery stay under `experiments/m3.9.2-results/desktop-showcase/`, `experiments/m3.9.5-results/desktop-showcase/` and `experiments/m3.9.5.1-results/desktop-showcase/` and are not production source. Selected captures were inspected, converted to quality-92 WebP at native resolution, and copied here.
+M3.9.2, M3.9.5 and M3.9.5.1 captured the nested desktop with [`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py). M3.9.6 captured placement, theme and curated identity shots with [`tests/desktop/m396.py`](../../tests/desktop/m396.py). The generated matrix, curated scenarios, JSON metadata and local gallery stay under the matching `experiments/` showcase directories and are not production source. Selected captures were inspected, converted to quality-92 WebP at native resolution, and copied here.
 
 Showcase captures use isolated nested KWin sessions. They measure layout and appearance on the development host. They are not physical hardware results.
 
@@ -18,19 +18,65 @@ Interaction captures from scenario I were reviewed and withheld from this public
 
 ## Signature desktop
 
-[![Black Swan desktop at 1920×1080 with Floating Islands, a Large taskbar, Angled previews, Kate, Konsole, Dolphin and System Settings](desktop-signature.webp)](desktop-signature.webp)
+[![Black Swan desktop at 1920×1080 with Floating Islands, a Large taskbar, Angled previews, Kate, Konsole and Dolphin](desktop-signature.webp)](desktop-signature.webp)
 
 | | |
 | --- | --- |
-| Milestone | M3.9.5.1 |
-| Scenario | E — Signature desktop |
+| Milestone | M3.9.6 |
+| Scenario | A — Black Swan Dark |
 | Resolution | 1920×1080 |
 | Output scale | 100% |
 | Arrangement | Floating Islands |
+| Placement | Bottom |
 | Height | Large, 136 px |
 | Presentation | Angled Isometric |
+| Appearance | Dark |
+| Effects | Subtle |
 
 The signature configuration shows the current visual language, live previews, a manual stack with a count badge, Services, System and Show Desktop.
+
+## Appearance modes
+
+These captures keep the same populated 1920×1080 desktop so Dark, Light and Neon can be compared.
+
+### Dark
+
+[![Black Swan Dark desktop at 1920×1080](desktop-appearance-dark.webp)](desktop-appearance-dark.webp)
+
+### Light
+
+[![Black Swan Light desktop at 1920×1080](desktop-appearance-light.webp)](desktop-appearance-light.webp)
+
+### Neon
+
+[![Black Swan Neon desktop at 1920×1080](desktop-appearance-neon.webp)](desktop-appearance-neon.webp)
+
+## Taskbar placement
+
+### Top
+
+[![Top Floating Islands desktop at 1920×1080](desktop-placement-top.webp)](desktop-placement-top.webp)
+
+### Left
+
+[![Left Floating Islands desktop at 1920×1080](desktop-placement-left.webp)](desktop-placement-left.webp)
+
+### Right
+
+[![Right Floating Islands desktop at 1920×1080](desktop-placement-right.webp)](desktop-placement-right.webp)
+
+### Light vertical productivity
+
+[![1920×1200 Light left Floating Islands desktop with Adaptive thickness](desktop-light-vertical.webp)](desktop-light-vertical.webp)
+
+| | |
+| --- | --- |
+| Scenario | B — Black Swan Light |
+| Resolution | 1920×1200 |
+| Placement | Left |
+| Arrangement | Floating Islands |
+| Thickness | Adaptive |
+| Appearance | Light |
 
 ## Minimal desktop
 
@@ -219,6 +265,14 @@ The current public set includes stack badges and live previews on the populated 
 | File | Purpose |
 | --- | --- |
 | `desktop-signature.webp` | Hero and Angled example |
+| `desktop-appearance-dark.webp` | Dark appearance |
+| `desktop-appearance-light.webp` | Light appearance |
+| `desktop-appearance-neon.webp` | Neon appearance |
+| `desktop-placement-top.webp` | Top placement |
+| `desktop-placement-left.webp` | Left placement |
+| `desktop-placement-right.webp` | Right placement |
+| `desktop-light-vertical.webp` | Light vertical Adaptive desktop |
+| `desktop-compact-laptop.webp` | 1280×720 Compact Small identity |
 | `desktop-minimal.webp` | Empty Floating Islands desktop |
 | `desktop-compact.webp` | Compact arrangement |
 | `desktop-full-width.webp` | Full Width arrangement and everyday 1080p |

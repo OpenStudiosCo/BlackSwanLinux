@@ -80,7 +80,8 @@ ScheduledBar {
         if (representative && bar.servicesHost && bar.servicesHost.stackFlyoutAnchor !== undefined) {
             var host = bar.Window.window
             var at = representative.mapToItem(host && host.contentItem ? host.contentItem : null, 0, 0)
-            bar.servicesHost.stackFlyoutAnchor = at.x + representative.width / 2
+            bar.servicesHost.stackFlyoutAnchor = bar.vertical ? at.y + representative.height / 2
+                                                             : at.x + representative.width / 2
         }
         bar.expandedRepresentative = bar.representativeId(stackId)
         bar.expandedStack = stackId
@@ -228,6 +229,14 @@ ScheduledBar {
             else if (id === "isometric_face") bar.servicesHost.desktopConfig.taskbarIsometricFace = parseFloat(arg)
             else if (id === "isometric_reset") bar.servicesHost.desktopConfig.restoreIsometricDefaults()
             else if (id === "composition") bar.servicesHost.desktopConfig.taskbarComposition = arg
+            else if (id === "edge") bar.servicesHost.desktopConfig.taskbarEdge = arg
+            else if (id === "sizing") bar.servicesHost.desktopConfig.taskbarSizing = arg
+            else if (id === "appearance") bar.servicesHost.desktopConfig.appearanceMode = arg
+            else if (id === "effects") bar.servicesHost.desktopConfig.effectsLevel = arg
+            else if (id === "glow") bar.servicesHost.desktopConfig.glowIntensity = parseFloat(arg)
+            else if (id === "reactive") bar.servicesHost.desktopConfig.reactiveIllumination = arg === "1" || arg === "true"
+            else if (id === "materialisation") bar.servicesHost.desktopConfig.materialisation = arg === "1" || arg === "true"
+            else if (id === "stack_transitions") bar.servicesHost.desktopConfig.stackTransitions = arg === "1" || arg === "true"
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
             var desktopMenu = bar.servicesHost.desktopSurface.desktopMenu
             var menuScreen = []
@@ -243,7 +252,15 @@ ScheduledBar {
                      angled_style: bar.servicesHost.desktopConfig.taskbarAngledStyle,
                      isometric_preset: bar.servicesHost.desktopConfig.taskbarIsometricPreset,
                      isometric_material: bar.servicesHost.desktopConfig.taskbarIsometricMaterial,
-                     isometric_face: bar.servicesHost.desktopConfig.taskbarIsometricFace }
+                     isometric_face: bar.servicesHost.desktopConfig.taskbarIsometricFace,
+                     edge: bar.servicesHost.desktopConfig.taskbarEdge,
+                     sizing: bar.servicesHost.desktopConfig.taskbarSizing,
+                     appearance: bar.servicesHost.desktopConfig.appearanceMode,
+                     effects: bar.servicesHost.desktopConfig.effectsLevel,
+                     glow: bar.servicesHost.desktopConfig.glowIntensity,
+                     reactive: bar.servicesHost.desktopConfig.reactiveIllumination,
+                     materialisation: bar.servicesHost.desktopConfig.materialisation,
+                     stack_transitions: bar.servicesHost.desktopConfig.stackTransitions }
         case "launch":
             if (!bar.servicesHost || !bar.servicesHost.launchOperation)
                 return { ok: false, error: "launch unavailable" }

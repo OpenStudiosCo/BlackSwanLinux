@@ -1,5 +1,7 @@
 #include "taskbarmetrics.h"
 
+#include <QPoint>
+#include <QPolygon>
 #include <QRect>
 #include <QRegion>
 #include <QWindow>
@@ -77,6 +79,45 @@ bool TaskbarMetrics::floatingComposition(const QString &composition)
     return normalizeComposition(composition) != QLatin1String("full-width");
 }
 
+QString TaskbarMetrics::normalizeEdge(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("bottom") || name == QLatin1String("top")
+        || name == QLatin1String("left") || name == QLatin1String("right"))
+        return name;
+    return {};
+}
+
+bool TaskbarMetrics::verticalEdge(const QString &edge)
+{
+    const QString name = normalizeEdge(edge);
+    return name == QLatin1String("left") || name == QLatin1String("right");
+}
+
+int TaskbarMetrics::adaptiveThickness(qreal screenWidth, qreal screenHeight, bool vertical)
+{
+    Q_UNUSED(screenWidth);
+    // Height is the scale signal that matches the starting 720p/1080p/1200p/4K targets.
+    const qreal basis = screenHeight;
+    qreal thickness = 80;
+    if (basis <= 720)
+        thickness = 80;
+    else if (basis <= 1080)
+        thickness = lerp(80, 104, (basis - 720) / 360.0);
+    else if (basis <= 1200)
+        thickness = lerp(104, 120, (basis - 1080) / 120.0);
+    else if (basis <= 1440)
+        thickness = lerp(120, 152, (basis - 1200) / 240.0);
+    else if (basis <= 2160)
+        thickness = lerp(152, 216, (basis - 1440) / 720.0);
+    else
+        thickness = 216 + (basis - 2160) * 0.02;
+    // Landscape previews need extra cross-axis room on a vertical bar.
+    if (vertical)
+        thickness *= 1.18;
+    return qBound(80, iround(thickness), 216);
+}
+
 QVariantMap TaskbarMetrics::placeIslands(qreal screenWidth, qreal leftWidth, qreal centreWidth,
                                          qreal rightWidth, qreal edge, qreal gap) const
 {
@@ -127,9 +168,15 @@ QVariantMap TaskbarMetrics::compute(const QVariantMap &input) const
 {
     const QString composition = normalizeComposition(input.value(QStringLiteral("composition")).toString());
     const QString arrangement = composition.isEmpty() ? QStringLiteral("compact") : composition;
-    const int height = qBound(72, input.value(QStringLiteral("height"), 136).toInt(), 220);
+    const QString edgeName = normalizeEdge(input.value(QStringLiteral("edge")).toString());
+    const QString screenEdge = edgeName.isEmpty() ? QStringLiteral("bottom") : edgeName;
+    const bool vertical = verticalEdge(screenEdge);
     const qreal screenWidth = qMax<qreal>(320, input.value(QStringLiteral("screenWidth"), 1280).toDouble());
     const qreal screenHeight = qMax<qreal>(240, input.value(QStringLiteral("screenHeight"), 720).toDouble());
+    const bool adaptive = input.value(QStringLiteral("adaptive")).toBool()
+                          || input.value(QStringLiteral("sizing")).toString() == QLatin1String("adaptive");
+    const int requested = qBound(72, input.value(QStringLiteral("height"), 136).toInt(), 220);
+    const int height = adaptive ? adaptiveThickness(screenWidth, screenHeight, vertical) : requested;
     const int margin = qBound(0, input.value(QStringLiteral("margin"), 6).toInt(), 32);
     const qreal tasksImplicit = qMax<qreal>(0, input.value(QStringLiteral("tasksImplicit"), 0).toDouble());
     const int taskCount = qMax(0, input.value(QStringLiteral("taskCount"), 0).toInt());
@@ -161,8 +208,9 @@ QVariantMap TaskbarMetrics::compute(const QVariantMap &input) const
     const int radius = qBound(4, iround(alongHeight(height, 5, 6, 8, 10)), 14);
     const int clockWidth = qMax(iround(clockPx * 3.6), iround(datePx * 7.2));
 
-    const qreal surfaceWidth = fullWidth || islands ? screenWidth
-                                                    : qMax<qreal>(64, screenWidth - 24);
+    const qreal primaryExtent = vertical ? screenHeight : screenWidth;
+    const qreal surfaceWidth = fullWidth || islands ? primaryExtent
+                                                    : qMax<qreal>(64, primaryExtent - 24);
     const qreal surfaceHeight = height;
 
     const qreal servicesWidth = launcher;
@@ -226,8 +274,15 @@ QVariantMap TaskbarMetrics::compute(const QVariantMap &input) const
     const qreal reserved = height;
     QVariantMap out;
     out.insert(QStringLiteral("composition"), arrangement);
-    out.insert(QStringLiteral("preset"), heightPreset(height));
+    out.insert(QStringLiteral("screenEdge"), screenEdge);
+    out.insert(QStringLiteral("orientation"), vertical ? QStringLiteral("vertical") : QStringLiteral("horizontal"));
+    out.insert(QStringLiteral("vertical"), vertical);
+    out.insert(QStringLiteral("adaptive"), adaptive);
+    out.insert(QStringLiteral("preset"), adaptive ? QStringLiteral("adaptive") : heightPreset(height));
     out.insert(QStringLiteral("height"), height);
+    out.insert(QStringLiteral("thickness"), height);
+    out.insert(QStringLiteral("primaryExtent"), surfaceWidth);
+    out.insert(QStringLiteral("crossExtent"), height);
     out.insert(QStringLiteral("floating"), floating);
     out.insert(QStringLiteral("islands"), islands);
     out.insert(QStringLiteral("fullWidth"), fullWidth);
@@ -264,8 +319,12 @@ QVariantMap TaskbarMetrics::compute(const QVariantMap &input) const
     out.insert(QStringLiteral("left"), left);
     out.insert(QStringLiteral("centre"), centre);
     out.insert(QStringLiteral("right"), right);
-    out.insert(QStringLiteral("reservedPercent"), screenHeight > 0 ? (reserved / screenHeight) * 100.0 : 0);
-    out.insert(QStringLiteral("workAreaHeight"), qMax<qreal>(0, screenHeight - reserved));
+    const qreal reservedCross = vertical ? screenWidth : screenHeight;
+    out.insert(QStringLiteral("reservedPercent"), reservedCross > 0 ? (reserved / reservedCross) * 100.0 : 0);
+    out.insert(QStringLiteral("workAreaHeight"), vertical ? screenHeight : qMax<qreal>(0, screenHeight - reserved));
+    out.insert(QStringLiteral("workAreaWidth"), vertical ? qMax<qreal>(0, screenWidth - reserved) : screenWidth);
+    out.insert(QStringLiteral("inward"), screenEdge == QLatin1String("top") || screenEdge == QLatin1String("left")
+                                            ? 1 : -1);
     out.insert(QStringLiteral("screenWidth"), screenWidth);
     out.insert(QStringLiteral("screenHeight"), screenHeight);
     return out;
@@ -283,6 +342,18 @@ void TaskbarMetrics::applyInputMask(QObject *object, const QVariantList &rects) 
     QRegion region;
     for (const QVariant &value : rects) {
         const QVariantList parts = value.toList();
+        if (parts.size() >= 4 && parts.last().toString() == QLatin1String("polygon")) {
+            QPolygon polygon;
+            for (int i = 0; i < parts.size() - 1; ++i) {
+                const QVariantList pair = parts[i].toList();
+                if (pair.size() < 2)
+                    continue;
+                polygon << QPoint(iround(pair[0].toDouble()), iround(pair[1].toDouble()));
+            }
+            if (polygon.size() >= 3)
+                region += QRegion(polygon);
+            continue;
+        }
         if (parts.size() < 4)
             continue;
         const QRect rect(iround(parts[0].toDouble()), iround(parts[1].toDouble()),

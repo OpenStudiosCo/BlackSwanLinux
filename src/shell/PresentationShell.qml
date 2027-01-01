@@ -14,11 +14,15 @@ Window {
     id: shell
 
     property string testHarness: ""
-    readonly property int closedHeight: desktopConfig.taskbarHeight
+    readonly property string screenEdge: desktopConfig.taskbarEdge || "bottom"
+    property string appliedEdge: "bottom"
+    property string appliedComposition: "compact"
+    readonly property bool vertical: screenEdge === "left" || screenEdge === "right"
     readonly property string composition: desktopConfig.taskbarComposition || "compact"
     readonly property bool islands: composition === "floating-islands"
     readonly property bool fullWidth: composition === "full-width"
     readonly property bool floatingBar: !fullWidth
+    readonly property int closedHeight: metrics.thickness || desktopConfig.taskbarHeight
     property bool servicesOpen: false
     property bool quickOpen: false
     property bool configOpen: false
@@ -33,7 +37,15 @@ Window {
     visible: true
     flags: Qt.FramelessWindowHint
     color: "transparent"
-    readonly property int expectedWidth: fullWidth || islands ? Screen.width : Screen.width - 24
+    readonly property real expectedPrimary: fullWidth || islands
+                                            ? (vertical ? Screen.height : Screen.width)
+                                            : Math.max(64, (vertical ? Screen.height : Screen.width) - 24)
+    readonly property int expectedWidth: vertical
+                                         ? closedHeight + Math.round(Math.max(overlayRoom, isoRoom))
+                                         : Math.round(expectedPrimary)
+    readonly property int expectedHeight: vertical
+                                          ? Math.round(expectedPrimary)
+                                          : closedHeight + Math.round(Math.max(overlayRoom, isoRoom))
     width: expectedWidth
     // A configure sent before an output scale change can leave the old width.
     property int widthRetries: 0
@@ -41,7 +53,12 @@ Window {
         widthRetries++
         Qt.callLater(function() { shell.width = Qt.binding(function() { return shell.expectedWidth }) })
     }
+    onHeightChanged: if (height !== expectedHeight && widthRetries < 3) {
+        widthRetries++
+        Qt.callLater(function() { shell.height = Qt.binding(function() { return shell.expectedHeight }) })
+    }
     Screen.onWidthChanged: widthRetries = 0
+    Screen.onHeightChanged: widthRetries = 0
     PopupPlacement {
         id: popupPlacement
     }
@@ -74,14 +91,24 @@ Window {
 
     readonly property var metrics: metricsEngine.compute({
         composition: composition,
-        height: closedHeight,
+        height: desktopConfig.taskbarHeight,
         screenWidth: Screen.width,
         screenHeight: Screen.height,
-        margin: desktopConfig.taskbarMargin
+        margin: desktopConfig.taskbarMargin,
+        edge: screenEdge,
+        sizing: desktopConfig.taskbarSizing || "manual"
     })
     readonly property int chromeHeight: metrics.chromeHeight
-    // Keep the bar on the bottom edge when the layer surface grows for menus.
-    readonly property real barY: height - closedHeight + metrics.chromeY
+    readonly property real screenPrimary: vertical ? Screen.height : Screen.width
+    readonly property real primarySize: vertical
+                                        ? ((fullWidth || islands) ? Screen.height : height)
+                                        : ((fullWidth || islands) ? Screen.width : width)
+    // Keep the bar on the selected edge when the layer surface grows for menus.
+    readonly property real barY: screenEdge === "top" ? metrics.chromeY
+                                 : vertical ? 0
+                                 : height - closedHeight + metrics.chromeY
+    readonly property real barX: screenEdge === "right" ? width - closedHeight + metrics.chromeY
+                                 : metrics.chromeY
     readonly property real tasksFloor: visibleTaskCount > 0 ? Math.max(48, metrics.tasksMin || 48) : 0
     // Keep a reachable Tasks strip when the user's font enlarges the clock.
     readonly property real systemCeiling: {
@@ -90,28 +117,32 @@ Window {
         if (islands) {
             var centre = visibleTaskCount > 0 ? floor + metrics.pad * 2 : 0
             var gaps = metrics.islandGap * (visibleTaskCount > 0 ? 2 : 1)
-            var room = width - metrics.edge * 2 - leftIslandWidth - centre - gaps - metrics.pad * 2
-            return Math.max(show + metrics.clockWidth, room)
+            var room = primarySize - metrics.edge * 2 - leftIslandWidth - centre - gaps - metrics.pad * 2
+            return Math.max(show + (vertical ? metrics.clockPx + metrics.datePx + 16 : metrics.clockWidth), room)
         }
         var left = metrics.pad + metrics.launcher + metrics.spacing * 2 + 1
         var right = metrics.pad + metrics.spacing + 1
-        return Math.max(show + metrics.clockWidth, width - left - floor - right)
+        return Math.max(show + (vertical ? metrics.clockPx + 24 : metrics.clockWidth),
+                        primarySize - left - floor - right)
     }
     readonly property real measuredSystem: Math.min(
-        tray.implicitWidth + showDesktopButton.width + 8 + debugWidth, systemCeiling)
-    readonly property real measuredTasks: visibleTaskCount > 0 ? Math.max(48, bar.implicitWidth) : 48
+        (vertical ? tray.implicitHeight + showDesktopButton.height + 8
+                  : tray.implicitWidth + showDesktopButton.width + 8) + debugWidth, systemCeiling)
+    readonly property real measuredTasks: visibleTaskCount > 0
+                                          ? Math.max(48, vertical ? bar.implicitHeight : bar.implicitWidth) : 48
     // Compact chrome must include both splits and the three region gaps so the
     // Tasks area can keep bar.implicitWidth without triggering overflow.
     readonly property real compactChrome: metrics.pad * 2 + metrics.launcher
         + metrics.spacing * 3 + 2 + measuredSystem
-    readonly property real compactWidth: Math.min(width, Math.max(
+    readonly property real compactWidth: Math.min(primarySize, Math.max(
         compactChrome + 48, compactChrome + measuredTasks))
-    readonly property real compactX: Math.max(0, (width - compactWidth) / 2)
+    readonly property real compactX: Math.max(0, (primarySize - compactWidth) / 2)
     readonly property real leftIslandWidth: metrics.pad * 2 + metrics.launcher
     readonly property real rightIslandWidth: metrics.pad * 2 + measuredSystem
     readonly property real centreIslandWidth: visibleTaskCount > 0
-        ? Math.max(metrics.tasksMin + metrics.pad * 2, bar.implicitWidth + metrics.pad * 2) : 0
-    readonly property var islandPlace: metricsEngine.placeIslands(width, leftIslandWidth, centreIslandWidth,
+        ? Math.max(metrics.tasksMin + metrics.pad * 2,
+                   (vertical ? bar.implicitHeight : bar.implicitWidth) + metrics.pad * 2) : 0
+    readonly property var islandPlace: metricsEngine.placeIslands(primarySize, leftIslandWidth, centreIslandWidth,
                                                                   rightIslandWidth, metrics.edge, metrics.islandGap)
 
     ShowDesktop {
@@ -172,26 +203,34 @@ Window {
     // Grow only enough for the open overlay. The exclusion zone stays at the
     // closed height so maximised windows do not jump. Growing to the full output
     // would intercept every click while a menu is visible.
+    readonly property real overlayLimit: Math.max(48, (vertical ? Screen.width : Screen.height) - closedHeight)
     readonly property real menuRoom: bar.menuOpen
-        ? Math.min(Screen.height - closedHeight, Math.max(140, Math.ceil(Math.max(bar.menuHeight, 1)) + 16))
+        ? Math.min(overlayLimit, Math.max(140, Math.ceil(Math.max(bar.menuHeight, 1)) + 16))
         : 0
     readonly property real overlayRoom: bar.menuOpen ? menuRoom
-        : quickOpen ? Math.min(Screen.height - closedHeight, quick.implicitHeight + 8)
-        : configOpen ? Math.min(Screen.height - closedHeight, taskbarConfig.implicitHeight + 8)
-        : trayMenu.visible ? Math.min(Screen.height - closedHeight, trayMenu.height + 8)
-        : bar.expandedStack !== "" ? Math.min(Screen.height - closedHeight, stackFlyout.height + 16)
-        : taskbarMenuOpen ? Math.min(Screen.height - closedHeight, taskbarMenu.implicitHeight + 8)
+        : quickOpen ? Math.min(overlayLimit, quick.implicitHeight + quick.implicitWidth + 8)
+        : configOpen ? Math.min(overlayLimit, taskbarConfig.implicitHeight + taskbarConfig.implicitWidth + 8)
+        : trayMenu.visible ? Math.min(overlayLimit, trayMenu.height + trayMenu.width + 8)
+        : bar.expandedStack !== "" ? Math.min(overlayLimit, Math.max(stackFlyout.height, stackFlyout.width) + 16)
+        : taskbarMenuOpen ? Math.min(overlayLimit, taskbarMenu.implicitHeight + 8)
         : 0
     readonly property real isoRoom: desktopConfig.taskbarLayout === "angled"
                                     && desktopConfig.taskbarAngledStyle !== "perspective"
                                     ? Math.max(0, bar.isometricOverflow || 0) : 0
-    height: closedHeight + Math.max(overlayRoom, isoRoom)
+    height: expectedHeight
     title: "BlackSwan Taskbar"
 
     LayerShell.Window.layer: LayerShell.Window.LayerTop
-    LayerShell.Window.anchors: (fullWidth || islands)
-                               ? (LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight)
-                               : LayerShell.Window.AnchorBottom
+    LayerShell.Window.anchors: {
+        var along = vertical
+                    ? (LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom)
+                    : (LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight)
+        var edge = screenEdge === "top" ? LayerShell.Window.AnchorTop
+                   : screenEdge === "left" ? LayerShell.Window.AnchorLeft
+                   : screenEdge === "right" ? LayerShell.Window.AnchorRight
+                   : LayerShell.Window.AnchorBottom
+        return (fullWidth || islands) ? (edge | along) : edge
+    }
     LayerShell.Window.exclusionZone: closedHeight
     LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityOnDemand
     LayerShell.Window.scope: "dock"
@@ -442,8 +481,7 @@ Window {
         taskbarMenu.visible = open
         if (open) {
             var host = popupHost()
-            var placed = popupPlacement.contain(host.x + host.width - taskbarMenu.width, host.y - taskbarMenu.height - 8,
-                                                taskbarMenu.width, taskbarMenu.height, shell.width, shell.height, 8)
+            var placed = shell.placePopup(host, taskbarMenu.width, taskbarMenu.height)
             taskbarMenu.x = placed.x
             taskbarMenu.y = placed.y
             shell.requestActivate()
@@ -461,13 +499,60 @@ Window {
         if (islands) {
             rects.push([leftIsland.x, leftIsland.y, leftIsland.width, leftIsland.height])
             if (centreIsland.visible)
-                rects.push([centreIsland.x, centreIsland.y - shell.isoRoom, centreIsland.width,
-                            centreIsland.height + shell.isoRoom])
+                rects.push(shell.chromeMask(centreIsland))
             rects.push([rightIsland.x, rightIsland.y, rightIsland.width, rightIsland.height])
         } else {
-            rects.push([chrome.x, chrome.y - shell.isoRoom, chrome.width, chrome.height + shell.isoRoom])
+            rects.push(shell.chromeMask(chrome))
+        }
+        if (shell.isoRoom > 0 && bar.cells) {
+            for (var i = 0; i < bar.cells.length; i++) {
+                var cell = bar.cells[i]
+                if (!cell || !cell.visible || cell.flyoutMember)
+                    continue
+                var at = cell.mapToItem(null, 0, 0)
+                var polygon = cell.layoutHitPolygon || []
+                if (polygon.length >= 3 && bar.stage) {
+                    var mapped = []
+                    for (var p = 0; p < polygon.length; p++) {
+                        var pair = polygon[p]
+                        var point = bar.stage.mapToItem(null, pair[0] || 0, pair[1] || 0)
+                        mapped.push([point.x, point.y])
+                    }
+                    mapped.push("polygon")
+                    rects.push(mapped)
+                } else {
+                    rects.push([at.x - 2, at.y - 2, cell.width + 4, cell.height + 4])
+                }
+            }
         }
         metricsEngine.applyInputMask(shell, rects)
+    }
+
+    function chromeMask(item) {
+        if (!item)
+            return [0, 0, 0, 0]
+        // Keep the chrome itself interactive. Projected cards add their own
+        // rectangles so transparent isoRoom around the cards stays click-through.
+        return [item.x, item.y, item.width, item.height]
+    }
+
+    function placePopup(host, popupWidth, popupHeight) {
+        var x = host.x
+        var y = host.y
+        if (screenEdge === "bottom") {
+            x = host.x + host.width - popupWidth
+            y = host.y - popupHeight - 8
+        } else if (screenEdge === "top") {
+            x = host.x + host.width - popupWidth
+            y = host.y + host.height + 8
+        } else if (screenEdge === "left") {
+            x = host.x + host.width + 8
+            y = host.y
+        } else {
+            x = host.x - popupWidth - 8
+            y = host.y
+        }
+        return popupPlacement.contain(x, y, popupWidth, popupHeight, shell.width, shell.height, 8)
     }
 
     function configApplications() {
@@ -576,6 +661,13 @@ Window {
     }
 
     function outputOrigin() {
+        if (screenEdge === "top")
+            return fullWidth || islands ? [0, 0] : [Math.max(0, (Screen.width - width) / 2), 0]
+        if (screenEdge === "left")
+            return fullWidth || islands ? [0, 0] : [0, Math.max(0, (Screen.height - height) / 2)]
+        if (screenEdge === "right")
+            return fullWidth || islands ? [Math.max(0, Screen.width - width), 0]
+                                        : [Math.max(0, Screen.width - width), Math.max(0, (Screen.height - height) / 2)]
         if (fullWidth || islands)
             return [0, Math.max(0, Screen.height - height)]
         return [Math.max(0, (Screen.width - width) / 2), Math.max(0, Screen.height - height)]
@@ -595,7 +687,11 @@ Window {
             desktop_color: Theme.rgb(desktop.color),
             wallpaper: desktop.desktopWallpaper.resolved,
             treatment: desktopConfig.treatment,
-            taskbar: [shell.width, shell.closedHeight + shell.overlayRoom],
+            taskbar: vertical ? [shell.closedHeight + shell.overlayRoom, shell.height]
+                              : [shell.width, shell.closedHeight + shell.overlayRoom],
+            edge: screenEdge,
+            orientation: vertical ? "vertical" : "horizontal",
+            thickness: closedHeight,
             origin: shell.outputOrigin(),
             chrome: shell.chromeRect(),
             chrome_color: Theme.rgb(look.chromeBase),
@@ -630,10 +726,28 @@ Window {
         source: "../platform/kde/theme/ThemeReview.qml"
     }
 
+    function appearanceScheme() {
+        var mode = desktopConfig.appearanceMode || "dark"
+        if (mode === "light")
+            return "BlackSwanLight"
+        if (mode === "neon")
+            return "BlackSwanNeon"
+        return "BlackSwanDark"
+    }
+
+    function applyAppearance() {
+        var scheme = appearanceScheme()
+        if (Theme.session.colorScheme !== scheme)
+            Theme.session.applyColorScheme(scheme)
+    }
+
     Component.onCompleted: {
         bar.presentation.start(Qt.resolvedUrl("../platform/kwin/geometry.js").toString().replace("file://", ""))
         session.setClockFormat(desktopConfig.clockFormat)
+        applyAppearance()
         restoreOrganisation()
+        shell.appliedEdge = screenEdge
+        shell.appliedComposition = composition
         maskSync.restart()
     }
 
@@ -686,7 +800,7 @@ Window {
         shell.dismissTransient("desktop-menu")
         var menuWidth = Math.max(overlayMenu.width, 196)
         var menuHeight = Math.max(overlayMenu.height, overlayMenu.implicitHeight, 8)
-        var hostHeight = Math.max(1, desktopPopup.height - shell.closedHeight)
+        var hostHeight = Math.max(1, desktopPopup.height - (shell.vertical ? 0 : shell.closedHeight))
         var placed = popupPlacement.place(px, py, menuWidth, menuHeight,
                                           desktopPopup.width, hostHeight, 8,
                                           py > hostHeight / 2,
@@ -701,7 +815,7 @@ Window {
                 return
             var again = popupPlacement.place(px, py, Math.max(overlayMenu.width, 196),
                                              Math.max(overlayMenu.height, 8),
-                                             desktopPopup.width, Math.max(1, desktopPopup.height - shell.closedHeight), 8,
+                                             desktopPopup.width, Math.max(1, desktopPopup.height - (shell.vertical ? 0 : shell.closedHeight)), 8,
                                              py > (desktopPopup.height - shell.closedHeight) / 2,
                                              Qt.application.layoutDirection === Qt.RightToLeft)
             overlayMenu.x = again.x
@@ -797,6 +911,11 @@ Window {
         target: desktopConfig
         function onChanged() {
             session.setClockFormat(desktopConfig.clockFormat)
+            shell.applyAppearance()
+            if (shell.appliedEdge !== shell.screenEdge || shell.appliedComposition !== shell.composition)
+                shell.dismissTransient("")
+            shell.appliedEdge = shell.screenEdge
+            shell.appliedComposition = shell.composition
             maskSync.restart()
         }
     }
@@ -859,8 +978,8 @@ Window {
         session: shell.session
         look: look
         limit: shell.Screen.height - shell.closedHeight - 8
-        x: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).x
-        y: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).y
+        x: shell.placePopup(popupHost(), width, height).x
+        y: shell.placePopup(popupHost(), width, height).y
         z: 2
         onDismissed: shell.setQuickOpen(false)
         onConfigureRequested: shell.setConfigOpen(true)
@@ -884,8 +1003,8 @@ Window {
             strokeWidth: look.border
             z: -1
         }
-        x: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).x
-        y: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).y
+        x: shell.placePopup(popupHost(), width, height).x
+        y: shell.placePopup(popupHost(), width, height).y
         z: 4
         focus: visible
         Keys.onEscapePressed: shell.closeTrayMenu()
@@ -930,8 +1049,8 @@ Window {
         look: look
         applications: shell.configApplications()
         limit: shell.Screen.height - shell.closedHeight - 8
-        x: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).x
-        y: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).y
+        x: shell.placePopup(popupHost(), width, height).x
+        y: shell.placePopup(popupHost(), width, height).y
         z: 2
         onDismissed: shell.setConfigOpen(false)
     }
@@ -942,10 +1061,10 @@ Window {
         id: chrome
         look: look
         visible: bar.taskbarShown && !shell.islands
-        x: shell.fullWidth ? 0 : shell.compactX
-        y: shell.barY
-        width: shell.fullWidth ? shell.width : shell.compactWidth
-        height: chromeHeight
+        x: shell.vertical ? shell.barX : (shell.fullWidth ? 0 : shell.compactX)
+        y: shell.vertical ? (shell.fullWidth ? 0 : shell.compactX) : shell.barY
+        width: shell.vertical ? chromeHeight : (shell.fullWidth ? shell.width : shell.compactWidth)
+        height: shell.vertical ? (shell.fullWidth ? shell.height : shell.compactWidth) : chromeHeight
         z: 1
         Behavior on width {
             enabled: look.animations && !shell.islands
@@ -962,10 +1081,10 @@ Window {
         id: leftIsland
         look: look
         visible: bar.taskbarShown && shell.islands
-        x: shell.metrics.edge
-        y: shell.barY
-        width: shell.leftIslandWidth
-        height: chromeHeight
+        x: shell.vertical ? shell.barX : shell.metrics.edge
+        y: shell.vertical ? shell.metrics.edge : shell.barY
+        width: shell.vertical ? chromeHeight : shell.leftIslandWidth
+        height: shell.vertical ? shell.leftIslandWidth : chromeHeight
         z: 1
         MouseArea {
             anchors.fill: parent
@@ -978,10 +1097,10 @@ Window {
         id: centreIsland
         look: look
         visible: bar.taskbarShown && shell.islands && shell.visibleTaskCount > 0
-        x: shell.islandPlace.centreX || 0
-        y: shell.barY
-        width: shell.islandPlace.centreWidth || 0
-        height: chromeHeight
+        x: shell.vertical ? shell.barX : (shell.islandPlace.centreX || 0)
+        y: shell.vertical ? (shell.islandPlace.centreX || 0) : shell.barY
+        width: shell.vertical ? chromeHeight : (shell.islandPlace.centreWidth || 0)
+        height: shell.vertical ? (shell.islandPlace.centreWidth || 0) : chromeHeight
         z: 1
         Behavior on width {
             enabled: look.animations
@@ -1002,11 +1121,15 @@ Window {
         id: rightIsland
         look: look
         visible: bar.taskbarShown && shell.islands
-        x: shell.islandPlace.rightX !== undefined ? shell.islandPlace.rightX
-           : Math.max(shell.metrics.edge, shell.width - shell.metrics.edge - shell.rightIslandWidth)
-        y: shell.barY
-        width: shell.rightIslandWidth
-        height: chromeHeight
+        x: shell.vertical ? shell.barX
+           : (shell.islandPlace.rightX !== undefined ? shell.islandPlace.rightX
+              : Math.max(shell.metrics.edge, shell.width - shell.metrics.edge - shell.rightIslandWidth))
+        y: shell.vertical
+           ? (shell.islandPlace.rightX !== undefined ? shell.islandPlace.rightX
+              : Math.max(shell.metrics.edge, shell.height - shell.metrics.edge - shell.rightIslandWidth))
+           : shell.barY
+        width: shell.vertical ? chromeHeight : shell.rightIslandWidth
+        height: shell.vertical ? shell.rightIslandWidth : chromeHeight
         z: 1
         MouseArea {
             anchors.fill: parent
@@ -1017,10 +1140,14 @@ Window {
 
     Item {
         id: servicesRegion
-        x: shell.islands ? leftIsland.x + shell.metrics.pad : chrome.x + shell.metrics.pad
-        y: shell.islands ? leftIsland.y : chrome.y
-        width: shell.metrics.launcher
-        height: chromeHeight
+        x: shell.vertical
+           ? (shell.islands ? leftIsland.x : chrome.x) + Math.max(0, (chromeHeight - shell.metrics.launcher) / 2)
+           : (shell.islands ? leftIsland.x + shell.metrics.pad : chrome.x + shell.metrics.pad)
+        y: shell.vertical
+           ? (shell.islands ? leftIsland.y + shell.metrics.pad : chrome.y + shell.metrics.pad)
+           : (shell.islands ? leftIsland.y : chrome.y)
+        width: shell.vertical ? chromeHeight : shell.metrics.launcher
+        height: shell.vertical ? shell.metrics.launcher : chromeHeight
         z: 2
         visible: bar.taskbarShown
 
@@ -1045,10 +1172,12 @@ Window {
     Rectangle {
         id: servicesSplit
         visible: bar.taskbarShown && !shell.islands
-        x: servicesRegion.x + servicesRegion.width + shell.metrics.spacing
-        width: 1
-        height: shell.metrics.splitHeight
-        y: chrome.y + (chrome.height - height) / 2
+        x: shell.vertical ? chrome.x + (chrome.width - width) / 2
+                          : servicesRegion.x + servicesRegion.width + shell.metrics.spacing
+        width: shell.vertical ? shell.metrics.splitHeight : 1
+        height: shell.vertical ? 1 : shell.metrics.splitHeight
+        y: shell.vertical ? servicesRegion.y + servicesRegion.height + shell.metrics.spacing
+                          : chrome.y + (chrome.height - height) / 2
         color: look.line
         opacity: 0.9
         z: 2
@@ -1056,12 +1185,20 @@ Window {
 
     Item {
         id: tasksRegion
-        x: shell.islands ? centreIsland.x + shell.metrics.pad
-                         : servicesSplit.x + servicesSplit.width + shell.metrics.spacing
-        y: (shell.islands ? shell.barY : chrome.y) + 4
-        width: shell.islands ? Math.max(0, centreIsland.width - shell.metrics.pad * 2)
-                             : Math.max(0, systemRegion.x - x - shell.metrics.spacing)
-        height: Math.max(32, chromeHeight - 8)
+        x: shell.vertical ? (shell.islands ? centreIsland.x : chrome.x) + 4
+                          : (shell.islands ? centreIsland.x + shell.metrics.pad
+                             : servicesSplit.x + servicesSplit.width + shell.metrics.spacing)
+        y: shell.vertical
+           ? (shell.islands ? centreIsland.y + shell.metrics.pad
+              : servicesSplit.y + servicesSplit.height + shell.metrics.spacing)
+           : (shell.islands ? shell.barY : chrome.y) + 4
+        width: shell.vertical ? Math.max(32, chromeHeight - 8)
+                              : (shell.islands ? Math.max(0, centreIsland.width - shell.metrics.pad * 2)
+                                 : Math.max(0, systemRegion.x - x - shell.metrics.spacing))
+        height: shell.vertical
+                ? (shell.islands ? Math.max(0, centreIsland.height - shell.metrics.pad * 2)
+                   : Math.max(0, systemRegion.y - y - shell.metrics.spacing))
+                : Math.max(32, chromeHeight - 8)
         z: 2
         visible: bar.taskbarShown && (!shell.islands || shell.visibleTaskCount > 0)
 
@@ -1069,11 +1206,14 @@ Window {
             id: bar
             anchors.fill: parent
             preferredHeight: parent.height
+            vertical: shell.vertical
+            screenEdge: shell.screenEdge
+            chromeCross: shell.closedHeight
             cellSpacing: desktopConfig.cellSpacing
             availableWidth: shell.islands
-                            ? Math.max(64, shell.width - shell.leftIslandWidth - shell.rightIslandWidth
+                            ? Math.max(64, shell.screenPrimary - shell.leftIslandWidth - shell.rightIslandWidth
                                        - shell.metrics.islandGap * 2 - shell.metrics.edge * 2 - shell.metrics.pad * 2)
-                            : Math.max(64, shell.width - shell.metrics.launcher - shell.measuredSystem
+                            : Math.max(64, shell.screenPrimary - shell.metrics.launcher - shell.measuredSystem
                                        - shell.metrics.pad * 4 - shell.metrics.spacing * 4)
             adapter: shell.windowAdapter
             config: shell.desktopConfig
@@ -1090,10 +1230,12 @@ Window {
     Rectangle {
         id: traySplit
         visible: bar.taskbarShown && !shell.islands
-        x: systemRegion.x - shell.metrics.spacing - 1
-        width: 1
-        height: shell.metrics.splitHeight
-        y: chrome.y + (chrome.height - height) / 2
+        x: shell.vertical ? chrome.x + (chrome.width - width) / 2
+                          : systemRegion.x - shell.metrics.spacing - 1
+        width: shell.vertical ? shell.metrics.splitHeight : 1
+        height: shell.vertical ? 1 : shell.metrics.splitHeight
+        y: shell.vertical ? systemRegion.y - shell.metrics.spacing - 1
+                          : chrome.y + (chrome.height - height) / 2
         color: look.line
         opacity: 0.9
         z: 2
@@ -1101,22 +1243,33 @@ Window {
 
     Item {
         id: systemRegion
-        width: Math.min(shell.systemCeiling,
-                        tray.implicitWidth + showDesktopButton.width + 8 + shell.debugWidth)
-        height: chromeHeight
-        x: shell.islands ? rightIsland.x + rightIsland.width - width - shell.metrics.pad
-                         : chrome.x + chrome.width - width - shell.metrics.pad
-        y: shell.islands ? rightIsland.y : chrome.y
+        width: shell.vertical ? chromeHeight
+                              : Math.min(shell.systemCeiling,
+                                         tray.implicitWidth + showDesktopButton.width + 8 + shell.debugWidth)
+        height: shell.vertical
+                ? Math.min(shell.systemCeiling,
+                           tray.implicitHeight + showDesktopButton.height + 8 + shell.debugWidth)
+                : chromeHeight
+        x: shell.vertical ? (shell.islands ? rightIsland.x : chrome.x)
+                          : (shell.islands ? rightIsland.x + rightIsland.width - width - shell.metrics.pad
+                             : chrome.x + chrome.width - width - shell.metrics.pad)
+        y: shell.vertical
+           ? (shell.islands ? rightIsland.y + rightIsland.height - height - shell.metrics.pad
+              : chrome.y + chrome.height - height - shell.metrics.pad)
+           : (shell.islands ? rightIsland.y : chrome.y)
         z: 2
         visible: bar.taskbarShown
 
         Rectangle {
             id: showDesktopButton
-            width: shell.metrics.showDesktop
-            anchors.right: parent.right
-            anchors.rightMargin: shell.debugWidth
-            anchors.verticalCenter: parent.verticalCenter
-            height: Math.max(shell.metrics.showDesktop, chromeHeight - shell.metrics.pad * 2)
+            width: shell.vertical ? Math.max(shell.metrics.showDesktop, chromeHeight - shell.metrics.pad * 2)
+                                  : shell.metrics.showDesktop
+            height: shell.vertical ? shell.metrics.showDesktop
+                                   : Math.max(shell.metrics.showDesktop, chromeHeight - shell.metrics.pad * 2)
+            x: shell.vertical ? Math.max(0, (parent.width - width) / 2)
+                              : parent.width - width - shell.debugWidth
+            y: shell.vertical ? parent.height - height - shell.debugWidth
+                              : (parent.height - height) / 2
             radius: 3
             color: showDesktop.active ? Theme.accent : (showDesktopPointer.containsMouse || showDesktopButton.activeFocus ? Theme.controlHover : "transparent")
             border.width: showDesktopButton.activeFocus ? 1 : 0
@@ -1178,13 +1331,15 @@ Window {
             iconPx: shell.metrics.trayIcon
             hitPx: shell.metrics.trayHit
             clockMinWidth: shell.metrics.clockWidth
-            twoRow: shell.metrics.twoRow
+            twoRow: shell.metrics.twoRow || shell.vertical
+            vertical: shell.vertical
             maxWidth: Math.max(shell.metrics.clockWidth,
-                               shell.systemCeiling - showDesktopButton.width - 8 - shell.debugWidth)
-            anchors.right: showDesktopButton.left
-            anchors.rightMargin: 6
-            anchors.verticalCenter: parent.verticalCenter
-            height: parent.height
+                               shell.systemCeiling - (shell.vertical ? 0 : showDesktopButton.width) - 8 - shell.debugWidth)
+            width: shell.vertical ? parent.width : implicitWidth
+            height: shell.vertical ? implicitHeight : parent.height
+            x: shell.vertical ? 0 : Math.max(0, showDesktopButton.x - width - 6)
+            y: shell.vertical ? Math.max(0, showDesktopButton.y - height - 6)
+                              : (parent.height - height) / 2
             onQuickRequested: {
                 if (!shell.quickOpen)
                     shell.dismissTransient("quick")
@@ -1244,6 +1399,10 @@ Window {
         shell.dismissTransient("")
         maskSync.restart()
     }
+    onScreenEdgeChanged: {
+        shell.dismissTransient("")
+        maskSync.restart()
+    }
 
     Item {
         id: menuLayer
@@ -1264,10 +1423,24 @@ Window {
         color: look.swan ? "transparent" : look.panel
         border.width: look.swan ? 0 : look.border
         border.color: look.line
-        x: popupPlacement.contain(shell.stackFlyoutAnchor - width / 2, (shell.islands ? centreIsland.y : chrome.y) - height - 8,
-                                  width, height, shell.width, shell.height, 8).x
-        y: popupPlacement.contain(shell.stackFlyoutAnchor - width / 2, (shell.islands ? centreIsland.y : chrome.y) - height - 8,
-                                  width, height, shell.width, Math.max(1, shell.islands ? centreIsland.y : chrome.y), 8).y
+        x: {
+            var host = shell.islands ? centreIsland : chrome
+            if (shell.screenEdge === "left")
+                return popupPlacement.contain(host.x + host.width + 8, shell.stackFlyoutAnchor - height / 2,
+                                              width, height, shell.width, shell.height, 8).x
+            if (shell.screenEdge === "right")
+                return popupPlacement.contain(host.x - width - 8, shell.stackFlyoutAnchor - height / 2,
+                                              width, height, shell.width, shell.height, 8).x
+            return popupPlacement.contain(shell.stackFlyoutAnchor - width / 2, 0, width, height, shell.width, shell.height, 8).x
+        }
+        y: {
+            var host = shell.islands ? centreIsland : chrome
+            if (shell.screenEdge === "top")
+                return popupPlacement.contain(0, host.y + host.height + 8, width, height, shell.width, shell.height, 8).y
+            if (shell.vertical)
+                return popupPlacement.contain(0, shell.stackFlyoutAnchor - height / 2, width, height, shell.width, shell.height, 8).y
+            return popupPlacement.contain(0, host.y - height - 8, width, height, shell.width, Math.max(1, host.y), 8).y
+        }
         SwanSurface {
             anchors.fill: parent
             visible: look.swan
@@ -1278,9 +1451,35 @@ Window {
             z: -1
         }
 
+        property real emerge: 1
+        function playEmerge() {
+            if (!look.spatialStacks) {
+                emerge = 1
+                return
+            }
+            emerge = 0
+            emergeAnim.restart()
+        }
+        NumberAnimation {
+            id: emergeAnim
+            target: stackFlyout
+            property: "emerge"
+            from: 0
+            to: 1
+            duration: look.durationSlow
+            easing.type: Easing.OutCubic
+        }
+        opacity: 0.35 + 0.65 * emerge
+        scale: 0.92 + 0.08 * emerge
+        transformOrigin: shell.screenEdge === "left" ? Item.Left
+                         : shell.screenEdge === "right" ? Item.Right
+                         : shell.screenEdge === "top" ? Item.Top
+                         : Item.Bottom
+
         function rebuild() {
             var next = []
             representativeTile.cell = null
+            playEmerge()
             if (bar.expandedStack !== "" && organisation) {
                 var ids = organisation.members(bar.expandedStack)
                 for (var i = 0; i < ids.length; i++) {
@@ -1309,6 +1508,12 @@ Window {
             contentHeight: height
             flickableDirection: Flickable.HorizontalFlick
             boundsBehavior: Flickable.StopAtBounds
+            transform: Translate {
+                x: shell.screenEdge === "left" ? (1 - stackFlyout.emerge) * -36
+                   : shell.screenEdge === "right" ? (1 - stackFlyout.emerge) * 36 : 0
+                y: shell.screenEdge === "top" ? (1 - stackFlyout.emerge) * -36
+                   : shell.screenEdge === "bottom" ? (1 - stackFlyout.emerge) * 36 : 0
+            }
             Row {
                 id: row
                 property alias memberRow: row
@@ -1415,11 +1620,19 @@ Window {
         visible: bar.expandedStack !== ""
         flags: Qt.FramelessWindowHint
         color: "transparent"
-        width: shell.Screen.width
-        height: Math.max(1, shell.Screen.height - shell.height)
+        width: shell.vertical ? Math.max(1, shell.Screen.width - shell.width) : shell.Screen.width
+        height: shell.vertical ? shell.Screen.height : Math.max(1, shell.Screen.height - shell.height)
         title: "BlackSwan Stack Dismiss"
         LayerShell.Window.layer: LayerShell.Window.LayerOverlay
-        LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
+        LayerShell.Window.anchors: {
+            if (shell.screenEdge === "top")
+                return LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
+            if (shell.screenEdge === "left")
+                return LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorRight
+            if (shell.screenEdge === "right")
+                return LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorLeft
+            return LayerShell.Window.AnchorTop | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
+        }
         LayerShell.Window.exclusionZone: -1
         LayerShell.Window.keyboardInteractivity: bar.expandedStack !== "" ? LayerShell.Window.KeyboardInteractivityOnDemand
                                                  : LayerShell.Window.KeyboardInteractivityNone

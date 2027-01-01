@@ -1002,6 +1002,18 @@ Window {
                                     width: parent.width
                                     spacing: 8
                                     Button { text: "Settings"; onClicked: panel = "" }
+                                    Text { text: "Appearance"; color: Theme.textMuted; font: Theme.text10 }
+                                    ThemeComboBox {
+                                        width: 220
+                                        model: ["Dark", "Light", "Neon"]
+                                        currentIndex: config.appearanceMode === "light" ? 1 : config.appearanceMode === "neon" ? 2 : 0
+                                        onActivated: {
+                                            config.appearanceMode = currentText.toLowerCase()
+                                            Theme.session.applyColorScheme(currentIndex === 1 ? "BlackSwanLight"
+                                                                           : currentIndex === 2 ? "BlackSwanNeon"
+                                                                           : "BlackSwanDark")
+                                        }
+                                    }
                                     Text { text: "Colour scheme"; color: Theme.textMuted; font: Theme.text10 }
                                     ThemeComboBox {
                                         id: schemeBox
@@ -1015,6 +1027,13 @@ Window {
                                             return 0
                                         }
                                         onActivated: Theme.session.applyColorScheme(model[currentIndex].id)
+                                    }
+                                    Text { text: "Visual effects"; color: Theme.textMuted; font: Theme.text10 }
+                                    ThemeComboBox {
+                                        width: 220
+                                        model: ["Off", "Subtle", "Cinematic"]
+                                        currentIndex: config.effectsLevel === "off" ? 0 : config.effectsLevel === "cinematic" ? 2 : 1
+                                        onActivated: config.effectsLevel = currentText.toLowerCase()
                                     }
                                     Text { text: "Accent colour"; color: Theme.textMuted; font: Theme.text10 }
                                     Row {
@@ -1154,19 +1173,33 @@ Window {
                                     width: parent.width
                                     spacing: 8
                                     Button { text: "Settings"; onClicked: panel = "" }
+                                    Text { text: "Placement"; color: Theme.textMuted; font: Theme.text10 }
+                                    ThemeComboBox {
+                                        width: 220
+                                        model: ["Bottom", "Top", "Left", "Right"]
+                                        currentIndex: config.taskbarEdge === "top" ? 1 : config.taskbarEdge === "left" ? 2 : config.taskbarEdge === "right" ? 3 : 0
+                                        onActivated: config.taskbarEdge = currentText.toLowerCase()
+                                    }
                                     Text { text: "Arrangement"; color: Theme.textMuted; font: Theme.text10 }
                                     ThemeComboBox {
                                         width: 220
-                                        model: ["Compact", "Full Width", "Floating Islands"]
+                                        model: ["Compact", config.taskbarEdge === "left" || config.taskbarEdge === "right" ? "Full Height" : "Full Width", "Floating Islands"]
                                         currentIndex: config.taskbarComposition === "full-width" ? 1 : config.taskbarComposition === "floating-islands" ? 2 : 0
                                         onActivated: config.taskbarComposition = currentIndex === 1 ? "full-width" : currentIndex === 2 ? "floating-islands" : "compact"
                                     }
-                                    Text { text: "Size"; color: Theme.textMuted; font: Theme.text10 }
+                                    Text { text: "Thickness"; color: Theme.textMuted; font: Theme.text10 }
                                     ThemeComboBox {
                                         width: 220
-                                        model: ["Small (80 px)", "Medium (104 px)", "Large (136 px)", "Spacious (168 px)"]
-                                        currentIndex: config.taskbarHeight <= 92 ? 0 : config.taskbarHeight <= 120 ? 1 : config.taskbarHeight <= 152 ? 2 : 3
-                                        onActivated: config.taskbarHeight = currentIndex === 0 ? 80 : currentIndex === 1 ? 104 : currentIndex === 3 ? 168 : 136
+                                        model: ["Small (80 px)", "Medium (104 px)", "Large (136 px)", "Spacious (168 px)", "Adaptive"]
+                                        currentIndex: config.taskbarSizing === "adaptive" ? 4
+                                                      : config.taskbarHeight <= 92 ? 0 : config.taskbarHeight <= 120 ? 1 : config.taskbarHeight <= 152 ? 2 : 3
+                                        onActivated: {
+                                            if (currentIndex === 4) config.taskbarSizing = "adaptive"
+                                            else {
+                                                config.taskbarSizing = "manual"
+                                                config.taskbarHeight = currentIndex === 0 ? 80 : currentIndex === 1 ? 104 : currentIndex === 3 ? 168 : 136
+                                            }
+                                        }
                                     }
                                     Text { text: "Corner radius"; color: Theme.textMuted; font: Theme.text10 }
                                     Slider { width: 240; from: 0; to: 24; stepSize: 1; value: config.taskbarRadius; onMoved: config.taskbarRadius = value }

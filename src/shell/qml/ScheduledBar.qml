@@ -46,8 +46,13 @@ Item {
     property var config: null
     property string layoutMode: config && config.taskbarLayout ? config.taskbarLayout : "flat"
     property string angledStyle: config && config.taskbarAngledStyle ? config.taskbarAngledStyle : "isometric"
+    property bool vertical: false
+    property string screenEdge: "bottom"
+    property real chromeCross: 136
+    property var arrivedIds: ({})
     property var hoverCell: null
     property var focusCell: null
+    readonly property real thickness: chromeCross > 0 ? chromeCross : (vertical ? width : height)
 
     TaskbarLayout {
         id: layoutEngine
@@ -56,7 +61,9 @@ Item {
         isometricPitch: bar.config && bar.config.taskbarIsometricFace > 0 ? bar.config.taskbarIsometricFace : 30
         isometricFace: bar.config && bar.config.taskbarIsometricFace > 0 ? bar.config.taskbarIsometricFace : 30
         isometricThickness: bar.config && bar.config.taskbarIsometricThickness > 0 ? bar.config.taskbarIsometricThickness
-                            : (bar.height >= 160 ? 4.5 : bar.height >= 128 ? 3.5 : bar.height >= 96 ? 2.5 : 1.5)
+                            : (bar.chromeCross >= 160 ? 4.5 : bar.chromeCross >= 128 ? 3.5 : bar.chromeCross >= 96 ? 2.5 : 1.5)
+        orientation: bar.vertical ? "vertical" : "horizontal"
+        mirror: bar.screenEdge === "right"
         isometricDepth: bar.config && bar.config.taskbarIsometricDepth > 0 ? bar.config.taskbarIsometricDepth
                         : (bar.config && bar.config.taskbarIsometricPreset === "reference" ? 22 : 18)
         isometricRise: bar.config && bar.config.taskbarIsometricRise > 0 ? bar.config.taskbarIsometricRise
@@ -71,7 +78,9 @@ Item {
     }
 
     readonly property real isometricOverflow: layoutMode === "angled" && angledStyle !== "perspective"
-        ? layoutEngine.projectedOverflow(Math.max(24, height - 8), Math.max(48, cellMax))
+        ? (vertical
+           ? layoutEngine.projectedOverflow(Math.max(24, chromeCross * 0.62), Math.max(48, chromeCross - 16))
+           : layoutEngine.projectedOverflow(Math.max(24, chromeCross - 8), Math.max(48, chromeCross * 1.6)))
         : 0
 
     FrameAnimation {
@@ -106,28 +115,38 @@ Item {
     property int sizingTaskCount: 1
     readonly property real cellMax: {
         var n = Math.max(1, sizingTaskCount)
-        var room = availableWidth > 0 ? availableWidth : width
+        var cross = chromeCross > 0 ? chromeCross : 136
+        var room = availableWidth > 0 ? availableWidth : 800
+        if (vertical)
+            return Math.max(40, cross - 16)
         if (layoutMode !== "flat")
-            return Math.max(48, Math.min((height - 16) * 2.2, Math.max(72, room * 0.72)))
-        return Math.max(40, Math.min((height - 16) * 2, (room - 8) / n - 12))
+            return Math.max(48, Math.min((cross - 16) * 2.2, Math.max(72, room * 0.72)))
+        return Math.max(40, Math.min((cross - 16) * 2, (room - 8) / n - 12))
     }
 
     property int preferredHeight: 116
     property int cellSpacing: 4
-    implicitWidth: stage.width + 8
-    implicitHeight: preferredHeight
-    height: implicitHeight
+    implicitWidth: vertical ? preferredHeight : stage.width + 8
+    implicitHeight: vertical ? stage.height + 8 : preferredHeight
+    height: vertical ? implicitHeight : preferredHeight
     clip: !(layoutMode === "angled" && angledStyle !== "perspective")
 
-    readonly property bool overflowing: stage.width + 8 > width + 0.5
-    readonly property real maxViewport: Math.max(0, flick.contentWidth - flick.width)
+    readonly property bool overflowing: vertical ? stage.height + 8 > height + 0.5
+                                                 : stage.width + 8 > width + 0.5
+    readonly property real maxViewport: vertical ? Math.max(0, flick.contentHeight - flick.height)
+                                                 : Math.max(0, flick.contentWidth - flick.width)
     readonly property bool canScrollLeft: overflowing && viewportX > 1
     readonly property bool canScrollRight: overflowing && viewportX < maxViewport - 1
 
     function clampViewport(x) {
         var next = overflowing ? Math.max(0, Math.min(maxViewport, x)) : 0
-        if (Math.abs(flick.contentX - next) > 0.5) flick.contentX = next
-        viewportX = flick.contentX
+        if (vertical) {
+            if (Math.abs(flick.contentY - next) > 0.5) flick.contentY = next
+            viewportX = flick.contentY
+        } else {
+            if (Math.abs(flick.contentX - next) > 0.5) flick.contentX = next
+            viewportX = flick.contentX
+        }
     }
 
     function reveal(cell) {
@@ -137,6 +156,11 @@ Item {
             return
         }
         var at = cell.mapToItem(flick, 0, 0)
+        if (vertical) {
+            if (at.y < 4) clampViewport(viewportX + at.y - 4)
+            else if (at.y + cell.height > flick.height - 4) clampViewport(viewportX + at.y + cell.height - flick.height + 4)
+            return
+        }
         if (at.x < 4) clampViewport(viewportX + at.x - 4)
         else if (at.x + cell.width > flick.width - 4) clampViewport(viewportX + at.x + cell.width - flick.width + 4)
     }
@@ -152,14 +176,17 @@ Item {
         id: flick
         anchors.fill: parent
         clip: !(bar.layoutMode === "angled" && bar.angledStyle !== "perspective")
-        contentWidth: Math.max(width, stage.width + 8)
-        contentHeight: height
-        flickableDirection: Flickable.HorizontalFlick
+        contentWidth: bar.vertical ? width : Math.max(width, stage.width + 8)
+        contentHeight: bar.vertical ? Math.max(height, stage.height + 8) : height
+        flickableDirection: bar.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
         boundsBehavior: Flickable.StopAtBounds
         interactive: bar.overflowing
-        onContentXChanged: bar.viewportX = contentX
-        onWidthChanged: bar.clampViewport(contentX)
-        onContentWidthChanged: bar.clampViewport(contentX)
+        onContentXChanged: if (!bar.vertical) bar.viewportX = contentX
+        onContentYChanged: if (bar.vertical) bar.viewportX = contentY
+        onWidthChanged: bar.clampViewport(bar.viewportX)
+        onHeightChanged: bar.clampViewport(bar.viewportX)
+        onContentWidthChanged: if (!bar.vertical) bar.clampViewport(contentX)
+        onContentHeightChanged: if (bar.vertical) bar.clampViewport(contentY)
 
         WheelHandler {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
@@ -174,15 +201,16 @@ Item {
 
         Item {
             id: stage
-            x: bar.overflowing ? 4 : Math.max(4, (flick.width - width) / 2)
-            height: flick.height
-            width: 0
+            x: bar.vertical ? 0 : (bar.overflowing ? 4 : Math.max(4, (flick.width - width) / 2))
+            y: bar.vertical ? (bar.overflowing ? 4 : Math.max(4, (flick.height - height) / 2)) : 0
+            height: bar.vertical ? 0 : flick.height
+            width: bar.vertical ? flick.width : 0
             Rectangle {
                 visible: bar.dragCell !== null && !bar.dragGrouping
-                x: bar.dropX
-                y: 6
-                width: 4
-                height: Math.max(28, parent.height - 12)
+                x: bar.vertical ? 6 : bar.dropX
+                y: bar.vertical ? bar.dropX : 6
+                width: bar.vertical ? Math.max(28, parent.width - 12) : 4
+                height: bar.vertical ? 4 : Math.max(28, parent.height - 12)
                 radius: 2
                 color: Theme.accent
                 z: 20
@@ -451,24 +479,30 @@ Item {
             var other = visible[i]
             if (other === cell) continue
             var at = other.mapToItem(null, 0, 0)
-            var mid = at.x + other.width / 2
-            var zone = Math.max(18, other.width * 0.28)
+            var mid = vertical ? at.y + other.height / 2 : at.x + other.width / 2
+            var zone = Math.max(18, (vertical ? other.height : other.width) * 0.28)
             if (globalX >= mid - zone && globalX <= mid + zone) {
                 dragIndex = organisation.indexOf(entryIdForCell(other))
                 dragGrouping = true
                 dropTarget = other
-                dropX = other.mapToItem(stage, 0, 0).x
+                dropX = vertical ? other.mapToItem(stage, 0, 0).y : other.mapToItem(stage, 0, 0).x
                 return
             }
             if (globalX < mid) {
                 insert = organisation.indexOf(entryIdForCell(other))
-                dropX = other.mapToItem(stage, 0, 0).x - 2
+                dropX = (vertical ? other.mapToItem(stage, 0, 0).y : other.mapToItem(stage, 0, 0).x) - 2
                 break
             }
-            dropX = other.mapToItem(stage, other.width, 0).x + 2
+            dropX = vertical ? other.mapToItem(stage, 0, other.height).y + 2
+                             : other.mapToItem(stage, other.width, 0).x + 2
         }
         dragIndex = insert
-        if (globalX < flick.mapToItem(null, 24, 0).x)
+        if (vertical) {
+            if (globalX < flick.mapToItem(null, 0, 24).y)
+                clampViewport(viewportX - 16)
+            else if (globalX > flick.mapToItem(null, 0, flick.height - 24).y)
+                clampViewport(viewportX + 16)
+        } else if (globalX < flick.mapToItem(null, 24, 0).x)
             clampViewport(viewportX - 16)
         else if (globalX > flick.mapToItem(null, flick.width - 24, 0).x)
             clampViewport(viewportX + 16)
@@ -591,13 +625,19 @@ Item {
             heights.push(visible[i].faceHeight !== undefined ? visible[i].faceHeight : visible[i].height)
         }
         var hover = hoverIndex(visible)
-        var placed = layoutEngine.placeCards(layoutMode, angledStyle, widths, heights, cellSpacing, flick.width,
+        var placed = layoutEngine.placeCards(layoutMode, angledStyle, widths, heights, cellSpacing,
+                                             vertical ? flick.height : flick.width,
                                              focusIndex(visible), hover)
         var end = 0
         for (var j = 0; j < visible.length; j++) {
             var cell = visible[j]
-            var spot = placed[j] || { x: 0, z: j, yaw: 0, pitch: 0, projectedWidth: cell.width }
-            cell.x = spot.x
+            var spot = placed[j] || { x: 0, y: 0, z: j, yaw: 0, pitch: 0, projectedWidth: cell.width, along: 0 }
+            if (vertical) {
+                cell.y = spot.along !== undefined ? spot.along : (spot.y || 0)
+                cell.x = screenEdge === "right" ? Math.min(0, spot.x || 0) : Math.max(0, spot.x || 0)
+            } else {
+                cell.x = spot.x
+            }
             cell.z = spot.z
             if (cell.yaw !== undefined) cell.yaw = cell.flyoutMember ? 0 : spot.yaw
             if (cell.pitch !== undefined) cell.pitch = cell.flyoutMember ? 0 : (spot.pitch || 0)
@@ -608,11 +648,22 @@ Item {
             if (cell.layoutProjectedHeight !== undefined)
                 cell.layoutProjectedHeight = layoutMode === "angled" && angledStyle !== "perspective"
                                             ? (spot.projectedHeight || cell.height) : 0
-            if (cell.layoutRise !== undefined)
-                cell.layoutRise = cell.flyoutMember ? 0 : (spot.y || 0)
-            end = Math.max(end, spot.x + (layoutMode === "angled" ? (spot.projectedWidth || cell.width) : cell.width))
+            if (cell.layoutRise !== undefined) {
+                var rise = vertical ? 0 : (spot.y || 0)
+                cell.layoutRise = cell.flyoutMember ? 0
+                                  : (screenEdge === "top" ? -rise : rise)
+            }
+            if (cell.layoutHitPolygon !== undefined)
+                cell.layoutHitPolygon = cell.flyoutMember ? [] : (spot.hitPolygon || [])
+            var span = spot.span !== undefined ? spot.span
+                       : (vertical ? cell.height : (layoutMode === "angled" ? (spot.projectedWidth || cell.width) : cell.width))
+            var along = spot.along !== undefined ? spot.along : (vertical ? cell.y : spot.x)
+            end = Math.max(end, along + span)
         }
-        stage.width = end
+        if (vertical)
+            stage.height = end
+        else
+            stage.width = end
         if (bar.publishPreviewGeometry) bar.publishPreviewGeometry()
         applyingLayout = false
     }
@@ -852,7 +903,10 @@ Item {
             for (var o = 0; o < shown.length; o++) {
                 var oc = shown[o]
                 var oat = oc.mapToItem(flick, 0, 0)
-                if (oat.x + oc.width < 1 || oat.x > flick.width - 1)
+                if (bar.vertical) {
+                if (oat.y + oc.height < 1 || oat.y > flick.height - 1)
+                    overflowed.push(oc.handle.id)
+            } else if (oat.x + oc.width < 1 || oat.x > flick.width - 1)
                     overflowed.push(oc.handle.id)
             }
         }

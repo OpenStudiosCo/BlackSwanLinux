@@ -140,6 +140,41 @@ QString DesktopConfig::normalizeTaskbarComposition(const QString &value)
     return {};
 }
 
+QString DesktopConfig::normalizeTaskbarEdge(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("bottom") || name == QLatin1String("top")
+        || name == QLatin1String("left") || name == QLatin1String("right"))
+        return name;
+    return {};
+}
+
+QString DesktopConfig::normalizeTaskbarSizing(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("manual") || name == QLatin1String("adaptive"))
+        return name;
+    return {};
+}
+
+QString DesktopConfig::normalizeAppearanceMode(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("dark") || name == QLatin1String("light")
+        || name == QLatin1String("neon"))
+        return name;
+    return {};
+}
+
+QString DesktopConfig::normalizeEffectsLevel(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("off") || name == QLatin1String("subtle")
+        || name == QLatin1String("cinematic"))
+        return name;
+    return {};
+}
+
 void DesktopConfig::setPath(const QString &path)
 {
     m_path = path;
@@ -495,6 +530,93 @@ void DesktopConfig::setTaskbarComposition(const QString &value)
     emit changed();
 }
 
+void DesktopConfig::setTaskbarEdge(const QString &value)
+{
+    const QString name = normalizeTaskbarEdge(value);
+    if (name.isEmpty() || name == m_taskbarEdge)
+        return;
+    m_taskbarEdge = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarSizing(const QString &value)
+{
+    const QString name = normalizeTaskbarSizing(value);
+    if (name.isEmpty() || name == m_taskbarSizing)
+        return;
+    m_taskbarSizing = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setAppearanceMode(const QString &value)
+{
+    const QString name = normalizeAppearanceMode(value);
+    if (name.isEmpty() || name == m_appearanceMode)
+        return;
+    m_appearanceMode = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setEffectsLevel(const QString &value)
+{
+    const QString name = normalizeEffectsLevel(value);
+    if (name.isEmpty() || name == m_effectsLevel)
+        return;
+    m_effectsLevel = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setGlowIntensity(qreal value)
+{
+    value = qBound(0.0, value, 1.0);
+    if (qFuzzyCompare(value + 1.0, m_glowIntensity + 1.0))
+        return;
+    m_glowIntensity = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setReactiveIllumination(bool value)
+{
+    if (value == m_reactiveIllumination)
+        return;
+    m_reactiveIllumination = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setMaterialisation(bool value)
+{
+    if (value == m_materialisation)
+        return;
+    m_materialisation = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setStackTransitions(bool value)
+{
+    if (value == m_stackTransitions)
+        return;
+    m_stackTransitions = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setMotionIntensity(qreal value)
+{
+    value = qBound(0.0, value, 1.5);
+    if (qFuzzyCompare(value + 1.0, m_motionIntensity + 1.0))
+        return;
+    m_motionIntensity = value;
+    save();
+    emit changed();
+}
+
 QString DesktopConfig::presentation(const QString &appId) const
 {
     const QString id = applicationId(appId);
@@ -574,6 +696,15 @@ void DesktopConfig::resetAppearance()
     m_taskbarIsometricHoverForward = 0;
     m_taskbarIsometricEdge = 0;
     m_taskbarComposition = QStringLiteral("compact");
+    m_taskbarEdge = QStringLiteral("bottom");
+    m_taskbarSizing = QStringLiteral("manual");
+    m_appearanceMode = QStringLiteral("dark");
+    m_effectsLevel = QStringLiteral("subtle");
+    m_glowIntensity = 0.55;
+    m_reactiveIllumination = true;
+    m_materialisation = true;
+    m_stackTransitions = true;
+    m_motionIntensity = 1.0;
 }
 
 bool DesktopConfig::reload()
@@ -708,6 +839,53 @@ bool DesktopConfig::parse(const QString &text)
                     return false;
                 continue;
             }
+            if (key == QLatin1String("mode")) {
+                const QString name = normalizeAppearanceMode(value);
+                m_appearanceMode = name.isEmpty() ? QStringLiteral("dark") : name;
+                continue;
+            }
+            if (key == QLatin1String("effects")) {
+                const QString name = normalizeEffectsLevel(value);
+                m_effectsLevel = name.isEmpty() ? QStringLiteral("subtle") : name;
+                continue;
+            }
+            if (key == QLatin1String("glow")) {
+                bool ok = false;
+                const qreal parsed = value.toDouble(&ok);
+                if (!ok)
+                    return false;
+                m_glowIntensity = qBound(0.0, parsed, 1.0);
+                continue;
+            }
+            if (key == QLatin1String("reactive")) {
+                bool ok = false;
+                m_reactiveIllumination = parseBool(value, &ok);
+                if (!ok)
+                    return false;
+                continue;
+            }
+            if (key == QLatin1String("materialisation")) {
+                bool ok = false;
+                m_materialisation = parseBool(value, &ok);
+                if (!ok)
+                    return false;
+                continue;
+            }
+            if (key == QLatin1String("stack_transitions")) {
+                bool ok = false;
+                m_stackTransitions = parseBool(value, &ok);
+                if (!ok)
+                    return false;
+                continue;
+            }
+            if (key == QLatin1String("motion")) {
+                bool ok = false;
+                const qreal parsed = value.toDouble(&ok);
+                if (!ok)
+                    return false;
+                m_motionIntensity = qBound(0.0, parsed, 1.5);
+                continue;
+            }
             m_appearanceExtra << raw;
             continue;
         }
@@ -730,6 +908,20 @@ bool DesktopConfig::parse(const QString &text)
                 const QString name = normalizeTaskbarComposition(value);
                 m_taskbarComposition = name.isEmpty() ? QStringLiteral("compact") : name;
                 compositionSeen = true;
+            }
+            else if (key == QLatin1String("edge")) {
+                const QString name = normalizeTaskbarEdge(value);
+                m_taskbarEdge = name.isEmpty() ? QStringLiteral("bottom") : name;
+            }
+            else if (key == QLatin1String("sizing")) {
+                const QString name = normalizeTaskbarSizing(value);
+                m_taskbarSizing = name.isEmpty() ? QStringLiteral("manual") : name;
+            }
+            else if (key == QLatin1String("thickness")) {
+                const int parsed = value.toInt(&ok);
+                if (ok)
+                    m_taskbarHeight = qBound(72, parsed, 220);
+                ok = true;
             }
             else if (key == QLatin1String("overlays"))
                 m_overlayControls = parseBool(value, &ok);
@@ -831,10 +1023,20 @@ QString DesktopConfig::serialize() const
     out << "\n[appearance]\n";
     out << "treatment = " << quote(m_treatment) << "\n";
     out << "animations = " << (m_animations ? "true" : "false") << "\n";
+    out << "mode = " << quote(m_appearanceMode) << "\n";
+    out << "effects = " << quote(m_effectsLevel) << "\n";
+    out << "glow = " << m_glowIntensity << "\n";
+    out << "reactive = " << (m_reactiveIllumination ? "true" : "false") << "\n";
+    out << "materialisation = " << (m_materialisation ? "true" : "false") << "\n";
+    out << "stack_transitions = " << (m_stackTransitions ? "true" : "false") << "\n";
+    out << "motion = " << m_motionIntensity << "\n";
     for (const QString &extra : m_appearanceExtra)
         out << extra << "\n";
     out << "\n[taskbar]\n";
     out << "height = " << m_taskbarHeight << "\n";
+    out << "edge = " << quote(m_taskbarEdge) << "\n";
+    out << "sizing = " << quote(m_taskbarSizing) << "\n";
+
     out << "radius = " << m_taskbarRadius << "\n";
     out << "opacity = " << m_taskbarOpacity << "\n";
     out << "margin = " << m_taskbarMargin << "\n";

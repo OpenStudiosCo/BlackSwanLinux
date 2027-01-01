@@ -14,6 +14,7 @@ Item {
     property int hitPx: 28
     property int clockMinWidth: 72
     property bool twoRow: false
+    property bool vertical: false
     property real maxWidth: 0
     readonly property real clockCeiling: {
         if (maxWidth <= 0)
@@ -55,11 +56,14 @@ Item {
                                           : power.percentage <= 70 ? "battery-good" : "battery-full"
 
     implicitWidth: {
+        if (vertical)
+            return Math.max(hitPx + 8, clockMinWidth)
         var natural = twoRow ? Math.max(stackedClockHost.width, statusRow.implicitWidth)
                              : row.implicitWidth
         return maxWidth > 0 ? Math.min(natural, maxWidth) : natural
     }
-    implicitHeight: parent ? parent.height : Math.max(hitPx, clockPx + datePx + 8)
+    implicitHeight: vertical ? verticalColumn.implicitHeight + 8
+                    : Math.max(hitPx, clockPx + datePx + 8)
     width: implicitWidth
     height: implicitHeight
     clip: maxWidth > 0
@@ -163,7 +167,7 @@ Item {
 
     Row {
         id: row
-        visible: !tray.twoRow
+        visible: !tray.twoRow && !tray.vertical
         anchors.verticalCenter: parent.verticalCenter
         spacing: 6
         height: parent.height
@@ -322,7 +326,7 @@ Item {
 
     Column {
         id: stacked
-        visible: tray.twoRow
+        visible: tray.twoRow && !tray.vertical
         anchors.verticalCenter: parent.verticalCenter
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: 2
@@ -433,6 +437,106 @@ Item {
             }
             MouseArea {
                 id: stackedClockPointer
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: tray.quickRequested()
+            }
+        }
+    }
+
+    Column {
+        id: verticalColumn
+        visible: tray.vertical
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.topMargin: 4
+        spacing: 4
+        width: Math.max(tray.clockMinWidth, tray.hitPx * 2 + 8)
+
+        Rectangle {
+            width: Math.min(parent.width - 4, Math.max(tray.hitPx + 8, tray.clockMinWidth * 0.7))
+            height: tray.clockPx + tray.datePx + 8
+            anchors.horizontalCenter: parent.horizontalCenter
+            radius: 4
+            color: verticalClockPointer.containsMouse ? Theme.controlHover : "transparent"
+            Column {
+                anchors.centerIn: parent
+                Text {
+                    width: parent.parent.width - 8
+                    horizontalAlignment: Text.AlignHCenter
+                    elide: Text.ElideRight
+                    text: session.timeText
+                    color: Theme.neon ? Theme.illumination : Theme.text
+                    font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
+                                    pixelSize: Theme.size(Math.max(12, tray.clockPx - 4)) })
+                }
+                Text {
+                    width: parent.parent.width - 8
+                    horizontalAlignment: Text.AlignHCenter
+                    elide: Text.ElideRight
+                    text: session.dateText
+                    color: Theme.textMuted
+                    font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
+                                    pixelSize: Theme.size(Math.max(9, tray.datePx - 1)) })
+                }
+            }
+            MouseArea {
+                id: verticalClockPointer
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: tray.quickRequested()
+            }
+        }
+        Flow {
+            width: parent.width
+            spacing: 2
+            Repeater {
+                model: tray.vertical ? tray.visibleItems : 0
+                TrayIconButton {
+                    required property int index
+                    entry: tray.items[index]
+                    itemId: entry ? entry.id : ""
+                    itemTitle: entry ? entry.title : ""
+                    itemStatus: entry ? entry.status : ""
+                }
+            }
+        }
+        Rectangle {
+            width: tray.hitPx
+            height: tray.hitPx
+            anchors.horizontalCenter: parent.horizontalCenter
+            radius: 4
+            color: verticalSettingsPointer.containsMouse ? Theme.controlHover : "transparent"
+            ThemeIcon {
+                anchors.centerIn: parent
+                width: tray.iconPx
+                height: tray.iconPx
+                control: "configure"
+            }
+            MouseArea {
+                id: verticalSettingsPointer
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: tray.configRequested()
+            }
+        }
+        Rectangle {
+            width: Math.max(tray.hitPx + 8, tray.iconPx * 2 + 10)
+            height: tray.hitPx
+            anchors.horizontalCenter: parent.horizontalCenter
+            radius: 4
+            color: verticalIndicatorPointer.containsMouse ? Theme.controlHover : "transparent"
+            Grid {
+                anchors.centerIn: parent
+                columns: 2
+                spacing: 2
+                ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: tray.networkIcon; opacity: tray.network && tray.network.available ? 1 : 0.45 }
+                ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: tray.audioIcon; opacity: tray.audio && tray.audio.available ? 1 : 0.45 }
+                ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: tray.batteryIcon; visible: tray.batteryShown }
+                ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: "go-down"; opacity: 0.8 }
+            }
+            MouseArea {
+                id: verticalIndicatorPointer
                 anchors.fill: parent
                 hoverEnabled: true
                 onClicked: tray.quickRequested()

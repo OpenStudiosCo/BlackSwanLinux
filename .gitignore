@@ -37,6 +37,16 @@ experiments/m3.9.5.1-results/performance/
 experiments/m3.9.5.1-results/comparisons/
 experiments/m3.9.5.1-results/visual/
 
+# M3.9.6 generated showcase captures and gallery artefacts
+experiments/m3.9.6-results/quick/
+experiments/m3.9.6-results/standard/
+experiments/m3.9.6-results/standard-pass/
+experiments/m3.9.6-results/extended/
+experiments/m3.9.6-results/desktop-showcase/
+experiments/m3.9.6-results/functional/
+experiments/m3.9.6-results/recordings/
+experiments/m3.9.6-results/performance/
+
 # M3.9.2 generated showcase captures and gallery artefacts
 experiments/m3.9.2-results/desktop-showcase/
 experiments/m3.9.2-results/baseline/

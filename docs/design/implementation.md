@@ -36,6 +36,10 @@ Manual stacks remain visible when focus moves between members or to another appl
 
 The expanded flyout presents the representative window from reusable preview content. The taskbar anchor keeps the stack count badge. Angled presentation uses Isometric or Perspective live cards. M3.9.5.1 projects Isometric cards as upright display planes with vertical side edges, a shared down-right face slope and thin physical thickness. Flat remains the default pending visual review.
 
+## M3.9.6 placement, appearance and effects
+
+The taskbar can sit on any screen edge. Orientation follows that edge. Dark, Light and Neon share one theme architecture. Visual effects remain independently selectable. Isometric geometry from M3.9.5.1 is preserved and adapted along the selected primary axis.
+
 ## Implemented work
 
 - Map v0.2 roles onto existing theme tokens without copying every CSS pixel.
@@ -47,7 +51,7 @@ The expanded flyout presents the representative window from reusable preview con
 ## Remaining integration
 
 - Native Kate, Dolphin, Konsole and System Settings windows keep Breeze decorations and palettes. Black Swan identity has to survive mixed native windows.
-- Public production screenshots in `docs/screenshots/` keep the M3.9.2 arrangement, Flat and Stacked captures. Angled Isometric captures were refreshed in M3.9.5.1 after the parallel projection was visually assessed.
+- Public production screenshots in `docs/screenshots/` keep the M3.9.2 arrangement, Flat and Stacked captures. The signature, appearance and placement captures were refreshed in M3.9.6.
 - Konsole keeps its own profile colours. Wallpaper is a separate Settings panel. Appearance at 1280×720 still scrolls when the remaining controls exceed the manager height. Large fonts can clip native application chrome.
 - App history and Inspect remain deferred. M3.8 adds Services relationships as preparation for Inspect.
 - The production default remains Compact at 136 px because live window previews need that height. Small, Medium, Large and Spacious presets are selectable.

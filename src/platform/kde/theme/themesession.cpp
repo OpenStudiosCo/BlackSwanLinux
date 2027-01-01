@@ -318,7 +318,9 @@ void ThemeSession::syncKonsoleProfile()
 
     const QString scheme = m_scheme.contains(QLatin1String("Light"), Qt::CaseInsensitive)
         ? QStringLiteral("BlackSwanLight")
-        : QStringLiteral("BlackSwanDark");
+        : m_scheme.contains(QLatin1String("Neon"), Qt::CaseInsensitive)
+            ? QStringLiteral("BlackSwanNeon")
+            : QStringLiteral("BlackSwanDark");
     const QString path = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
         + QStringLiteral("/konsole/BlackSwan.profile");
     QDir().mkpath(QFileInfo(path).absolutePath());
@@ -334,7 +336,7 @@ void ThemeSession::syncKonsoleProfile()
         if (match.hasMatch()) {
             const QString current = match.captured(1).trimmed();
             if (current != QLatin1String("BlackSwanDark") && current != QLatin1String("BlackSwanLight")
-                && current != scheme)
+                && current != QLatin1String("BlackSwanNeon") && current != scheme)
                 return;
         }
     }

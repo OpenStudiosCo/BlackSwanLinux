@@ -41,7 +41,14 @@ QtObject {
     readonly property color separator: mix(surface, text, Kirigami.Theme.frameContrast)
     readonly property color controlHover: mix(control, controlText, 0.1)
     readonly property color rowHover: mix(surface, text, 0.08)
-    readonly property color desktop: mix(surface, text, 0.1)
+    readonly property bool light: session.colorScheme.indexOf("Light") >= 0
+    readonly property bool neon: session.colorScheme.indexOf("Neon") >= 0
+    readonly property color illumination: neon ? "#36F9F6" : accent
+    readonly property color glow: neon ? "#FF7EDB" : accent
+    readonly property color displaySubstrate: neon ? "#241B2F" : light ? mix(surface, "#ffffff", 0.35) : mix(surfaceSunken, "#000000", 0.18)
+    readonly property color desktop: neon ? "#171520"
+                                    : light ? mix(surface, "#8aa0ad", 0.08)
+                                    : mix(surfaceSunken, "#000000", 0.22)
 
     readonly property font font: Kirigami.Theme.defaultFont
     readonly property font smallFont: Kirigami.Theme.smallFont
