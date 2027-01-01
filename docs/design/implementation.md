@@ -40,6 +40,10 @@ The expanded flyout presents the representative window from reusable preview con
 
 The taskbar can sit on any screen edge. Orientation follows that edge. Dark, Light and Neon share one theme architecture. Visual effects remain independently selectable. Isometric geometry from M3.9.5.1 is preserved and adapted along the selected primary axis.
 
+## M3.9.6.1 interaction and window titles
+
+Visible task surfaces, including hover-elevated Isometric cards and optional window titles, receive pointer input. Titles use the application-provided window title, stay upright, and can be hidden. Collapsed stacks show the representative title; expanded members show their own titles. The M3.9.6 visual direction is preserved.
+
 ## Implemented work
 
 - Map v0.2 roles onto existing theme tokens without copying every CSS pixel.
@@ -51,7 +55,7 @@ The taskbar can sit on any screen edge. Orientation follows that edge. Dark, Lig
 ## Remaining integration
 
 - Native Kate, Dolphin, Konsole and System Settings windows keep Breeze decorations and palettes. Black Swan identity has to survive mixed native windows.
-- Public production screenshots in `docs/screenshots/` keep the M3.9.2 arrangement, Flat and Stacked captures. The signature, appearance and placement captures were refreshed in M3.9.6.
+- Public production screenshots in `docs/screenshots/` keep the M3.9.2 arrangement, Flat and Stacked captures. The signature, appearance and placement captures were refreshed in M3.9.6.1 with window titles.
 - Konsole keeps its own profile colours. Wallpaper is a separate Settings panel. Appearance at 1280×720 still scrolls when the remaining controls exceed the manager height. Large fonts can clip native application chrome.
 - App history and Inspect remain deferred. M3.8 adds Services relationships as preparation for Inspect.
 - The production default remains Compact at 136 px because live window previews need that height. Small, Medium, Large and Spacious presets are selectable.

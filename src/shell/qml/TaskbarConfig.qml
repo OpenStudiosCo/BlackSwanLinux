@@ -246,6 +246,11 @@ Rectangle {
                 checked: config ? config.stackTransitions : true
                 onToggled: if (config) config.stackTransitions = checked
             }
+            CheckBox {
+                text: "Show window titles"
+                checked: config ? config.showWindowTitles : true
+                onToggled: if (config) config.showWindowTitles = checked
+            }
 
             Text {
                 text: "Presentation"

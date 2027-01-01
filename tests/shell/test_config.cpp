@@ -39,6 +39,7 @@ private Q_SLOTS:
         QCOMPARE(config.applicationId(QStringLiteral("org.kde.konsole.desktop")), QStringLiteral("org.kde.konsole"));
         QCOMPARE(config.taskbarLayout(), QStringLiteral("flat"));
         QCOMPARE(config.taskbarAngledStyle(), QStringLiteral("isometric"));
+        QVERIFY(config.showWindowTitles());
     }
 
     void persistsApplicationPreferences()
@@ -203,6 +204,12 @@ private Q_SLOTS:
         QCOMPARE(legacy.taskbarEdge(), QStringLiteral("bottom"));
         QCOMPARE(legacy.appearanceMode(), QStringLiteral("dark"));
         QCOMPARE(legacy.taskbarHeight(), 136);
+        QVERIFY(legacy.showWindowTitles());
+        config.setShowWindowTitles(false);
+        DesktopConfig titled;
+        titled.setPath(path());
+        QVERIFY(titled.loaded());
+        QVERIFY(!titled.showWindowTitles());
     }
 
     void persistsTaskbarLayoutAndFallsBackFromInvalidValues()

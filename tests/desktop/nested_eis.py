@@ -145,18 +145,42 @@ class NestedEis:
     def discard(self):
         self.tap(self.KEY_LEFTALT, self.KEY_D)
 
-    def click(self, x, y):
+    def move(self, x, y):
         if not self.absolute:
             raise RuntimeError("nested KWin did not offer an absolute EIS pointer")
-        self.pump(0.05)
+        self.pump(0.02)
         self.ei.ei_device_pointer_motion_absolute(self.absolute, float(x), float(y))
         self._frame(self.absolute)
+
+    def press(self, button=None):
+        device = self.pointer or self.absolute
+        self.ei.ei_device_button_button(device, button or self.BTN_LEFT, True)
+        self._frame(device)
+
+    def release(self, button=None):
+        device = self.pointer or self.absolute
+        self.ei.ei_device_button_button(device, button or self.BTN_LEFT, False)
+        self._frame(device)
+
+    def click(self, x, y, settle=0.05):
+        self.move(x, y)
+        time.sleep(settle)
+        self.press()
+        # A physical click holds the button across at least one compositor frame.
+        time.sleep(0.03)
+        self.release()
+
+    def drag(self, x1, y1, x2, y2, steps=12):
+        self.move(x1, y1)
+        time.sleep(0.06)
+        self.press()
         time.sleep(0.05)
-        button = self.pointer or self.absolute
-        self.ei.ei_device_button_button(button, self.BTN_LEFT, True)
-        self._frame(button)
-        self.ei.ei_device_button_button(button, self.BTN_LEFT, False)
-        self._frame(button)
+        for i in range(1, steps + 1):
+            t = i / steps
+            self.move(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t)
+            time.sleep(0.03)
+        time.sleep(0.04)
+        self.release()
 
     def close(self):
         for device in (self.keyboard, self.pointer, self.absolute):

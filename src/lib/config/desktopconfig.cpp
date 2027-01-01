@@ -617,6 +617,15 @@ void DesktopConfig::setMotionIntensity(qreal value)
     emit changed();
 }
 
+void DesktopConfig::setShowWindowTitles(bool value)
+{
+    if (value == m_showWindowTitles)
+        return;
+    m_showWindowTitles = value;
+    save();
+    emit changed();
+}
+
 QString DesktopConfig::presentation(const QString &appId) const
 {
     const QString id = applicationId(appId);
@@ -705,6 +714,7 @@ void DesktopConfig::resetAppearance()
     m_materialisation = true;
     m_stackTransitions = true;
     m_motionIntensity = 1.0;
+    m_showWindowTitles = true;
 }
 
 bool DesktopConfig::reload()
@@ -904,10 +914,16 @@ bool DesktopConfig::parse(const QString &text)
             else if (key == QLatin1String("floating")) {
                 m_taskbarFloating = parseBool(value, &ok);
                 floatingSeen = ok;
-            } else if (key == QLatin1String("composition")) {
+            }             else if (key == QLatin1String("composition")) {
                 const QString name = normalizeTaskbarComposition(value);
                 m_taskbarComposition = name.isEmpty() ? QStringLiteral("compact") : name;
                 compositionSeen = true;
+            }
+            else if (key == QLatin1String("show_window_titles")) {
+                bool ok = false;
+                m_showWindowTitles = parseBool(value, &ok);
+                if (!ok)
+                    m_taskbarExtra << raw;
             }
             else if (key == QLatin1String("edge")) {
                 const QString name = normalizeTaskbarEdge(value);
@@ -1073,6 +1089,7 @@ QString DesktopConfig::serialize() const
     if (m_taskbarIsometricEdge > 0)
         out << "isometric_edge = " << m_taskbarIsometricEdge << "\n";
     out << "composition = " << quote(m_taskbarComposition) << "\n";
+    out << "show_window_titles = " << (m_showWindowTitles ? "true" : "false") << "\n";
     for (const QString &extra : m_taskbarExtra)
         out << extra << "\n";
     QStringList ids = m_apps.keys();
@@ -1121,6 +1138,7 @@ void DesktopConfig::restoreDefaults()
 {
     m_defaultPresentation = QStringLiteral("preview");
     m_apps.clear();
+    m_showWindowTitles = true;
     resetAppearance();
     save();
     emit changed();

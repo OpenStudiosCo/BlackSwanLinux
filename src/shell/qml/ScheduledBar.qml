@@ -77,10 +77,13 @@ Item {
         cameraDistance: bar.config && bar.config.taskbarAngledDepth > 0 ? bar.config.taskbarAngledDepth : 520
     }
 
+    readonly property real titleBand: config && config.showWindowTitles
+                                      ? Math.max(16, Math.round(18 * Theme.fontScale)) : 0
     readonly property real isometricOverflow: layoutMode === "angled" && angledStyle !== "perspective"
         ? (vertical
            ? layoutEngine.projectedOverflow(Math.max(24, chromeCross * 0.62), Math.max(48, chromeCross - 16))
            : layoutEngine.projectedOverflow(Math.max(24, chromeCross - 8), Math.max(48, chromeCross * 1.6)))
+          + titleBand + 16
         : 0
 
     FrameAnimation {
@@ -129,7 +132,10 @@ Item {
     implicitWidth: vertical ? preferredHeight : stage.width + 8
     implicitHeight: vertical ? stage.height + 8 : preferredHeight
     height: vertical ? implicitHeight : preferredHeight
-    clip: !(layoutMode === "angled" && angledStyle !== "perspective")
+    // Titles sit above the closed chrome. Clipping would hide them on Flat
+    // and Perspective, and would also break island alignment if the tasks
+    // region were shifted upward to make room.
+    clip: titleBand <= 0 && !(layoutMode === "angled" && angledStyle !== "perspective")
 
     readonly property bool overflowing: vertical ? stage.height + 8 > height + 0.5
                                                  : stage.width + 8 > width + 0.5
@@ -175,7 +181,7 @@ Item {
     Flickable {
         id: flick
         anchors.fill: parent
-        clip: !(bar.layoutMode === "angled" && bar.angledStyle !== "perspective")
+        clip: bar.titleBand <= 0 && !(bar.layoutMode === "angled" && bar.angledStyle !== "perspective")
         contentWidth: bar.vertical ? width : Math.max(width, stage.width + 8)
         contentHeight: bar.vertical ? Math.max(height, stage.height + 8) : height
         flickableDirection: bar.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
@@ -622,7 +628,13 @@ Item {
         var heights = []
         for (var i = 0; i < visible.length; i++) {
             widths.push(visible[i].cardWidth !== undefined ? visible[i].cardWidth : visible[i].width)
-            heights.push(visible[i].faceHeight !== undefined ? visible[i].faceHeight : visible[i].height)
+            var face = visible[i].faceHeight !== undefined ? visible[i].faceHeight : visible[i].height
+            var titles = visible[i].titleBand || 0
+            var isometric = layoutMode === "angled" && angledStyle !== "perspective"
+            // Vertical isometric cards overlap along the bar. Keep enough of the
+            // previous cell exposed for its title instead of covering the label.
+            var verticalTitleClearance = vertical && titles > 0 ? titles + 16 : 0
+            heights.push(isometric && !vertical ? face : face + titles + verticalTitleClearance)
         }
         var hover = hoverIndex(visible)
         var placed = layoutEngine.placeCards(layoutMode, angledStyle, widths, heights, cellSpacing,
@@ -655,6 +667,10 @@ Item {
             }
             if (cell.layoutHitPolygon !== undefined)
                 cell.layoutHitPolygon = cell.flyoutMember ? [] : (spot.hitPolygon || [])
+            if (cell.layoutHitX !== undefined)
+                cell.layoutHitX = cell.flyoutMember ? 0 : (spot.hitX || 0)
+            if (cell.layoutHitY !== undefined)
+                cell.layoutHitY = cell.flyoutMember ? 0 : (spot.hitY || 0)
             var span = spot.span !== undefined ? spot.span
                        : (vertical ? cell.height : (layoutMode === "angled" ? (spot.projectedWidth || cell.width) : cell.width))
             var along = spot.along !== undefined ? spot.along : (vertical ? cell.y : spot.x)
@@ -665,6 +681,8 @@ Item {
         else
             stage.width = end
         if (bar.publishPreviewGeometry) bar.publishPreviewGeometry()
+        if (bar.servicesHost && bar.servicesHost.maskSyncRestart)
+            bar.servicesHost.maskSyncRestart()
         applyingLayout = false
     }
 

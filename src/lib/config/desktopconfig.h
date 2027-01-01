@@ -54,6 +54,7 @@ class DesktopConfig : public QObject
     Q_PROPERTY(bool materialisation READ materialisation WRITE setMaterialisation NOTIFY changed)
     Q_PROPERTY(bool stackTransitions READ stackTransitions WRITE setStackTransitions NOTIFY changed)
     Q_PROPERTY(qreal motionIntensity READ motionIntensity WRITE setMotionIntensity NOTIFY changed)
+    Q_PROPERTY(bool showWindowTitles READ showWindowTitles WRITE setShowWindowTitles NOTIFY changed)
 
 public:
     static constexpr int CurrentVersion = 1;
@@ -149,6 +150,8 @@ public:
     void setStackTransitions(bool value);
     qreal motionIntensity() const { return m_motionIntensity; }
     void setMotionIntensity(qreal value);
+    bool showWindowTitles() const { return m_showWindowTitles; }
+    void setShowWindowTitles(bool value);
 
     Q_INVOKABLE QString applicationId(const QString &appId) const;
     Q_INVOKABLE QString presentation(const QString &appId) const;
@@ -237,6 +240,7 @@ private:
     bool m_materialisation = true;
     bool m_stackTransitions = true;
     qreal m_motionIntensity = 1.0;
+    bool m_showWindowTitles = true;
     QHash<QString, AppPrefs> m_apps;
     QStringList m_presentationExtra;
     QStringList m_wallpaperExtra;

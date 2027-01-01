@@ -37,6 +37,19 @@ experiments/m3.9.5.1-results/performance/
 experiments/m3.9.5.1-results/comparisons/
 experiments/m3.9.5.1-results/visual/
 
+# M3.9.6.1 generated interaction, performance and review artefacts
+experiments/m3.9.6.1-results/quick/
+experiments/m3.9.6.1-results/standard/
+experiments/m3.9.6.1-results/standard-rerun/
+experiments/m3.9.6.1-results/standard-final/
+experiments/m3.9.6.1-results/standard-accept/
+experiments/m3.9.6.1-results/stress-diag/
+experiments/m3.9.6.1-results/performance/
+experiments/m3.9.6.1-results/screenshots/
+experiments/m3.9.6.1-results/gallery/
+experiments/m3.9.6.1-results/recordings/
+experiments/m3.9.6.1-results/review/
+
 # M3.9.6 generated showcase captures and gallery artefacts
 experiments/m3.9.6-results/quick/
 experiments/m3.9.6-results/standard/

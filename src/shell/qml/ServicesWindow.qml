@@ -1208,6 +1208,7 @@ Window {
                                     Text { text: "Screen-edge margin"; color: Theme.textMuted; font: Theme.text10 }
                                     Slider { width: 240; from: 0; to: 24; stepSize: 1; value: config.taskbarMargin; onMoved: config.taskbarMargin = value }
                                     CheckBox { text: "Overlay window controls"; checked: config.overlayControls; onToggled: config.overlayControls = checked }
+                                    CheckBox { text: "Show window titles"; checked: config.showWindowTitles; onToggled: config.showWindowTitles = checked }
                                     Text { text: "Presentation"; color: Theme.textMuted; font: Theme.text10 }
                                     ThemeComboBox {
                                         width: 160

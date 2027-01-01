@@ -20,6 +20,7 @@ edge = "bottom"
 sizing = "manual"
 layout = "flat"
 angled_style = "isometric"
+show_window_titles = true
 ```
 
 | Key | Values | Default |
@@ -30,6 +31,7 @@ angled_style = "isometric"
 | `sizing` | `manual`, `adaptive` | `manual` |
 | `layout` | `flat`, `stacked`, `angled` | `flat` |
 | `angled_style` | `isometric`, `perspective` | `isometric` |
+| `show_window_titles` | `true`, `false` | `true` |
 | `appearance.mode` | `dark`, `light`, `neon` | `dark` |
 | `appearance.effects` | `off`, `subtle`, `cinematic` | `subtle` |
 
@@ -37,7 +39,7 @@ Orientation follows the selected edge. Bottom and Top are horizontal. Left and R
 
 When Angled is selected, Taskbar settings offer the style choice. Perspective still uses optional `angled_yaw`, `angled_pitch`, `angled_depth` and `angled_hover`. Isometric uses `isometric_preset` (`taskbar` or `reference`), `isometric_material` (`restrained` or `illuminated`) and optional face, thickness, depth, rise, overlap, hover and edge values. Missing or invalid values use the safe defaults. Switching style does not clear stacks or other preferences.
 
-Missing `composition` keeps compatibility with the older `floating` flag: `floating = false` becomes Full Width. Invalid composition names fall back to Compact. Existing keys survive a rewrite. Appearance integration still uses `kdeglobals`.
+Missing `composition` keeps compatibility with the older `floating` flag: `floating = false` becomes Full Width. Invalid composition names fall back to Compact. A missing `show_window_titles` key keeps titles enabled. Existing keys survive a rewrite. Appearance integration still uses `kdeglobals`. Disabling titles reclaims the space they occupied without restarting the shell or recreating capture streams.
 
 Control Panel Taskbar settings, the taskbar context menu and the desktop harness all write the same `DesktopConfig` properties. Changes apply immediately and persist across shell restart.
 
@@ -61,7 +63,7 @@ The regions share padding, height, corner treatment and typography tokens from [
 
 **Floating Islands** anchors Services near the bottom-left, System near the bottom-right, and centres Tasks when space allows. An empty Tasks island is hidden. Side islands keep a minimum gap. If the centre island cannot stay centred, it shifts and then uses existing compaction and overflow.
 
-The implementation uses one layer-shell surface. Compact and Full Width mask input to the visible chrome. Floating Islands mask input to the three island rectangles so the gaps remain desktop space. While a menu, flyout, Services window or other overlay is open, the mask is cleared and the surface grows upward just enough for that overlay. The exclusive zone stays at the closed height.
+The implementation uses one layer-shell surface. Compact and Full Width mask input to the visible chrome. Floating Islands mask input to the three island rectangles so the gaps remain desktop space. Rendered card faces and optional window titles add their own polygons, including Isometric overflow above the closed chrome. While a menu, flyout, Services window or other overlay is open, the mask is cleared and the surface grows just enough for that overlay. The exclusive zone stays at the closed height.
 
 A full-width exclusive zone is still reserved for Floating Islands because the layer-shell protocol used here takes one rectangular exclusion. Maximised windows therefore stop above the island row even where wallpaper is visible between islands.
 

@@ -475,7 +475,10 @@ QVariantList TaskbarLayout::placeCards(const QString &mode, const QString &style
         }
         qreal z = i;
         if (isometric)
-            z = count - i;
+            // Horizontal rows keep earlier cards in front. On a vertical bar the
+            // title sits at the top of each card, so later cards come forward
+            // and leave that identifying strip visible.
+            z = vertical ? (i + 1) : (count - i);
         if (i == focused)
             z = count + 2;
         else if (i == hovered)

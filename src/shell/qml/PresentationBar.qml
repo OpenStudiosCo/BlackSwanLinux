@@ -152,6 +152,13 @@ ScheduledBar {
         entry.application_id = c.applicationId
         entry.representation = c.representation
         entry.hidden = c.representation === "hidden"
+        entry.title_visible = !!(c.titlesShown)
+        entry.title_rect = c.titleWindowRect ? c.titleWindowRect() : []
+        entry.face_polygon = c.renderedFaceWindowPolygon ? c.renderedFaceWindowPolygon() : []
+        entry.accessible_name = c.accessibleName || ""
+        entry.hovered = !!c.hovered
+        entry.z = c.z
+        entry.active = !!(c.handle && c.handle.active)
     }
 
     extendCommand: function(verb, id, arg) {
@@ -237,6 +244,7 @@ ScheduledBar {
             else if (id === "reactive") bar.servicesHost.desktopConfig.reactiveIllumination = arg === "1" || arg === "true"
             else if (id === "materialisation") bar.servicesHost.desktopConfig.materialisation = arg === "1" || arg === "true"
             else if (id === "stack_transitions") bar.servicesHost.desktopConfig.stackTransitions = arg === "1" || arg === "true"
+            else if (id === "titles") bar.servicesHost.desktopConfig.showWindowTitles = arg === "1" || arg === "true"
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
             var desktopMenu = bar.servicesHost.desktopSurface.desktopMenu
             var menuScreen = []
@@ -260,7 +268,8 @@ ScheduledBar {
                      glow: bar.servicesHost.desktopConfig.glowIntensity,
                      reactive: bar.servicesHost.desktopConfig.reactiveIllumination,
                      materialisation: bar.servicesHost.desktopConfig.materialisation,
-                     stack_transitions: bar.servicesHost.desktopConfig.stackTransitions }
+                     stack_transitions: bar.servicesHost.desktopConfig.stackTransitions,
+                     show_window_titles: bar.servicesHost.desktopConfig.showWindowTitles }
         case "launch":
             if (!bar.servicesHost || !bar.servicesHost.launchOperation)
                 return { ok: false, error: "launch unavailable" }

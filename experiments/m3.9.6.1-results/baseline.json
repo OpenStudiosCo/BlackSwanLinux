@@ -1,0 +1,503 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "layout": {
+    "angled_style": "isometric",
+    "chrome": [
+      672.6893799749572,
+      200,
+      574.6212400500856,
+      124
+    ],
+    "chrome_color": [
+      36,
+      41,
+      44
+    ],
+    "compact_width": 989.1993650500856,
+    "composition": "floating-islands",
+    "controls": [],
+    "desktop": [
+      1920,
+      1080
+    ],
+    "desktop_color": [
+      14,
+      16,
+      19
+    ],
+    "drag": "",
+    "drag_grouping": false,
+    "drag_index": -1,
+    "drop_x": 0,
+    "edge": "bottom",
+    "expanded_stack": "",
+    "flyout": [],
+    "height_preset": "large",
+    "island_place": {
+      "available": 1442.421875,
+      "centreVisible": true,
+      "centreWidth": 574.6212400500856,
+      "centreX": 672.6893799749572,
+      "leftWidth": 124,
+      "leftX": 12,
+      "rightWidth": 307.578125,
+      "rightX": 1600.421875,
+      "shifted": false
+    },
+    "layout": "angled",
+    "metrics": {
+      "adaptive": false,
+      "bottomMargin": 6,
+      "centre": {
+        "height": 124,
+        "width": 0,
+        "x": 960,
+        "y": 6
+      },
+      "centreVisible": false,
+      "chromeHeight": 124,
+      "chromeWidth": 124,
+      "chromeX": 124,
+      "chromeY": 6,
+      "clockPx": 28,
+      "clockWidth": 101,
+      "composition": "floating-islands",
+      "crossExtent": 136,
+      "datePx": 14,
+      "edge": 12,
+      "exclusiveZone": 136,
+      "floating": true,
+      "fullWidth": false,
+      "height": 136,
+      "inward": -1,
+      "islandGap": 11,
+      "islands": true,
+      "launcher": 104,
+      "launcherIcon": 60,
+      "launcherLabel": true,
+      "left": {
+        "height": 124,
+        "width": 124,
+        "x": 12,
+        "y": 6
+      },
+      "orientation": "horizontal",
+      "pad": 10,
+      "preset": "large",
+      "previewInner": 110,
+      "previewPad": 7,
+      "primaryExtent": 1920,
+      "radius": 8,
+      "reservedPercent": 12.592592592592592,
+      "right": {
+        "height": 124,
+        "width": 293,
+        "x": 1615,
+        "y": 6
+      },
+      "screenEdge": "bottom",
+      "screenHeight": 1080,
+      "screenWidth": 1920,
+      "servicesWidth": 104,
+      "showDesktop": 36,
+      "spacing": 7,
+      "splitHeight": 94,
+      "surfaceHeight": 136,
+      "surfaceWidth": 1920,
+      "systemWidth": 273,
+      "tasksMin": 0,
+      "thickness": 136,
+      "trayHit": 36,
+      "trayIcon": 28,
+      "twoRow": false,
+      "vertical": false,
+      "workAreaHeight": 944,
+      "workAreaWidth": 1920
+    },
+    "ok": true,
+    "orientation": "horizontal",
+    "origin": [
+      0,
+      750
+    ],
+    "services_region": [
+      22,
+      200,
+      104,
+      124
+    ],
+    "show_desktop": [
+      1862,
+      210,
+      36,
+      104
+    ],
+    "show_window_titles": true,
+    "stack_anchor": [],
+    "system_region": [
+      1610.421875,
+      200,
+      287.578125,
+      124
+    ],
+    "taskbar": [
+      1920,
+      136
+    ],
+    "tasks_region": [
+      682.6893799749572,
+      204,
+      554.6212400500856,
+      116
+    ],
+    "thickness": 136,
+    "tray": [
+      1612.421875,
+      200,
+      243.578125,
+      124
+    ],
+    "treatment": "swan",
+    "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+  },
+  "pointer_hover": true,
+  "geometry": [
+    {
+      "id": "{999e890f-8372-4e38-8faa-de26d65f109c}",
+      "title": "repo : bash \u2014 Konsole",
+      "cell": [
+        686.6893799749572,
+        46,
+        181.86533479473215,
+        266
+      ],
+      "face_polygon_window": [
+        [
+          686.7,
+          47.8
+        ],
+        [
+          868.6,
+          152.8
+        ],
+        [
+          868.6,
+          313.8
+        ],
+        [
+          686.7,
+          208.8
+        ]
+      ],
+      "centroid_window": [
+        777.6,
+        180.8
+      ],
+      "overhang_above_chrome": 154,
+      "cell_top_in_chrome": false,
+      "centroid_in_chrome": false
+    },
+    {
+      "id": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "title": "repo \u2014 Dolphin",
+      "cell": [
+        813.0205009394804,
+        55,
+        147.2243186433546,
+        246
+      ],
+      "face_polygon_window": [
+        [
+          813.0,
+          56.8
+        ],
+        [
+          960.2,
+          141.8
+        ],
+        [
+          960.2,
+          302.8
+        ],
+        [
+          813.0,
+          217.8
+        ]
+      ],
+      "centroid_window": [
+        886.6,
+        179.8
+      ],
+      "overhang_above_chrome": 145,
+      "cell_top_in_chrome": false,
+      "centroid_in_chrome": false
+    },
+    {
+      "id": "{58f9e2b2-ac72-447e-af34-dbba4cfc0e3c}",
+      "title": "README.md \u2014 Kate",
+      "cell": [
+        916.4885512440944,
+        21,
+        187.06148721743878,
+        269
+      ],
+      "face_polygon_window": [
+        [
+          916.5,
+          22.8
+        ],
+        [
+          1103.6,
+          130.8
+        ],
+        [
+          1103.6,
+          291.8
+        ],
+        [
+          916.5,
+          183.8
+        ]
+      ],
+      "centroid_window": [
+        1010.0,
+        157.2
+      ],
+      "overhang_above_chrome": 179,
+      "cell_top_in_chrome": false,
+      "centroid_in_chrome": false
+    },
+    {
+      "id": "{8a039d6c-f73a-44cd-aba5-8432daf0b8c9}",
+      "title": "PresentationShell.qml \u2014 Kate",
+      "cell": [
+        1046.249132807604,
+        10,
+        187.06148721743878,
+        269
+      ],
+      "face_polygon_window": [
+        [
+          1046.2,
+          11.8
+        ],
+        [
+          1233.3,
+          119.8
+        ],
+        [
+          1233.3,
+          280.8
+        ],
+        [
+          1046.2,
+          172.8
+        ]
+      ],
+      "centroid_window": [
+        1139.8,
+        146.2
+      ],
+      "overhang_above_chrome": 190,
+      "cell_top_in_chrome": false,
+      "centroid_in_chrome": false
+    }
+  ],
+  "results": [
+    {
+      "label": "resting_centroid",
+      "intended": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{999e890f-8372-4e38-8faa-de26d65f109c}",
+      "actual": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "pointer": [
+        886.6,
+        929.8
+      ],
+      "local": [
+        73.6,
+        124.8
+      ],
+      "cell": [
+        813.0,
+        55,
+        147.2,
+        246
+      ],
+      "settle_ms": 80,
+      "elapsed_ms": 183,
+      "outcome": "activated",
+      "missed": false,
+      "layout": "angled",
+      "angled": "isometric",
+      "edge": "bottom"
+    },
+    {
+      "label": "visible_top_strip",
+      "intended": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{999e890f-8372-4e38-8faa-de26d65f109c}",
+      "actual": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "pointer": [
+        886.6,
+        813
+      ],
+      "local": [
+        73.6,
+        8
+      ],
+      "cell": [
+        813.0,
+        55,
+        147.2,
+        246
+      ],
+      "settle_ms": 80,
+      "elapsed_ms": 183,
+      "outcome": "activated",
+      "missed": false,
+      "layout": "angled",
+      "angled": "isometric",
+      "edge": "bottom"
+    },
+    {
+      "label": "immediate_enter",
+      "intended": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{999e890f-8372-4e38-8faa-de26d65f109c}",
+      "actual": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "pointer": [
+        886.6,
+        929.8
+      ],
+      "local": [
+        73.6,
+        124.8
+      ],
+      "cell": [
+        813.0,
+        55,
+        147.2,
+        246
+      ],
+      "settle_ms": 10,
+      "elapsed_ms": 113,
+      "outcome": "activated",
+      "missed": false,
+      "layout": "angled",
+      "angled": "isometric",
+      "edge": "bottom"
+    },
+    {
+      "label": "after_hover_settled",
+      "intended": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{999e890f-8372-4e38-8faa-de26d65f109c}",
+      "actual": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "pointer": [
+        886.6,
+        919.8
+      ],
+      "local": [
+        73.6,
+        114.8
+      ],
+      "cell": [
+        813.0,
+        55,
+        147.2,
+        246
+      ],
+      "settle_ms": 50,
+      "elapsed_ms": 413,
+      "outcome": "activated",
+      "missed": false,
+      "layout": "angled",
+      "angled": "isometric",
+      "edge": "bottom"
+    },
+    {
+      "label": "hover_lifted_top",
+      "intended": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{999e890f-8372-4e38-8faa-de26d65f109c}",
+      "actual": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "pointer": [
+        886.6,
+        807
+      ],
+      "local": [
+        73.6,
+        2
+      ],
+      "cell": [
+        813.0,
+        55,
+        147.2,
+        246
+      ],
+      "settle_ms": 50,
+      "elapsed_ms": 413,
+      "outcome": "activated",
+      "missed": false,
+      "layout": "angled",
+      "angled": "isometric",
+      "edge": "bottom"
+    },
+    {
+      "label": "harness_cell_centre",
+      "intended": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "actual": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "pointer": [
+        886.6,
+        178.0
+      ],
+      "outcome": "activated",
+      "missed": false,
+      "delivery": "window-event"
+    },
+    {
+      "label": "neighbour_centroid",
+      "intended": "{999e890f-8372-4e38-8faa-de26d65f109c}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{d4359612-5df7-4c18-9288-79a1cff43650}",
+      "actual": "{999e890f-8372-4e38-8faa-de26d65f109c}",
+      "pointer": [
+        777.6,
+        929.0
+      ],
+      "local": [
+        90.9,
+        133.0
+      ],
+      "cell": [
+        686.7,
+        46,
+        181.9,
+        266
+      ],
+      "settle_ms": 80,
+      "elapsed_ms": 182,
+      "outcome": "activated",
+      "missed": false,
+      "layout": "angled",
+      "angled": "isometric",
+      "edge": "bottom"
+    },
+    {
+      "label": "transparent_gap_above_cards",
+      "intended": "click-through",
+      "actual": "{58f9e2b2-ac72-447e-af34-dbba4cfc0e3c}",
+      "before": "{999e890f-8372-4e38-8faa-de26d65f109c}",
+      "pointer": [
+        960.0,
+        910
+      ],
+      "outcome": "activated"
+    }
+  ],
+  "missed": []
+}

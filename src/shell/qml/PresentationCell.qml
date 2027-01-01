@@ -41,6 +41,43 @@ Rectangle {
     property real layoutProjectedHeight: 0
     property real layoutRise: 0
     property var layoutHitPolygon: []
+    property real layoutHitX: 0
+    property real layoutHitY: 0
+    readonly property bool titlesShown: !!(config && config.showWindowTitles)
+    readonly property real titleBand: titlesShown ? ((bar && bar.titleBand) || 18) : 0
+    readonly property real titleSpan: {
+        cell.bar && cell.bar.organisationTick
+        if (!cell.titlesShown)
+            return 0
+        if (cell.verticalBar)
+            // Vertical cards are narrow. Let the upright title extend toward the
+            // desktop so filenames remain distinguishable.
+            return Math.max(cell.width, Math.min(210, Math.round(168 * Theme.fontScale)))
+        if (!cell.isometricCard)
+            return cell.width
+        return Math.max(48, cell.neighbourTitleSpan())
+    }
+    readonly property real titleLeft: {
+        cell.bar && cell.bar.organisationTick
+        if (!cell.isometricCard)
+            return 0
+        // Keep the title on the resting card origin so hover lift cannot drag
+        // the label, and so neighbouring titles stay in their own columns.
+        if (cell.verticalBar && cell.bar && cell.bar.screenEdge === "right")
+            return Math.min(0, cell.width - cell.titleSpan)
+        return cell.bar && cell.bar.screenEdge === "right" ? Math.max(0, cell.width - cell.cardWidth) : 0
+    }
+    readonly property real titleWidth: {
+        if (!cell.titlesShown)
+            return 0
+        if (cell.verticalBar || !cell.isometricCard)
+            return cell.titleSpan
+        return Math.max(48, Math.min(cell.width - cell.titleLeft, cell.titleSpan))
+    }
+    readonly property real hoverRoom: isometricCard ? hoverLift + 2 : 0
+    readonly property string accessibleName: (handle.title && handle.title.length) ? handle.title
+                                            : (handle.appName || "Window")
+    readonly property string titleText: accessibleName
     readonly property bool angledCard: !flyoutMember && cell.bar.layoutMode === "angled"
     readonly property bool isometricCard: angledCard && cell.bar.angledStyle !== "perspective"
     readonly property bool perspectiveCard: angledCard && cell.bar.angledStyle === "perspective"
@@ -58,7 +95,7 @@ Rectangle {
                                       : Math.max(8, Math.min(16, Math.round(faceHeight * 0.1)))
     readonly property real hoverForward: config && config.taskbarIsometricHoverForward > 0 ? config.taskbarIsometricHoverForward
                                          : Math.max(6, Math.min(12, Math.round(faceHeight * 0.07)))
-    readonly property bool hoverMotion: isometricCard && cell.hovered
+    readonly property bool hoverMotion: isometricCard && cell.hovered && !cell.pointerHeld
                                         && (!cell.config || cell.config.taskbarAngledHover !== false)
                                         && (!cell.config || cell.config.animations)
     readonly property bool illuminated: config && config.taskbarIsometricMaterial === "illuminated"
@@ -80,6 +117,8 @@ Rectangle {
         layoutProjectedHeight = 0
         layoutRise = 0
         layoutHitPolygon = []
+        layoutHitX = 0
+        layoutHitY = 0
     }
     readonly property real cardWidth: flyoutMember ? 140
            : verticalBar ? Math.max(28, barThickness - 16)
@@ -89,17 +128,21 @@ Rectangle {
            : isometricCard && layoutProjectedWidth > 0 ? layoutProjectedWidth
            : angledCard && layoutProjectedWidth > 0 ? layoutProjectedWidth
            : cardWidth
-    height: flyoutMember ? 108
+    height: (flyoutMember ? 108
             : isometricCard && layoutProjectedHeight > 0 ? layoutProjectedHeight
             : verticalBar ? faceHeight
-            : Math.max(24, barThickness - 8)
+            : Math.max(24, barThickness - 8)) + titleBand + hoverRoom
     Binding {
         target: cell
         property: "y"
         when: cell.flyoutMember || !cell.verticalBar
         value: cell.flyoutMember ? 0
+               : cell.isometricCard && cell.bar && cell.bar.screenEdge === "top"
+                 // Top overflow grows downward. Keep titles inside the window
+                 // instead of lifting the cell above the output.
+                 ? 10 + cell.layoutRise
                : cell.isometricCard ? Math.min(4, (cell.bar.height - 8) - cell.height) + cell.layoutRise
-               : 4
+               : 4 - (cell.titlesShown && !cell.verticalBar ? cell.titleBand : 0)
     }
     radius: cell.config && cell.config.treatment === "classic" ? 0
             : cell.config && cell.config.treatment === "glass" ? 8
@@ -246,7 +289,7 @@ Rectangle {
     Item {
         id: card
         width: cell.cardWidth
-        height: cell.isometricCard ? cell.faceHeight : cell.height
+        height: cell.isometricCard ? cell.faceHeight : Math.max(1, cell.height - cell.titleBand - cell.hoverRoom)
         x: cell.isometricCard
            ? (cell.bar && cell.bar.screenEdge === "right" ? cell.width - cell.cardWidth : 0)
              + (cell.hoverMotion ? (cell.bar && cell.bar.screenEdge === "right" ? cell.hoverForward : -cell.hoverForward) * Math.cos(cell.faceRad) : 0)
@@ -254,21 +297,23 @@ Rectangle {
                 ? (cell.bar.screenEdge === "left" ? cell.hoverLift : -cell.hoverLift) : 0)
            : (cell.width - width) / 2
         y: cell.isometricCard
-           ? cell.displayThickness * Math.sin(cell.faceRad)
+           ? cell.titleBand + cell.hoverRoom + cell.displayThickness * Math.sin(cell.faceRad)
              + (cell.hoverMotion && !cell.verticalBar
                 ? (cell.bar && cell.bar.screenEdge === "top" ? cell.hoverLift : -cell.hoverLift) : 0)
-           : (cell.angledCard && cell.hovered && (!cell.config || cell.config.taskbarAngledHover !== false)
+           : cell.titleBand + (cell.angledCard && cell.hovered && (!cell.config || cell.config.taskbarAngledHover !== false)
               && (!cell.config || cell.config.animations)
               ? (cell.verticalBar ? 0 : (cell.bar && cell.bar.screenEdge === "top" ? 4 : -4)) : 0)
+        onXChanged: cell.requestMaskRefresh()
+        onYChanged: cell.requestMaskRefresh()
         // Vertical hover emphasis travels toward the desktop interior.
         transformOrigin: cell.isometricCard ? Item.TopLeft : Item.Center
         Behavior on y {
-            enabled: !cell.config || cell.config.animations
-            NumberAnimation { duration: cell.isometricCard ? 150 : 180; easing.type: Easing.OutCubic }
+            enabled: (!cell.config || cell.config.animations) && !cell.pointerHeld
+            NumberAnimation { duration: cell.isometricCard ? 110 : 140; easing.type: Easing.OutCubic }
         }
         Behavior on x {
-            enabled: cell.isometricCard && (!cell.config || cell.config.animations)
-            NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+            enabled: cell.isometricCard && (!cell.config || cell.config.animations) && !cell.pointerHeld
+            NumberAnimation { duration: 110; easing.type: Easing.OutCubic }
         }
         transform: cell.isometricCard
                    ? [isoProjection]
@@ -474,6 +519,126 @@ Rectangle {
         visible: !cell.handle.onAllWorkspaces && cell.handle.workspace !== cell.bar.adapter.currentDesktop
     }
 
+    function requestMaskRefresh() {
+        if (cell.bar && cell.bar.servicesHost && cell.bar.servicesHost.maskSyncRestart)
+            cell.bar.servicesHost.maskSyncRestart()
+    }
+
+    function mapCellPoint(item, x, y) {
+        var point = item.mapToItem(cell, x, y)
+        return [point.x, point.y]
+    }
+
+    function renderedFaceLocalPolygon() {
+        if (cell.isometricCard) {
+            return [
+                mapCellPoint(card, 0, 0),
+                mapCellPoint(card, card.width, 0),
+                mapCellPoint(card, card.width, card.height),
+                mapCellPoint(card, 0, card.height)
+            ]
+        }
+        var top = cell.titleBand
+        return [[0, top], [cell.width, top], [cell.width, cell.height], [0, cell.height]]
+    }
+
+    function renderedFaceWindowPolygon() {
+        var local = renderedFaceLocalPolygon()
+        var mapped = []
+        for (var i = 0; i < local.length; i++) {
+            var point = cell.mapToItem(null, local[i][0], local[i][1])
+            mapped.push([point.x, point.y])
+        }
+        return mapped
+    }
+
+    function neighbourTitleSpan() {
+        if (!cell.bar || !cell.bar.visibleCells)
+            return cell.width
+        var visible = cell.bar.visibleCells()
+        var at = visible.indexOf(cell)
+        if (at < 0)
+            return cell.width
+        var next = visible[at + 1]
+        if (!next)
+            return Math.max(48, cell.width - cell.titleLeft)
+        var step = cell.verticalBar ? (next.y - cell.y) : (next.x - cell.x)
+        if (!(step > 0))
+            return Math.max(48, cell.width - cell.titleLeft)
+        // Use the exposed step between overlapping cards so neighbouring
+        // titles remain distinguishable instead of sharing the same pixels.
+        return Math.max(48, step - 6)
+    }
+
+    function titleLocalRect() {
+        if (!cell.titlesShown)
+            return []
+        return [cell.titleLeft, 0, cell.titleWidth, cell.titleBand]
+    }
+
+    function titleWindowRect() {
+        var local = titleLocalRect()
+        if (local.length < 4)
+            return []
+        var at = cell.mapToItem(null, local[0], local[1])
+        return [at.x, at.y, local[2], local[3]]
+    }
+
+    function pointInPolygon(polygon, x, y) {
+        var inside = false
+        if (!polygon || polygon.length < 3)
+            return false
+        var j = polygon.length - 1
+        for (var i = 0; i < polygon.length; i++) {
+            var yi = polygon[i][1]
+            var yj = polygon[j][1]
+            if ((yi > y) !== (yj > y)
+                    && x < (polygon[j][0] - polygon[i][0]) * (y - yi) / ((yj - yi) || 1e-9) + polygon[i][0])
+                inside = !inside
+            j = i
+        }
+        return inside
+    }
+
+    function containsInteractive(x, y) {
+        if (cell.titlesShown) {
+            var title = titleLocalRect()
+            if (title.length === 4 && x >= title[0] && x <= title[0] + title[2]
+                    && y >= title[1] && y <= title[1] + title[3])
+                return true
+        }
+        return pointInPolygon(renderedFaceLocalPolygon(), x, y)
+    }
+
+    function syncHoverLatch() {
+        var point = hover.point.position
+        var onSurface = hover.hovered && (containsInteractive(point.x, point.y) || titleHover.hovered)
+        var next = cell.pointerHeld || titleHover.hovered || onSurface
+                   || (cell.hoverLatched && hover.hovered)
+        if (next === cell.hoverLatched)
+            return
+        cell.hoverLatched = next
+        if (cell.bar.noteHover)
+            cell.bar.noteHover(cell, cell.hovered)
+        cell.requestMaskRefresh()
+    }
+
+    function renderedMaskPolygons() {
+        var entries = []
+        var face = renderedFaceWindowPolygon()
+        if (face.length >= 3) {
+            var polygon = []
+            for (var i = 0; i < face.length; i++)
+                polygon.push(face[i])
+            polygon.push("polygon")
+            entries.push(polygon)
+        }
+        var title = titleWindowRect()
+        if (title.length === 4)
+            entries.push(title)
+        return entries
+    }
+
     function facePoint(lx, ly) {
         if (!cell.isometricCard)
             return Qt.point(lx, ly)
@@ -558,7 +723,10 @@ Rectangle {
     }
 
     readonly property bool coarsePointer: !Qt.styleHints.useHoverEffects
-    readonly property bool hovered: hover.hovered
+    property bool hoverLatched: false
+    property bool pointerHeld: false
+    onPointerHeldChanged: cell.requestMaskRefresh()
+    readonly property bool hovered: hoverLatched || pointerHeld
     readonly property bool controlsShown: (!cell.config || cell.config.overlayControls)
                                           && !presentation.inFlight && (hovered || activeFocus || coarsePointer
                                                                    || cell.bar.hoverOverride === cell.handle.id)
@@ -570,9 +738,92 @@ Rectangle {
 
     HoverHandler {
         id: hover
-        // Overlay controls are cell children, so hover must stay on the cell.
-        onHoveredChanged: if (cell.bar.noteHover) cell.bar.noteHover(cell, hovered)
+        // Hover starts on the visible face or title. Once acquired, the latch
+        // stays while the pointer remains in the cell so lift cannot escape it.
+        onHoveredChanged: cell.syncHoverLatch()
+        onPointChanged: cell.syncHoverLatch()
     }
+
+    Item {
+        id: titleStrip
+        visible: cell.titlesShown
+        x: cell.titleLeft
+        y: 0
+        width: cell.titleWidth
+        height: cell.titleBand
+        z: 9
+        onWidthChanged: cell.requestMaskRefresh()
+        onXChanged: cell.requestMaskRefresh()
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: 1
+            color: Theme.neon ? Theme.illumination : Theme.accent
+            opacity: cell.handle.active || cell.hovered ? 0.55 : (Theme.neon ? 0.28 : 0.18)
+        }
+        Text {
+            id: titleLabel
+            anchors.fill: parent
+            anchors.leftMargin: 2
+            anchors.rightMargin: 2
+            anchors.bottomMargin: 1
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: cell.verticalBar ? Text.AlignHCenter : Text.AlignLeft
+            elide: Text.ElideMiddle
+            textFormat: Text.PlainText
+            text: cell.titleText
+            font: Theme.text11
+            color: {
+                if (cell.handle.active || cell.hovered)
+                    return Theme.neon ? Theme.illumination : Theme.accent
+                if (Theme.neon)
+                    return Theme.mix(Theme.text, Theme.illumination, 0.35)
+                if (Theme.light)
+                    return Theme.mix(Theme.text, "#1b1f24", 0.15)
+                return Theme.text
+            }
+            style: Theme.neon && cell.config && cell.config.effectsLevel !== "off" ? Text.Outline : Text.Normal
+            styleColor: Theme.neon ? Qt.rgba(0.08, 0.04, 0.12, 0.85) : Qt.rgba(0, 0, 0, 0.55)
+        }
+        Text {
+            anchors.fill: titleLabel
+            anchors.topMargin: 1
+            visible: !Theme.neon
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: titleLabel.horizontalAlignment
+            elide: Text.ElideMiddle
+            textFormat: Text.PlainText
+            text: cell.titleText
+            font: Theme.text11
+            color: Qt.rgba(0, 0, 0, Theme.light ? 0.42 : 0.62)
+            z: -1
+        }
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+            onPressed: cell.pointerHeld = true
+            onReleased: function(mouse) {
+                cell.pointerHeld = false
+                cell.forceActiveFocus()
+                if (mouse.button === Qt.MiddleButton) cell.handle.close()
+                else if (mouse.button === Qt.RightButton) cell.openMenu()
+                else cell.activateFromPointer()
+            }
+            onCanceled: cell.pointerHeld = false
+        }
+        HoverHandler {
+            id: titleHover
+            onHoveredChanged: cell.syncHoverLatch()
+        }
+        ToolTip.visible: titleHover.hovered && titleLabel.truncated
+        ToolTip.text: cell.accessibleName
+        ToolTip.delay: 400
+    }
+
+    Accessible.role: Accessible.Button
+    Accessible.name: cell.accessibleName
+    Accessible.onPressAction: cell.activateFromPointer()
 
     MouseArea {
         id: pointer
@@ -581,6 +832,7 @@ Rectangle {
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         onPressed: function(mouse) {
+            cell.pointerHeld = true
             cell.dragMoved = false
             cell.dragOrigin = cell.verticalBar ? mouse.y : mouse.x
             cell.forceActiveFocus()
@@ -595,24 +847,29 @@ Rectangle {
             cell.dragMoved = true
             if (cell.bar.beginDrag && !cell.bar.dragCell)
                 cell.bar.beginDrag(cell)
-            var global = cell.mapToItem(null, mouse.x, mouse.y)
+            // mouse is local to the card face. Mapping from the cell would ignore
+            // the isometric transform and title offset, so reorder would miss.
+            var global = pointer.mapToItem(null, mouse.x, mouse.y)
             if (cell.bar.updateDrag)
                 cell.bar.updateDrag(cell, cell.verticalBar ? global.y : global.x)
         }
         onReleased: function(mouse) {
-            if (cell.dragMoved && cell.bar.dragCell === cell && cell.bar.endDrag)
+            cell.pointerHeld = false
+            if (cell.dragMoved && cell.bar.dragCell === cell && cell.bar.endDrag) {
                 cell.bar.endDrag(cell, false)
-        }
-        onClicked: function(mouse) {
+                return
+            }
             if (cell.dragMoved) {
                 cell.dragMoved = false
                 return
             }
+            // Release still belongs to this card even if hover lift moved the face.
             cell.forceActiveFocus()
             if (mouse.button === Qt.MiddleButton) cell.handle.close()
             else if (mouse.button === Qt.RightButton) cell.openMenu(mouse.x)
             else cell.activateFromPointer()
         }
+        onCanceled: cell.pointerHeld = false
     }
 
     WindowControl {

@@ -41,11 +41,11 @@ Window {
                                             ? (vertical ? Screen.height : Screen.width)
                                             : Math.max(64, (vertical ? Screen.height : Screen.width) - 24)
     readonly property int expectedWidth: vertical
-                                         ? closedHeight + Math.round(Math.max(overlayRoom, isoRoom))
+                                         ? closedHeight + Math.round(Math.max(overlayRoom, previewRoom))
                                          : Math.round(expectedPrimary)
     readonly property int expectedHeight: vertical
                                           ? Math.round(expectedPrimary)
-                                          : closedHeight + Math.round(Math.max(overlayRoom, isoRoom))
+                                          : closedHeight + Math.round(Math.max(overlayRoom, previewRoom))
     width: expectedWidth
     // A configure sent before an output scale change can leave the old width.
     property int widthRetries: 0
@@ -214,9 +214,13 @@ Window {
         : bar.expandedStack !== "" ? Math.min(overlayLimit, Math.max(stackFlyout.height, stackFlyout.width) + 16)
         : taskbarMenuOpen ? Math.min(overlayLimit, taskbarMenu.implicitHeight + 8)
         : 0
+    readonly property real titleRoom: !desktopConfig.showWindowTitles ? 0
+                                      : vertical ? Math.max((bar.titleBand || 20) + 4, 168)
+                                      : (bar.titleBand || 20) + 4
     readonly property real isoRoom: desktopConfig.taskbarLayout === "angled"
                                     && desktopConfig.taskbarAngledStyle !== "perspective"
                                     ? Math.max(0, bar.isometricOverflow || 0) : 0
+    readonly property real previewRoom: Math.max(isoRoom, titleRoom)
     height: expectedHeight
     title: "BlackSwan Taskbar"
 
@@ -489,6 +493,10 @@ Window {
         }
     }
 
+    function maskSyncRestart() {
+        shell.refreshInputMask()
+    }
+
     function refreshInputMask() {
         var overlays = overlayRoom > 0 || taskbarMenuOpen || managerOpen
         if (overlays) {
@@ -504,25 +512,14 @@ Window {
         } else {
             rects.push(shell.chromeMask(chrome))
         }
-        if (shell.isoRoom > 0 && bar.cells) {
+        if ((shell.previewRoom > 0 || shell.isoRoom > 0) && bar.cells) {
             for (var i = 0; i < bar.cells.length; i++) {
                 var cell = bar.cells[i]
                 if (!cell || !cell.visible || cell.flyoutMember)
                     continue
-                var at = cell.mapToItem(null, 0, 0)
-                var polygon = cell.layoutHitPolygon || []
-                if (polygon.length >= 3 && bar.stage) {
-                    var mapped = []
-                    for (var p = 0; p < polygon.length; p++) {
-                        var pair = polygon[p]
-                        var point = bar.stage.mapToItem(null, pair[0] || 0, pair[1] || 0)
-                        mapped.push([point.x, point.y])
-                    }
-                    mapped.push("polygon")
-                    rects.push(mapped)
-                } else {
-                    rects.push([at.x - 2, at.y - 2, cell.width + 4, cell.height + 4])
-                }
+                var mapped = cell.renderedMaskPolygons ? cell.renderedMaskPolygons() : []
+                for (var m = 0; m < mapped.length; m++)
+                    rects.push(mapped[m])
             }
         }
         metricsEngine.applyInputMask(shell, rects)
@@ -531,8 +528,8 @@ Window {
     function chromeMask(item) {
         if (!item)
             return [0, 0, 0, 0]
-        // Keep the chrome itself interactive. Projected cards add their own
-        // rectangles so transparent isoRoom around the cards stays click-through.
+        // Keep the chrome itself interactive. Rendered card faces and titles add
+        // their own polygons so transparent overflow around the cards stays click-through.
         return [item.x, item.y, item.width, item.height]
     }
 
@@ -698,6 +695,7 @@ Window {
             composition: composition,
             layout: desktopConfig.taskbarLayout,
             angled_style: desktopConfig.taskbarAngledStyle,
+            show_window_titles: desktopConfig.showWindowTitles,
             height_preset: metrics.preset,
             metrics: metrics,
             compact_width: compactWidth,
@@ -1391,6 +1389,8 @@ Window {
     onCentreIslandWidthChanged: maskSync.restart()
     onBarYChanged: maskSync.restart()
     onIsoRoomChanged: maskSync.restart()
+    onPreviewRoomChanged: maskSync.restart()
+    onTitleRoomChanged: maskSync.restart()
     onCompositionChanged: {
         shell.dismissTransient("")
         maskSync.restart()
@@ -1418,7 +1418,7 @@ Window {
         property alias memberRow: row
         readonly property bool overflowing: flick.contentWidth > flick.width + 1
         width: Math.min(shell.width - 24, Math.max(180, row.implicitWidth + 16))
-        height: Math.max(96, chromeHeight)
+        height: Math.max(96, chromeHeight) + (shell.titleRoom > 0 ? shell.titleRoom : 0)
         radius: look.swan ? 0 : look.radius
         color: look.swan ? "transparent" : look.panel
         border.width: look.swan ? 0 : look.border
@@ -1523,7 +1523,7 @@ Window {
                     property var cell: null
                     property url snapshot: ""
                     width: 140
-                    height: 108
+                    height: 108 + (shell.titleRoom > 0 ? bar.titleBand : 0)
                     radius: 4
                     color: cell && cell.handle && cell.handle.active ? Theme.surface : Theme.surfaceRaised
                     border.width: cell && cell.handle && cell.handle.active ? 1 : 0
@@ -1539,9 +1539,25 @@ Window {
                                 representativeTile.snapshot = result.url
                         })
                     }
+                    Text {
+                        visible: shell.desktopConfig.showWindowTitles
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.margins: 4
+                        height: bar.titleBand
+                        elide: Text.ElideMiddle
+                        textFormat: Text.PlainText
+                        text: representativeTile.cell && representativeTile.cell.handle
+                              ? (representativeTile.cell.handle.title || representativeTile.cell.handle.appName || "")
+                              : ""
+                        color: Theme.text
+                        font: Theme.text11
+                    }
                     Image {
                         anchors.fill: parent
                         anchors.margins: 5
+                        anchors.topMargin: shell.desktopConfig.showWindowTitles ? bar.titleBand : 5
                         fillMode: Image.PreserveAspectFit
                         source: representativeTile.snapshot
                         visible: representativeTile.snapshot !== ""
@@ -1557,14 +1573,16 @@ Window {
                         visible: representativeTile.cell && representativeTile.cell.representation === "icon"
                     }
                     Text {
+                        visible: !shell.desktopConfig.showWindowTitles
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
                         anchors.margins: 4
                         height: 16
                         elide: Text.ElideRight
+                        textFormat: Text.PlainText
                         text: representativeTile.cell && representativeTile.cell.handle
-                              ? (representativeTile.cell.handle.title || "")
+                              ? (representativeTile.cell.handle.title || representativeTile.cell.handle.appName || "")
                               : ""
                         color: Theme.text
                         font: Theme.text10

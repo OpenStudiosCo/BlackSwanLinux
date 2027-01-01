@@ -78,6 +78,17 @@ private Q_SLOTS:
                 || placed[1].toMap().value(QStringLiteral("raised")).toBool());
     }
 
+    void verticalIsometricKeepsTitleStripInFront()
+    {
+        TaskbarLayout layout;
+        layout.setOrientation(QStringLiteral("vertical"));
+        const QVariantList placed = layout.placeCards(QStringLiteral("angled"), QStringLiteral("isometric"),
+                                                      {100, 100, 100}, {72, 72, 72}, 4, 800, -1, -1);
+        QCOMPARE(placed.size(), 3);
+        QVERIFY(placed[2].toMap().value(QStringLiteral("z")).toDouble()
+                > placed[0].toMap().value(QStringLiteral("z")).toDouble());
+    }
+
     void isometricBasisKeepsVerticalEdges()
     {
         const QVariantMap projected = TaskbarLayout::projectIsometric(160, 90, 30, 3);
