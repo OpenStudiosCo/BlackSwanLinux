@@ -29,6 +29,9 @@ Isolation:
 - Private D-Bus, dummy system bus, PipeWire and a hardware-free WirePlumber profile.
 - Setuid binaries cannot elevate privileges. A private PID namespace removes every child on exit.
 - When available, the run is placed in a `blackswan-<run>.scope` cgroup.
+- If `bwrap` is missing, the runner exits. It does not fall back to unrestricted host execution.
+
+All desktop, rendering, benchmark, screenshot and review work must use this sandbox or the Ubuntu virtual machine. See [docs/development/environment.md](../docs/development/environment.md#isolation-requirements).
 
 ## Probe
 

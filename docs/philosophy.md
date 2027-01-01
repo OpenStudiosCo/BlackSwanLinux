@@ -2,6 +2,24 @@
 
 "A Linux distribution for experienced users who still want computers to be exciting."
 
+Black Swan is guided by three overarching principles. They sit with the established precedence below. Engineering craftsmanship is in [CONVENTIONS.md](../CONVENTIONS.md).
+
+### Function informs form
+
+Every visual element should contribute to the usability, comprehension or enjoyment of the desktop. Aesthetic decisions should complement functionality, and functionality should be expressed through thoughtful design. Familiar conventions are retained where they serve the user well. Alternatives are explored where they offer a meaningful improvement. Black Swan does not seek to reinvent established technologies without good reason.
+
+### The user remains in control
+
+The desktop should respect the user's ownership of their computer. Users should retain meaningful control over their environment, preferences, applications, resources and workflows. Configuration should be understandable. Explicit preferences should be preserved. Important behaviour should be discoverable. Experimentation should be reversible. Automation should support the user's intentions.
+
+This principle continues the existing [user sovereignty](#user-sovereignty) practice.
+
+### Computers should be exciting
+
+A computer is also a creative instrument. Enjoyment, personal expression, curiosity and experimentation are legitimate design objectives. Productivity and enjoyment are compatible. This principle continues the existing [delight](#delight) practice.
+
+## Disciplines
+
 Black Swan reconsiders desktop behaviour using three disciplines together:
 
 - **The web** contributes responsive design. Content adapts to the space it has, and the same application can have several appropriate presentations.
@@ -108,4 +126,4 @@ Black Swan is developed by one person, so principles are adopted in proportion t
 - Spatial continuity between desktop and taskbar is drawn by the compositor where it already supports that.
 - Rebuilding a whole environment from configuration remains a long-term aim, because compositor settings and application session state belong to upstream software.
 
-The architecture that follows from these principles is described in [presentation.md](architecture/presentation.md), [rendering.md](architecture/rendering.md) and [object-model.md](architecture/object-model.md).
+The architecture that follows from these principles is described in [presentation.md](architecture/presentation.md), [rendering.md](architecture/rendering.md) and [object-model.md](architecture/object-model.md). The post-M3.9.4 assessment of how the current implementation reflects these conventions is in [architecture/assessment.md](architecture/assessment.md).

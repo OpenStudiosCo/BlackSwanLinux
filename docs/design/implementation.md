@@ -18,7 +18,7 @@ The selected synthesis provides Dark and Light token sets, DM Sans, Bodoni Moda,
 
 ## M3.9 interaction
 
-The taskbar remains a swan surface. Show Desktop is a narrow control at the far right, using the existing Breeze `dashboard-show` icon. Manual stacks keep the live-preview language and add a count badge. Expanded stacks reuse the same preview cells above the taskbar.
+The taskbar remains a swan surface. Show Desktop is a narrow control at the far right, using the existing Breeze `dashboard-show` icon. Manual stacks keep the live-preview language and add a count badge. Expanded stacks show member previews above the taskbar. The representative flyout tile is a grab of the taskbar cell.
 
 ## M3.9.2 taskbar composition
 
@@ -31,6 +31,10 @@ An expanded manual stack keeps its taskbar anchor, count and neighbouring positi
 ## M3.9.4 window inventory
 
 Manual stacks remain visible when focus moves between members or to another application. The taskbar appearance is unchanged. Logical membership stays independent of preview capture, arrangement and delegate lifetime.
+
+## Outstanding M3.9.4.1 flyout preview
+
+The expanded flyout currently presents the representative window from a grab of the taskbar stack cell. That grab still includes the count badge that belongs on the taskbar anchor. Other flyout members appear without that badge. M3.9.4.1 is reserved for correcting this presentation. This documentation pass does not change the production appearance.
 
 ## Implemented work
 

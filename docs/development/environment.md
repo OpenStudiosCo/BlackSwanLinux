@@ -108,6 +108,16 @@ These Ubuntu host issues are recorded for later work. They were not fixed in thi
 - **Rootless build environment.** [buildenv.py](../../provisioning/ubuntu-26.04/buildenv.py) starts the environment with `unshare --map-root-user --map-auto`. Ubuntu 26.04 sets `kernel.apparmor_restrict_unprivileged_userns=1`, so an unprivileged `unshare --map-root-user` fails with `write failed /proc/self/uid_map: Operation not permitted`. `uidmap` was also absent on the Yoga host. Bubblewrap works because Ubuntu ships an AppArmor profile for `bwrap`. Native compilation on Ubuntu 26.04 currently replaces this environment for day-to-day builds.
 - **Virtual machine firmware paths.** [vm.py](../../provisioning/ubuntu-26.04/vm.py) looks for `/usr/share/edk2/x64/OVMF_CODE.4m.fd` and `OVMF_VARS.4m.fd`, the CachyOS/Arch layout. Ubuntu 26.04 `ovmf` ships `/usr/share/OVMF/OVMF_CODE_4M.fd` and `/usr/share/OVMF/OVMF_VARS_4M.fd`.
 
+## Isolation requirements
+
+All testing must remain inside an approved isolated environment. This includes unit tests, integration tests, rendering workloads, desktop sessions, benchmarks, screenshot generation, interactive review, and installation or deployment validation.
+
+Preserve host operating system integrity, parent KDE environment integrity, filesystem isolation, configuration isolation, session isolation, scoped GPU access, controlled display access, private credentials, explicit writable directories and fail-closed execution. If the sandbox cannot start, stop and report the failure. Do not fall back to unrestricted host execution.
+
+Desktop sessions, integration suites, nested screenshots and review sessions already use the sandbox or the Ubuntu virtual machine. Some unit and offscreen checks, including `QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml` and `python3 -m unittest discover benchmarks/tests`, currently run on the development host without a nested compositor. That is a remaining isolation gap. It is recorded here for later work. It does not authorise running desktop sessions, rendering workloads or benchmarks on the host.
+
+Yoga and Bender remain valid development hosts subject to mandatory isolation. The Dell remains the designated future physical deployment target, subject to separate authorisation.
+
 ## Sandbox strategy
 
 1. **Nested sessions** are the default. See [tools/README.md](../../tools/README.md).

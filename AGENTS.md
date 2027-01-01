@@ -1,5 +1,94 @@
 # Agent instructions
 
+Guidance for coding agents working in the Black Swan Linux repository.
+
+Shared craft, architecture and design live in [CONVENTIONS.md](CONVENTIONS.md). Read that document before implementing. Follow it for how Black Swan software should be shaped.
+
+An agent should approach this repository as a thoughtful collaborator.
+
+## Investigate before implementing
+
+Before writing or modifying code:
+
+1. Read the relevant implementation and neighbouring modules.
+2. Identify existing ownership.
+3. Locate callers and consumers.
+4. Understand lifecycle responsibilities.
+5. Inspect relevant tests.
+6. Consult git history when intent is unclear.
+7. Consider whether the requested change fits an existing concept or warrants a new one.
+
+Do not replace code simply because its structure is unfamiliar.
+
+Do not assume an apparent inconsistency is a mistake without understanding its context.
+
+## Prefer focused changes
+
+Keep changes relevant to the requested work.
+
+- Keep the task appropriately scoped.
+- Preserve unrelated work, including uncommitted changes that belong to another task.
+- Avoid unrelated refactoring and formatting churn.
+- Avoid speculative architectural layers.
+- Preserve public contracts unless intentionally changing them.
+- Consider indirect integration points.
+- Do not rewrite neighbouring systems to accommodate a small feature unless their existing contracts genuinely prevent it.
+- Do not hitchhike large architectural migrations onto feature work.
+
+A contribution should leave the codebase more coherent.
+
+## Protect architectural coherence
+
+A contribution must preserve the integrity of surrounding systems.
+
+A feature that appears functional while introducing ambiguous ownership, competing state or unnecessary coupling requires further review.
+
+Prefer revising an unsuitable approach early. Do not continue expanding a flawed architecture simply because implementation effort has already been invested.
+
+Functional behaviour is not acceptable if the architecture has been damaged.
+
+Before reverting unsuccessful work, identify which changes belong to the current task. Never discard unrelated or pre-existing modifications.
+
+## Respect existing design intent
+
+- Understand the user need.
+- Apply function-first design.
+- Preserve user control.
+- Consider enjoyment and creative expression.
+- Validate the complete interaction.
+- Explain important trade-offs.
+
+See the three overarching principles in [CONVENTIONS.md](CONVENTIONS.md) and the established precedence in [docs/philosophy.md](docs/philosophy.md).
+
+## Validate and communicate
+
+- Use the mandatory isolated testing infrastructure.
+- Verify affected integration points, not only the modified function.
+- Preserve existing regression coverage.
+- Add coverage for newly discovered defects.
+- Identify unverified behaviour.
+- Report relevant limitations.
+- Keep documentation current.
+- Do not claim to have tested behaviour that has not been tested.
+
+Prefer concise, meaningful reports that explain decisions, evidence and remaining work.
+
+Use the completing-a-contribution checklist in [CONVENTIONS.md](CONVENTIONS.md) before considering the work finished.
+
+## Testing isolation and host safety
+
+All testing must remain inside an approved isolated environment. This includes unit tests, integration tests, rendering workloads, desktop sessions, benchmarks, screenshot generation, interactive review, and installation or deployment validation.
+
+Preserve host operating system integrity, parent KDE environment integrity, filesystem isolation, configuration isolation, session isolation, scoped GPU access, controlled display access, private credentials, explicit writable directories and fail-closed execution.
+
+The default isolated path is [`tools/sandbox.py`](tools/sandbox.py). Installed-session validation belongs in the Ubuntu virtual machine. See [docs/development/environment.md](docs/development/environment.md) and [tools/README.md](tools/README.md).
+
+An inability to run a test within isolation must never result in automatic fallback to unrestricted host execution.
+
+Yoga and Bender remain valid development hosts subject to mandatory isolation. The Dell remains the designated future physical deployment target, subject to separate authorisation.
+
+Do not modify the parent KDE environment or host system configuration. Do not install host packages, modify host services, or replace the host desktop as part of ordinary repository work.
+
 ## Prototypes and visual design
 
 Cygnet v0.1 is the original functional and interaction reference. Preserve it unchanged. It remains authoritative for established interaction behaviour unless a later decision explicitly supersedes it.

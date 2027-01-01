@@ -35,7 +35,7 @@ The taskbar is three logical regions that share one metrics implementation.
 | Tasks | Live previews, manual stacks, Flat / Stacked / Angled placement, overflow |
 | System | Tray, clock, date, quick settings, Show Desktop and existing status indicators |
 
-The regions share padding, height, corner treatment and typography tokens from [`TaskbarMetrics`](../../src/lib/presentation/taskbarmetrics.cpp). Compact and Full Width draw one continuous surface. Floating Islands draw three surfaces from the same [`TaskbarSurface.qml`](../../src/shell/qml/TaskbarSurface.qml) treatment.
+The regions share padding, height, corner treatment and typography tokens from [`TaskbarMetrics`](../../src/lib/presentation/taskbarmetrics.cpp). Compact width and island placement are currently completed in [`PresentationShell.qml`](../../src/shell/PresentationShell.qml) from those tokens and the live task and System measurements. Compact and Full Width draw one continuous surface. Floating Islands draw three surfaces from the same [`TaskbarSurface.qml`](../../src/shell/qml/TaskbarSurface.qml) treatment. The post-M3.9.4 [architectural assessment](assessment.md) records that split as a geometry-ownership concern for later high-resolution work.
 
 ## Arrangements
 
@@ -94,6 +94,7 @@ Primary captures use a visible nested output. Supplementary scale captures use a
 - Compact remains the default pending visual review of the new arrangements.
 - M3.9.3 promoted selected showcase captures into public `docs/screenshots/`. The bulk gallery remains a generated artefact.
 - M3.9.4 keeps logical task membership independent of arrangement, height and presentation. Changing those preferences must not drop a live window or manual stack from the inventory.
+- An outstanding M3.9.4.1 issue records that the expanded-stack flyout currently copies the taskbar stack count badge onto the representative preview. See [taskbar organisation](taskbar-organisation.md#outstanding-m3941-issue).
 - 1280×720 Floating Islands at Medium is usable but tight. Spacious reserves 168 px, about 23% of a 720 px tall output.
 - Native 4K at 100% scale keeps logical control sizes, so Small and Medium look physically small on a 4K screenshot. Large or Spacious uses that workspace more confidently.
 - Showcase captures wait for a painted clock. A geometry-only pass is not treated as proof that the System region rendered.

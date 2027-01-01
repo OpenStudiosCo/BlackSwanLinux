@@ -10,6 +10,8 @@ Minimalism and elegance on the surface. Depth and sophistication beneath it.
 
 Serenity at rest. Sophistication on demand.
 
+The three overarching principles — function informs form, the user remains in control, and computers should be exciting — are stated in [philosophy.md](../philosophy.md) and [CONVENTIONS.md](../../CONVENTIONS.md).
+
 ## Authority
 
 | Artefact | Role |
@@ -27,7 +29,7 @@ Where a prototype and production disagree, record the discrepancy for review. Do
 - [Visual language](visual-language.md) — observed Cygnet v0.2 values, proposed production roles and accessibility notes
 - [Assets and licensing](assets.md) — sourcing policy, temporary launcher artwork and the asset register
 - [Prototypes and discrepancies](prototypes.md) — authority, behaviour differences and outstanding design decisions
-- [Production implementation](implementation.md) — how M3.6 maps Cygnet v0.2 onto the Qt/QML desktop, including M3.9 taskbar organisation, M3.9.2 composition and M3.9.4 window inventory
+- [Production implementation](implementation.md) — how M3.6 maps Cygnet v0.2 onto the Qt/QML desktop, including M3.9 taskbar organisation, M3.9.2 composition, M3.9.4 window inventory and the outstanding M3.9.4.1 flyout preview issue
 - [Prototype gallery](gallery.md) — genuine browser captures of Cygnet v0.2, with historical study captures identified separately
 
 The [interactive Cygnet v0.2 desktop](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet-v0.2.html) can be opened in a browser without installing the repository. The reproducible source and licence notices are in [`prototypes/desktop/cygnet-v0.2/`](../../prototypes/desktop/cygnet-v0.2/README.md).

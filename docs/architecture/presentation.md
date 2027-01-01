@@ -2,7 +2,7 @@
 
 A presentation is one on-screen instance of an object from the [object model](object-model.md). This document describes how presentations are configured, how they move and how they respond to size. Rendering cost and technology are in [rendering.md](rendering.md).
 
-M3 and M3.1 implemented flat, scaled, continuously updated previews. M3.2 added an experimental scheduler and capture eligibility, described in [scheduling.md](scheduling.md). M3.8 adds selectable Flat, Stacked and Angled taskbar layouts.
+M3 and M3.1 implemented flat, scaled, continuously updated previews. M3.2 added the scheduler and capture eligibility now used by the production shell, described in [scheduling.md](scheduling.md). M3.8 adds selectable Flat, Stacked and Angled taskbar layouts.
 
 ## Five independent dimensions
 
@@ -131,7 +131,7 @@ Groups of windows may be shown as a tilted, overlapping stack of live representa
 
 M3.8 implements three taskbar presentation layouts: Flat, Stacked and Angled. Flat remains the default. Layout is a presentation-geometry choice. It does not change Preview / Icon / Hidden representation, Scale or Reflow rendering, capture streams or window identity. See [specification](../specification.md).
 
-M3.9 adds user taskbar order and manual stacks. Those groups are independent of the Stacked layout. A manual stack can appear in Flat, Stacked or Angled. M3.9.1 keeps a visible stack anchor while the group is expanded and treats the flyout as a transient popup. See [taskbar organisation](taskbar-organisation.md). M3.9.2 adds independent arrangement and height preferences. See [taskbar composition](taskbar-composition.md). M3.9.4 keeps logical window membership independent of focus, capture availability and presentation. Expanding a stack keeps the originating taskbar anchor. See [window inventory](window-inventory.md).
+M3.9 adds user taskbar order and manual stacks. Those groups are independent of the Stacked layout. A manual stack can appear in Flat, Stacked or Angled. M3.9.1 keeps a visible stack anchor while the group is expanded and treats the flyout as a transient popup. See [taskbar organisation](taskbar-organisation.md). M3.9.2 adds independent arrangement and height preferences. See [taskbar composition](taskbar-composition.md). M3.9.4 keeps logical window membership independent of focus, capture availability and presentation. Expanding a stack keeps the originating taskbar anchor. See [window inventory](window-inventory.md). An outstanding M3.9.4.1 issue records that the flyout representative preview currently copies the taskbar stack count badge.
 
 `TaskbarLayout` places each visible cell. Flat keeps independent cells and existing spacing. Stacked overlaps neighbouring live previews. Overlap increases with window count, and each overlapped neighbour keeps a minimum visible strip. Angled uses the same compact placement and a restrained Y-axis rotation, clamped to 18 degrees. Invalid persisted layout names place as Flat.
 

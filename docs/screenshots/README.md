@@ -212,7 +212,7 @@ This capture shows a busier taskbar with several live previews and manual stacks
 
 ## Window stacks, Services and settings
 
-The current public set includes stack badges and live previews on the populated desktops. Dedicated captures of the expanded stack flyout, Services manager, Taskbar settings, quick settings and desktop configuration were reviewed from scenario I and withheld because of leftover tooltips. Those interactions remain documented in the [desktop specification](../specification.md) and [taskbar composition](../architecture/taskbar-composition.md) notes.
+The current public set includes stack badges and live previews on the populated desktops. Dedicated captures of the expanded stack flyout, Services manager, Taskbar settings, quick settings and desktop configuration were reviewed from scenario I and withheld because of leftover tooltips. Those interactions remain documented in the [desktop specification](../specification.md) and [taskbar composition](../architecture/taskbar-composition.md) notes. An outstanding M3.9.4.1 issue records that the expanded flyout currently copies the taskbar stack count badge onto the representative preview. See [taskbar organisation](../architecture/taskbar-organisation.md#outstanding-m3941-issue).
 
 ## File list
 

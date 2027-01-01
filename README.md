@@ -23,7 +23,7 @@ The project is organised around a few established aims:
 - Suitability for development, operations and creative workloads
 - A computing experience that remains enjoyable
 
-Compatibility and security come first, then computational economy, then expression. The longer statement of those principles is in [docs/philosophy.md](docs/philosophy.md). Project goals are in [docs/vision.md](docs/vision.md).
+Compatibility and security come first, then computational economy, then expression. The longer statement of those principles is in [docs/philosophy.md](docs/philosophy.md). Project goals are in [docs/vision.md](docs/vision.md). Engineering craftsmanship is in [CONVENTIONS.md](CONVENTIONS.md).
 
 This repository is one project with four distinct layers:
 
@@ -33,6 +33,18 @@ This repository is one project with four distinct layers:
 | Black Swan desktop | The Qt 6 / QML shell. This is the functioning implementation. |
 | Development and testing | Nested KWin sessions, the Ubuntu virtual machine and showcase tooling. These do not replace a host desktop. |
 | Deployment | Physical installation and a public end-user release remain future work. |
+
+## Design philosophy
+
+Black Swan is guided by three overarching principles.
+
+**Function informs form.** Every visual element should contribute to usability, comprehension or enjoyment. Familiar conventions stay where they serve the user well. Alternatives are explored where they offer a meaningful improvement. Black Swan reuses established technologies and asks how they can work together to produce a more useful and expressive desktop.
+
+**The user remains in control.** The desktop should respect ownership of the computer. Preferences should be understandable and persistent. Important behaviour should be discoverable. Automation should support the user's intentions, and manual control should remain available where it is useful.
+
+**Computers should be exciting.** A computer is also a creative instrument. Enjoyment, personal expression, curiosity and experimentation are legitimate design objectives. Productivity and enjoyment belong together.
+
+The software is written so that its structure tells the story of the desktop: windows keep their identities, tasks and stacks organise those windows, previews represent window contents, capture and scheduling supply visual information, and presentation and interaction show that state to the user. Contributors can read the fuller engineering conventions in [CONVENTIONS.md](CONVENTIONS.md) and the agent workflow in [AGENTS.md](AGENTS.md).
 
 ## The Black Swan desktop
 
@@ -197,7 +209,7 @@ Earlier candidate studies — Enlightenment, a Plasma applet on KWin, and compos
 
 **Implemented.** Nested desktop shell, live previews, window controls, presentation preferences, overflow, tray, Services, wallpaper, visual identity, capture reliability, capability boundaries, Flat/Stacked/Angled layouts, taskbar organisation, expanded-stack usability, M3.9.2 arrangements and heights, and M3.9.4 window-inventory reliability.
 
-**Under development.** Visual review of the default arrangement, further Services depth, and continued isolated testing.
+**Under development.** Visual review of the default arrangement, further Services depth, continued isolated testing, and the outstanding M3.9.4.1 correction for the expanded-stack flyout preview. That preview currently copies the taskbar stack count badge onto the representative window.
 
 **Planned or deferred.** Inspect as a completed object view, Widget/MPRIS controls, a shared object model, native physical installation, and a public distribution release. M3.5 later and M4 remain later integration work.
 
@@ -296,7 +308,7 @@ tests/desktop/m394.py matrix --size 1280x720
 
 ## Roadmap
 
-Completed desktop work now runs through M3.9.4. Later work remains the unfinished Services inspection features, broader application and service integration, rendering-workload restoration in M3.9.5, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md) and [docs/architecture/window-inventory.md](docs/architecture/window-inventory.md).
+Completed desktop work now runs through M3.9.4. An outstanding visual issue remains for M3.9.4.1: the expanded-stack flyout currently shows the taskbar stack count badge on the representative preview. Later work remains the unfinished Services inspection features, broader application and service integration, rendering-workload restoration in M3.9.5, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md), [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md) and [docs/architecture/window-inventory.md](docs/architecture/window-inventory.md).
 
 | Milestone | Topic |
 | --- | --- |
@@ -306,11 +318,12 @@ Completed desktop work now runs through M3.9.4. Later work remains the unfinishe
 | M3.9.1 | Expanded-stack identity and flyout dismissal |
 | M3.9.2 | Compact, Full Width, Floating Islands and configurable heights |
 | M3.9.4 | Window inventory, taskbar visibility and stack reliability |
+| M3.9.4.1 | Outstanding: expanded-stack flyout representative still shows the taskbar count badge |
 | Later | Inspect, Widget/MPRIS, shared object model, physical validation, distribution work |
 
 ## Contributing
 
-Start with the [development environment](docs/development/environment.md), the [desktop specification](docs/specification.md) and the [documentation index](docs/README.md). Design references live in [docs/design](docs/design/README.md). Keep Cygnet v0.1 unchanged. Cygnet v0.2 remains the visual design reference.
+Start with [CONVENTIONS.md](CONVENTIONS.md), [AGENTS.md](AGENTS.md), the [development environment](docs/development/environment.md), the [desktop specification](docs/specification.md) and the [documentation index](docs/README.md). Design references live in [docs/design](docs/design/README.md). Keep Cygnet v0.1 unchanged. Cygnet v0.2 remains the visual design reference.
 
 The interactive prototype can be opened without installing the repository:
 

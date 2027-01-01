@@ -2,9 +2,11 @@
 
 The current presentation shell reuses this scheduler and capture controller. Historical `ScheduledShell.qml` remains a reference. Some component names below belong to the M3.2 experiment.
 
+The scheduler is production code. [`ScheduledBar.qml`](../../src/shell/qml/ScheduledBar.qml) is the production taskbar engine used by [`PresentationBar.qml`](../../src/shell/qml/PresentationBar.qml). [`ScheduledCell.qml`](../../src/shell/qml/ScheduledCell.qml) remains the historical cell. [`PresentationCell.qml`](../../src/shell/qml/PresentationCell.qml) is the production cell.
+
 M3.2 gives the standalone shell control over when each window preview is captured. The shell decides whether capture is allowed, chooses a capture policy for every window within a shared frame budget and runs the capture lifecycle itself. The test harness only observes the result and sets policy inputs.
 
-The implementation is in [src](../../src). [ScheduledShell.qml](../../src/shell/ScheduledShell.qml) is the scheduled taskbar. The original `Shell.qml` is unchanged and remains the baseline. The current [presentation shell](presentation.md) reuses the same scheduler and capture controller, and `m341.py capture` runs these checks on it. `ScheduledShell.qml` is kept as a historical reference.
+The implementation is in [src](../../src). [ScheduledShell.qml](../../src/shell/ScheduledShell.qml) is the historical M3.2 taskbar. The original `Shell.qml` is unchanged and remains the baseline. The current [presentation shell](presentation.md) reuses the same scheduler and capture controller, and `m341.py capture` runs these checks on it. `ScheduledShell.qml` is kept as a historical reference.
 
 ```sh
 tests/desktop/m32.py run
@@ -38,13 +40,17 @@ flowchart LR
 | [platform/kwin/qml/BlackSwan/CaptureStream.qml](../../src/platform/kwin/qml/BlackSwan/CaptureStream.qml) | One `ScreencastingRequest` and `PipeWireSourceItem` |
 | [capture/pipewirebridge.cpp](../../src/lib/capture/pipewirebridge.cpp) | Rate, activity and frame events of the KPipeWire stream |
 | [qml/CaptureView.qml](../../src/shell/qml/CaptureView.qml) | Shows the stream or the cached image |
-| [qml/ScheduledBar.qml](../../src/shell/qml/ScheduledBar.qml), [qml/ScheduledCell.qml](../../src/shell/qml/ScheduledCell.qml) | Experimental taskbar geometry and behaviour |
-| [services/catalog.cpp](../../src/services/catalog.cpp) | Discovers the curated application list and omits unavailable entries |
+| [qml/ScheduledBar.qml](../../src/shell/qml/ScheduledBar.qml) | Production taskbar engine. Historical M3.2 origin; still used by PresentationBar |
+| [qml/ScheduledCell.qml](../../src/shell/qml/ScheduledCell.qml) | Historical M3.2 cell |
+| [qml/PresentationCell.qml](../../src/shell/qml/PresentationCell.qml) | Production taskbar and flyout cell |
+| [services/catalog.cpp](../../src/services/catalog.cpp) | Historical M3 curated catalogue. Production Services uses ApplicationCatalogue |
 | [services/launcher.cpp](../../src/services/launcher.cpp) | Starts a catalogued application |
-| [qml/ServicesButton.qml](../../src/shell/qml/ServicesButton.qml), [qml/ServicesDrawer.qml](../../src/shell/qml/ServicesDrawer.qml) | Services button and drawer |
+| [qml/ServicesButton.qml](../../src/shell/qml/ServicesButton.qml) | Services launcher |
+| [qml/ServicesWindow.qml](../../src/shell/qml/ServicesWindow.qml) | Production Services manager |
+| [qml/ServicesDrawer.qml](../../src/shell/qml/ServicesDrawer.qml) | Historical M3 Services drawer |
 | [capture/harness.cpp](../../src/lib/capture/harness.cpp) | Test-only command channel |
 
-The scheduler and capture controller are candidates for production code. The taskbar is experimental. Geometry and behaviour stay in the taskbar, and the controller only receives the observed state it needs.
+The scheduler and capture controller are production code. Geometry and behaviour stay in the taskbar, and the controller only receives the observed state it needs. The M3.2 commands above still run against the historical scheduled shell.
 
 ## Security and privacy
 

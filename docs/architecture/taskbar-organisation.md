@@ -47,10 +47,18 @@ M3.9.4 keeps that collapsed representative in the taskbar when focus moves to an
 
 M3.9.2 keeps those stacks working in Compact, Full Width and Floating Islands. M3.9.1 keeps that representative in the taskbar while the stack is expanded. The anchor stays at the same place, keeps its count, and uses a restrained accent so the flyout remains attached to its origin. Neighbouring entries do not shift. Expanding no longer reparents the representative into the flyout.
 
-The flyout shows each visible member. Non-representative members move into the flyout and keep their existing capture streams. The representative remains on the taskbar with its live stream. The flyout uses a cached grab of that taskbar cell, so it does not open another stream. Hidden members do not keep a second live stream. Nested stacks are not supported.
+The flyout shows each visible member. Non-representative members move into the flyout and keep their existing capture streams. Those flyout cells hide the taskbar stack chrome, including the count badge. The representative remains on the taskbar with its live stream, count badge and overlapping edges. The flyout uses a cached `grabToImage` of that whole taskbar cell, so it does not open another stream. Hidden members do not keep a second live stream. Nested stacks are not supported.
 
 The expanded stack is a transient popup. Clicking the origin, another taskbar entry, a member, the desktop, another application, Services, quick settings, Show Desktop, a workspace change or Escape dismisses it. Opening Services while a stack is expanded also dismisses the flyout. Escape while the flyout is open closes the flyout only and does not close Services. A temporary overlay above application windows receives outside clicks while the flyout is open. It is not a permanent full-screen input surface.
 
 Activating a member in the flyout activates that window and closes the flyout. Expanding or collapsing a stack does not close every member. Dragging a member out of the flyout onto the taskbar detaches it. Context-menu detach and ungroup remain available.
 
 Creating a stack leaves the new group collapsed. Closing the flyout restores the taskbar surface to its closed height.
+
+## Outstanding M3.9.4.1 issue
+
+A later visual review found that the representative window inside the expanded flyout still shows the taskbar stack count badge. Other flyout members appear as individual window previews.
+
+The current flyout representative tile in [`PresentationShell.qml`](../../src/shell/PresentationShell.qml) copies the originating taskbar cell. That cell keeps `stackCount` and the badge because it is the stack anchor, not a `flyoutMember`. [`PresentationCell.qml`](../../src/shell/qml/PresentationCell.qml) hides the badge only when `flyoutMember` is true. Existing M3.9.1 checks confirm that the taskbar anchor keeps its count; they do not inspect the flyout grab. Historical nested captures in `experiments/m3.9.1-results/after/` already show the duplicated badge.
+
+M3.9.4.1 is reserved for correcting that flyout presentation. This documentation records the outstanding defect. The production shell is unchanged. The taskbar count on the expanded anchor remains the intended stack identity while the flyout is open.
