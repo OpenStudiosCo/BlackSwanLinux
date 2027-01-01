@@ -2,7 +2,7 @@
 
 Adaptive taskbar composition, responsive design and desktop showcase.
 
-The production shell remains `PresentationShell.qml`. Compact at 136 px is still the default pending visual review. Public screenshots in `docs/screenshots/` were not replaced.
+The production shell remains `PresentationShell.qml`. Compact at 136 px is still the default pending visual review. M3.9.3 later promoted selected captures from this milestone into public `docs/screenshots/`. The bulk gallery remains a generated artefact.
 
 ## What changed
 

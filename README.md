@@ -1,107 +1,252 @@
-# BlackSwanLinux
+# Black Swan Linux
+
 A Linux distribution for experienced users who still want computers to be exciting.
 
-Black Swan Linux is an experimental desktop Linux distribution. It changes the desktop experience and reuses mature upstream infrastructure everywhere else. The current desktop has one floating taskbar whose entries are live miniatures of application windows, overlay window controls, Scale and Reflow presentation, a system tray, and a Services manager. See the [vision](docs/vision.md).
+Developed by Open Studios.
 
-## Interactive design prototype
+Black Swan Linux is an experimental desktop Linux distribution. It changes the desktop experience and reuses mature upstream infrastructure everywhere else. There is no installable public release yet. The repository currently contains research notes, isolated nested sessions, Ubuntu virtual-machine tooling and a working Black Swan desktop shell.
 
-[Launch the interactive Cygnet v0.2 desktop](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet-v0.2.html)
+[![Black Swan desktop at 1920×1080: Floating Islands, Large taskbar, Angled previews, Black Swan Dark and Perth at dusk](docs/screenshots/desktop-signature.webp)](docs/screenshots/desktop-signature.webp)
 
-[![Dark Cygnet v0.2 desktop: Perth at dusk, overlapping windows, floating taskbar with live miniatures, and the temporary Services mark](docs/screenshots/prototypes/dark-desktop.png)](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet-v0.2.html)
+*Signature desktop, M3.9.2: 1920×1080, Floating Islands, Large (136 px), Angled, 100% scale.*
 
-Cygnet v0.2 is the selected visual synthesis and current visual design reference. Open the link to try the HTML desktop in a browser. Nothing needs to be installed. Application content and system information in the prototype are simulated. The preview is served by the third-party renderer [raw.githack.com](https://raw.githack.com/). The first visit may ask you to confirm opening the page.
+## About Black Swan Linux
 
-The prototype opens on Dark. Use Dark, Light or Original to compare appearances. Match appearance restores the default photograph for each: Perth at dusk for Dark, river sky for Light, and the original cygnet photograph for Original. Click the swan at the left of the taskbar to open the Services manager. Press `F2` to hide or restore the comparison bar.
+Black Swan treats the desktop as a place people can inspect, configure and enjoy. Existing Linux applications should keep working. System configuration should be readable and reproducible. The desktop should remain interesting without asking those applications to adopt a Black Swan-only API.
 
-- [Cygnet v0.2 source](https://github.com/OpenStudiosCo/BlackSwanLinux/blob/main/prototypes/desktop/Cygnet-v0.2.html) and the [rebuild sources](prototypes/desktop/cygnet-v0.2/README.md)
-- [Cygnet v0.1](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet%20v0.1.html), the original functional prototype
-- [Cygnet Studies](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet-Studies.html), the historical Still Water, Metropolis and Afterglow explorations
-- [Design notes](docs/design/README.md) and the [prototype gallery](docs/design/gallery.md)
+The project is organised around a few established aims:
 
-![Light Cygnet v0.2 desktop with river-sky photography](docs/screenshots/prototypes/light-desktop.png)
+- An expressive, configurable Linux desktop
+- User control over presentation, organisation and resource use
+- Reproducible system configuration
+- Open-source development and technical transparency
+- Suitability for development, operations and creative workloads
+- A computing experience that remains enjoyable
 
-![Dark Services Overview in Cygnet v0.2](docs/screenshots/prototypes/dark-services-overview.png)
+Compatibility and security come first, then computational economy, then expression. The longer statement of those principles is in [docs/philosophy.md](docs/philosophy.md). Project goals are in [docs/vision.md](docs/vision.md).
 
-The swan graphic on the Services launcher is a temporary placeholder, not the approved Black Swan logo. Production screenshots below show the functioning nested desktop, not the HTML prototype.
+This repository is one project with four distinct layers:
 
-## Production desktop
+| Layer | What it is now |
+| --- | --- |
+| Black Swan Linux | The broader distribution project. Ubuntu 26.04 is the current base, with Ansible provisioning for isolated environments. |
+| Black Swan desktop | The Qt 6 / QML shell. This is the functioning implementation. |
+| Development and testing | Nested KWin sessions, the Ubuntu virtual machine and showcase tooling. These do not replace a host desktop. |
+| Deployment | Physical installation and a public end-user release remain future work. |
 
-The production desktop is a nested Qt/QML shell. Application windows are real. The HTML prototype above is a separate design reference.
+## The Black Swan desktop
 
-![Black Swan desktop at 1920×1080 with Kate, Konsole, Dolphin and System Settings, and live window previews in the floating taskbar](docs/screenshots/desktop.png)
+The production desktop is [`PresentationShell.qml`](src/shell/PresentationShell.qml), an independent shell on KWin. KWin remains the Wayland compositor and window manager. Black Swan does not implement its own compositor. The shell runs without `plasmashell`. Plasma remains the reference KDE session and a source of appearance and system services.
 
-![The same production desktop at 1280×720](docs/screenshots/desktop-1280x720.png)
+Each taskbar entry is a live miniature of a real application window. The screenshots on this page are still frames of that desktop. Live updating is provided by KWin screencast and KPipeWire; a static image shows the captured interface, not continuous motion.
 
-![Light production desktop](docs/screenshots/desktop-light.png)
+Implemented today:
 
-## What the desktop does today
+- Live application previews, including independent windows of the same process
+- Window activation, minimise, restore and close from the taskbar
+- Hover and keyboard window controls
+- Task reordering and manual window stacks, with an expandable flyout
+- Compact, Full Width and Floating Islands arrangements
+- Small, Medium, Large and Spacious taskbar heights
+- Flat, Stacked and Angled preview presentation
+- Services manager, application launching and hidden-window recovery
+- System tray, StatusNotifier items, quick settings and Show Desktop
+- Persistent desktop preferences in `~/.config/blackswan/desktop.toml`
+- Black Swan Dark and Light colour schemes, with KDE appearance integration
+- Scheduled preview capture, frame budgets, hidden-window handling and fullscreen suspension
 
-Each window has its own taskbar cell. The cell is a live preview of that window. Hovering a preview reveals window controls without covering the miniature.
+The production default remains Compact at 136 px with Flat previews, pending visual review of the newer arrangements. Preview, Icon and Hidden representations remain available. Scale keeps a window’s size; Reflow can resize a minimised window so the preview stays readable.
 
-![Live previews of Kate, Dolphin, Konsole and System Settings, with hover controls on the Konsole preview](docs/screenshots/live-previews.png)
+Inspect, Widget/MPRIS controls and a shared object model remain unfinished. Nested quick settings report network and power as unavailable rather than inventing status.
 
-![Hover controls on a Konsole preview](docs/screenshots/window-controls.png)
+## Taskbar arrangements
 
-- Preview, Icon and Hidden are available for each application. Hidden applications stay reachable from Services.
-- Scale keeps a window’s size and shrinks the preview. Reflow resizes a minimized window so the preview stays readable.
-- When more windows are open than the bar can show, the window area scrolls. Services and the tray stay reachable.
-- The tray shows the clock and date, audio when PipeWire is available, and third-party StatusNotifier items. Quick settings report unavailable network or power instead of inventing status.
-- Taskbar configuration and per-application presentation preferences persist in `~/.config/blackswan/desktop.toml`. Flat remains the default preview layout. Stacked and Angled layouts are available for evaluation.
-- Light and dark Black Swan colour schemes follow KDE appearance settings.
+Arrangement, height and preview presentation are independent. Changing one does not reset another.
 
-The nested desktop uses the Cygnet v0.2 Black Swan appearance: Dark and Light schemes, DM Sans, Bodoni Moda, DM Mono, the raised-corner taskbar silhouette and a restrained red accent. Inspect, Widget/MPRIS controls and a full object model remain later work. [Cygnet v0.1](<prototypes/desktop/Cygnet v0.1.html>) remains the interaction design reference. Both prototypes and production open the Services manager directly.
+### Compact
 
-Reflow resizes a minimized window so the taskbar preview stays readable.
+A content-sized floating taskbar. The visible chrome grows and shrinks with Services, tasks and the System region, stays centred, and is suitable for smaller displays and a quieter desktop.
 
-![Kate, Dolphin and System Settings remain open while a minimized Konsole shows a readable Reflow preview](docs/screenshots/reflow.png)
+[![Compact arrangement at 1920×1080, Medium height, Flat previews](docs/screenshots/desktop-compact.webp)](docs/screenshots/desktop-compact.webp)
 
-Taskbar configuration sets the default presentation and per-application overrides.
+### Full Width
 
-![Taskbar presentation preferences](docs/screenshots/presentation-preferences.png)
+A continuous taskbar spanning the available width. Services stays at the left, System at the right, and tasks use the remaining centre. Preview cells keep their aspect ratio instead of stretching into spare space.
 
-Quick settings show live audio and report nested network and power as unavailable.
+[![Full Width arrangement at 1920×1080, Medium height, Flat previews](docs/screenshots/desktop-full-width.webp)](docs/screenshots/desktop-full-width.webp)
 
-![Quick settings with nested audio and unavailable network](docs/screenshots/quick-settings.png)
+### Floating Islands
 
-Services opens the manager directly. Search can launch an installed application. Hidden windows remain reachable there. The manager shows programs, running software, settings and live measurements.
+Three independently placed groups: Services, Tasks and System. Wallpaper remains visible between them, and clicks in the gaps reach the desktop. An empty Tasks island is hidden. Maximised windows still stop above the island row, because the current layer-shell surface reserves one full-width exclusive zone.
 
-![Services Overview listing running software](docs/screenshots/services.png)
+[![Floating Islands arrangement at 1920×1080, Medium height, Flat previews](docs/screenshots/desktop-floating-islands.webp)](docs/screenshots/desktop-floating-islands.webp)
 
-Settings groups appearance, wallpaper, taskbar and the remaining KDE modules.
+## Task presentation
 
-![Services Settings](docs/screenshots/settings.png)
+Flat, Stacked and Angled change how previews are drawn in the Tasks region. They are visual layouts. Manual window stacking is a separate organisation feature: users can group windows into a stack, expand that stack, and keep the group identifiable while it is open.
 
-Performance reports measured CPU, memory, swap and disk. Unavailable GPU counters stay labelled unavailable.
+### Flat
 
-![Services Performance](docs/screenshots/performance.png)
+Previews sit in a row. This remains the default.
 
-## Philosophy
+[![Floating Islands, Large, Flat previews at 1920×1080](docs/screenshots/taskbar-flat.webp)](docs/screenshots/taskbar-flat.webp)
 
-The design borrows responsive layout from the web, spatial rendering and budgeting from games, and composability and inspectability from Unix. Compatibility and security come first, then computational economy, then expression. The principles are in [docs/philosophy.md](docs/philosophy.md).
+### Stacked
 
-## Status
+Live previews overlap while each window keeps its own cell.
 
-This is a feasibility study. There is no installable distribution yet. The repository contains research notes and a nested desktop that runs on KWin without replacing the host session. M3.5 established window controls, presentation preferences, overflow, the system tray, wallpaper, a desktop menu and the Services manager. M3.6 applies the Cygnet v0.2 visual identity to that desktop. M3.6.1 refines that production appearance, KDE interoperability and Services idle cost. M3.6.2 concentrates on capture reliability, resource use and regression evidence. M3.7 draws Black Swan capability boundaries and migrates application discovery to KService. Capability ownership is in [desktop-capabilities.md](docs/architecture/desktop-capabilities.md). The behaviour established so far is recorded in the [desktop specification](docs/specification.md). See [screenshot maintenance](docs/development/environment.md#screenshots). Design methodology, the historical studies and the selected Cygnet v0.2 visual reference are in [docs/design](docs/design/README.md).
+[![Floating Islands, Large, Stacked previews at 1920×1080](docs/screenshots/taskbar-stacked.webp)](docs/screenshots/taskbar-stacked.webp)
+
+### Angled
+
+Each preview receives a restrained vertical-axis rotation. The signature capture above uses Angled presentation.
+
+Details are in [docs/architecture/presentation.md](docs/architecture/presentation.md) and [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md).
+
+## Configurability
+
+Taskbar settings and the taskbar context menu write the same preferences. Changes apply immediately and persist across a shell restart.
+
+| Preference | Available options |
+| --- | --- |
+| Arrangement | Compact, Full Width, Floating Islands |
+| Height | Small, Medium, Large, Spacious |
+| Presentation | Flat, Stacked, Angled |
+
+Those three preferences give 36 taskbar combinations.
+
+| Height preset | Logical height |
+| --- | --- |
+| Small | 80 px |
+| Medium | 104 px |
+| Large | 136 px |
+| Spacious | 168 px |
+
+```toml
+[taskbar]
+composition = "compact"
+height = 136
+layout = "flat"
+```
+
+The schema, compatibility with the older `floating` flag, and remaining limitations are in [docs/architecture/taskbar-composition.md](docs/architecture/taskbar-composition.md). Established behaviour is recorded in [docs/specification.md](docs/specification.md).
+
+## Responsive desktop
+
+M3.9.2 tested four nested display geometries. These captures measure layout in isolated development sessions. They are not physical hardware compatibility results.
+
+| Display profile | Resolution | Aspect ratio |
+| --- | --- | --- |
+| Entry-level laptop | 1280×720 | 16:9 |
+| Everyday desktop | 1920×1080 | 16:9 |
+| Productivity laptop | 1920×1200 | 16:10 |
+| Creative workstation | 3840×2160 | 16:9 |
+
+[![1280×720 Compact Medium Flat desktop](docs/screenshots/desktop-laptop-720p.webp)](docs/screenshots/desktop-laptop-720p.webp)
+
+*1280×720, Compact, Medium, Flat.*
+
+[![1920×1080 Full Width Medium Flat desktop](docs/screenshots/desktop-full-width.webp)](docs/screenshots/desktop-full-width.webp)
+
+*1920×1080 everyday desktop, Full Width, Medium, Flat.*
+
+[![1920×1200 Floating Islands Medium Angled desktop](docs/screenshots/desktop-productivity-1200p.webp)](docs/screenshots/desktop-productivity-1200p.webp)
+
+*1920×1200 productivity laptop, Floating Islands, Medium, Angled.*
+
+[![3840×2160 Floating Islands Spacious Stacked desktop](docs/screenshots/desktop-workstation-4k.webp)](docs/screenshots/desktop-workstation-4k.webp)
+
+*3840×2160 creative workstation, Floating Islands, Spacious, Stacked.*
+
+Supplementary scaled-output captures include 3840×2160 at 200%, which keeps a 1920×1080 logical desktop:
+
+[![3840×2160 at 200% scale, Floating Islands Medium Flat](docs/screenshots/desktop-high-dpi.webp)](docs/screenshots/desktop-high-dpi.webp)
+
+An empty Floating Islands desktop hides the Tasks island:
+
+[![Minimal 1920×1080 Floating Islands desktop with no open windows](docs/screenshots/desktop-minimal.webp)](docs/screenshots/desktop-minimal.webp)
+
+A fuller visual tour, including metadata for each public capture, is in [docs/screenshots/README.md](docs/screenshots/README.md).
 
 ## Architecture
 
-The provisional production architecture is a standalone Qt Quick shell on KWin, with window previews captured through PipeWire. Enlightenment, a Plasma applet and compositor-native previews are kept as references.
+The current production architecture is:
 
-- [Candidate C: independent shell](docs/architecture/custom-shell.md)
-- [Live window previews](docs/architecture/live-previews.md)
-- [Rendering](docs/architecture/rendering.md)
-- [Presentation](docs/architecture/presentation.md)
+- Ubuntu 26.04 as the intended base, provisioned with Ansible for isolated environments
+- Wayland, with XWayland compatibility
+- KWin as the compositor and window manager
+- An independent Black Swan shell written in Qt 6, QML and C++
+- Live previews through KWin screencast, KPipeWire and PipeWire
+- KDE appearance, icon and several system-service integrations where they remain useful
+- Nested sessions and a QEMU virtual machine for development and testing
+
+The shell owns the wallpaper, taskbar and Services window. KWin composites and manages windows. `plasmashell` is not required for the standalone session. Black Swan reuses KDE components; it does not replace KWin.
+
+Earlier candidate studies — Enlightenment, a Plasma applet on KWin, and compositor-native previews — remain in the architecture notes as historical research. They are not the current decision.
+
+- [Desktop specification](docs/specification.md)
+- [Taskbar composition](docs/architecture/taskbar-composition.md)
+- [Desktop capabilities](docs/architecture/desktop-capabilities.md)
 - [Preview scheduling](docs/architecture/scheduling.md)
-- [Framework integration](docs/architecture/framework-integration.md)
-- [Theming](docs/architecture/theming.md)
-- [KDE ecosystem integration](docs/architecture/kde-ecosystem.md)
-- [System tray and quick settings](docs/architecture/tray.md)
-- [Platform independence](docs/architecture/platform-independence.md)
-- [Object model](docs/architecture/object-model.md)
+- [System tray](docs/architecture/tray.md)
+- [KDE ecosystem](docs/architecture/kde-ecosystem.md)
+- [Candidate C study](docs/architecture/custom-shell.md)
 
-## Running the desktop
+## Development status
 
-The desktop needs bubblewrap, KWin and Qt 6. The [development environment](docs/development/environment.md) lists the details. Nothing is installed and the host desktop is left alone.
+**Implemented.** Nested desktop shell, live previews, window controls, presentation preferences, overflow, tray, Services, wallpaper, visual identity, capture reliability, capability boundaries, Flat/Stacked/Angled layouts, taskbar organisation, expanded-stack usability, and M3.9.2 arrangements and heights.
+
+**Under development.** Visual review of the default arrangement, further Services depth, and continued isolated testing.
+
+**Planned or deferred.** Inspect as a completed object view, Widget/MPRIS controls, a shared object model, native physical installation, and a public distribution release. M3.5 later and M4 remain later integration work.
+
+**Requires physical hardware validation.** AMD A9 laptop behaviour, native Yoga session behaviour, battery, thermal, touch, convertible use and physical 4K panels. Nested 1280×720, 1920×1200 and 4K captures measure layout only.
+
+There is no installable distribution yet.
+
+## Testing and validation
+
+M3.9.2 recorded nested layout and regression evidence. These figures are milestone results, not continuously updated CI status.
+
+| Check | Result |
+| --- | --- |
+| Tested output resolutions | 1280×720, 1920×1080, 1920×1200, 3840×2160 |
+| Aspect ratios | 16:9 and 16:10 |
+| Arrangements / heights / presentations | 3 / 4 / 3 |
+| Primary configuration combinations | 144 |
+| Primary configuration checks | 144/144 passed |
+| Supplementary scaled-output captures | 4 |
+| Consecutive complete functional regression passes | 2 |
+
+Gallery screenshots are presentation artefacts, not independent functional tests.
+
+The project distinguishes:
+
+- **Nested desktop testing** — isolated KWin sessions that do not replace the host desktop
+- **Functional regression testing** — named specification checks across suites
+- **Visual review** — inspection of genuine captures
+- **Performance measurement** — workload-specific nested or host measurements, recorded with hardware and environment
+- **Physical hardware validation** — still outstanding; see [docs/development/hardware-validation.md](docs/development/hardware-validation.md)
+
+## Performance
+
+Preview work is scheduled rather than left unbounded. The shell decides whether capture is allowed, assigns a policy within a shared frame budget, uses intermittent or cached capture where appropriate, treats hidden and off-screen windows differently, suspends previews during fullscreen, and retires streams as windows close or leave eligibility.
+
+Those mechanisms are described in [docs/architecture/scheduling.md](docs/architecture/scheduling.md). Benchmark commands and recorded results live in [benchmarks/README.md](benchmarks/README.md) and the `experiments/` result directories. Nested workstation figures are development measurements, not minimum system requirements.
+
+## Getting started
+
+Use a nested session or the Ubuntu virtual machine. Do not replace an existing production desktop, and do not install experimental components into a primary session.
+
+The desktop needs bubblewrap, KWin and Qt 6. On Ubuntu 26.04 with a Plasma install, add the compiler, Qt and KDE development files listed in [docs/development/environment.md](docs/development/environment.md).
+
+```sh
+tools/build.py capture
+tools/build.py shell tests
+tools/build.py monitor workloads
+```
+
+Launch an isolated nested desktop:
 
 ```sh
 tests/desktop/m342.py run                          # empty desktop
@@ -111,9 +256,9 @@ tests/desktop/m342.py run --demo --debug           # presentation badges and con
 tests/desktop/m342.py run --no-animations
 ```
 
-The current desktop is [PresentationShell.qml](src/shell/PresentationShell.qml). Click Services at the left of the taskbar to open the manager on Overview, with search immediately available. Right-click the desktop for wallpaper, appearance, display, taskbar, terminal, file manager and Services. Click a preview to activate, minimize or restore its window, middle-click to close it and right-click to choose its presentation mode. Hover a preview for close, menu and new-window controls. The tray clock opens quick settings. Appearance in the Services manager changes wallpaper and Black Swan presentation preferences; KDE modules still own colours, fonts and icons. Switch Dark and Light from Appearance or from KDE System Settings.
+Stop an interactive nested session with Ctrl+C. Nothing is installed, and the host desktop is left alone.
 
-The same desktop runs in the [Ubuntu 26.04 virtual machine](docs/development/ubuntu-26.04.md#ubuntu-virtual-machine):
+The same desktop can run in the [Ubuntu 26.04 virtual machine](docs/development/ubuntu-26.04.md#ubuntu-virtual-machine):
 
 ```sh
 provisioning/ubuntu-26.04/vm.py setup
@@ -122,52 +267,59 @@ provisioning/ubuntu-26.04/vm.py start --session blackswan --gui
 provisioning/ubuntu-26.04/vm.py stop
 ```
 
-Earlier experiments remain available for reference:
+Showcase captures and the local comparison gallery:
 
 ```sh
-tools/sandbox.py kwin        # bare nested KWin
-tools/m3.py run shell        # original preview shell
-tests/desktop/m32.py run       # M3.2 scheduled shell
-tests/desktop/m340.py run      # M3.4.0 theme review window
+python3 tools/desktop-showcase/run.py --showcase
+python3 tools/desktop-showcase/run.py --gallery
 ```
 
-## Testing
+Click Services at the left of the taskbar to open the manager on Overview. Right-click the desktop for wallpaper, appearance, display, taskbar, terminal, file manager and Services. Click a preview to activate, minimise or restore its window. The tray clock opens quick settings.
+
+These are development builds. They are not an end-user release.
+
+## Testing commands
 
 ```sh
-tests/desktop/m342.py regression                   # every suite at 1280x720 and 1920x1080
+tests/desktop/m342.py regression
 tests/desktop/m342.py scripts --headless
 tests/desktop/m342.py animations --headless
 tests/desktop/m342.py display --headless
-tests/desktop/m342.py survey                       # display checks across resolutions
-tests/desktop/m342.py boundaries
-tests/desktop/m35.py test --headless
-tests/desktop/m36.py test --headless
-tests/desktop/m36.py providers --headless
-tests/desktop/m37.py test --headless
-provisioning/ubuntu-26.04/vm.py test --only blackswan-session,blackswan-lifecycle,desktop-suites
+tests/desktop/m39.py test --size 1280x720
+tests/desktop/m391.py test --size 1280x720
+tests/desktop/m392.py test --size 1280x720
 ```
-
-## Reproducing benchmarks
-
-```sh
-benchmarks/scripts/bench.py deps
-benchmarks/scripts/bench.py run representative --warmup 1.5 --duration 4 --results benchmarks/results/raw/m31
-benchmarks/scripts/bench.py run scheduling --warmup 1.5 --duration 4 --results benchmarks/results/raw/m32
-```
-
-[benchmarks/README.md](benchmarks/README.md) describes the workloads and metrics. Recorded results are in [experiments/m3-results](experiments/m3-results), [experiments/m3.1-results](experiments/m3.1-results), [experiments/m3.2-results](experiments/m3.2-results), [experiments/m3.2.4-results](experiments/m3.2.4-results), [experiments/m3.3-results](experiments/m3.3-results), [experiments/m3.3.1-results](experiments/m3.3.1-results), [experiments/m3.4.0-results](experiments/m3.4.0-results), [experiments/m3.4.1-results](experiments/m3.4.1-results), [experiments/m3.4.2-results](experiments/m3.4.2-results), [experiments/m3.5-results](experiments/m3.5-results), [experiments/m3.6-results](experiments/m3.6-results), [experiments/m3.6.1-results](experiments/m3.6.1-results) and [experiments/m3.6.2-results](experiments/m3.6.2-results).
 
 ## Roadmap
 
+Completed desktop work now runs through M3.9.2. Later work remains the unfinished Services inspection features, broader application and service integration, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md) and [docs/architecture/presentation.md](docs/architecture/presentation.md).
+
 | Milestone | Topic |
 | --- | --- |
-| M3.2 | Preview resource scheduling (measured) |
-| M3.3 | Responsive application presentation (prototyped) |
-| M3.4.0 | [Native KDE theme integration](docs/architecture/theming.md) (integrated) |
-| M3.4.1 | [Refinement and integration](docs/specification.md) (integrated) |
-| M3.4.2 | [Stabilisation and platform independence](docs/architecture/platform-independence.md) (integrated) |
-| M3.5 | Window controls, presentation preferences, overflow, system tray, wallpaper and Services (increments 0–5) |
-| M3.5 later | Inspect, Widget/MPRIS, shared object model |
-| M4 | Application and service integration |
+| M3.6–M3.7.1 | Visual identity, capture reliability, capability boundaries and native launching |
+| M3.8 | Flat, Stacked and Angled live-preview layouts; Services relationships |
+| M3.9 | Contained menus, Show Desktop, taskbar reordering and manual stacks |
+| M3.9.1 | Expanded-stack identity and flyout dismissal |
+| M3.9.2 | Compact, Full Width, Floating Islands and configurable heights |
+| Later | Inspect, Widget/MPRIS, shared object model, physical validation, distribution work |
 
-The desktop runs on [Ubuntu 26.04](docs/development/ubuntu-26.04.md) in a virtual machine. Native hardware measurements are planned in [hardware validation](docs/development/hardware-validation.md). Details are in [presentation.md](docs/architecture/presentation.md#later-experiments).
+## Contributing
+
+Start with the [development environment](docs/development/environment.md), the [desktop specification](docs/specification.md) and the [documentation index](docs/README.md). Design references live in [docs/design](docs/design/README.md). Keep Cygnet v0.1 unchanged. Cygnet v0.2 remains the visual design reference.
+
+The interactive prototype can be opened without installing the repository:
+
+[Cygnet v0.2](https://raw.githack.com/OpenStudiosCo/BlackSwanLinux/main/prototypes/desktop/Cygnet-v0.2.html)
+
+Cygnet v0.1 remains the original functional prototype. The swan graphic in those HTML studies is a temporary placeholder, not the approved Black Swan logo. Production Services uses the licensed hamburger mark until Open Studios supplies the hand-produced graphic.
+
+## Licensing and credits
+
+Software in this repository is licensed under [GPL-3.0](LICENSE), except where a file or notice states otherwise. That licence does not automatically cover fonts, photography or third-party icons.
+
+- DM Sans, Bodoni Moda and DM Mono: SIL Open Font License 1.1, notices in `src/platform/fonts/`
+- Lucide sidebar icons: ISC, with a Feather MIT notice
+- Cygnet v0.1 wallpaper: photograph by William Croucher on Unsplash
+- Perth wallpapers: project photography with incomplete provenance, flagged for review in [docs/design/assets.md](docs/design/assets.md)
+
+Open Studios develops Black Swan Linux. Preserve the existing notices when redistributing fonts or prototype artwork.

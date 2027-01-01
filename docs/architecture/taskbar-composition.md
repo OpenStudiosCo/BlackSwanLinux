@@ -92,7 +92,7 @@ Primary captures use a visible nested output. Supplementary scale captures use a
 - Nested geometry, scaling and interaction checks are not physical hardware results. AMD A9, Intel Iris Xe native-session, battery, thermal, touch and convertible behaviour remain future physical tests.
 - Floating Islands still reserve a full-width exclusive zone, so maximised windows stop above the island row.
 - Compact remains the default pending visual review of the new arrangements.
-- Public `docs/screenshots/` files stay unchanged until that review.
+- M3.9.3 promoted selected showcase captures into public `docs/screenshots/`. The bulk gallery remains a generated artefact.
 - 1280×720 Floating Islands at Medium is usable but tight. Spacious reserves 168 px, about 23% of a 720 px tall output.
 - Native 4K at 100% scale keeps logical control sizes, so Small and Medium look physically small on a 4K screenshot. Large or Spacious uses that workspace more confidently.
 - Showcase captures wait for a painted clock. A geometry-only pass is not treated as proof that the System region rendered.

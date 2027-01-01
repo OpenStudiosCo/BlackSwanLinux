@@ -4,7 +4,7 @@ Black Swan Linux is an experimental desktop Linux distribution for experienced u
 
 ## Goals
 
-- A minimal desktop with wallpaper, one floating taskbar and conventional overlapping windows.
+- A minimal desktop with wallpaper, a taskbar and conventional overlapping windows. The implemented shell now supports Compact, Full Width and Floating Islands arrangements.
 - A live taskbar whose default entry is a miniature of the application's window.
 - Services, a single interface for launching, inspecting and managing software.
 - Existing Linux applications that work without knowing about Black Swan.

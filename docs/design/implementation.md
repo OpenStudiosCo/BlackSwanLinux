@@ -1,6 +1,6 @@
 # Production implementation
 
-This page records how Cygnet v0.2 is applied to the production Qt/QML desktop. Production behaviour, tests and public screenshots remain independently documented. Public screenshots stay unchanged until the new appearance has been reviewed.
+This page records how Cygnet v0.2 is applied to the production Qt/QML desktop. Production behaviour, tests and public screenshots remain independently documented. The current public set is listed in [docs/screenshots/README.md](../screenshots/README.md).
 
 ## Current foundation
 
@@ -18,15 +18,15 @@ The selected synthesis provides Dark and Light token sets, DM Sans, Bodoni Moda,
 
 ## M3.9 interaction
 
-The taskbar remains a floating swan surface. Show Desktop is a narrow control at the far right, using the existing Breeze `dashboard-show` icon. Manual stacks keep the live-preview language and add a count badge. Expanded stacks reuse the same preview cells above the taskbar. Public screenshots stay unchanged until this appearance is reviewed.
+The taskbar remains a swan surface. Show Desktop is a narrow control at the far right, using the existing Breeze `dashboard-show` icon. Manual stacks keep the live-preview language and add a count badge. Expanded stacks reuse the same preview cells above the taskbar.
 
 ## M3.9.2 taskbar composition
 
-The Services launcher, live previews and System controls share one height-driven metrics system. Compact remains the default floating dock. Full Width and Floating Islands are optional arrangements. Public screenshots stay unchanged until this appearance is reviewed.
+The Services launcher, live previews and System controls share one height-driven metrics system. Compact remains the default floating dock. Full Width and Floating Islands are optional arrangements.
 
 ## M3.9.1 stack corrections
 
-An expanded manual stack keeps its taskbar anchor, count and neighbouring positions. The flyout sits above that anchor. Overlapping surface edges mark a group without decorative graphics. Public screenshots stay unchanged until this appearance is reviewed.
+An expanded manual stack keeps its taskbar anchor, count and neighbouring positions. The flyout sits above that anchor. Overlapping surface edges mark a group without decorative graphics.
 
 ## Implemented work
 
@@ -39,7 +39,7 @@ An expanded manual stack keeps its taskbar anchor, count and neighbouring positi
 ## Remaining integration
 
 - Native Kate, Dolphin, Konsole and System Settings windows keep Breeze decorations and palettes. Black Swan identity has to survive mixed native windows.
-- Public production screenshots in `docs/screenshots/` show the reviewed M3.6.1 appearance.
+- Public production screenshots in `docs/screenshots/` show the current M3.9.2 desktop, promoted during M3.9.3.
 - Konsole keeps its own profile colours. Wallpaper is a separate Settings panel. Appearance at 1280×720 still scrolls when the remaining controls exceed the manager height. Large fonts can clip native application chrome.
 - App history and Inspect remain deferred. M3.8 adds Services relationships as preparation for Inspect.
 - The production default remains Compact at 136 px because live window previews need that height. Small, Medium, Large and Spacious presets are selectable.

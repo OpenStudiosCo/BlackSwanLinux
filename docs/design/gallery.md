@@ -56,4 +56,4 @@ These captures show [Cygnet Studies](../../prototypes/desktop/Cygnet-Studies.htm
 
 ![Afterglow Services Overview](../screenshots/prototypes/studies/afterglow-services-overview.png)
 
-Production screenshots remain in [`docs/screenshots/`](../screenshots/) under the stable names listed in [screenshot maintenance](../development/environment.md#screenshots).
+Production screenshots remain in [`docs/screenshots/`](../screenshots/). The current public set is listed in [docs/screenshots/README.md](../screenshots/README.md).

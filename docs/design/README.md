@@ -2,7 +2,7 @@
 
 Black Swan’s visual identity is represented by [Cygnet v0.2](../../prototypes/desktop/Cygnet-v0.2.html), the selected synthesis of Study 04. Interaction behaviour remains grounded in [Cygnet v0.1](<../../prototypes/desktop/Cygnet v0.1.html>). The historical Still Water, Metropolis and Afterglow explorations are recorded in [Cygnet Studies](../../prototypes/desktop/Cygnet-Studies.html). The production desktop is documented independently in the [desktop specification](../specification.md).
 
-This section records design methodology, visual language, assets and the relationship among the prototypes and the running shell. M3.6 applies the Cygnet v0.2 language to the production desktop. M3.6.1 refines that production appearance. M3.6.2 keeps that appearance and publishes the approved production screenshots in `docs/screenshots/`.
+This section records design methodology, visual language, assets and the relationship among the prototypes and the running shell. M3.6 applies the Cygnet v0.2 language to the production desktop. M3.6.1 refines that production appearance. Later milestones keep that identity while adding taskbar organisation and composition. Current public production screenshots are listed in [docs/screenshots/README.md](../screenshots/README.md).
 
 The central philosophy remains:
 

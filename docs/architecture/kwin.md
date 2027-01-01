@@ -1,5 +1,7 @@
 # Candidate B: KDE Plasma and KWin
 
+**Historical candidate study.** The current production desktop is an independent Qt/QML shell on KWin without `plasmashell`. This note records the earlier Plasma-applet investigation and is not the current architecture decision.
+
 KWin composites and manages windows. `plasmashell` hosts the desktop, panels and applets in a separate process. Black Swan would start as a QML Plasma applet in a floating panel and could grow into its own containments or a replacement `Plasma/Shell` package.
 
 Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md](enlightenment.md#verdict-legend). Findings come from source, packaging and single nested runs of the shared [sandbox](../../tools/README.md) on KWin 6.8.4. The M3 applet in [`experiments/kwin`](../../experiments/kwin) is assessed in [live-previews.md](live-previews.md).

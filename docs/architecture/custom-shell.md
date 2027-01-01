@@ -1,5 +1,7 @@
 # Candidate C: Independent desktop shell
 
+**Historical candidate study, later selected.** The production desktop is now the Qt/QML shell on KWin. This note records the original C investigation. Current behaviour is in [specification.md](../specification.md) and [desktop-capabilities.md](desktop-capabilities.md).
+
 An independent shell would own the wallpaper, taskbar and Services as a client of an existing compositor. Black Swan would write the shell and leave window management and compositing to upstream.
 
 Researched on 29 December 2026. Verdicts follow the [legend in enlightenment.md](enlightenment.md#verdict-legend). Package and activity data are in [upstream.json](../../tools/inventory/upstream.json).

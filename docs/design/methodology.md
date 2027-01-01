@@ -12,7 +12,7 @@ This page is a design case study. It records principles, influences, the histori
 
 ### A tranquil desktop when idle
 
-At rest the screen should be quiet: wallpaper, one floating taskbar and little chrome. The selected synthesis keeps photography and live windows in the foreground and leaves unused desktop as interval.
+At rest the screen should be quiet: wallpaper, a restrained taskbar and little chrome. The selected synthesis keeps photography and live windows in the foreground and leaves unused desktop as interval. Production later added Full Width and Floating Islands arrangements without changing that visual aim.
 
 ### A clear working environment
 

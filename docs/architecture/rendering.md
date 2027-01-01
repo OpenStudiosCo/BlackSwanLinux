@@ -1,5 +1,7 @@
 # Rendering architecture
 
+**Historical investigation.** This note records the M3.1 preview-path study. The current production desktop is the standalone Qt/QML shell on KWin with PipeWire previews. Later scheduling and presentation work is in [scheduling.md](scheduling.md) and [specification.md](../specification.md).
+
 This document examines how Black Swan can show one application surface in several places at once: the desktop window, a taskbar miniature, an overview and a switcher. It records the M3.1 investigation of compositor-native previews in KWin. Presentation design is in [presentation.md](presentation.md) and the earlier capture study is in [live-previews.md](live-previews.md).
 
 Source references use KWin 6.6.7, the Ubuntu 26.04 version, unless noted. Measurements were taken on 29 December 2026 in 1280x720 nested KWin 6.8.4 sessions on the [development workstation](../development/environment.md), an NVIDIA RTX 3080 system. No result here was measured on Ubuntu 26.04, AMD or Intel graphics.
@@ -475,7 +477,7 @@ C++ and QML remain the experiment default. Rust services over D-Bus are the lowe
 
 ## Decision
 
-Keep the standalone Qt Quick shell on KWin with PipeWire previews as the provisional production architecture. M3.2 continued on that path, and its scheduling results are in [scheduling.md](scheduling.md).
+M3.1 recommended the standalone Qt Quick shell on KWin with PipeWire previews. That path became the production architecture. M3.2 continued on it, and its scheduling results are in [scheduling.md](scheduling.md).
 
 Both native probes exceeded the 50% investigation target at 10 and 20 windows. That target was treated as a prompt for examination, and the wider trade-offs favour remaining with C for now:
 

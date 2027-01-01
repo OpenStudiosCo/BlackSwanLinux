@@ -1,5 +1,7 @@
 # Candidate A: Enlightenment
 
+**Historical candidate study.** Enlightenment is paused. The current production desktop is an independent Qt/QML shell on KWin. This note remains a research record.
+
 Enlightenment is a complete stacking desktop that runs window management, compositing and shell components in one process. Black Swan would be a native C module inside that process, reusing its in-compositor window mirrors.
 
 Researched on 29 December 2026. Screening findings come from source, packaging and nested runs of the shared [sandbox](../../tools/README.md). The M3 preview module in [`experiments/enlightenment`](../../experiments/enlightenment) was run on 0.28.0; results are in [live-previews.md](live-previews.md).

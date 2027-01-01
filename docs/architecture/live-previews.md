@@ -1,5 +1,7 @@
 # Live window previews (M3)
 
+**Historical experiment.** M3 compared preview implementations on Enlightenment, Plasma and an independent KWin shell. The current capture path is the production shell described in [scheduling.md](scheduling.md) and [specification.md](../specification.md).
+
 M3 implemented a minimal taskbar of persistent previews of real application windows on each candidate. The interaction follows the [Cygnet prototype](<../../prototypes/desktop/Cygnet v0.1.html>); appearance was secondary.
 
 Experiments ran on 29 December 2026 in 1280x720 nested sessions on the [development workstation](../development/environment.md) with Enlightenment 0.28.0, KWin and Plasma 6.8.4 and Qt 6.12.1. Nothing here was run on Ubuntu 26.04. Launch instructions are in [experiments/M3.md](../../experiments/M3.md) and raw results in [experiments/m3-results](../../experiments/m3-results).

@@ -42,7 +42,7 @@ Cygnet v0.2 is the visual reference. It is not a replacement for v0.1 as the fun
 
 The production desktop is the Qt 6 and QML shell in [PresentationShell.qml](../../src/shell/PresentationShell.qml). Its current capabilities and limitations are documented independently of the prototypes. Implemented and tested behaviour must be preserved until a later decision changes it.
 
-Public product screenshots in `docs/screenshots/` show the reviewed production appearance. Selected-prototype screenshots live in `docs/screenshots/prototypes/`. Historical study screenshots live in `docs/screenshots/prototypes/studies/`. Neither set replaces the production files.
+Public product screenshots in `docs/screenshots/` show the current production appearance. Selected-prototype screenshots live in `docs/screenshots/prototypes/`. Historical study screenshots live in `docs/screenshots/prototypes/studies/`. Neither set replaces the production files.
 
 ## Services
 

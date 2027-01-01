@@ -1,5 +1,7 @@
 # Preview scheduling
 
+The current presentation shell reuses this scheduler and capture controller. Historical `ScheduledShell.qml` remains a reference. Some component names below belong to the M3.2 experiment.
+
 M3.2 gives the standalone shell control over when each window preview is captured. The shell decides whether capture is allowed, chooses a capture policy for every window within a shared frame budget and runs the capture lifecycle itself. The test harness only observes the result and sets policy inputs.
 
 The implementation is in [src](../../src). [ScheduledShell.qml](../../src/shell/ScheduledShell.qml) is the scheduled taskbar. The original `Shell.qml` is unchanged and remains the baseline. The current [presentation shell](presentation.md) reuses the same scheduler and capture controller, and `m341.py capture` runs these checks on it. `ScheduledShell.qml` is kept as a historical reference.
