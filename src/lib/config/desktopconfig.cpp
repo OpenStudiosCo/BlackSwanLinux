@@ -107,6 +107,15 @@ QString DesktopConfig::normalizeTaskbarLayout(const QString &value)
     return {};
 }
 
+QString DesktopConfig::normalizeTaskbarComposition(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("compact") || name == QLatin1String("full-width")
+        || name == QLatin1String("floating-islands"))
+        return name;
+    return {};
+}
+
 void DesktopConfig::setPath(const QString &path)
 {
     m_path = path;
@@ -172,7 +181,7 @@ void DesktopConfig::setAnimations(bool value)
 
 void DesktopConfig::setTaskbarHeight(int value)
 {
-    value = qBound(96, value, 220);
+    value = qBound(72, value, 220);
     if (value == m_taskbarHeight)
         return;
     m_taskbarHeight = value;
@@ -215,6 +224,10 @@ void DesktopConfig::setTaskbarFloating(bool value)
     if (value == m_taskbarFloating)
         return;
     m_taskbarFloating = value;
+    if (!value)
+        m_taskbarComposition = QStringLiteral("full-width");
+    else if (m_taskbarComposition == QLatin1String("full-width"))
+        m_taskbarComposition = QStringLiteral("compact");
     save();
     emit changed();
 }
@@ -263,6 +276,17 @@ void DesktopConfig::setTaskbarLayout(const QString &value)
     if (name.isEmpty() || name == m_taskbarLayout)
         return;
     m_taskbarLayout = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarComposition(const QString &value)
+{
+    const QString name = normalizeTaskbarComposition(value);
+    if (name.isEmpty() || name == m_taskbarComposition)
+        return;
+    m_taskbarComposition = name;
+    m_taskbarFloating = name != QLatin1String("full-width");
     save();
     emit changed();
 }
@@ -330,6 +354,7 @@ void DesktopConfig::resetAppearance()
     m_previewPadding = 4;
     m_cellSpacing = 4;
     m_taskbarLayout = QStringLiteral("flat");
+    m_taskbarComposition = QStringLiteral("compact");
 }
 
 bool DesktopConfig::reload()
@@ -368,6 +393,8 @@ bool DesktopConfig::parse(const QString &text)
 {
     QString section;
     QString appId;
+    bool compositionSeen = false;
+    bool floatingSeen = false;
     const QStringList lines = text.split(QLatin1Char('\n'));
     auto extraFor = [&](const QString &raw) {
         if (section == QLatin1String("presentation"))
@@ -467,16 +494,24 @@ bool DesktopConfig::parse(const QString &text)
         }
         if (section == QLatin1String("taskbar")) {
             bool ok = true;
-            if (key == QLatin1String("height"))
-                m_taskbarHeight = qBound(96, value.toInt(&ok), 220);
-            else if (key == QLatin1String("radius"))
+            if (key == QLatin1String("height")) {
+                const int parsed = value.toInt(&ok);
+                m_taskbarHeight = ok ? qBound(72, parsed, 220) : 136;
+                ok = true;
+            } else if (key == QLatin1String("radius"))
                 m_taskbarRadius = qBound(0, value.toInt(&ok), 28);
             else if (key == QLatin1String("opacity"))
                 m_taskbarOpacity = qBound(0.45, value.toDouble(&ok), 1.0);
             else if (key == QLatin1String("margin"))
                 m_taskbarMargin = qBound(0, value.toInt(&ok), 32);
-            else if (key == QLatin1String("floating"))
+            else if (key == QLatin1String("floating")) {
                 m_taskbarFloating = parseBool(value, &ok);
+                floatingSeen = ok;
+            } else if (key == QLatin1String("composition")) {
+                const QString name = normalizeTaskbarComposition(value);
+                m_taskbarComposition = name.isEmpty() ? QStringLiteral("compact") : name;
+                compositionSeen = true;
+            }
             else if (key == QLatin1String("overlays"))
                 m_overlayControls = parseBool(value, &ok);
             else if (key == QLatin1String("clock"))
@@ -518,6 +553,11 @@ bool DesktopConfig::parse(const QString &text)
         }
         m_unknown << raw;
     }
+    if (compositionSeen) {
+        m_taskbarFloating = m_taskbarComposition != QLatin1String("full-width");
+    } else if (floatingSeen && !m_taskbarFloating) {
+        m_taskbarComposition = QStringLiteral("full-width");
+    }
     return true;
 }
 
@@ -552,6 +592,7 @@ QString DesktopConfig::serialize() const
     out << "preview_padding = " << m_previewPadding << "\n";
     out << "cell_spacing = " << m_cellSpacing << "\n";
     out << "layout = " << quote(m_taskbarLayout) << "\n";
+    out << "composition = " << quote(m_taskbarComposition) << "\n";
     for (const QString &extra : m_taskbarExtra)
         out << extra << "\n";
     QStringList ids = m_apps.keys();

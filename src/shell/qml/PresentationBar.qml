@@ -212,6 +212,7 @@ ScheduledBar {
             else if (id === "treatment") bar.servicesHost.desktopConfig.treatment = arg
             else if (id === "height") bar.servicesHost.desktopConfig.taskbarHeight = parseInt(arg)
             else if (id === "layout") bar.servicesHost.desktopConfig.taskbarLayout = arg
+            else if (id === "composition") bar.servicesHost.desktopConfig.taskbarComposition = arg
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
             var desktopMenu = bar.servicesHost.desktopSurface.desktopMenu
             var menuScreen = []
@@ -221,7 +222,9 @@ ScheduledBar {
             }
             return { ok: true, menu: desktopMenu.visible, menu_screen: menuScreen,
                      treatment: bar.servicesHost.desktopConfig.treatment,
-                     height: bar.servicesHost.desktopConfig.taskbarHeight }
+                     height: bar.servicesHost.desktopConfig.taskbarHeight,
+                     composition: bar.servicesHost.desktopConfig.taskbarComposition,
+                     layout: bar.servicesHost.desktopConfig.taskbarLayout }
         case "launch":
             if (!bar.servicesHost || !bar.servicesHost.launchOperation)
                 return { ok: false, error: "launch unavailable" }

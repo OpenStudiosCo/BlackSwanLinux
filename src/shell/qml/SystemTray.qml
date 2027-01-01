@@ -2,12 +2,18 @@ import QtQuick
 import QtQuick.Controls
 import "../../platform/kde/theme"
 
-// Fixed tray on the right of the floating taskbar.
+// System region: tray items, status, clock, date and settings.
 Item {
     id: tray
 
     required property var session
     property var look: null
+    property int clockPx: 18
+    property int datePx: 11
+    property int iconPx: 20
+    property int hitPx: 28
+    property int clockMinWidth: 72
+    property bool twoRow: false
     signal quickRequested()
     signal configRequested()
     signal itemActivated(string id)
@@ -37,8 +43,9 @@ Item {
                                           : power.percentage <= 40 ? "battery-low"
                                           : power.percentage <= 70 ? "battery-good" : "battery-full"
 
-    implicitWidth: row.implicitWidth
-    implicitHeight: parent ? Math.max(72, parent.height - 8) : 116
+    implicitWidth: twoRow ? Math.max(clock.implicitWidth, statusRow.implicitWidth)
+                          : row.implicitWidth
+    implicitHeight: parent ? parent.height : Math.max(hitPx, clockPx + datePx + 8)
     width: implicitWidth
     height: implicitHeight
     property string itemTip: ""
@@ -60,17 +67,21 @@ Item {
 
     function state() {
         var itemRects = []
-        for (var i = 0; i < itemRepeater.count; i++) {
-            var child = itemRepeater.itemAt(i)
+        var repeater = tray.twoRow ? stackedItems : itemRepeater
+        for (var i = 0; i < repeater.count; i++) {
+            var child = repeater.itemAt(i)
             if (child && child.itemId)
                 itemRects.push({ id: child.itemId, title: child.itemTitle, status: child.itemStatus,
                                  rect: tray.rectOf(child) })
         }
+        var clockItem = tray.twoRow ? stacked.children[1] : clock
+        var settingsItem = tray.twoRow ? statusRow.children[0] : settingsButton
+        var indicatorsItem = tray.twoRow ? statusRow.children[statusRow.children.length - 1] : indicators
         return {
             rect: tray.rectOf(tray),
-            clock: tray.rectOf(clock),
-            indicators: tray.rectOf(indicators),
-            settings: tray.rectOf(settingsButton),
+            clock: tray.rectOf(clockItem),
+            indicators: tray.rectOf(indicatorsItem),
+            settings: tray.rectOf(settingsItem),
             items: itemRects,
             overflow: host ? host.overflowCount : 0,
             time: session.timeText,
@@ -85,16 +96,67 @@ Item {
         }
     }
 
+    component TrayIconButton: Rectangle {
+        id: iconButton
+        property string itemId: ""
+        property string itemTitle: ""
+        property string itemStatus: ""
+        property var entry: null
+        width: tray.hitPx
+        height: tray.hitPx
+        radius: 4
+        color: itemPointer.containsMouse || activeFocus ? Theme.controlHover : "transparent"
+        border.width: itemStatus === "NeedsAttention" ? 1 : 0
+        border.color: Theme.warning
+        activeFocusOnTab: true
+        ThemeIcon {
+            anchors.centerIn: parent
+            width: tray.iconPx
+            height: tray.iconPx
+            source: iconButton.entry && iconButton.entry.icon ? iconButton.entry.icon : "application-x-executable"
+        }
+        MouseArea {
+            id: itemPointer
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+            onClicked: function(mouse) {
+                if (mouse.button === Qt.RightButton)
+                    tray.itemMenu(iconButton.itemId)
+                else if (mouse.button === Qt.MiddleButton)
+                    tray.itemSecondary(iconButton.itemId)
+                else
+                    tray.itemActivated(iconButton.itemId)
+            }
+        }
+        HoverHandler {
+            onHoveredChanged: {
+                if (hovered) tray.showItemTip(iconButton.entry && iconButton.entry.tooltip ? iconButton.entry.tooltip : iconButton.itemTitle, iconButton)
+                else tray.hideItemTip()
+            }
+        }
+        Keys.onPressed: function(event) {
+            if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
+                tray.itemActivated(iconButton.itemId)
+                event.accepted = true
+            } else if (event.key === Qt.Key_Menu) {
+                tray.itemMenu(iconButton.itemId)
+                event.accepted = true
+            }
+        }
+    }
+
     Row {
         id: row
+        visible: !tray.twoRow
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 8
-        height: 48
+        spacing: 6
+        height: parent.height
 
         Rectangle {
             id: settingsButton
-            width: 28
-            height: 48
+            width: tray.hitPx
+            height: parent.height
             radius: 4
             color: settingsPointer.containsMouse || settingsButton.activeFocus ? Theme.controlHover : "transparent"
             border.width: settingsButton.activeFocus ? 1 : 0
@@ -104,8 +166,8 @@ Item {
             Accessible.name: "Taskbar settings"
             ThemeIcon {
                 anchors.centerIn: parent
-                width: 16
-                height: 16
+                width: tray.iconPx
+                height: tray.iconPx
                 control: "configure"
             }
             MouseArea {
@@ -128,58 +190,19 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             Repeater {
                 id: itemRepeater
-                model: tray.visibleItems
-                Rectangle {
+                model: tray.twoRow ? 0 : tray.visibleItems
+                TrayIconButton {
                     required property int index
-                    readonly property var entry: tray.items[index]
-                    readonly property string itemId: entry ? entry.id : ""
-                    readonly property string itemTitle: entry ? entry.title : ""
-                    readonly property string itemStatus: entry ? entry.status : ""
-                    width: 24
-                    height: 24
-                    radius: 3
-                    color: itemPointer.containsMouse || activeFocus ? Theme.controlHover : "transparent"
-                    border.width: itemStatus === "NeedsAttention" ? 1 : 0
-                    border.color: Theme.warning
-                    activeFocusOnTab: true
-                    ThemeIcon {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        source: parent.entry && parent.entry.icon ? parent.entry.icon : "application-x-executable"
-                    }
-                    MouseArea {
-                        id: itemPointer
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-                        onClicked: function(mouse) {
-                            if (mouse.button === Qt.RightButton) tray.itemMenu(parent.itemId)
-                            else if (mouse.button === Qt.MiddleButton) tray.itemSecondary(parent.itemId)
-                            else tray.itemActivated(parent.itemId)
-                        }
-                    }
-                    HoverHandler {
-                        onHoveredChanged: {
-                            if (hovered) tray.showItemTip(parent.entry && parent.entry.tooltip ? parent.entry.tooltip : parent.itemTitle, parent)
-                            else tray.hideItemTip()
-                        }
-                    }
-                    Keys.onPressed: function(event) {
-                        if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
-                            tray.itemActivated(itemId)
-                            event.accepted = true
-                        } else if (event.key === Qt.Key_Menu) {
-                            tray.itemMenu(itemId)
-                            event.accepted = true
-                        }
-                    }
+                    entry: tray.items[index]
+                    itemId: entry ? entry.id : ""
+                    itemTitle: entry ? entry.title : ""
+                    itemStatus: entry ? entry.status : ""
                 }
             }
             Rectangle {
-                visible: tray.host && tray.host.overflowCount > 0
-                width: visible ? 24 : 0
-                height: 24
+                visible: tray.host && tray.host.overflowCount > 0 && !tray.twoRow
+                width: visible ? tray.hitPx : 0
+                height: tray.hitPx
                 radius: 3
                 color: Theme.control
                 Text {
@@ -197,8 +220,8 @@ Item {
 
         Rectangle {
             id: indicators
-            width: 40
-            height: 48
+            width: Math.max(tray.hitPx + 8, tray.iconPx * 2 + 10)
+            height: parent.height
             radius: 4
             color: indicatorPointer.containsMouse || indicators.activeFocus ? Theme.controlHover : "transparent"
             border.width: indicators.activeFocus ? 1 : 0
@@ -210,10 +233,10 @@ Item {
                 anchors.centerIn: parent
                 columns: 2
                 spacing: 2
-                ThemeIcon { width: 16; height: 16; control: tray.networkIcon; opacity: tray.network && tray.network.available ? 1 : 0.45 }
-                ThemeIcon { width: 16; height: 16; control: tray.audioIcon; opacity: tray.audio && tray.audio.available ? 1 : 0.45 }
-                ThemeIcon { width: 16; height: 16; control: tray.batteryIcon; visible: tray.batteryShown }
-                ThemeIcon { width: 16; height: 16; control: "go-down"; opacity: 0.8 }
+                ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: tray.networkIcon; opacity: tray.network && tray.network.available ? 1 : 0.45 }
+                ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: tray.audioIcon; opacity: tray.audio && tray.audio.available ? 1 : 0.45 }
+                ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: tray.batteryIcon; visible: tray.batteryShown }
+                ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: "go-down"; opacity: 0.8 }
             }
             MouseArea {
                 id: indicatorPointer
@@ -231,8 +254,8 @@ Item {
 
         Rectangle {
             id: clock
-            width: Math.max(64, clockColumn.implicitWidth + 10)
-            height: 48
+            width: Math.max(tray.clockMinWidth, clockColumn.implicitWidth + 12)
+            height: parent.height
             radius: tray.look && tray.look.treatment === "classic" ? 0 : 4
             color: clockPointer.containsMouse || clock.activeFocus ? Theme.controlHover : "transparent"
             border.width: clock.activeFocus ? 1 : 0
@@ -248,13 +271,18 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: session.timeText
                     color: Theme.text
-                    font: tray.look && tray.look.swan ? Theme.monoFont : Theme.text13
+                    font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
+                                    pixelSize: Theme.size(tray.clockPx) })
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: session.dateText
                     color: Theme.textMuted
-                    font: tray.look && tray.look.swan ? Theme.monoSmall : Theme.text10
+                    font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
+                                    pixelSize: Theme.size(tray.datePx) })
+                    elide: Text.ElideRight
+                    width: Math.min(implicitWidth, tray.clockMinWidth + 24)
+                    horizontalAlignment: Text.AlignHCenter
                 }
             }
             MouseArea {
@@ -268,6 +296,119 @@ Item {
                     tray.quickRequested()
                     event.accepted = true
                 }
+            }
+        }
+    }
+
+    Column {
+        id: stacked
+        visible: tray.twoRow
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.horizontalCenter: parent.horizontalCenter
+        spacing: 2
+
+        Row {
+            id: statusRow
+            spacing: 4
+            anchors.horizontalCenter: parent.horizontalCenter
+            Rectangle {
+                width: tray.hitPx
+                height: tray.hitPx
+                radius: 4
+                color: stackedSettingsPointer.containsMouse ? Theme.controlHover : "transparent"
+                ThemeIcon {
+                    anchors.centerIn: parent
+                    width: tray.iconPx
+                    height: tray.iconPx
+                    control: "configure"
+                }
+                MouseArea {
+                    id: stackedSettingsPointer
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: tray.configRequested()
+                }
+            }
+            Repeater {
+                id: stackedItems
+                model: tray.twoRow ? tray.visibleItems : 0
+                TrayIconButton {
+                    required property int index
+                    entry: tray.items[index]
+                    itemId: entry ? entry.id : ""
+                    itemTitle: entry ? entry.title : ""
+                    itemStatus: entry ? entry.status : ""
+                }
+            }
+            Rectangle {
+                visible: tray.host && tray.host.overflowCount > 0 && tray.twoRow
+                width: visible ? tray.hitPx : 0
+                height: tray.hitPx
+                radius: 3
+                color: Theme.control
+                Text {
+                    anchors.centerIn: parent
+                    text: "+" + tray.host.overflowCount
+                    color: Theme.controlText
+                    font: Theme.text10
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: tray.quickRequested()
+                }
+            }
+            Rectangle {
+                width: Math.max(tray.hitPx + 8, tray.iconPx * 2 + 10)
+                height: tray.hitPx
+                radius: 4
+                color: stackedIndicatorPointer.containsMouse ? Theme.controlHover : "transparent"
+                Grid {
+                    anchors.centerIn: parent
+                    columns: 2
+                    spacing: 2
+                    ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: tray.networkIcon; opacity: tray.network && tray.network.available ? 1 : 0.45 }
+                    ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: tray.audioIcon; opacity: tray.audio && tray.audio.available ? 1 : 0.45 }
+                    ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: tray.batteryIcon; visible: tray.batteryShown }
+                    ThemeIcon { width: tray.iconPx; height: tray.iconPx; control: "go-down"; opacity: 0.8 }
+                }
+                MouseArea {
+                    id: stackedIndicatorPointer
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: tray.quickRequested()
+                }
+            }
+        }
+
+        Rectangle {
+            width: Math.max(tray.clockMinWidth, stackedClock.implicitWidth + 12)
+            height: tray.clockPx + tray.datePx + 6
+            anchors.horizontalCenter: parent.horizontalCenter
+            radius: 4
+            color: stackedClockPointer.containsMouse ? Theme.controlHover : "transparent"
+            Column {
+                id: stackedClock
+                anchors.centerIn: parent
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: session.timeText
+                    color: Theme.text
+                    font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
+                                    pixelSize: Theme.size(tray.clockPx) })
+                }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: session.dateText
+                    color: Theme.textMuted
+                    font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
+                                    pixelSize: Theme.size(tray.datePx) })
+                }
+            }
+            MouseArea {
+                id: stackedClockPointer
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: tray.quickRequested()
             }
         }
     }
@@ -295,17 +436,15 @@ Item {
         }
     }
 
-    // The closed taskbar window is only 136 px tall, so a Qt ToolTip popup lands
-    // on the clock and eats the click. Draw a mouse-transparent label instead.
     Rectangle {
         id: clockTip
-        visible: clockPointer.containsMouse
+        visible: (clockPointer.containsMouse || stackedClockPointer.containsMouse)
         enabled: false
         z: 20
-        readonly property point clockAt: clock.mapToItem(tray, 0, 0)
+        readonly property point clockAt: (tray.twoRow ? stacked : clock).mapToItem(tray, 0, 0)
         width: clockTipText.implicitWidth + 12
         height: clockTipText.implicitHeight + 8
-        x: Math.max(0, Math.min(tray.width - width, clockAt.x + clock.width - width))
+        x: Math.max(0, Math.min(tray.width - width, clockAt.x + (tray.twoRow ? stacked.width : clock.width) - width))
         y: clockAt.y - height - 4
         radius: 4
         color: Theme.surface

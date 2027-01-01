@@ -62,3 +62,7 @@ tools/scenario.py kwin media
 `m3.py` builds and runs the live window preview experiments in this sandbox. See [experiments/M3.md](../experiments/M3.md).
 
 `results.py` keeps result copies out of the recorded baselines and refuses to replace an existing result.
+
+## Desktop showcase
+
+[`desktop-showcase/run.py`](desktop-showcase/run.py) captures nested desktop configurations, rebuilds a local comparison gallery and can leave a selected review session running. See [desktop-showcase/README.md](desktop-showcase/README.md).

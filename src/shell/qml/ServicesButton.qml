@@ -8,6 +8,8 @@ Rectangle {
     property bool open: false
     property var theme: null
     property var look: null
+    property int iconSize: 18
+    property bool showLabel: false
     signal toggled()
 
     width: 48
@@ -45,15 +47,22 @@ Rectangle {
 
     Column {
         anchors.centerIn: parent
-        spacing: 5
+        spacing: Math.max(4, Math.round(button.iconSize * 0.22))
         Repeater {
             model: 3
             Rectangle {
-                width: 18
-                height: 2
+                width: button.iconSize
+                height: Math.max(2, Math.round(button.iconSize / 9))
                 radius: 1
                 color: button.theme ? button.theme.controlText : "#e6e6ea"
             }
+        }
+        Text {
+            visible: button.showLabel
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: "Services"
+            color: button.theme ? button.theme.text : "#e6e6ea"
+            font: Theme.text10
         }
     }
 

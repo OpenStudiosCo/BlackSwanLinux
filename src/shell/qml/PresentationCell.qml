@@ -697,7 +697,7 @@ Rectangle {
         }
         // Layer-shell windows report x/y as 0. Convert the window-local menu
         // rectangle to output coordinates from the current output and surface size.
-        var originX = w ? Math.max(0, (cell.Screen.width - w.width) / 2) : 0
+        var originX = w ? (Math.abs(w.width - cell.Screen.width) < 1.5 ? 0 : Math.max(0, (cell.Screen.width - w.width) / 2)) : 0
         var originY = w ? Math.max(0, cell.Screen.height - w.height) : 0
         return { open: m.visible, rect: [at.x, at.y, m.width, m.height], window: w ? [w.width, w.height] : [],
                  screen: [originX + at.x, originY + at.y, m.width, m.height],

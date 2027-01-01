@@ -190,6 +190,36 @@ private Q_SLOTS:
         fallback.restoreDefaults();
         QCOMPARE(fallback.taskbarLayout(), QStringLiteral("flat"));
     }
+
+    void persistsCompositionAndFallsBackFromInvalidValues()
+    {
+        QFile::remove(path());
+        DesktopConfig config;
+        config.setPath(path());
+        config.setTaskbarComposition(QStringLiteral("floating-islands"));
+        config.setTaskbarHeight(104);
+        DesktopConfig again;
+        again.setPath(path());
+        QVERIFY(again.loaded());
+        QCOMPARE(again.taskbarComposition(), QStringLiteral("floating-islands"));
+        QCOMPARE(again.taskbarHeight(), 104);
+        QCOMPARE(again.taskbarLayout(), QStringLiteral("flat"));
+        write(QStringLiteral("version = 1\n\n[taskbar]\ncomposition = \"dock\"\nheight = 80\nlayout = \"angled\"\n"));
+        DesktopConfig fallback;
+        fallback.setPath(path());
+        QVERIFY(fallback.loaded());
+        QCOMPARE(fallback.taskbarComposition(), QStringLiteral("compact"));
+        QCOMPARE(fallback.taskbarHeight(), 80);
+        QCOMPARE(fallback.taskbarLayout(), QStringLiteral("angled"));
+        write(QStringLiteral("version = 1\n\n[taskbar]\nfloating = false\nheight = 136\n"));
+        DesktopConfig legacy;
+        legacy.setPath(path());
+        QVERIFY(legacy.loaded());
+        QCOMPARE(legacy.taskbarComposition(), QStringLiteral("full-width"));
+        fallback.restoreDefaults();
+        QCOMPARE(fallback.taskbarComposition(), QStringLiteral("compact"));
+        QCOMPARE(fallback.taskbarHeight(), 136);
+    }
 };
 
 QTEST_GUILESS_MAIN(TestConfig)

@@ -11,8 +11,8 @@ Rectangle {
     property var look: null
     signal dismissed()
 
-    implicitWidth: Math.min(Screen.width - 24, Math.max(340, Theme.size(340)))
-    implicitHeight: Math.min(limit > 0 ? limit : 420, column.implicitHeight + 16)
+    implicitWidth: Math.min(Screen.width - 24, Math.max(360, Theme.size(360)))
+    implicitHeight: Math.min(limit > 0 ? limit : 480, column.implicitHeight + 16)
     width: implicitWidth
     height: implicitHeight
     property real limit: 0
@@ -31,6 +31,19 @@ Rectangle {
     }
     clip: true
     focus: true
+
+    function compositionIndex() {
+        var value = config ? config.taskbarComposition : "compact"
+        return value === "full-width" ? 1 : value === "floating-islands" ? 2 : 0
+    }
+
+    function heightIndex() {
+        var value = config ? config.taskbarHeight : 136
+        if (value <= 92) return 0
+        if (value <= 120) return 1
+        if (value <= 152) return 2
+        return 3
+    }
 
     function state() {
         var at = panel.mapToItem(null, 0, 0)
@@ -69,7 +82,115 @@ Rectangle {
             }
 
             Text {
-                text: "Preview layout"
+                text: "Arrangement"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                text: "Compact keeps a content-sized dock. Full Width spans the screen. Floating Islands separate Services, tasks and system controls."
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            Row {
+                spacing: 8
+                Repeater {
+                    model: [
+                        { id: "compact", label: "Compact" },
+                        { id: "full-width", label: "Full Width" },
+                        { id: "floating-islands", label: "Islands" }
+                    ]
+                    Rectangle {
+                        required property var modelData
+                        width: 72
+                        height: 36
+                        radius: 4
+                        color: previewPointer.containsMouse ? Theme.controlHover : Theme.control
+                        border.width: config && config.taskbarComposition === modelData.id ? 2 : 1
+                        border.color: config && config.taskbarComposition === modelData.id ? Theme.accent : Theme.separator
+                        Item {
+                            anchors.fill: parent
+                            anchors.margins: 8
+                            Rectangle {
+                                visible: modelData.id !== "floating-islands"
+                                anchors.bottom: parent.bottom
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                width: modelData.id === "full-width" ? parent.width : parent.width * 0.62
+                                height: 8
+                                radius: 2
+                                color: Theme.textMuted
+                            }
+                            Row {
+                                visible: modelData.id === "floating-islands"
+                                anchors.bottom: parent.bottom
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                spacing: 4
+                                Rectangle { width: 10; height: 8; radius: 2; color: Theme.textMuted }
+                                Rectangle { width: 18; height: 8; radius: 2; color: Theme.textMuted }
+                                Rectangle { width: 10; height: 8; radius: 2; color: Theme.textMuted }
+                            }
+                        }
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.top: parent.top
+                            anchors.topMargin: 2
+                            text: modelData.label
+                            color: Theme.controlText
+                            font: Theme.text10
+                        }
+                        MouseArea {
+                            id: previewPointer
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: if (config) config.taskbarComposition = modelData.id
+                        }
+                    }
+                }
+            }
+            ThemeComboBox {
+                id: compositionBox
+                width: parent.width
+                model: ["Compact", "Full Width", "Floating Islands"]
+                currentIndex: panel.compositionIndex()
+                onActivated: if (config) {
+                    config.taskbarComposition = currentIndex === 1 ? "full-width"
+                                                : currentIndex === 2 ? "floating-islands" : "compact"
+                }
+            }
+
+            Text {
+                text: "Size"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                text: "Small 80 px, Medium 104 px, Large 136 px, Spacious 168 px. Size changes launcher, previews, clock and tray together."
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            ThemeComboBox {
+                id: heightBox
+                width: parent.width
+                model: ["Small (80 px)", "Medium (104 px)", "Large (136 px)", "Spacious (168 px)"]
+                currentIndex: panel.heightIndex()
+                onActivated: if (config) {
+                    config.taskbarHeight = currentIndex === 0 ? 80 : currentIndex === 1 ? 104
+                                           : currentIndex === 3 ? 168 : 136
+                }
+            }
+
+            Text {
+                text: "Presentation"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                text: "Flat, Stacked and Angled change how live previews sit in the Tasks region. They do not change arrangement or size."
                 color: Theme.textMuted
                 font: Theme.text10
             }
@@ -97,15 +218,6 @@ Rectangle {
                 onActivated: if (config) config.defaultPresentation = currentText
             }
 
-            Text { text: "Height"; color: Theme.textMuted; font: Theme.text10 }
-            Slider {
-                width: parent.width
-                from: 96
-                to: 180
-                stepSize: 2
-                value: config ? config.taskbarHeight : 136
-                onMoved: if (config) config.taskbarHeight = value
-            }
             Text { text: "Surface opacity"; color: Theme.textMuted; font: Theme.text10 }
             Slider {
                 width: parent.width
@@ -114,11 +226,6 @@ Rectangle {
                 stepSize: 0.05
                 value: config ? config.taskbarOpacity : 1
                 onMoved: if (config) config.taskbarOpacity = value
-            }
-            CheckBox {
-                text: "Floating taskbar"
-                checked: config ? config.taskbarFloating : true
-                onToggled: if (config) config.taskbarFloating = checked
             }
 
             Text {
@@ -189,5 +296,5 @@ Rectangle {
         }
     }
 
-    Component.onCompleted: defaultBox.forceActiveFocus()
+    Component.onCompleted: compositionBox.forceActiveFocus()
 }

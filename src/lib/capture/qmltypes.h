@@ -15,6 +15,7 @@
 #include "relationships.h"
 #include "taskbarlayout.h"
 #include "popupplacement.h"
+#include "taskbarmetrics.h"
 #include "taskbarorganisation.h"
 #include "showdesktop.h"
 #include "themesession.h"
@@ -44,6 +45,7 @@ inline void registerCaptureTypes()
     qmlRegisterType<PresentationWindow>("BlackSwan.Presentation", 1, 0, "PresentationWindow");
     qmlRegisterType<TaskbarLayout>("BlackSwan.Presentation", 1, 0, "TaskbarLayout");
     qmlRegisterType<PopupPlacement>("BlackSwan.Presentation", 1, 0, "PopupPlacement");
+    qmlRegisterType<TaskbarMetrics>("BlackSwan.Presentation", 1, 0, "TaskbarMetrics");
     qmlRegisterType<TaskbarOrganisation>("BlackSwan.Presentation", 1, 0, "TaskbarOrganisation");
     qmlRegisterType<ShowDesktop>("BlackSwan.Session", 1, 0, "ShowDesktop");
     qmlRegisterType<RelationModel>("BlackSwan.Services", 1, 0, "RelationModel");

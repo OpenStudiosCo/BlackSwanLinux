@@ -15,11 +15,15 @@ Window {
 
     property string testHarness: ""
     readonly property int closedHeight: desktopConfig.taskbarHeight
-    readonly property int chromeHeight: Math.max(72, closedHeight - 12)
+    readonly property string composition: desktopConfig.taskbarComposition || "compact"
+    readonly property bool islands: composition === "floating-islands"
+    readonly property bool fullWidth: composition === "full-width"
+    readonly property bool floatingBar: !fullWidth
     property bool servicesOpen: false
     property bool quickOpen: false
     property bool configOpen: false
     property bool managerOpen: false
+    property bool taskbarMenuOpen: false
     readonly property var session: DesktopSession
     readonly property var showDesktopControl: showDesktop
     readonly property var desktopSurface: desktop
@@ -29,7 +33,7 @@ Window {
     visible: true
     flags: Qt.FramelessWindowHint
     color: "transparent"
-    readonly property int expectedWidth: desktopConfig.taskbarFloating ? Screen.width - 24 : Screen.width
+    readonly property int expectedWidth: fullWidth || islands ? Screen.width : Screen.width - 24
     width: expectedWidth
     // A configure sent before an output scale change can leave the old width.
     property int widthRetries: 0
@@ -45,6 +49,43 @@ Window {
     TaskbarOrganisation {
         id: organisation
     }
+
+    TaskbarMetrics {
+        id: metricsEngine
+    }
+
+    readonly property int visibleTaskCount: {
+        var n = 0
+        for (var i = 0; i < bar.cells.length; i++)
+            if (!bar.cells[i].flyoutMember) n++
+        return n
+    }
+
+    readonly property var metrics: metricsEngine.compute({
+        composition: composition,
+        height: closedHeight,
+        screenWidth: Screen.width,
+        screenHeight: Screen.height,
+        margin: desktopConfig.taskbarMargin
+    })
+    readonly property int chromeHeight: metrics.chromeHeight
+    // Keep the bar on the bottom edge when the layer surface grows for menus.
+    readonly property real barY: height - closedHeight + metrics.chromeY
+    readonly property real measuredSystem: tray.implicitWidth + showDesktopButton.width + 8 + debugWidth
+    readonly property real measuredTasks: visibleTaskCount > 0 ? Math.max(48, bar.implicitWidth) : 48
+    // Compact chrome must include both splits and the three region gaps so the
+    // Tasks area can keep bar.implicitWidth without triggering overflow.
+    readonly property real compactChrome: metrics.pad * 2 + metrics.launcher
+        + metrics.spacing * 3 + 2 + measuredSystem
+    readonly property real compactWidth: Math.min(width, Math.max(
+        compactChrome + 48, compactChrome + measuredTasks))
+    readonly property real compactX: Math.max(0, (width - compactWidth) / 2)
+    readonly property real leftIslandWidth: metrics.pad * 2 + metrics.launcher
+    readonly property real rightIslandWidth: metrics.pad * 2 + measuredSystem
+    readonly property real centreIslandWidth: visibleTaskCount > 0
+        ? Math.max(metrics.tasksMin + metrics.pad * 2, bar.implicitWidth + metrics.pad * 2) : 0
+    readonly property var islandPlace: metricsEngine.placeIslands(width, leftIslandWidth, centreIslandWidth,
+                                                                  rightIslandWidth, metrics.edge, metrics.islandGap)
 
     ShowDesktop {
         id: showDesktop
@@ -75,6 +116,8 @@ Window {
             shell.closeTrayMenu()
         if (keep !== "desktop-menu" && overlayMenu.visible)
             overlayMenu.visible = false
+        if (keep !== "taskbar-menu" && shell.taskbarMenuOpen)
+            shell.setTaskbarMenuOpen(false)
     }
 
     function focusDismiss() {
@@ -104,16 +147,19 @@ Window {
         ? Math.min(Screen.height - closedHeight, Math.max(140, Math.ceil(Math.max(bar.menuHeight, 1)) + 16))
         : 0
     readonly property real overlayRoom: bar.menuOpen ? menuRoom
-        : quickOpen ? Math.min(Screen.height - closedHeight, quick.height + 8)
-        : configOpen ? Math.min(Screen.height - closedHeight, taskbarConfig.height + 8)
+        : quickOpen ? Math.min(Screen.height - closedHeight, quick.implicitHeight + 8)
+        : configOpen ? Math.min(Screen.height - closedHeight, taskbarConfig.implicitHeight + 8)
         : trayMenu.visible ? Math.min(Screen.height - closedHeight, trayMenu.height + 8)
         : bar.expandedStack !== "" ? Math.min(Screen.height - closedHeight, stackFlyout.height + 16)
+        : taskbarMenuOpen ? Math.min(Screen.height - closedHeight, taskbarMenu.implicitHeight + 8)
         : 0
     height: closedHeight + overlayRoom
     title: "BlackSwan Taskbar"
 
     LayerShell.Window.layer: LayerShell.Window.LayerTop
-    LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
+    LayerShell.Window.anchors: (fullWidth || islands)
+                               ? (LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight)
+                               : LayerShell.Window.AnchorBottom
     LayerShell.Window.exclusionZone: closedHeight
     LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityOnDemand
     LayerShell.Window.scope: "dock"
@@ -355,6 +401,42 @@ Window {
         }
     }
 
+    function setTaskbarMenuOpen(open) {
+        if (open) {
+            shell.dismissTransient("taskbar-menu")
+            setServicesOpen(false)
+        }
+        taskbarMenuOpen = open
+        taskbarMenu.visible = open
+        if (open) {
+            var host = popupHost()
+            var placed = popupPlacement.contain(host.x + host.width - taskbarMenu.width, host.y - taskbarMenu.height - 8,
+                                                taskbarMenu.width, taskbarMenu.height, shell.width, shell.height, 8)
+            taskbarMenu.x = placed.x
+            taskbarMenu.y = placed.y
+            shell.requestActivate()
+            taskbarMenu.forceActiveFocus()
+        }
+    }
+
+    function refreshInputMask() {
+        var overlays = overlayRoom > 0 || taskbarMenuOpen || managerOpen
+        if (overlays) {
+            metricsEngine.applyInputMask(shell, [])
+            return
+        }
+        var rects = []
+        if (islands) {
+            rects.push([leftIsland.x, leftIsland.y, leftIsland.width, leftIsland.height])
+            if (centreIsland.visible)
+                rects.push([centreIsland.x, centreIsland.y, centreIsland.width, centreIsland.height])
+            rects.push([rightIsland.x, rightIsland.y, rightIsland.width, rightIsland.height])
+        } else {
+            rects.push([chrome.x, chrome.y, chrome.width, chrome.height])
+        }
+        metricsEngine.applyInputMask(shell, rects)
+    }
+
     function configApplications() {
         var ids = []
         var seen = {}
@@ -443,7 +525,26 @@ Window {
         return [at.x, at.y, showDesktopButton.width, showDesktopButton.height]
     }
 
+    function regionRect(item) {
+        if (!item)
+            return []
+        var at = item.mapToItem(null, 0, 0)
+        return [at.x, at.y, item.width, item.height]
+    }
+
+    function chromeRect() {
+        if (islands)
+            return regionRect(centreIsland.visible ? centreIsland : leftIsland)
+        return [chrome.x, chrome.y, chrome.width, chrome.height]
+    }
+
+    function popupHost() {
+        return islands ? systemRegion : chrome
+    }
+
     function outputOrigin() {
+        if (fullWidth || islands)
+            return [0, Math.max(0, Screen.height - height)]
         return [Math.max(0, (Screen.width - width) / 2), Math.max(0, Screen.height - height)]
     }
 
@@ -463,8 +564,16 @@ Window {
             treatment: desktopConfig.treatment,
             taskbar: [shell.width, shell.height],
             origin: shell.outputOrigin(),
-            chrome: [chrome.x, chrome.y, chrome.width, chrome.height],
+            chrome: shell.chromeRect(),
             chrome_color: Theme.rgb(look.chromeBase),
+            composition: composition,
+            height_preset: metrics.preset,
+            metrics: metrics,
+            compact_width: compactWidth,
+            island_place: islandPlace,
+            services_region: shell.regionRect(servicesRegion),
+            tasks_region: shell.regionRect(tasksRegion),
+            system_region: shell.regionRect(systemRegion),
             tray: tray.state().rect,
             show_desktop: shell.showDesktopRect(),
             flyout: shell.flyoutRect(),
@@ -474,8 +583,7 @@ Window {
             drag_index: bar.dragIndex,
             drag_grouping: bar.dragGrouping,
             drop_x: bar.dropX,
-            controls: debugControls.active ? [debugControls.x + chrome.x, debugControls.y + chrome.y,
-                                              debugControls.width, debugControls.height] : []
+            controls: debugControls.active ? shell.regionRect(debugControls) : []
         }
     }
 
@@ -491,6 +599,7 @@ Window {
         bar.presentation.start(Qt.resolvedUrl("../platform/kwin/geometry.js").toString().replace("file://", ""))
         session.setClockFormat(desktopConfig.clockFormat)
         restoreOrganisation()
+        maskSync.restart()
     }
 
     Connections {
@@ -649,7 +758,10 @@ Window {
 
     Connections {
         target: desktopConfig
-        function onChanged() { session.setClockFormat(desktopConfig.clockFormat) }
+        function onChanged() {
+            session.setClockFormat(desktopConfig.clockFormat)
+            maskSync.restart()
+        }
     }
     Connections {
         target: monitor
@@ -668,13 +780,14 @@ Window {
     MouseArea {
         anchors.fill: parent
         visible: shell.quickOpen || shell.configOpen || trayMenu.visible || bar.menuOpen
-                 || bar.expandedStack !== ""
+                 || bar.expandedStack !== "" || shell.taskbarMenuOpen
         onClicked: {
             if (bar.expandedStack) shell.collapseStack()
             if (bar.menuOpen) bar.closeMenus()
             if (shell.quickOpen) shell.setQuickOpen(false)
             if (shell.configOpen) shell.setConfigOpen(false)
             if (trayMenu.visible) shell.closeTrayMenu()
+            if (shell.taskbarMenuOpen) shell.setTaskbarMenuOpen(false)
         }
     }
 
@@ -691,6 +804,7 @@ Window {
             else if (trayMenu.visible) shell.closeTrayMenu()
             else if (shell.quickOpen) shell.setQuickOpen(false)
             else if (shell.configOpen) shell.setConfigOpen(false)
+            else if (shell.taskbarMenuOpen) shell.setTaskbarMenuOpen(false)
             else if (bar.expandedStack) shell.collapseStack()
             else if (manager.visible) shell.closeManager()
             event.accepted = true
@@ -708,8 +822,8 @@ Window {
         session: shell.session
         look: look
         limit: shell.Screen.height - shell.closedHeight - 8
-        x: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).x
-        y: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).y
+        x: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).x
+        y: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).y
         z: 2
         onDismissed: shell.setQuickOpen(false)
         onConfigureRequested: shell.setConfigOpen(true)
@@ -733,8 +847,8 @@ Window {
             strokeWidth: look.border
             z: -1
         }
-        x: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).x
-        y: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).y
+        x: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).x
+        y: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).y
         z: 4
         focus: visible
         Keys.onEscapePressed: shell.closeTrayMenu()
@@ -779,42 +893,107 @@ Window {
         look: look
         applications: shell.configApplications()
         limit: shell.Screen.height - shell.closedHeight - 8
-        x: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).x
-        y: popupPlacement.contain(chrome.x + chrome.width - width, chrome.y - height - 8, width, height, shell.width, shell.height, 8).y
+        x: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).x
+        y: popupPlacement.contain(popupHost().x + popupHost().width - width, popupHost().y - height - 8, width, height, shell.width, shell.height, 8).y
         z: 2
         onDismissed: shell.setConfigOpen(false)
     }
 
-    Rectangle {
-        id: chrome
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: desktopConfig.taskbarFloating ? desktopConfig.taskbarMargin : 0
-        readonly property real debugWidth: debugControls.active ? debugControls.width + 8 : 0
-        readonly property real trayWidth: tray.implicitWidth
-        width: Math.min(shell.width, Math.max(64, servicesButton.width + bar.implicitWidth + trayWidth + showDesktopButton.width + 62 + debugWidth))
-        height: chromeHeight
-        radius: look.swan ? 0 : look.chromeRadius
-        color: look.swan ? "transparent" : look.chrome
-        border.width: look.swan ? 0 : look.border
-        border.color: look.line
-        clip: look.swan
+    readonly property real debugWidth: debugControls.active ? debugControls.width + 8 : 0
 
-        SwanSurface {
-            anchors.fill: parent
-            visible: look.swan
-            silhouette: true
-            fill: look.chrome
-            stroke: look.edge
-            strokeWidth: look.border
-        }
-        visible: bar.taskbarShown
+    TaskbarSurface {
+        id: chrome
+        look: look
+        visible: bar.taskbarShown && !shell.islands
+        x: shell.fullWidth ? 0 : shell.compactX
+        y: shell.barY
+        width: shell.fullWidth ? shell.width : shell.compactWidth
+        height: chromeHeight
         z: 1
+        Behavior on width {
+            enabled: look.animations && !shell.islands
+            NumberAnimation { duration: look.duration; easing.type: Easing.OutCubic }
+        }
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onClicked: shell.setTaskbarMenuOpen(true)
+        }
+    }
+
+    TaskbarSurface {
+        id: leftIsland
+        look: look
+        visible: bar.taskbarShown && shell.islands
+        x: shell.metrics.edge
+        y: shell.barY
+        width: shell.leftIslandWidth
+        height: chromeHeight
+        z: 1
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onClicked: shell.setTaskbarMenuOpen(true)
+        }
+    }
+
+    TaskbarSurface {
+        id: centreIsland
+        look: look
+        visible: bar.taskbarShown && shell.islands && shell.visibleTaskCount > 0
+        x: shell.islandPlace.centreX || 0
+        y: shell.barY
+        width: shell.islandPlace.centreWidth || 0
+        height: chromeHeight
+        z: 1
+        Behavior on width {
+            enabled: look.animations
+            NumberAnimation { duration: look.duration; easing.type: Easing.OutCubic }
+        }
+        Behavior on x {
+            enabled: look.animations
+            NumberAnimation { duration: look.duration; easing.type: Easing.OutCubic }
+        }
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onClicked: shell.setTaskbarMenuOpen(true)
+        }
+    }
+
+    TaskbarSurface {
+        id: rightIsland
+        look: look
+        visible: bar.taskbarShown && shell.islands
+        x: shell.islandPlace.rightX !== undefined ? shell.islandPlace.rightX
+           : Math.max(shell.metrics.edge, shell.width - shell.metrics.edge - shell.rightIslandWidth)
+        y: shell.barY
+        width: shell.rightIslandWidth
+        height: chromeHeight
+        z: 1
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onClicked: shell.setTaskbarMenuOpen(true)
+        }
+    }
+
+    Item {
+        id: servicesRegion
+        x: shell.islands ? leftIsland.x + shell.metrics.pad : chrome.x + shell.metrics.pad
+        y: shell.islands ? leftIsland.y : chrome.y
+        width: shell.metrics.launcher
+        height: chromeHeight
+        z: 2
+        visible: bar.taskbarShown
 
         ServicesButton {
             id: servicesButton
-            x: 8
-            anchors.verticalCenter: parent.verticalCenter
+            anchors.centerIn: parent
+            width: shell.metrics.launcher
+            height: shell.metrics.launcher
+            iconSize: shell.metrics.launcherIcon
+            showLabel: shell.metrics.launcherLabel
             open: manager.visible
             theme: Theme
             look: look
@@ -824,27 +1003,42 @@ Window {
                 shell.setServicesOpen(!manager.visible)
             }
         }
+    }
 
-        Rectangle {
-            id: servicesSplit
-            x: servicesButton.x + servicesButton.width + 6
-            width: 1
-            height: Math.max(28, chrome.height - 36)
-            anchors.verticalCenter: parent.verticalCenter
-            color: look.line
-            opacity: 0.9
-        }
+    Rectangle {
+        id: servicesSplit
+        visible: bar.taskbarShown && !shell.islands
+        x: servicesRegion.x + servicesRegion.width + shell.metrics.spacing
+        width: 1
+        height: shell.metrics.splitHeight
+        y: chrome.y + (chrome.height - height) / 2
+        color: look.line
+        opacity: 0.9
+        z: 2
+    }
+
+    Item {
+        id: tasksRegion
+        x: shell.islands ? centreIsland.x + shell.metrics.pad
+                         : servicesSplit.x + servicesSplit.width + shell.metrics.spacing
+        y: (shell.islands ? centreIsland.y : chrome.y) + 4
+        width: shell.islands ? Math.max(0, centreIsland.width - shell.metrics.pad * 2)
+                             : Math.max(0, systemRegion.x - x - shell.metrics.spacing)
+        height: Math.max(32, chromeHeight - 8)
+        z: 2
+        visible: bar.taskbarShown && (!shell.islands || shell.visibleTaskCount > 0)
 
         PresentationBar {
             id: bar
-            x: servicesSplit.x + servicesSplit.width + 6
-            y: 4
-            preferredHeight: Math.max(64, chrome.height - 8)
+            anchors.fill: parent
+            preferredHeight: parent.height
             cellSpacing: desktopConfig.cellSpacing
-            width: Math.max(0, parent.width - x - tray.width - showDesktopButton.width - 34 - chrome.debugWidth)
-            availableWidth: shell.width - x - tray.width - showDesktopButton.width - 34 - chrome.debugWidth
+            availableWidth: shell.islands
+                            ? Math.max(64, shell.width - shell.leftIslandWidth - shell.rightIslandWidth
+                                       - shell.metrics.islandGap * 2 - shell.metrics.edge * 2 - shell.metrics.pad * 2)
+                            : Math.max(64, shell.width - shell.metrics.launcher - shell.measuredSystem
+                                       - shell.metrics.pad * 4 - shell.metrics.spacing * 4)
             adapter: shell.windowAdapter
-
             config: shell.desktopConfig
             output: outputOf(Qt.rect(shell.Screen.virtualX, shell.Screen.virtualY, 0, 0))
             testHarness: shell.testHarness
@@ -854,25 +1048,37 @@ Window {
             placement: popupPlacement
             organisation: organisation
         }
+    }
 
-        Rectangle {
-            id: traySplit
-            anchors.right: tray.left
-            anchors.rightMargin: 6
-            width: 1
-            height: Math.max(28, chrome.height - 36)
-            anchors.verticalCenter: parent.verticalCenter
-            color: look.line
-            opacity: 0.9
-        }
+    Rectangle {
+        id: traySplit
+        visible: bar.taskbarShown && !shell.islands
+        x: systemRegion.x - shell.metrics.spacing - 1
+        width: 1
+        height: shell.metrics.splitHeight
+        y: chrome.y + (chrome.height - height) / 2
+        color: look.line
+        opacity: 0.9
+        z: 2
+    }
+
+    Item {
+        id: systemRegion
+        width: tray.implicitWidth + showDesktopButton.width + 8 + shell.debugWidth
+        height: chromeHeight
+        x: shell.islands ? rightIsland.x + rightIsland.width - width - shell.metrics.pad
+                         : chrome.x + chrome.width - width - shell.metrics.pad
+        y: shell.islands ? rightIsland.y : chrome.y
+        z: 2
+        visible: bar.taskbarShown
 
         Rectangle {
             id: showDesktopButton
-            width: 28
+            width: shell.metrics.showDesktop
             anchors.right: parent.right
-            anchors.rightMargin: 12 + chrome.debugWidth
+            anchors.rightMargin: shell.debugWidth
             anchors.verticalCenter: parent.verticalCenter
-            height: Math.max(36, chrome.height - 28)
+            height: Math.max(shell.metrics.showDesktop, chromeHeight - shell.metrics.pad * 2)
             radius: 3
             color: showDesktop.active ? Theme.accent : (showDesktopPointer.containsMouse || showDesktopButton.activeFocus ? Theme.controlHover : "transparent")
             border.width: showDesktopButton.activeFocus ? 1 : 0
@@ -883,8 +1089,8 @@ Window {
             Accessible.onPressAction: showDesktop.toggle()
             ThemeIcon {
                 anchors.centerIn: parent
-                width: 16
-                height: 16
+                width: shell.metrics.trayIcon
+                height: shell.metrics.trayIcon
                 control: "dashboard-show"
             }
             MouseArea {
@@ -910,7 +1116,7 @@ Window {
             z: 20
             width: showDesktopTip.implicitWidth + 12
             height: showDesktopTip.implicitHeight + 8
-            x: Math.max(8, Math.min(chrome.width - width - 8, showDesktopButton.x + showDesktopButton.width - width))
+            x: Math.max(8, Math.min(systemRegion.width - width - 8, showDesktopButton.x + showDesktopButton.width - width))
             y: Math.max(4, showDesktopButton.y - height - 4)
             radius: 4
             color: Theme.surface
@@ -929,9 +1135,16 @@ Window {
             id: tray
             session: shell.session
             look: look
+            clockPx: shell.metrics.clockPx
+            datePx: shell.metrics.datePx
+            iconPx: shell.metrics.trayIcon
+            hitPx: shell.metrics.trayHit
+            clockMinWidth: shell.metrics.clockWidth
+            twoRow: shell.metrics.twoRow
             anchors.right: showDesktopButton.left
             anchors.rightMargin: 6
             anchors.verticalCenter: parent.verticalCenter
+            height: parent.height
             onQuickRequested: {
                 if (!shell.quickOpen)
                     shell.dismissTransient("quick")
@@ -957,6 +1170,40 @@ Window {
         }
     }
 
+    TaskbarMenu {
+        id: taskbarMenu
+        look: look
+        config: desktopConfig
+        limit: shell.Screen.height - shell.closedHeight - 8
+        z: 6
+        onDismissed: shell.setTaskbarMenuOpen(false)
+        onSettingsRequested: shell.setConfigOpen(true)
+    }
+
+    Timer {
+        id: maskSync
+        interval: 16
+        onTriggered: shell.refreshInputMask()
+    }
+    onMetricsChanged: maskSync.restart()
+    onOverlayRoomChanged: maskSync.restart()
+    onTaskbarMenuOpenChanged: maskSync.restart()
+    onCompactWidthChanged: maskSync.restart()
+    onCompactXChanged: maskSync.restart()
+    onIslandPlaceChanged: maskSync.restart()
+    onLeftIslandWidthChanged: maskSync.restart()
+    onRightIslandWidthChanged: maskSync.restart()
+    onCentreIslandWidthChanged: maskSync.restart()
+    onBarYChanged: maskSync.restart()
+    onCompositionChanged: {
+        shell.dismissTransient("")
+        maskSync.restart()
+    }
+    onClosedHeightChanged: {
+        shell.dismissTransient("")
+        maskSync.restart()
+    }
+
     Item {
         id: menuLayer
         anchors.fill: parent
@@ -971,15 +1218,15 @@ Window {
         property alias memberRow: row
         readonly property bool overflowing: flick.contentWidth > flick.width + 1
         width: Math.min(shell.width - 24, Math.max(180, row.implicitWidth + 16))
-        height: 132
+        height: Math.max(96, chromeHeight)
         radius: look.swan ? 0 : look.radius
         color: look.swan ? "transparent" : look.panel
         border.width: look.swan ? 0 : look.border
         border.color: look.line
-        x: popupPlacement.contain(shell.stackFlyoutAnchor - width / 2, chrome.y - height - 8,
+        x: popupPlacement.contain(shell.stackFlyoutAnchor - width / 2, (shell.islands ? centreIsland.y : chrome.y) - height - 8,
                                   width, height, shell.width, shell.height, 8).x
-        y: popupPlacement.contain(shell.stackFlyoutAnchor - width / 2, chrome.y - height - 8,
-                                  width, height, shell.width, Math.max(1, chrome.y), 8).y
+        y: popupPlacement.contain(shell.stackFlyoutAnchor - width / 2, (shell.islands ? centreIsland.y : chrome.y) - height - 8,
+                                  width, height, shell.width, Math.max(1, shell.islands ? centreIsland.y : chrome.y), 8).y
         SwanSurface {
             anchors.fill: parent
             visible: look.swan

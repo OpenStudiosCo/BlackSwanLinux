@@ -91,7 +91,7 @@ Window {
                                                  || view === "Users" || view === "Details")
 
     width: Math.min(920, Screen.width - 48)
-    height: Math.min(580, Screen.height - 168)
+    height: Math.min(580, Screen.height - Math.max(120, (config ? config.taskbarHeight : 136) + 32))
     minimumWidth: 640
     minimumHeight: 420
     title: "Services"
@@ -1152,17 +1152,28 @@ Window {
                                     width: parent.width
                                     spacing: 8
                                     Button { text: "Settings"; onClicked: panel = "" }
-                                    Text { text: "Height"; color: Theme.textMuted; font: Theme.text10 }
-                                    Slider { width: 240; from: 96; to: 180; stepSize: 2; value: config.taskbarHeight; onMoved: config.taskbarHeight = value }
+                                    Text { text: "Arrangement"; color: Theme.textMuted; font: Theme.text10 }
+                                    ThemeComboBox {
+                                        width: 220
+                                        model: ["Compact", "Full Width", "Floating Islands"]
+                                        currentIndex: config.taskbarComposition === "full-width" ? 1 : config.taskbarComposition === "floating-islands" ? 2 : 0
+                                        onActivated: config.taskbarComposition = currentIndex === 1 ? "full-width" : currentIndex === 2 ? "floating-islands" : "compact"
+                                    }
+                                    Text { text: "Size"; color: Theme.textMuted; font: Theme.text10 }
+                                    ThemeComboBox {
+                                        width: 220
+                                        model: ["Small (80 px)", "Medium (104 px)", "Large (136 px)", "Spacious (168 px)"]
+                                        currentIndex: config.taskbarHeight <= 92 ? 0 : config.taskbarHeight <= 120 ? 1 : config.taskbarHeight <= 152 ? 2 : 3
+                                        onActivated: config.taskbarHeight = currentIndex === 0 ? 80 : currentIndex === 1 ? 104 : currentIndex === 3 ? 168 : 136
+                                    }
                                     Text { text: "Corner radius"; color: Theme.textMuted; font: Theme.text10 }
                                     Slider { width: 240; from: 0; to: 24; stepSize: 1; value: config.taskbarRadius; onMoved: config.taskbarRadius = value }
                                     Text { text: "Surface opacity"; color: Theme.textMuted; font: Theme.text10 }
                                     Slider { width: 240; from: 0.45; to: 1; stepSize: 0.05; value: config.taskbarOpacity; onMoved: config.taskbarOpacity = value }
                                     Text { text: "Screen-edge margin"; color: Theme.textMuted; font: Theme.text10 }
                                     Slider { width: 240; from: 0; to: 24; stepSize: 1; value: config.taskbarMargin; onMoved: config.taskbarMargin = value }
-                                    CheckBox { text: "Floating taskbar"; checked: config.taskbarFloating; onToggled: config.taskbarFloating = checked }
                                     CheckBox { text: "Overlay window controls"; checked: config.overlayControls; onToggled: config.overlayControls = checked }
-                                    Text { text: "Preview layout"; color: Theme.textMuted; font: Theme.text10 }
+                                    Text { text: "Presentation"; color: Theme.textMuted; font: Theme.text10 }
                                     ThemeComboBox {
                                         width: 160
                                         model: ["Flat", "Stacked", "Angled"]

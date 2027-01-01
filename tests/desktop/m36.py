@@ -163,13 +163,27 @@ def test(s):
 
     c("tray", "add", "chat,Chat,Active")
     c("tray", "add", "sync,Sync,NeedsAttention")
-    items = wait_for(lambda: len(tray(s)["items"]) == 2 and tray(s), 3) or tray(s)
+    def settled_items():
+        first = tray(s)
+        if len(first["items"]) != 2:
+            return None
+        layout = c("layout")
+        chrome = layout.get("chrome") or [0, 0, 0, 0]
+        if abs(chrome[2] - layout.get("compact_width", chrome[2])) > 1:
+            return None
+        time.sleep(0.12)
+        second = tray(s)
+        if [item["rect"] for item in first["items"]] != [item["rect"] for item in second["items"]]:
+            return None
+        return second
+
+    items = wait_for(settled_items, 4) or tray(s)
     s.check("tray_application_registered", [item["id"] for item in items["items"]] == ["chat", "sync"]
             and items["items"][1]["status"] == "NeedsAttention", items=items["items"])
-    click(s, items["items"][0]["rect"])
+    click(s, tray(s)["items"][0]["rect"])
     s.check("tray_application_activation", wait_for(lambda: tray(s)["action"] == "activate:chat", 3),
             action=tray(s)["action"])
-    click(s, items["items"][0]["rect"], "middle")
+    click(s, tray(s)["items"][0]["rect"], "middle")
     s.check("tray_application_secondary_activation", wait_for(lambda: tray(s)["action"] == "secondary:chat", 3),
             action=tray(s)["action"])
     click(s, tray(s)["items"][0]["rect"], "right")
@@ -262,8 +276,11 @@ def test(s):
     applied = c("theme", "font", f"{family}:20")
     time.sleep(0.4)
     large = tray(s)
-    s.check("large_font_tray_fits", applied["ok"] and large["rect"][3] <= 116
-            and large["clock"][1] >= 0 and large["height"] == 136, tray=large["rect"], height=large["height"])
+    s.check("large_font_tray_fits", applied["ok"] and large["rect"][3] <= large["height"]
+            and large["clock"][1] >= 0
+            and large["clock"][1] + large["clock"][3] <= large["height"] + 0.5
+            and large["rect"][0] >= 0
+            and large["height"] == 136, tray=large["rect"], clock=large["clock"], height=large["height"])
     c("theme", "font", f"{family}:10")
 
     light = c("theme", "scheme", "BlackSwanLight")

@@ -1,6 +1,6 @@
 # Hardware validation plan
 
-This plan prepares the first installation of the Black Swan session on the minimum laptop, a Dell convertible with an AMD A9 processor, integrated AMD graphics and a 1280x720 display. Nothing has been installed on hardware yet. The virtual machine results it builds on are in [M3.4.2 results](../../experiments/m3.4.2-results/README.md).
+This plan prepares the first installation of the Black Swan session on the minimum laptop, a Dell convertible with an AMD A9 processor, integrated AMD graphics and a 1280x720 display. Nothing has been installed on hardware yet. The virtual machine results it builds on are in [M3.4.2 results](../../experiments/m3.4.2-results/README.md). Nested 1280×720, 1920×1200 and 4K captures from M3.9.2 measure layout only. They are not Dell, Yoga or physical 4K results.
 
 ## Preparation
 

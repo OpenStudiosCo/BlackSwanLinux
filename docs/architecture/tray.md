@@ -1,6 +1,6 @@
 # System tray and quick settings
 
-M3.5 increment 4 adds a system tray to the floating taskbar. The bar keeps three regions: Services on the left, a scrollable window area in the centre, and the tray on the right. The closed taskbar stays 136 px tall.
+M3.5 increment 4 adds a system tray to the floating taskbar. The bar keeps three regions: Services on the left, a scrollable window area in the centre, and the tray on the right. The default closed height is 136 px. M3.9.2 adds Small, Medium, Large and Spacious height presets; see [taskbar composition](taskbar-composition.md).
 
 ## Presentation
 

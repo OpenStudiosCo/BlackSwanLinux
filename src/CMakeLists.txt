@@ -73,6 +73,7 @@ add_executable(blackswan-shell shell/main.cpp lib/capture/runtime.cpp lib/captur
                lib/capture/harness.cpp ${BLACKSWAN_SERVICE_SOURCES}
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
                lib/presentation/taskbarlayout.cpp lib/presentation/popupplacement.cpp
+               lib/presentation/taskbarmetrics.cpp
                lib/presentation/taskbarorganisation.cpp lib/relations/relationships.cpp
                platform/kwin/showdesktop.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})
@@ -132,6 +133,12 @@ target_link_libraries(test_popup PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME popup COMMAND test_popup)
 set_tests_properties(popup PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+add_executable(test_metrics ${BLACKSWAN_TESTS_DIR}/test_metrics.cpp lib/presentation/taskbarmetrics.cpp)
+target_include_directories(test_metrics PRIVATE lib/presentation)
+target_link_libraries(test_metrics PRIVATE Qt6::Gui Qt6::Test)
+add_test(NAME metrics COMMAND test_metrics)
+set_tests_properties(metrics PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 add_executable(test_organisation ${BLACKSWAN_TESTS_DIR}/test_organisation.cpp lib/presentation/taskbarorganisation.cpp)
 target_include_directories(test_organisation PRIVATE lib/presentation)
 target_link_libraries(test_organisation PRIVATE Qt6::Core Qt6::Test)
@@ -169,6 +176,7 @@ add_executable(test_qml ${BLACKSWAN_TESTS_DIR}/test_qml.cpp lib/capture/runtime.
                lib/capture/harness.cpp ${BLACKSWAN_SERVICE_SOURCES}
                lib/presentation/controller.cpp lib/presentation/geometry.cpp lib/presentation/animation.cpp
                lib/presentation/taskbarlayout.cpp lib/presentation/popupplacement.cpp
+               lib/presentation/taskbarmetrics.cpp
                lib/presentation/taskbarorganisation.cpp lib/relations/relationships.cpp
                platform/kwin/showdesktop.cpp
                lib/config/desktopconfig.cpp platform/kde/theme/themesession.cpp ${BLACKSWAN_TRAY_SOURCES})

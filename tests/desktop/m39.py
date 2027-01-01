@@ -362,10 +362,22 @@ def test(s):
             before=before_nudge, after=after_nudge)
 
     extras = []
-    while not (c("list").get("overflow") or {}).get("active") and len(extras) < 40:
+
+    def settled_overflow():
+        layout = c("layout")
+        chrome = layout.get("chrome") or [0, 0, 0]
+        compact = layout.get("compact_width")
+        if compact and abs(chrome[2] - compact) > 2:
+            return False
+        first = bool((c("list").get("overflow") or {}).get("active"))
+        time.sleep(0.12)
+        return first and bool((c("list").get("overflow") or {}).get("active"))
+
+    while not settled_overflow() and len(extras) < 40:
         extras.append(s.probe(50 + len(extras), "--static"))
         time.sleep(0.08)
         wait_for(lambda: len(s.control.windows()) >= 4 + len(extras), 4)
+        wait_for(lambda: (lambda L: abs((L.get("chrome") or [0, 0, 0])[2] - (L.get("compact_width") or 0)) <= 2)(c("layout")), 3)
     probes.extend(extras)
     overflow = c("list").get("overflow") or {}
     overflow_cells = sorted(cells(s), key=lambda w: w["cell"][0])
