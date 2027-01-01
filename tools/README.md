@@ -33,6 +33,14 @@ Isolation:
 
 All desktop, rendering, benchmark, screenshot and review work must use this sandbox or the Ubuntu virtual machine. See [docs/development/environment.md](../docs/development/environment.md#isolation-requirements).
 
+Unit tests, offscreen Qt checks and benchmark unit tests that do not need a compositor use `tools/isolated.py`. That runner reuses the same fail-closed bubblewrap model: the host is read-only, `/home`, `/tmp` and `/run` are hidden, and a missing `bwrap` stops the run.
+
+```sh
+tools/isolated.py -- build/custom-shell/test_layout
+tools/isolated.py --env QT_QPA_PLATFORM=offscreen -- build/custom-shell/test_qml
+tools/isolated.py -- python3 -m unittest discover benchmarks/tests
+```
+
 ## Probe
 
 `probe/probe.sh` opens a real Qt Quick window. It counts presented frames and writes JSON events for readiness, focus and visibility. Options are `--x11`, `--id N`, `--static`, `--maximize`, `--minimize-after S`, `--quit-after S`, `--pulse MS` (toggles two flat colours for latency checks), `--second` (a second top-level window in the same process), `--second-animated` (the same with animated content) and `--resize-after S WxH`.

@@ -11,12 +11,34 @@
 #include <QWheelEvent>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QQuickItem>
 #include <QQuickWindow>
 #include <QSGRendererInterface>
 #include <QSaveFile>
+#include <QVariantMap>
 #include <QWindow>
 
 namespace {
+
+QVariantMap escapeState(QQuickItem *bar)
+{
+    QVariantMap state;
+    if (!bar)
+        return state;
+    state.insert(QStringLiteral("stack"), bar->property("expandedStack"));
+    state.insert(QStringLiteral("menu"), bar->property("menuOpen"));
+    state.insert(QStringLiteral("drag"), bar->property("dragCell"));
+    if (QQuickWindow *shell = bar->window()) {
+        state.insert(QStringLiteral("services"), shell->property("servicesOpen"));
+        state.insert(QStringLiteral("manager"), shell->property("managerOpen"));
+        state.insert(QStringLiteral("quick"), shell->property("quickOpen"));
+        state.insert(QStringLiteral("config"), shell->property("configOpen"));
+        state.insert(QStringLiteral("taskbarMenu"), shell->property("taskbarMenuOpen"));
+        if (QObject *menu = shell->property("desktopMenu").value<QObject *>())
+            state.insert(QStringLiteral("desktopMenu"), menu->property("visible"));
+    }
+    return state;
+}
 
 struct Sample {
     int r = 0, g = 0, b = 0;
@@ -249,23 +271,24 @@ void ScheduledHarness::poll()
             : Qt::NoModifier;
         if (key) {
             // Deliver keys to the focused window so Services and overlay menus
-            // can take Escape after they become separate windows. Also deliver
-            // Escape to the taskbar so shell-owned popups still dismiss when
-            // the overlay window does not receive synthetic test keys.
-            QList<QQuickWindow *> targets;
-            if (QWindow *focused = QGuiApplication::focusWindow()) {
-                if (auto *quick = qobject_cast<QQuickWindow *>(focused))
-                    targets.append(quick);
-            }
-            if (targets.isEmpty())
-                targets.append(window);
-            if (key == Qt::Key_Escape && !targets.contains(window))
-                targets.append(window);
+            // can take Escape after they become separate windows. Forward Escape
+            // to the taskbar only when that first delivery left the popup state
+            // unchanged, so one synthetic key cannot collapse a flyout and then
+            // close Services.
+            QQuickWindow *focusedQuick = nullptr;
+            if (QWindow *focused = QGuiApplication::focusWindow())
+                focusedQuick = qobject_cast<QQuickWindow *>(focused);
+            QQuickWindow *primary = focusedQuick ? focusedQuick : window;
+            const QVariantMap before = key == Qt::Key_Escape ? escapeState(m_bar) : QVariantMap();
             QKeyEvent press(QEvent::KeyPress, key, modifiers);
             QKeyEvent release(QEvent::KeyRelease, key, modifiers);
-            for (QQuickWindow *target : targets) {
-                QCoreApplication::sendEvent(target, &press);
-                QCoreApplication::sendEvent(target, &release);
+            QCoreApplication::sendEvent(primary, &press);
+            QCoreApplication::sendEvent(primary, &release);
+            if (key == Qt::Key_Escape && primary != window && escapeState(m_bar) == before) {
+                QKeyEvent shellPress(QEvent::KeyPress, key, modifiers);
+                QKeyEvent shellRelease(QEvent::KeyRelease, key, modifiers);
+                QCoreApplication::sendEvent(window, &shellPress);
+                QCoreApplication::sendEvent(window, &shellRelease);
             }
         }
         return reply(seq, {{QStringLiteral("ok"), key != 0}});

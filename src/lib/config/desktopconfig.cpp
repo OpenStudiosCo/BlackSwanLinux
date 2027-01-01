@@ -107,6 +107,14 @@ QString DesktopConfig::normalizeTaskbarLayout(const QString &value)
     return {};
 }
 
+QString DesktopConfig::normalizeTaskbarAngledStyle(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("isometric") || name == QLatin1String("perspective"))
+        return name;
+    return {};
+}
+
 QString DesktopConfig::normalizeTaskbarComposition(const QString &value)
 {
     const QString name = value.trimmed().toLower();
@@ -280,6 +288,55 @@ void DesktopConfig::setTaskbarLayout(const QString &value)
     emit changed();
 }
 
+void DesktopConfig::setTaskbarAngledStyle(const QString &value)
+{
+    const QString name = normalizeTaskbarAngledStyle(value);
+    if (name.isEmpty() || name == m_taskbarAngledStyle)
+        return;
+    m_taskbarAngledStyle = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarAngledYaw(qreal value)
+{
+    value = qBound(0.0, value, 70.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarAngledYaw + 1.0))
+        return;
+    m_taskbarAngledYaw = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarAngledPitch(qreal value)
+{
+    value = qBound(0.0, value, 30.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarAngledPitch + 1.0))
+        return;
+    m_taskbarAngledPitch = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarAngledDepth(qreal value)
+{
+    value = qBound(0.0, value, 2400.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarAngledDepth + 1.0))
+        return;
+    m_taskbarAngledDepth = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarAngledHover(bool value)
+{
+    if (value == m_taskbarAngledHover)
+        return;
+    m_taskbarAngledHover = value;
+    save();
+    emit changed();
+}
+
 void DesktopConfig::setTaskbarComposition(const QString &value)
 {
     const QString name = normalizeTaskbarComposition(value);
@@ -354,6 +411,11 @@ void DesktopConfig::resetAppearance()
     m_previewPadding = 4;
     m_cellSpacing = 4;
     m_taskbarLayout = QStringLiteral("flat");
+    m_taskbarAngledStyle = QStringLiteral("isometric");
+    m_taskbarAngledYaw = 0;
+    m_taskbarAngledPitch = 0;
+    m_taskbarAngledDepth = 0;
+    m_taskbarAngledHover = true;
     m_taskbarComposition = QStringLiteral("compact");
 }
 
@@ -523,7 +585,18 @@ bool DesktopConfig::parse(const QString &text)
             else if (key == QLatin1String("layout")) {
                 const QString name = normalizeTaskbarLayout(value);
                 m_taskbarLayout = name.isEmpty() ? QStringLiteral("flat") : name;
-            } else
+            } else if (key == QLatin1String("angled_style")) {
+                const QString name = normalizeTaskbarAngledStyle(value);
+                m_taskbarAngledStyle = name.isEmpty() ? QStringLiteral("isometric") : name;
+            } else if (key == QLatin1String("angled_yaw"))
+                m_taskbarAngledYaw = qBound(0.0, value.toDouble(&ok), 70.0);
+            else if (key == QLatin1String("angled_pitch"))
+                m_taskbarAngledPitch = qBound(0.0, value.toDouble(&ok), 30.0);
+            else if (key == QLatin1String("angled_depth"))
+                m_taskbarAngledDepth = qBound(0.0, value.toDouble(&ok), 2400.0);
+            else if (key == QLatin1String("angled_hover"))
+                m_taskbarAngledHover = parseBool(value, &ok);
+            else
                 m_taskbarExtra << raw;
             if (!ok)
                 return false;
@@ -592,6 +665,14 @@ QString DesktopConfig::serialize() const
     out << "preview_padding = " << m_previewPadding << "\n";
     out << "cell_spacing = " << m_cellSpacing << "\n";
     out << "layout = " << quote(m_taskbarLayout) << "\n";
+    out << "angled_style = " << quote(m_taskbarAngledStyle) << "\n";
+    if (m_taskbarAngledYaw > 0)
+        out << "angled_yaw = " << m_taskbarAngledYaw << "\n";
+    if (m_taskbarAngledPitch > 0)
+        out << "angled_pitch = " << m_taskbarAngledPitch << "\n";
+    if (m_taskbarAngledDepth > 0)
+        out << "angled_depth = " << m_taskbarAngledDepth << "\n";
+    out << "angled_hover = " << (m_taskbarAngledHover ? "true" : "false") << "\n";
     out << "composition = " << quote(m_taskbarComposition) << "\n";
     for (const QString &extra : m_taskbarExtra)
         out << extra << "\n";

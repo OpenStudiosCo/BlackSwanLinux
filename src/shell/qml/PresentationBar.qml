@@ -220,6 +220,9 @@ ScheduledBar {
             else if (id === "treatment") bar.servicesHost.desktopConfig.treatment = arg
             else if (id === "height") bar.servicesHost.desktopConfig.taskbarHeight = parseInt(arg)
             else if (id === "layout") bar.servicesHost.desktopConfig.taskbarLayout = arg
+            else if (id === "angled") bar.servicesHost.desktopConfig.taskbarAngledStyle = arg
+            else if (id === "angled_yaw") bar.servicesHost.desktopConfig.taskbarAngledYaw = parseFloat(arg)
+            else if (id === "angled_pitch") bar.servicesHost.desktopConfig.taskbarAngledPitch = parseFloat(arg)
             else if (id === "composition") bar.servicesHost.desktopConfig.taskbarComposition = arg
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
             var desktopMenu = bar.servicesHost.desktopSurface.desktopMenu
@@ -232,7 +235,8 @@ ScheduledBar {
                      treatment: bar.servicesHost.desktopConfig.treatment,
                      height: bar.servicesHost.desktopConfig.taskbarHeight,
                      composition: bar.servicesHost.desktopConfig.taskbarComposition,
-                     layout: bar.servicesHost.desktopConfig.taskbarLayout }
+                     layout: bar.servicesHost.desktopConfig.taskbarLayout,
+                     angled_style: bar.servicesHost.desktopConfig.taskbarAngledStyle }
         case "launch":
             if (!bar.servicesHost || !bar.servicesHost.launchOperation)
                 return { ok: false, error: "launch unavailable" }

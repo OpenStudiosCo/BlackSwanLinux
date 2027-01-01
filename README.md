@@ -8,7 +8,7 @@ Black Swan Linux is an experimental desktop Linux distribution. It changes the d
 
 [![Black Swan desktop at 1920×1080: Floating Islands, Large taskbar, Angled previews, Black Swan Dark and Perth at dusk](docs/screenshots/desktop-signature.webp)](docs/screenshots/desktop-signature.webp)
 
-*Signature desktop, M3.9.2: 1920×1080, Floating Islands, Large (136 px), Angled, 100% scale.*
+*Signature desktop, M3.9.5: 1920×1080, Floating Islands, Large (136 px), Angled Isometric, 100% scale.*
 
 ## About Black Swan Linux
 
@@ -60,7 +60,7 @@ Implemented today:
 - Task reordering and manual window stacks, with an expandable flyout that keeps every member accounted for
 - Compact, Full Width and Floating Islands arrangements
 - Small, Medium, Large and Spacious taskbar heights
-- Flat, Stacked and Angled preview presentation
+- Flat, Stacked and Angled preview presentation, with Isometric and Perspective Angled cards
 - Services manager, application launching and hidden-window recovery
 - System tray, StatusNotifier items, quick settings and Show Desktop
 - Persistent desktop preferences in `~/.config/blackswan/desktop.toml`
@@ -111,7 +111,7 @@ Live previews overlap while each window keeps its own cell.
 
 ### Angled
 
-Each preview receives a restrained vertical-axis rotation. The signature capture above uses Angled presentation.
+Angled presents live cards with genuine plane rotation. Isometric keeps a shared orientation. Perspective turns cards toward a shared focal point. The signature capture above uses Angled Isometric presentation. Flat remains the default pending visual review.
 
 Details are in [docs/architecture/presentation.md](docs/architecture/presentation.md) and [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md).
 
@@ -123,7 +123,7 @@ Taskbar settings and the taskbar context menu write the same preferences. Change
 | --- | --- |
 | Arrangement | Compact, Full Width, Floating Islands |
 | Height | Small, Medium, Large, Spacious |
-| Presentation | Flat, Stacked, Angled |
+| Presentation | Flat, Stacked, Angled. Angled uses Isometric or Perspective cards |
 
 Those three preferences give 36 taskbar combinations.
 
@@ -139,6 +139,7 @@ Those three preferences give 36 taskbar combinations.
 composition = "compact"
 height = 136
 layout = "flat"
+angled_style = "isometric"
 ```
 
 The schema, compatibility with the older `floating` flag, and remaining limitations are in [docs/architecture/taskbar-composition.md](docs/architecture/taskbar-composition.md). Established behaviour is recorded in [docs/specification.md](docs/specification.md).
@@ -164,7 +165,7 @@ M3.9.2 tested four nested display geometries. These captures measure layout in i
 
 [![1920×1200 Floating Islands Medium Angled desktop](docs/screenshots/desktop-productivity-1200p.webp)](docs/screenshots/desktop-productivity-1200p.webp)
 
-*1920×1200 productivity laptop, Floating Islands, Medium, Angled.*
+*1920×1200 productivity laptop, Floating Islands, Medium, Angled Isometric.*
 
 [![3840×2160 Floating Islands Spacious Stacked desktop](docs/screenshots/desktop-workstation-4k.webp)](docs/screenshots/desktop-workstation-4k.webp)
 
@@ -207,9 +208,9 @@ Earlier candidate studies — Enlightenment, a Plasma applet on KWin, and compos
 
 ## Development status
 
-**Implemented.** Nested desktop shell, live previews, window controls, presentation preferences, overflow, tray, Services, wallpaper, visual identity, capture reliability, capability boundaries, Flat/Stacked/Angled layouts, taskbar organisation, expanded-stack usability, M3.9.2 arrangements and heights, and M3.9.4 window-inventory reliability.
+**Implemented.** Nested desktop shell, live previews, window controls, presentation preferences, overflow, tray, Services, wallpaper, visual identity, capture reliability, capability boundaries, Flat/Stacked/Angled layouts, taskbar organisation, expanded-stack usability, M3.9.2 arrangements and heights, M3.9.4 window-inventory reliability, M3.9.4.1 flyout preview content, and M3.9.5 Isometric and Perspective Angled cards.
 
-**Under development.** Visual review of the default arrangement, further Services depth, continued isolated testing, and the outstanding M3.9.4.1 correction for the expanded-stack flyout preview. That preview currently copies the taskbar stack count badge onto the representative window.
+**Under development.** Visual review of the default arrangement, further Services depth, and continued isolated testing. Flat remains the default pending that review.
 
 **Planned or deferred.** Inspect as a completed object view, Widget/MPRIS controls, a shared object model, native physical installation, and a public distribution release. M3.5 later and M4 remain later integration work.
 
@@ -219,15 +220,15 @@ There is no installable distribution yet.
 
 ## Testing and validation
 
-M3.9.4 recorded nested inventory, layout and regression evidence. These figures are milestone results, not continuously updated CI status.
+M3.9.5 recorded nested Angled cards, flyout preview content, inventory, layout and regression evidence. These figures are milestone results, not continuously updated CI status.
 
 | Check | Result |
 | --- | --- |
 | Tested output resolutions | 1280×720, 1920×1080, 1920×1200, 3840×2160 |
 | Aspect ratios | 16:9 and 16:10 |
-| Arrangements / heights / presentations | 3 / 4 / 3 |
-| Primary configuration combinations | 144 |
-| Primary configuration checks | 144/144 passed |
+| Arrangements / heights / presentations | 3 / 4 / 4 |
+| Primary configuration combinations | 192 |
+| Primary configuration checks | 192/192 passed |
 | Supplementary scaled-output captures | 4 |
 | Consecutive complete functional regression passes | 2 |
 
@@ -294,6 +295,9 @@ These are development builds. They are not an end-user release.
 ## Testing commands
 
 ```sh
+tools/isolated.py -- build/custom-shell/test_layout
+tools/isolated.py --env QT_QPA_PLATFORM=offscreen -- build/custom-shell/test_qml
+tools/isolated.py -- python3 -m unittest discover benchmarks/tests
 tests/desktop/m342.py regression
 tests/desktop/m342.py scripts --headless
 tests/desktop/m342.py animations --headless
@@ -304,11 +308,15 @@ tests/desktop/m392.py test --size 1280x720
 tests/desktop/m394.py test --size 1280x720
 tests/desktop/m394.py stress --size 1280x720 --seed 1 --operations 200
 tests/desktop/m394.py matrix --size 1280x720
+tests/desktop/m395.py test --size 1280x720
+python3 tests/desktop/m395.py run --size 1920x1080
 ```
+
+The review desktop command opens an isolated nested 1920×1080 session with Floating Islands, Large height and Angled Isometric cards. Equivalent sessions can use `--size 1280x720`, `1920x1080`, `1920x1200` or `3840x2160`. The local comparison gallery is `experiments/m3.9.5-results/desktop-showcase/index.html`.
 
 ## Roadmap
 
-Completed desktop work now runs through M3.9.4. An outstanding visual issue remains for M3.9.4.1: the expanded-stack flyout currently shows the taskbar stack count badge on the representative preview. Later work remains the unfinished Services inspection features, broader application and service integration, rendering-workload restoration in M3.9.5, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md), [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md) and [docs/architecture/window-inventory.md](docs/architecture/window-inventory.md).
+Completed desktop work now runs through M3.9.5. The expanded-stack flyout shows each member from reusable preview content, and the taskbar count badge stays on the taskbar anchor. Angled presentation offers Isometric and Perspective live cards. Flat remains the default pending visual review. Later work remains the unfinished Services inspection features, broader application and service integration, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md), [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md) and [docs/architecture/window-inventory.md](docs/architecture/window-inventory.md).
 
 | Milestone | Topic |
 | --- | --- |
@@ -318,7 +326,8 @@ Completed desktop work now runs through M3.9.4. An outstanding visual issue rema
 | M3.9.1 | Expanded-stack identity and flyout dismissal |
 | M3.9.2 | Compact, Full Width, Floating Islands and configurable heights |
 | M3.9.4 | Window inventory, taskbar visibility and stack reliability |
-| M3.9.4.1 | Outstanding: expanded-stack flyout representative still shows the taskbar count badge |
+| M3.9.4.1 | Flyout representative uses preview content; the taskbar badge stays on the anchor |
+| M3.9.5 | Isometric and Perspective Angled live cards |
 | Later | Inspect, Widget/MPRIS, shared object model, physical validation, distribution work |
 
 ## Contributing

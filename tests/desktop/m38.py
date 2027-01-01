@@ -82,7 +82,10 @@ def test(s):
     yaws = [abs((w.get("controls") or {}).get("yaw") or 0) for w in angled]
     s.check("angled_layout_applies", c("list").get("layout") == "angled", layout=c("list").get("layout"))
     s.check("angled_previews_remain_accessible", len(angled) >= 4, count=len(angled))
-    s.check("angled_yaw_stays_restrained", all(y <= 18.5 for y in yaws), yaws=yaws)
+    pitches = [abs((w.get("controls") or {}).get("pitch") or 0) for w in angled]
+    s.check("angled_yaw_stays_restrained", all(y <= 50.5 for y in yaws), yaws=yaws)
+    s.check("angled_cards_use_depth_rotation", any(y >= 8 for y in yaws) and any(p >= 4 for p in pitches),
+            yaws=yaws, pitches=pitches)
     s.check("layout_change_preserves_active_window",
             any(w.get("active") for w in s.control.windows()), windows=[w.get("id") for w in s.control.windows()])
 

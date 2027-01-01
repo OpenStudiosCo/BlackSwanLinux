@@ -38,6 +38,7 @@ private Q_SLOTS:
         QCOMPARE(config.presentation(QStringLiteral("org.kde.konsole.desktop")), QStringLiteral("preview"));
         QCOMPARE(config.applicationId(QStringLiteral("org.kde.konsole.desktop")), QStringLiteral("org.kde.konsole"));
         QCOMPARE(config.taskbarLayout(), QStringLiteral("flat"));
+        QCOMPARE(config.taskbarAngledStyle(), QStringLiteral("isometric"));
     }
 
     void persistsApplicationPreferences()
@@ -219,6 +220,32 @@ private Q_SLOTS:
         fallback.restoreDefaults();
         QCOMPARE(fallback.taskbarComposition(), QStringLiteral("compact"));
         QCOMPARE(fallback.taskbarHeight(), 136);
+    }
+
+    void persistsAngledStyleWithoutClearingLayout()
+    {
+        QFile::remove(path());
+        DesktopConfig config;
+        config.setPath(path());
+        config.setTaskbarLayout(QStringLiteral("angled"));
+        config.setTaskbarAngledStyle(QStringLiteral("perspective"));
+        DesktopConfig again;
+        again.setPath(path());
+        QVERIFY(again.loaded());
+        QCOMPARE(again.taskbarLayout(), QStringLiteral("angled"));
+        QCOMPARE(again.taskbarAngledStyle(), QStringLiteral("perspective"));
+        write(QStringLiteral("version = 1\n\n[taskbar]\nlayout = \"angled\"\nangled_style = \"spiral\"\n"));
+        DesktopConfig fallback;
+        fallback.setPath(path());
+        QVERIFY(fallback.loaded());
+        QCOMPARE(fallback.taskbarLayout(), QStringLiteral("angled"));
+        QCOMPARE(fallback.taskbarAngledStyle(), QStringLiteral("isometric"));
+        fallback.setTaskbarAngledStyle(QStringLiteral("perspective"));
+        fallback.setTaskbarLayout(QStringLiteral("stacked"));
+        QCOMPARE(fallback.taskbarAngledStyle(), QStringLiteral("perspective"));
+        fallback.restoreDefaults();
+        QCOMPARE(fallback.taskbarAngledStyle(), QStringLiteral("isometric"));
+        QCOMPARE(fallback.taskbarLayout(), QStringLiteral("flat"));
     }
 };
 

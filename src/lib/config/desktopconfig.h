@@ -29,7 +29,12 @@ class DesktopConfig : public QObject
     Q_PROPERTY(int previewPadding READ previewPadding WRITE setPreviewPadding NOTIFY changed)
     Q_PROPERTY(int cellSpacing READ cellSpacing WRITE setCellSpacing NOTIFY changed)
     Q_PROPERTY(QString taskbarLayout READ taskbarLayout WRITE setTaskbarLayout NOTIFY changed)
+    Q_PROPERTY(QString taskbarAngledStyle READ taskbarAngledStyle WRITE setTaskbarAngledStyle NOTIFY changed)
     Q_PROPERTY(QString taskbarComposition READ taskbarComposition WRITE setTaskbarComposition NOTIFY changed)
+    Q_PROPERTY(qreal taskbarAngledYaw READ taskbarAngledYaw WRITE setTaskbarAngledYaw NOTIFY changed)
+    Q_PROPERTY(qreal taskbarAngledPitch READ taskbarAngledPitch WRITE setTaskbarAngledPitch NOTIFY changed)
+    Q_PROPERTY(qreal taskbarAngledDepth READ taskbarAngledDepth WRITE setTaskbarAngledDepth NOTIFY changed)
+    Q_PROPERTY(bool taskbarAngledHover READ taskbarAngledHover WRITE setTaskbarAngledHover NOTIFY changed)
 
 public:
     static constexpr int CurrentVersion = 1;
@@ -73,6 +78,16 @@ public:
     void setCellSpacing(int value);
     QString taskbarLayout() const { return m_taskbarLayout; }
     void setTaskbarLayout(const QString &value);
+    QString taskbarAngledStyle() const { return m_taskbarAngledStyle; }
+    void setTaskbarAngledStyle(const QString &value);
+    qreal taskbarAngledYaw() const { return m_taskbarAngledYaw; }
+    void setTaskbarAngledYaw(qreal value);
+    qreal taskbarAngledPitch() const { return m_taskbarAngledPitch; }
+    void setTaskbarAngledPitch(qreal value);
+    qreal taskbarAngledDepth() const { return m_taskbarAngledDepth; }
+    void setTaskbarAngledDepth(qreal value);
+    bool taskbarAngledHover() const { return m_taskbarAngledHover; }
+    void setTaskbarAngledHover(bool value);
     QString taskbarComposition() const { return m_taskbarComposition; }
     void setTaskbarComposition(const QString &value);
 
@@ -111,6 +126,7 @@ private:
     static QString normalizeWallpaperMode(const QString &value);
     static QString normalizeTreatment(const QString &value);
     static QString normalizeTaskbarLayout(const QString &value);
+    static QString normalizeTaskbarAngledStyle(const QString &value);
     static QString normalizeTaskbarComposition(const QString &value);
 
     QString m_path;
@@ -131,6 +147,11 @@ private:
     int m_previewPadding = 4;
     int m_cellSpacing = 4;
     QString m_taskbarLayout = QStringLiteral("flat");
+    QString m_taskbarAngledStyle = QStringLiteral("isometric");
+    qreal m_taskbarAngledYaw = 0;
+    qreal m_taskbarAngledPitch = 0;
+    qreal m_taskbarAngledDepth = 0;
+    bool m_taskbarAngledHover = true;
     QString m_taskbarComposition = QStringLiteral("compact");
     QHash<QString, AppPrefs> m_apps;
     QStringList m_presentationExtra;

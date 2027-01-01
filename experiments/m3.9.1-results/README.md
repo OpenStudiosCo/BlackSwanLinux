@@ -51,7 +51,7 @@ The review desktop opens two Kate windows, two Konsole windows, Dolphin, System 
 ## Remaining limitations
 
 - The temporary overlay consumes the dismissing outside click, matching typical native popup grab behaviour. A later click reaches the application.
-- The flyout representative tile is a cached grab of the taskbar cell rather than a second live view.
+- The flyout representative tile is a cached grab of the taskbar cell rather than a second live view. Later M3.9.4.1 work presents that representative from reusable preview content, so the taskbar count badge stays on the taskbar anchor.
 - While the flyout is open, the overlay takes keyboard focus so Escape closes the flyout and does not also close Services.
 - Continuous recording remains unavailable. Chronological stills are used instead.
 - Automated coverage is strongest for three-member stacks at 1280x720 and 1920x1080. Five- and eight-member groups, mixed Icon/Preview stacks, and Flat/Stacked/Angled switches were reviewed as presentation cases rather than as a full extra suite.

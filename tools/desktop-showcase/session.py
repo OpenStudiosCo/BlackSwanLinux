@@ -20,7 +20,7 @@ RUN = Path(os.environ["BLACKSWAN_RUN"])
 HEIGHT_NAMES = {80: "small", 104: "medium", 136: "large", 168: "spacious"}
 COMPOSITIONS = ("compact", "full-width", "floating-islands")
 HEIGHTS = (80, 104, 136, 168)
-LAYOUTS = ("flat", "stacked", "angled")
+LAYOUTS = ("flat", "stacked", "angled-isometric", "angled-perspective")
 
 
 def screenshot(name):
@@ -29,7 +29,7 @@ def screenshot(name):
     target = out / f"{name}.png"
     try:
         result = subprocess.run(["spectacle", "-b", "-n", "-f", "-o", str(target)],
-                                capture_output=True, timeout=45)
+                                capture_output=True, timeout=90)
     except (OSError, subprocess.TimeoutExpired):
         return None
     return target if result.returncode == 0 and target.exists() else None
@@ -165,7 +165,12 @@ def apply(s, composition, height, presentation):
     s.control("manager", "close")
     s.control("desktop", "composition", composition)
     s.control("desktop", "height", str(height))
-    s.control("desktop", "layout", presentation)
+    layout_name = "angled" if presentation.startswith("angled") else presentation
+    s.control("desktop", "layout", layout_name)
+    if presentation in ("angled", "angled-isometric"):
+        s.control("desktop", "angled", "isometric")
+    elif presentation == "angled-perspective":
+        s.control("desktop", "angled", "perspective")
     wait_for(lambda: (lambda L: L.get("composition") == composition and L.get("taskbar", [0, 0])[1] == height)(s.control("layout")), 5)
     wait_for(lambda: all(s.pres(w["id"]).get("known") for w in cells(s)) if cells(s) else True, 6)
     wait_for(lambda: (s.control("tray") or {}).get("clock") and (s.control("tray").get("clock") or [0, 0, 0])[2] > 40, 4)
@@ -198,8 +203,14 @@ def verify(s, size, composition, height, presentation, layout, shot, scale=1.0):
         reasons.append(f"composition {layout.get('composition')}")
     if layout.get("taskbar", [0, 0])[1] != height:
         reasons.append(f"height {layout.get('taskbar')}")
-    if s.control("desktop").get("layout") != presentation:
-        reasons.append(f"presentation {s.control('desktop').get('layout')}")
+    desktop = s.control("desktop")
+    expected_layout = "angled" if presentation.startswith("angled") else presentation
+    if desktop.get("layout") != expected_layout:
+        reasons.append(f"presentation {desktop.get('layout')}")
+    if expected_layout == "angled":
+        wanted = "perspective" if presentation == "angled-perspective" else "isometric"
+        if desktop.get("angled_style") != wanted:
+            reasons.append(f"angled_style {desktop.get('angled_style')}")
     services = layout.get("services_region") or []
     system = layout.get("system_region") or []
     if not services or services[2] <= 0:

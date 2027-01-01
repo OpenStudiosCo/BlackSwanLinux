@@ -23,6 +23,8 @@ Window {
     property var hiddenWindows: []
     property var relations: null
     property int relationStamp: 0
+    property bool stackExpanded: false
+    signal collapseStackRequested()
 
     property string view: "Overview"
     property string query: ""
@@ -1709,6 +1711,8 @@ Window {
         onActivated: {
             if (desktopMenu.visible)
                 desktopMenu.visible = false
+            else if (manager.stackExpanded)
+                manager.collapseStackRequested()
             else
                 manager.dismiss()
         }

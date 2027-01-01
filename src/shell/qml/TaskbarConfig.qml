@@ -206,6 +206,56 @@ Rectangle {
             }
 
             Text {
+                text: "Angled style"
+                color: Theme.textMuted
+                font: Theme.text10
+                visible: config && config.taskbarLayout === "angled"
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                visible: config && config.taskbarLayout === "angled"
+                text: "Isometric keeps cards parallel. Perspective turns cards toward a shared focal point."
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            ThemeComboBox {
+                id: angledStyleBox
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled"
+                model: ["Isometric", "Perspective"]
+                currentIndex: config && config.taskbarAngledStyle === "perspective" ? 1 : 0
+                onActivated: if (config) config.taskbarAngledStyle = currentText.toLowerCase()
+            }
+
+            Text {
+                text: "Advanced angled tuning"
+                color: Theme.textMuted
+                font: Theme.text10
+                visible: config && config.taskbarLayout === "angled"
+            }
+            Text { text: "Yaw"; color: Theme.textMuted; font: Theme.text10; visible: config && config.taskbarLayout === "angled" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled"
+                from: 0
+                to: 60
+                stepSize: 1
+                value: config ? config.taskbarAngledYaw : 0
+                onMoved: if (config) config.taskbarAngledYaw = value
+            }
+            Text { text: "Pitch"; color: Theme.textMuted; font: Theme.text10; visible: config && config.taskbarLayout === "angled" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled"
+                from: 0
+                to: 24
+                stepSize: 1
+                value: config ? config.taskbarAngledPitch : 0
+                onMoved: if (config) config.taskbarAngledPitch = value
+            }
+
+            Text {
                 text: "Default presentation"
                 color: Theme.textMuted
                 font: Theme.text10

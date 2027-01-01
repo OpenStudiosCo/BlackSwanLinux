@@ -13,6 +13,7 @@ Stored in `~/.config/blackswan/desktop.toml`:
 composition = "compact"
 height = 136
 layout = "flat"
+angled_style = "isometric"
 ```
 
 | Key | Values | Default |
@@ -20,6 +21,9 @@ layout = "flat"
 | `composition` | `compact`, `full-width`, `floating-islands` | `compact` |
 | `height` | `80`, `104`, `136`, `168` presets; other values from 72 to 220 still load | `136` |
 | `layout` | `flat`, `stacked`, `angled` | `flat` |
+| `angled_style` | `isometric`, `perspective` | `isometric` |
+
+When Angled is selected, Taskbar settings offer the style choice. Optional `angled_yaw`, `angled_pitch`, `angled_depth` and `angled_hover` tune the cards immediately. Missing or invalid values use the safe defaults. Switching style does not clear stacks or other preferences.
 
 Missing `composition` keeps compatibility with the older `floating` flag: `floating = false` becomes Full Width. Invalid composition names fall back to Compact. Existing keys survive a rewrite. Appearance integration still uses `kdeglobals`.
 
@@ -72,7 +76,7 @@ Arrangement and height change presentation geometry only. They do not create a s
 
 ## Testing and demonstration
 
-[`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py) captures the nested desktop, rebuilds a local gallery and can leave one review session running. The primary matrix is 4 resolutions × 3 arrangements × 4 heights × 3 presentations = 144 configurations. Generated screenshots stay under `experiments/m3.9.2-results/desktop-showcase/` and are not production source.
+[`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py) captures the nested desktop, rebuilds a local gallery and can leave one review session running. The primary matrix is 4 resolutions × 3 arrangements × 4 heights × 4 treatments = 192 configurations. Generated screenshots stay under `experiments/m3.9.5-results/desktop-showcase/` and are not production source.
 
 ```sh
 python3 tools/desktop-showcase/run.py --matrix
@@ -94,7 +98,8 @@ Primary captures use a visible nested output. Supplementary scale captures use a
 - Compact remains the default pending visual review of the new arrangements.
 - M3.9.3 promoted selected showcase captures into public `docs/screenshots/`. The bulk gallery remains a generated artefact.
 - M3.9.4 keeps logical task membership independent of arrangement, height and presentation. Changing those preferences must not drop a live window or manual stack from the inventory.
-- An outstanding M3.9.4.1 issue records that the expanded-stack flyout currently copies the taskbar stack count badge onto the representative preview. See [taskbar organisation](taskbar-organisation.md#outstanding-m3941-issue).
+- The expanded-stack flyout presents each member from reusable preview content. The taskbar count badge stays on the taskbar anchor. See [taskbar organisation](taskbar-organisation.md#m3941-flyout-preview).
+- Angled overlay controls stay upright on the projected cards. Painter's order cannot resolve intersecting card planes. Angled stack counts sit on the visible centre of the card because neighbouring cards can overlap the leading edge. Flat remains the default presentation pending visual review.
 - 1280×720 Floating Islands at Medium is usable but tight. Spacious reserves 168 px, about 23% of a 720 px tall output.
 - Native 4K at 100% scale keeps logical control sizes, so Small and Medium look physically small on a 4K screenshot. Large or Spacious uses that workspace more confidently.
 - Showcase captures wait for a painted clock. A geometry-only pass is not treated as proof that the System region rendered.

@@ -14,7 +14,8 @@ Rectangle {
 
     readonly property alias capture: capture
     readonly property alias presentation: presentation
-    readonly property alias view: preview
+    readonly property alias view: previewContent.view
+    readonly property alias contentPreview: previewContent
     readonly property alias elsewhere: elsewhereMark.visible
     readonly property var config: cell.bar.config
     readonly property string applicationId: config ? config.applicationId(handle.appId) : ""
@@ -27,20 +28,26 @@ Rectangle {
                                    : Qt.size(handle.geometry.width || 4, handle.geometry.height || 3)
     readonly property real innerHeight: Math.max(1, height - 8)
     property real yaw: 0
+    property real pitch: 0
+    property real roll: 0
+    property real layoutProjectedWidth: 0
+    readonly property bool angledCard: !flyoutMember && cell.bar.layoutMode === "angled"
     readonly property bool onScreen: visible && (flyoutMember
                                                 || (x + width > bar.viewportX && x < bar.viewportX + bar.width))
-    transform: Rotation {
-        origin.x: cell.width / 2
-        origin.y: cell.height / 2
-        axis { x: 0; y: 1; z: 0 }
-        angle: cell.yaw
-        Behavior on angle { enabled: !cell.config || cell.config.animations; NumberAnimation { duration: 90 } }
-    }
 
     property bool flyoutMember: false
-    width: flyoutMember ? 140
+    onFlyoutMemberChanged: if (flyoutMember) {
+        yaw = 0
+        pitch = 0
+        roll = 0
+        layoutProjectedWidth = 0
+    }
+    readonly property real cardWidth: flyoutMember ? 140
            : representation === "icon" ? height
            : Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
+    width: flyoutMember ? 140
+           : angledCard && layoutProjectedWidth > 0 ? layoutProjectedWidth
+           : cardWidth
     height: flyoutMember ? 108 : bar.height - 8
     y: flyoutMember ? 0 : 4
     radius: cell.config && cell.config.treatment === "classic" ? 0
@@ -56,12 +63,14 @@ Rectangle {
     property bool dragMoved: false
     property real dragOrigin: 0
     visible: handle.isWindow && representation !== "hidden" && !organisationHidden
-    color: presentation.inFlight ? Theme.surfaceSunken
+    color: angledCard ? "transparent"
+           : presentation.inFlight ? Theme.surfaceSunken
            : handle.minimized ? Theme.surfaceSunken
            : handle.active ? Theme.surface
            : Theme.surfaceRaised
     opacity: cell.bar.dragCell === cell ? 0.5 : 1
-    border.width: cell.bar.dropTarget === cell ? 3
+    border.width: angledCard ? 0
+                  : cell.bar.dropTarget === cell ? 3
                   : cell.stackExpanded && cell.stackAnchor ? 2
                   : cell.config && cell.config.treatment === "swan" ? 1 : (handle.active ? 1 : 0)
     border.color: cell.bar.dropTarget === cell ? Theme.accent
@@ -70,29 +79,81 @@ Rectangle {
                   : hovered && !handle.active ? Theme.mix(Theme.surface, Theme.text, 0.45)
                   : Theme.separator
 
-    Rectangle {
-        visible: cell.stackCount > 1 && !cell.flyoutMember
-        x: 5
-        y: -4
-        width: parent.width
-        height: parent.height
-        radius: parent.radius
-        color: Theme.surfaceRaised
-        border.width: 1
-        border.color: Theme.separator
-        z: -2
-    }
-    Rectangle {
-        visible: cell.stackCount > 2 && !cell.flyoutMember
-        x: 10
-        y: -7
-        width: parent.width
-        height: parent.height
-        radius: parent.radius
-        color: Theme.surface
-        border.width: 1
-        border.color: Theme.separator
-        z: -3
+    Item {
+        id: card
+        width: cell.cardWidth
+        height: cell.height
+        x: (cell.width - width) / 2
+        y: cell.angledCard && cell.hovered && (!cell.config || cell.config.taskbarAngledHover !== false)
+           && (!cell.config || cell.config.animations) ? -4 : 0
+        Behavior on y {
+            enabled: !cell.config || cell.config.animations
+            NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+        }
+        transform: [
+            Rotation {
+                origin.x: card.width / 2
+                origin.y: card.height / 2
+                axis { x: 0; y: 1; z: 0 }
+                angle: cell.angledCard ? (cell.hovered ? cell.yaw * 0.45 : cell.yaw) : 0
+                Behavior on angle { enabled: !cell.config || cell.config.animations; NumberAnimation { duration: 180 } }
+            },
+            Rotation {
+                origin.x: card.width / 2
+                origin.y: card.height / 2
+                axis { x: 1; y: 0; z: 0 }
+                angle: cell.angledCard ? (cell.hovered ? cell.pitch * 0.45 : cell.pitch) : 0
+                Behavior on angle { enabled: !cell.config || cell.config.animations; NumberAnimation { duration: 180 } }
+            }
+        ]
+
+        Rectangle {
+            visible: cell.stackCount > 1 && !cell.flyoutMember
+            x: 5
+            y: -4
+            width: parent.width
+            height: parent.height
+            radius: cell.radius
+            color: Theme.surfaceRaised
+            border.width: 1
+            border.color: Theme.separator
+            z: -2
+        }
+        Rectangle {
+            visible: cell.stackCount > 2 && !cell.flyoutMember
+            x: 10
+            y: -7
+            width: parent.width
+            height: parent.height
+            radius: cell.radius
+            color: Theme.surface
+            border.width: 1
+            border.color: Theme.separator
+            z: -3
+        }
+        Rectangle {
+            id: cardFill
+            anchors.fill: parent
+            radius: cell.radius
+            color: cell.presentation.inFlight ? Theme.surfaceSunken
+                   : cell.handle.minimized ? Theme.surfaceSunken
+                   : cell.handle.active ? Theme.surface
+                   : Theme.surfaceRaised
+            border.width: cell.bar.dropTarget === cell ? 3
+                          : cell.stackExpanded && cell.stackAnchor ? 2
+                          : cell.config && cell.config.treatment === "swan" ? 1 : (cell.handle.active ? 1 : 0)
+            border.color: cell.bar.dropTarget === cell ? Theme.accent
+                          : cell.stackExpanded && cell.stackAnchor ? Theme.accent
+                          : cell.handle.active ? Theme.accent
+                          : cell.hovered && !cell.handle.active ? Theme.mix(Theme.surface, Theme.text, 0.45)
+                          : Theme.separator
+        }
+
+        PreviewContent {
+            id: previewContent
+            anchors.fill: parent
+            cell: cell
+        }
     }
 
     PreviewCapture {
@@ -126,60 +187,10 @@ Rectangle {
         onRestoreReady: cell.handle.activate()
     }
 
-    CaptureView {
-        id: preview
-        anchors.fill: parent
-        anchors.margins: cell.config && cell.config.previewPadding !== undefined ? cell.config.previewPadding : 5
-        anchors.bottomMargin: (cell.config && cell.config.previewPadding !== undefined ? cell.config.previewPadding : 5)
-                              + (cell.handle.active ? 3 : 0)
-        capture: cell.capture
-        streamFactory: cell.bar.adapter.captureStream
-        visible: cell.representation === "preview"
-        opacity: presentation.inFlight ? 0
-                        : cell.capture.content === "cached" || cell.capture.content === "stale" ? 0.6 : 1
-    }
-
-    Text {
-        id: placeholder
-        anchors.centerIn: parent
-        width: Math.min(implicitWidth, Math.max(0, cell.width - 8))
-        height: Math.min(implicitHeight, Math.max(0, cell.height - 8))
-        clip: implicitHeight > height
-        verticalAlignment: Text.AlignVCenter
-        elide: Text.ElideRight
-        visible: cell.representation === "preview" && cell.capture.content === "none" && !presentation.inFlight
-        text: !cell.capture.eligible ? "hidden" : cell.capture.state === "failed" ? "failed"
-              : cell.capture.mode === "suspended" ? "off" : "..."
-        color: Theme.text
-        font: Theme.text13
-    }
-
     Rectangle {
-        id: tag
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.margins: 4
-        width: Math.min(label.implicitWidth + 6, Math.max(0, cell.width - 8))
-        height: Math.min(label.implicitHeight + 2, Math.max(0, cell.height - 8))
-        clip: label.implicitHeight + 2 > height
-        radius: 2
-        color: Theme.overlay
-        visible: cell.representation === "preview" && label.text !== "" && cell.width >= 36 && !presentation.inFlight
-        Text {
-            id: label
-            anchors.centerIn: parent
-            width: Math.min(implicitWidth, Math.max(0, tag.width - 6))
-            elide: Text.ElideRight
-            text: ({ intermittent: "periodic", cached: "cached", stale: "stale" })[cell.capture.content] || ""
-            color: Theme.warning
-            font: Theme.text10
-        }
-    }
-
-    Rectangle {
-        anchors.left: parent.left
-        anchors.top: parent.top
-        anchors.margins: 4
+        // Angled cards overlap, so the count sits on the visible centre of the card.
+        x: cell.angledCard ? Math.max(4, (cell.width - width) / 2) : 4
+        y: 4
         width: Math.max(18, stackLabel.implicitWidth + 10)
         height: 18
         radius: 9
@@ -217,16 +228,6 @@ Rectangle {
         }
     }
 
-    ThemeIcon {
-        id: icon
-        x: cell.representation === "icon" ? (cell.width - width) / 2 : 6
-        y: cell.representation === "icon" ? (cell.height - height) / 2 - (cell.handle.active ? 1 : 0) : 6
-        width: cell.representation === "icon" ? Math.min(52, cell.height - 36) : 18
-        height: width
-        source: cell.handle.icon || ""
-        visible: !presentation.inFlight && !!cell.handle.icon
-    }
-
     Rectangle {
         id: activeMark
         anchors.left: parent.left
@@ -258,17 +259,19 @@ Rectangle {
         return { shown: controlsShown, focused: activeFocus, can_new: handle.canLaunchNewInstance,
                  coarse: coarsePointer, hover_effects: Qt.styleHints.useHoverEffects,
                  menu: controlRect(menuButton), close: controlRect(closeButton), add: controlRect(newButton),
-                 more: controlRect(moreButton), layout: cell.bar.layoutMode || "flat", yaw: cell.yaw }
+                 more: controlRect(moreButton), layout: cell.bar.layoutMode || "flat",
+                 yaw: cell.yaw, pitch: cell.pitch, style: cell.bar.angledStyle || "" }
     }
 
     function look() {
-        return { color: Theme.rgb(color), opacity: preview.opacity,
-                 placeholder: placeholder.visible ? placeholder.text : "",
-                 label: tag.visible ? label.text : "", icon: icon.visible, badge: debugBadge.active,
+        return { color: Theme.rgb(angledCard ? cardFill.color : color), opacity: view.opacity,
+                 placeholder: previewContent.placeholderText,
+                 label: previewContent.labelText, icon: previewContent.iconVisible, badge: debugBadge.active,
                  active: cell.handle.active, accent: activeMark.visible,
                  border: Theme.rgb(border.color),
-                 label_rect: tag.visible ? [tag.x, tag.y, tag.width, tag.height] : [],
-                 placeholder_rect: placeholder.visible ? [placeholder.x, placeholder.y, placeholder.width, placeholder.height] : [] }
+                 yaw: cell.yaw, pitch: cell.pitch, style: cell.bar.angledStyle || "",
+                 label_rect: previewContent.labelRect,
+                 placeholder_rect: previewContent.placeholderRect }
     }
 
     function show() {
@@ -338,6 +341,7 @@ Rectangle {
 
     MouseArea {
         id: pointer
+        parent: card
         anchors.fill: parent
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
@@ -760,8 +764,8 @@ Rectangle {
     // covers exactly the drawn preview.
     Item {
         id: landing
-        x: preview.x + preview.drawnRect.x
-        y: preview.y + preview.drawnRect.y
+        x: view.x + view.drawnRect.x
+        y: view.y + view.drawnRect.y
         width: presentation.publishesGeometry ? cell.view.drawnRect.width : 0
         height: presentation.publishesGeometry ? cell.view.drawnRect.height : 0
     }
@@ -784,12 +788,13 @@ Rectangle {
     }
 
     onXChanged: if (bar) bar.publishLater()
-    onWidthChanged: {
+    onCardWidthChanged: {
         if (bar && bar.relayout) bar.relayout()
         else if (bar) bar.publishLater()
     }
+    onWidthChanged: if (bar) bar.publishLater()
     Connections {
-        target: preview
+        target: view
         function onDrawnRectChanged() { cell.bar.publishLater() }
     }
     Connections {

@@ -99,7 +99,7 @@ Two capture streams were active while two logical tasks were visible. Shell RSS 
 
 Public `docs/screenshots/` remain the M3.9.2 curated set. This milestone did not change the approved visual appearance.
 
-## Outstanding M3.9.4.1 issue
+## M3.9.4.1 issue recorded at the time
 
 A subsequent visual review found that expanded stack previews copy the taskbar stack count badge onto the representative window inside the flyout.
 
@@ -111,4 +111,4 @@ Source inspection on the Yoga workstation after synchronising to this M3.9.4 bas
 
 Existing M3.9.1 nested captures of an expanded stack already show the duplicated badge. M3.9.1 and M3.9.4 checks confirm the taskbar count and flyout accessibility. They do not inspect the flyout representative grab.
 
-This issue is recorded for M3.9.4.1. The correction is not implemented here. Yoga did not launch a nested desktop, rendering workload or benchmark for this documentation pass. See [taskbar organisation](../../docs/architecture/taskbar-organisation.md#outstanding-m3941-issue).
+This issue was recorded for M3.9.4.1. The correction is not implemented in the M3.9.4 milestone itself. Yoga did not launch a nested desktop, rendering workload or benchmark for that documentation pass. Later M3.9.4.1 work presents the flyout representative from reusable preview content. See [taskbar organisation](../../docs/architecture/taskbar-organisation.md#m3941-flyout-preview).

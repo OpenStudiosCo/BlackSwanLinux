@@ -2,7 +2,7 @@
 
 This page is a visual tour of the current Black Swan desktop. The root [README](../../README.md) stays shorter and uses a subset of these images.
 
-All public production captures here are genuine nested-desktop screenshots from M3.9.2. They were taken with repository content in Kate, Konsole, Dolphin and System Settings, Black Swan Dark, and the Perth dusk wallpaper. They are not mockups, composites or prototype captures. Static images illustrate the interface; live previews continue to update in the running shell.
+All public production captures here are genuine nested-desktop screenshots. Arrangement, Flat and Stacked captures remain the M3.9.2 set. Angled captures were refreshed in M3.9.5 after Isometric cards replaced the earlier yaw-only presentation. They were taken with repository content in Kate, Konsole, Dolphin and System Settings, Black Swan Dark, and the Perth dusk wallpaper. They are not mockups, composites or prototype captures. Static images illustrate the interface; live previews continue to update in the running shell.
 
 Click an image to open the full-resolution WebP.
 
@@ -10,7 +10,7 @@ The HTML prototype gallery remains in [docs/design/gallery.md](../design/gallery
 
 ## How the screenshots were generated
 
-M3.9.2 captured the nested desktop with [`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py). The generated matrix, curated scenarios, JSON metadata and local gallery stay under `experiments/m3.9.2-results/desktop-showcase/` and are not production source. Selected captures were inspected, converted to quality-92 WebP at native resolution, and copied here.
+M3.9.2 and M3.9.5 captured the nested desktop with [`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py). The generated matrix, curated scenarios, JSON metadata and local gallery stay under `experiments/m3.9.2-results/desktop-showcase/` and `experiments/m3.9.5-results/desktop-showcase/` and are not production source. Selected captures were inspected, converted to quality-92 WebP at native resolution, and copied here.
 
 Showcase captures use isolated nested KWin sessions. They measure layout and appearance on the development host. They are not physical hardware results.
 
@@ -22,13 +22,13 @@ Interaction captures from scenario I were reviewed and withheld from this public
 
 | | |
 | --- | --- |
-| Milestone | M3.9.2 |
+| Milestone | M3.9.5 |
 | Scenario | E — Signature desktop |
 | Resolution | 1920×1080 |
 | Output scale | 100% |
 | Arrangement | Floating Islands |
 | Height | Large, 136 px |
-| Presentation | Angled |
+| Presentation | Angled Isometric |
 
 The signature configuration shows the current visual language, live previews, a manual stack with a count badge, Services, System and Show Desktop.
 
@@ -123,7 +123,7 @@ These captures keep Floating Islands and Large height so the layout difference i
 
 ### Angled
 
-The [signature desktop](#signature-desktop) uses Angled presentation with the same arrangement and height.
+The [signature desktop](#signature-desktop) uses Angled Isometric presentation with the same arrangement and height. Perspective is available as a second Angled style. Flat remains the default pending visual review.
 
 Presentation layout is not the same as a manual window stack. The signature and presentation captures include one manual stack, shown as a grouped preview with a count.
 
@@ -159,7 +159,7 @@ The [Full Width](#full-width) capture is the everyday 1920×1080 example.
 | Output scale | 100% |
 | Arrangement | Floating Islands |
 | Height | Medium, 104 px |
-| Presentation | Angled |
+| Presentation | Angled Isometric |
 
 ### 3840×2160 creative workstation
 
@@ -212,7 +212,7 @@ This capture shows a busier taskbar with several live previews and manual stacks
 
 ## Window stacks, Services and settings
 
-The current public set includes stack badges and live previews on the populated desktops. Dedicated captures of the expanded stack flyout, Services manager, Taskbar settings, quick settings and desktop configuration were reviewed from scenario I and withheld because of leftover tooltips. Those interactions remain documented in the [desktop specification](../specification.md) and [taskbar composition](../architecture/taskbar-composition.md) notes. An outstanding M3.9.4.1 issue records that the expanded flyout currently copies the taskbar stack count badge onto the representative preview. See [taskbar organisation](../architecture/taskbar-organisation.md#outstanding-m3941-issue).
+The current public set includes stack badges and live previews on the populated desktops. Dedicated captures of the expanded stack flyout, Services manager, Taskbar settings, quick settings and desktop configuration were reviewed from scenario I and withheld because of leftover tooltips. Those interactions remain documented in the [desktop specification](../specification.md) and [taskbar composition](../architecture/taskbar-composition.md) notes. The expanded flyout now presents each member from reusable preview content. The taskbar count badge stays on the taskbar anchor. See [taskbar organisation](../architecture/taskbar-organisation.md#m3941-flyout-preview).
 
 ## File list
 

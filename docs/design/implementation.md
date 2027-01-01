@@ -18,7 +18,7 @@ The selected synthesis provides Dark and Light token sets, DM Sans, Bodoni Moda,
 
 ## M3.9 interaction
 
-The taskbar remains a swan surface. Show Desktop is a narrow control at the far right, using the existing Breeze `dashboard-show` icon. Manual stacks keep the live-preview language and add a count badge. Expanded stacks show member previews above the taskbar. The representative flyout tile is a grab of the taskbar cell.
+The taskbar remains a swan surface. Show Desktop is a narrow control at the far right, using the existing Breeze `dashboard-show` icon. Manual stacks keep the live-preview language and add a count badge. Expanded stacks show member previews above the taskbar. The representative flyout tile presents reusable window content, so the taskbar count badge stays on the taskbar anchor.
 
 ## M3.9.2 taskbar composition
 
@@ -32,9 +32,9 @@ An expanded manual stack keeps its taskbar anchor, count and neighbouring positi
 
 Manual stacks remain visible when focus moves between members or to another application. The taskbar appearance is unchanged. Logical membership stays independent of preview capture, arrangement and delegate lifetime.
 
-## Outstanding M3.9.4.1 flyout preview
+## M3.9.4.1 and M3.9.5 presentation
 
-The expanded flyout currently presents the representative window from a grab of the taskbar stack cell. That grab still includes the count badge that belongs on the taskbar anchor. Other flyout members appear without that badge. M3.9.4.1 is reserved for correcting this presentation. This documentation pass does not change the production appearance.
+The expanded flyout presents the representative window from reusable preview content. The taskbar anchor keeps the stack count badge. Angled presentation uses Isometric or Perspective live cards. Flat remains the default pending visual review.
 
 ## Implemented work
 
@@ -47,7 +47,7 @@ The expanded flyout currently presents the representative window from a grab of 
 ## Remaining integration
 
 - Native Kate, Dolphin, Konsole and System Settings windows keep Breeze decorations and palettes. Black Swan identity has to survive mixed native windows.
-- Public production screenshots in `docs/screenshots/` show the current M3.9.2 desktop, promoted during M3.9.3.
+- Public production screenshots in `docs/screenshots/` keep the M3.9.2 arrangement, Flat and Stacked captures. Angled captures were refreshed in M3.9.5 after Isometric cards replaced the earlier yaw-only presentation.
 - Konsole keeps its own profile colours. Wallpaper is a separate Settings panel. Appearance at 1280×720 still scrolls when the remaining controls exceed the manager height. Large fonts can clip native application chrome.
 - App history and Inspect remain deferred. M3.8 adds Services relationships as preparation for Inspect.
 - The production default remains Compact at 136 px because live window previews need that height. Small, Medium, Large and Spacious presets are selectable.

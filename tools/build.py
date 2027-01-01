@@ -120,7 +120,12 @@ def build(*names):
         _, source, output, options, target = CMAKE[name]
         cmake(source, output, options, target)
         if name == "tests":
-            subprocess.check_call(["ctest", "--test-dir", str(OUT / output), "--output-on-failure"])
+            sys.path.insert(0, str(ROOT / "tools"))
+            import isolated  # noqa: E402
+            result = isolated.run(["ctest", "--test-dir", str(OUT / output), "--output-on-failure"],
+                                  env=dict(os.environ, QT_QPA_PLATFORM="offscreen"))
+            if result.returncode:
+                raise subprocess.CalledProcessError(result.returncode, "ctest")
 
 
 def source_digest(names):

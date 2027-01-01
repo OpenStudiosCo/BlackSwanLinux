@@ -45,11 +45,18 @@ Item {
     readonly property alias layoutTimer: layoutTimer
     property var config: null
     property string layoutMode: config && config.taskbarLayout ? config.taskbarLayout : "flat"
+    property string angledStyle: config && config.taskbarAngledStyle ? config.taskbarAngledStyle : "isometric"
     property var hoverCell: null
     property var focusCell: null
 
     TaskbarLayout {
         id: layoutEngine
+        angledStyle: bar.angledStyle
+        isometricYaw: bar.config && bar.config.taskbarAngledYaw > 0 ? bar.config.taskbarAngledYaw : 38
+        isometricPitch: bar.config && bar.config.taskbarAngledPitch > 0 ? bar.config.taskbarAngledPitch : 12
+        perspectiveYaw: bar.config && bar.config.taskbarAngledYaw > 0 ? bar.config.taskbarAngledYaw : 42
+        perspectivePitch: bar.config && bar.config.taskbarAngledPitch > 0 ? bar.config.taskbarAngledPitch : 10
+        cameraDistance: bar.config && bar.config.taskbarAngledDepth > 0 ? bar.config.taskbarAngledDepth : 520
     }
 
     FrameAnimation {
@@ -530,6 +537,12 @@ Item {
         return visible.indexOf(target)
     }
 
+    function hoverIndex(visible) {
+        if (hoverCell && hoverCell.visible)
+            return visible.indexOf(hoverCell)
+        return -1
+    }
+
     function publishLater() {}
 
     Timer {
@@ -557,17 +570,25 @@ Item {
             applyOrganisation()
         var visible = visibleCells()
         var widths = []
-        for (var i = 0; i < visible.length; i++)
-            widths.push(visible[i].width)
-        var placed = layoutEngine.place(layoutMode, widths, cellSpacing, flick.width, focusIndex(visible))
+        var heights = []
+        for (var i = 0; i < visible.length; i++) {
+            widths.push(visible[i].cardWidth !== undefined ? visible[i].cardWidth : visible[i].width)
+            heights.push(visible[i].height)
+        }
+        var hover = hoverIndex(visible)
+        var placed = layoutEngine.placeCards(layoutMode, angledStyle, widths, heights, cellSpacing, flick.width,
+                                             focusIndex(visible), hover)
         var end = 0
         for (var j = 0; j < visible.length; j++) {
             var cell = visible[j]
-            var spot = placed[j] || { x: 0, z: j, yaw: 0 }
+            var spot = placed[j] || { x: 0, z: j, yaw: 0, pitch: 0, projectedWidth: cell.width }
             cell.x = spot.x
             cell.z = spot.z
-            if (cell.yaw !== undefined) cell.yaw = spot.yaw
-            end = Math.max(end, spot.x + cell.width)
+            if (cell.yaw !== undefined) cell.yaw = cell.flyoutMember ? 0 : spot.yaw
+            if (cell.pitch !== undefined) cell.pitch = cell.flyoutMember ? 0 : (spot.pitch || 0)
+            if (cell.layoutProjectedWidth !== undefined)
+                cell.layoutProjectedWidth = layoutMode === "angled" ? (spot.projectedWidth || cell.cardWidth || cell.width) : 0
+            end = Math.max(end, spot.x + (layoutMode === "angled" ? (spot.projectedWidth || cell.width) : cell.width))
         }
         stage.width = end
         if (bar.publishPreviewGeometry) bar.publishPreviewGeometry()
@@ -587,11 +608,15 @@ Item {
     }
 
     onLayoutModeChanged: relayout()
+    onAngledStyleChanged: relayout()
     onCellSpacingChanged: relayout()
     onCellsChanged: relayout()
     Connections {
         target: bar.config
-        function onChanged() { bar.layoutMode = bar.config && bar.config.taskbarLayout ? bar.config.taskbarLayout : "flat" }
+        function onChanged() {
+            bar.layoutMode = bar.config && bar.config.taskbarLayout ? bar.config.taskbarLayout : "flat"
+            bar.angledStyle = bar.config && bar.config.taskbarAngledStyle ? bar.config.taskbarAngledStyle : "isometric"
+        }
     }
 
     Rectangle {
@@ -840,6 +865,7 @@ Item {
             expandedStack: expandedStack,
             captureStates: captureStates(),
             layout: layoutMode,
+            angledStyle: angledStyle,
             revision: organisation ? organisation.revision : 0,
             layoutGeneration: organisationTick,
             frameSeq: frameSeq,
@@ -859,6 +885,7 @@ Item {
         case "list":
             return JSON.stringify({ ok: true, workspace: adapter.currentDesktop, visible: taskbarShown,
                                     locked: runtime.locked, overflow: overflowState(), layout: layoutMode,
+                                    angledStyle: angledStyle,
                                     windows: snapshot() })
         case "inventory":
             return JSON.stringify(inventorySnapshot())

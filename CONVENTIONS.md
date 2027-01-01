@@ -273,7 +273,7 @@ An application window may be represented as a standalone taskbar preview, a coll
 
 Before reusing a visual, ask whether the new context needs the underlying content or a complete context-specific representation.
 
-The outstanding M3.9.4.1 defect is the concrete example. The taskbar representative correctly displays a stack count badge. The representative preview inside the expanded stack currently inherits that badge because [`PresentationShell.qml`](src/shell/PresentationShell.qml) captures the complete decorated taskbar cell with `grabToImage`. The expanded member represents one application window, so the stack count decoration is inappropriate in that context. See [taskbar organisation](docs/architecture/taskbar-organisation.md#outstanding-m3941-issue). Do not implement that correction as part of unrelated work unless the task is M3.9.4.1.
+The M3.9.4.1 flyout preview is the concrete example. The taskbar representative correctly displays a stack count badge. The representative preview inside the expanded stack represents one application window, so it uses reusable preview content rather than a grab of the decorated taskbar cell. See [taskbar organisation](docs/architecture/taskbar-organisation.md#m3941-flyout-preview).
 
 ## 6. Reference implementations
 

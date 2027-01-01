@@ -36,7 +36,7 @@ An expanded flyout may show stack members again. That extra visual appearance do
 
 Collapsed stacks show one representative. When the stack is collapsed, the representative is the active shown member, otherwise the first shown member, otherwise the first remaining member. Changing the representative must not dissolve the stack or move it.
 
-While a stack is expanded, the representative that was visible at expansion stays on the taskbar. Focus may move, but the originating anchor does not disappear into the flyout. The flyout representative preview is a cached grab of that taskbar cell. An outstanding M3.9.4.1 issue records that this grab currently includes the taskbar stack count badge. See [taskbar organisation](taskbar-organisation.md#outstanding-m3941-issue).
+While a stack is expanded, the representative that was visible at expansion stays on the taskbar. Focus may move, but the originating anchor does not disappear into the flyout. The flyout representative preview is a grab of the reusable window content, not of the decorated taskbar cell. The taskbar count badge stays on the taskbar anchor. See [taskbar organisation](taskbar-organisation.md#m3941-flyout-preview).
 
 ## Previous disappearance
 
@@ -108,5 +108,5 @@ A closed window disappears from the compositor and from the eligible set. A hidd
 - Frame recording inspects QML presentation state. It is not a pixel-level recording of every compositor frame.
 - Hidden remains an application presentation preference. A stack whose members are all Hidden stays organised and absent from the taskbar until one of those applications is restored.
 - The M3.3.1 concurrent reflow check records each static preview hue only after that preview is filled. A placeholder sample is not a valid reference for the later hue comparison.
-- M3.9.5 remains responsible for restoring complete rendering-workload coverage. No WebGL browser workload is present in this repository.
-- The expanded-stack flyout currently shows the taskbar stack count badge on the representative preview. M3.9.4.1 is reserved for that visual correction.
+- Isolated OpenGL workloads `cube`, `swarm-500` and `field-light` are used for M3.9.5 feature validation. No WebGL browser workload is present in this repository. Local mpv fixtures are used when they exist.
+- The expanded-stack flyout representative no longer copies the taskbar stack count badge.

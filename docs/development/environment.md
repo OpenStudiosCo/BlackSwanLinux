@@ -73,7 +73,7 @@ Build and test with the existing repository tools:
 tools/build.py capture
 tools/build.py shell tests
 tools/build.py monitor workloads
-QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml
+tools/isolated.py --env QT_QPA_PLATFORM=offscreen -- build/custom-shell/test_qml
 tests/desktop/m342.py boundaries
 tests/desktop/m342.py run --size 1280x720
 tests/desktop/m342.py regression
@@ -82,6 +82,7 @@ tests/desktop/m391.py test --size 1280x720
 tests/desktop/m394.py test --size 1280x720
 tests/desktop/m394.py stress --headless --size 1280x720 --seed 1 --operations 200
 tests/desktop/m394.py matrix --headless --size 1280x720
+tests/desktop/m395.py test --size 1280x720
 ```
 
 On 30 December 2026 this Yoga host completed that baseline. Nested sessions composited with OpenGL on Mesa Intel Iris Xe, and live previews used `pipewire-dmabuf`. The second full regression matched the committed M3.4.2 suite counts at 1280x720 and 1920x1080. An earlier run of the same suite failed `lifecycle` concurrent reflow and `capture:repeated_suspend_resume` at 1280x720; both checks passed on an isolated rerun and on the second full run. Those first-run failures were not treated as assertion changes.
@@ -95,11 +96,11 @@ Keep four kinds of image separate:
 - **Public product screenshots** in `docs/screenshots/` show the running nested desktop for the README and the screenshot tour. These files are version controlled.
 - **Prototype screenshots** in `docs/screenshots/prototypes/` show genuine browser captures of the selected Cygnet v0.2 synthesis. Historical study captures live in `docs/screenshots/prototypes/studies/`. They are design references, not production evidence.
 - **Acceptance evidence** in `experiments/m3.5-results/acceptance/` and later milestone result directories records a review of the desktop at that time.
-- **Regression screenshots and showcase artefacts** are taskbar or suite grabs written by the desktop tests, and the bulk M3.9.2 gallery under `experiments/m3.9.2-results/desktop-showcase/`. Those generated files stay outside tracked source.
+- **Regression screenshots and showcase artefacts** are taskbar or suite grabs written by the desktop tests, and the bulk M3.9.5 gallery under `experiments/m3.9.5-results/desktop-showcase/`. Those generated files stay outside tracked source.
 
 Capture public and acceptance shots from the nested compositor so host decorations are absent. Use Kate with a repository source file, Konsole with repository commands, Dolphin showing the repository root, and System Settings. Prefer 1920x1080 when that composition is clearer than 1280x720. Do not use mockups, composites, OpenGL workloads, debug badges or invented network, battery or wallpaper imagery. The nested desktop paints a wallpaper. Nested quick settings still report network and power as unavailable.
 
-Refresh `docs/screenshots/` when the approved appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. M3.6 acceptance captures are in `experiments/m3.6-results/`. M3.6.1 acceptance captures are in `experiments/m3.6.1-results/`. M3.6.2 reliability evidence is in `experiments/m3.6.2-results/`. M3.7 capability evidence is in `experiments/m3.7-results/`. M3.7.1 integration evidence is in `experiments/m3.7.1-results/`. M3.8 presentation and relationship evidence is in `experiments/m3.8-results/`. M3.9 organisation evidence is in `experiments/m3.9-results/`. M3.9.1 stack usability evidence is in `experiments/m3.9.1-results/`. M3.9.2 composition evidence and the local comparison gallery are in `experiments/m3.9.2-results/`. M3.9.3 promoted selected M3.9.2 captures into the public screenshot set. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
+Refresh `docs/screenshots/` when the approved appearance changes. Do not replace those public shots with unapproved visual treatments or with prototype captures. M3.6 acceptance captures are in `experiments/m3.6-results/`. M3.6.1 acceptance captures are in `experiments/m3.6.1-results/`. M3.6.2 reliability evidence is in `experiments/m3.6.2-results/`. M3.7 capability evidence is in `experiments/m3.7-results/`. M3.7.1 integration evidence is in `experiments/m3.7.1-results/`. M3.8 presentation and relationship evidence is in `experiments/m3.8-results/`. M3.9 organisation evidence is in `experiments/m3.9-results/`. M3.9.1 stack usability evidence is in `experiments/m3.9.1-results/`. M3.9.2 composition evidence is in `experiments/m3.9.2-results/`. M3.9.3 promoted selected M3.9.2 captures into the public screenshot set. M3.9.5 Angled comparison captures and the local gallery are in `experiments/m3.9.5-results/`. Prototype gallery images are listed in [docs/design/gallery.md](../design/gallery.md).
 
 ## Portability issues
 
@@ -114,7 +115,7 @@ All testing must remain inside an approved isolated environment. This includes u
 
 Preserve host operating system integrity, parent KDE environment integrity, filesystem isolation, configuration isolation, session isolation, scoped GPU access, controlled display access, private credentials, explicit writable directories and fail-closed execution. If the sandbox cannot start, stop and report the failure. Do not fall back to unrestricted host execution.
 
-Desktop sessions, integration suites, nested screenshots and review sessions already use the sandbox or the Ubuntu virtual machine. Some unit and offscreen checks, including `QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml` and `python3 -m unittest discover benchmarks/tests`, currently run on the development host without a nested compositor. That is a remaining isolation gap. It is recorded here for later work. It does not authorise running desktop sessions, rendering workloads or benchmarks on the host.
+Desktop sessions, integration suites, nested screenshots and review sessions use the nested sandbox or the Ubuntu virtual machine. Unit tests, offscreen Qt checks and benchmark unit tests use `tools/isolated.py`. That runner applies the same fail-closed bubblewrap model without starting a compositor. `QT_QPA_PLATFORM=offscreen` is a Qt platform choice inside that isolation. It is not isolation by itself. If the sandbox cannot start, stop and report the failure. Do not fall back to unrestricted host execution.
 
 Yoga and Bender remain valid development hosts subject to mandatory isolation. The Dell remains the designated future physical deployment target, subject to separate authorisation.
 
@@ -185,7 +186,7 @@ tests/desktop/m342.py boundaries
 tests/desktop/m341.py test --headless --size 1920x1080
 tests/desktop/m341.py persist --headless
 tests/desktop/m341.py capture --headless
-python3 -m unittest discover benchmarks/tests
+tools/isolated.py -- python3 -m unittest discover benchmarks/tests
 tests/desktop/m32.py build
 tests/desktop/m32.py test --headless
 tests/desktop/m32.py run
@@ -209,6 +210,12 @@ tests/desktop/m394.py matrix --headless
 tests/desktop/m394.py matrix --headless --size 1920x1080
 tests/desktop/m394.py matrix --headless --size 1920x1200
 tests/desktop/m394.py matrix --headless --size 3840x2160
+tests/desktop/m395.py test --size 1280x720
+tests/desktop/m395.py test --headless --size 1920x1080
+python3 tests/desktop/m395.py run --size 1920x1080
+python3 tests/desktop/m395.py run --size 1280x720
+python3 tests/desktop/m395.py run --size 1920x1200
+python3 tests/desktop/m395.py run --size 3840x2160
 python3 tools/desktop-showcase/run.py --matrix
 python3 tools/desktop-showcase/run.py --scaled
 python3 tools/desktop-showcase/run.py --gallery
@@ -233,9 +240,11 @@ tests/desktop/m33.py run --demo --debug
 
 `m342.py regression`, which forwards to `m341.py regression`, runs the unit tests, the boundary checks and every desktop suite headless at 1280x720 and 1920x1080, including the tray suites, and confirms that each check named in the [desktop specification](../specification.md) passed. It also reports how many of those checks are portable and how many test the current platform. Results go to `build/regression` or `--results`. Each suite accepts `--size`. The System Settings checks need the KCMUtils development files to build `kcm_apply`. Full regression also needs the monitor and workload builds.
 
+`tests/desktop/m395.py run --size 1920x1080` opens a visible nested review desktop with Floating Islands, Large height and Angled Isometric cards. Equivalent sizes are 1280x720, 1920x1200 and 3840x2160. That session stays open until the terminal is stopped. The local comparison gallery is `experiments/m3.9.5-results/desktop-showcase/index.html`.
+
 The unit tests need no display. The integration checks run inside the sandbox. `m341.py run`, `m33.py run` and `m32.py run` open visible nested sessions. `m342.py run` and `m341.py run` forward to `m33.py run`. `m33.py run` rebuilds only the shell binary when needed, and `--no-build` skips that.
 
-`QT_QPA_PLATFORM=offscreen build/custom-shell/test_qml` loads the shell's QML components against the installed QML modules. It does not test a Wayland session. With [FakeAdapter.qml](../../tests/shell/FakeAdapter.qml) it checks that the taskbar creates, activates, minimizes, closes and removes cells without KWin.
+`tools/isolated.py --env QT_QPA_PLATFORM=offscreen -- build/custom-shell/test_qml` loads the shell's QML components against the installed QML modules. It does not test a Wayland session. With [FakeAdapter.qml](../../tests/shell/FakeAdapter.qml) it checks that the taskbar creates, activates, minimizes, closes and removes cells without KWin.
 
 New suites drive the compositor through [compositor.py](../../tools/compositor.py). `m342.py display` changes the output scale with `kscreen-doctor`. Setting `KWIN_EFFECTS_FORCE_ANIMATIONS=1` before a suite passes it into the sandbox, which lets software rendering exercise the flight effect.
 

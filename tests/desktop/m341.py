@@ -21,6 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests/desktop"))
+sys.path.insert(0, str(ROOT / "tools"))
+import isolated  # noqa: E402
 import m33  # noqa: E402
 import m340  # noqa: E402
 from m33 import geometry, wait_for  # noqa: E402
@@ -37,7 +39,7 @@ SUITES = (("m32", "test"), ("m33", "test"), ("m331", "test"), ("m340", "test"),
           ("m342", "scripts"), ("m342", "animations"), ("m342", "display"),
           ("m35", "test"), ("m36", "test"), ("m36", "providers"),
           ("m37", "test"), ("m371", "test"), ("m38", "test"), ("m39", "test"),
-          ("m391", "test"), ("m392", "test"), ("m394", "test"))
+          ("m391", "test"), ("m392", "test"), ("m394", "test"), ("m395", "test"))
 FONT_SIZES = (6, 8, 10, 14, 20, 26, 32)
 ACCENT = (60, 140, 230)
 
@@ -518,6 +520,7 @@ SPEC_SUITES = {"capture": "m341-capture-{}.json", "presentation": "presentation-
                "stack": "m391-test-{}.json",
                "compose": "m392-test-{}.json",
                "inventory": "m394-test-{}.json",
+               "angled": "m395-test-{}.json",
                "boundaries": "m342-boundaries.json"}
 PLATFORM_SECTION = "## Platform implementation checks"
 
@@ -567,14 +570,14 @@ def regression(args):
     summary = {}
     units = {}
     for name in ("capture", "lock", "kpipewire", "services", "presentation", "layout", "popup", "organisation", "relations", "config", "metrics", "tray", "capabilities"):
-        r = subprocess.run([str(ROOT / f"build/custom-shell/test_{name}")], capture_output=True, text=True,
-                           env=dict(os.environ, QT_QPA_PLATFORM="offscreen"))
+        r = isolated.run([str(ROOT / f"build/custom-shell/test_{name}")], capture_output=True, text=True,
+                         env=dict(os.environ, QT_QPA_PLATFORM="offscreen"))
         units[name] = {"ok": r.returncode == 0}
-    r = subprocess.run([str(ROOT / "build/custom-shell/test_qml")], capture_output=True, text=True,
-                       env=dict(os.environ, QT_QPA_PLATFORM="offscreen"))
+    r = isolated.run([str(ROOT / "build/custom-shell/test_qml")], capture_output=True, text=True,
+                     env=dict(os.environ, QT_QPA_PLATFORM="offscreen"))
     units["qml"] = {"ok": r.returncode == 0}
-    r = subprocess.run([sys.executable, "-m", "unittest", "discover", "benchmarks/tests"], cwd=ROOT,
-                       capture_output=True, text=True)
+    r = isolated.run([sys.executable, "-m", "unittest", "discover", "benchmarks/tests"], cwd=ROOT,
+                     capture_output=True, text=True)
     units["benchmarks"] = {"ok": r.returncode == 0}
     failed = [k for k, v in units.items() if not v["ok"]]
     summary["unit"] = {"ok": not failed, "passed": len(units) - len(failed), "failed": failed}

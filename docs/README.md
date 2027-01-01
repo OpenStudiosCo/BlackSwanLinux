@@ -12,7 +12,7 @@ Black Swan Linux documentation lives in this directory. The root [README](../REA
 ## Desktop architecture
 
 - [Taskbar composition](architecture/taskbar-composition.md) — arrangements, heights and persistence
-- [Taskbar organisation](architecture/taskbar-organisation.md) — order, manual stacks and the outstanding M3.9.4.1 flyout preview issue
+- [Taskbar organisation](architecture/taskbar-organisation.md) — order, manual stacks and flyout preview content
 - [Window inventory](architecture/window-inventory.md) — stable identity, stack ownership and taskbar accounting
 - [Architectural assessment](architecture/assessment.md) — post-M3.9.4 review against the project conventions
 - [Presentation](architecture/presentation.md) — Scale, Reflow and preview layouts

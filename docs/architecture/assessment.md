@@ -4,7 +4,7 @@ Post-M3.9.4 review of the production desktop against the conventions in [CONVENT
 
 This assessment was prepared on Yoga from source inspection, architecture notes and existing milestone evidence. It did not launch a nested desktop, rendering workload or benchmark. Production source was not changed.
 
-The verified functional baseline remains M3.9.4. The outstanding expanded-stack flyout badge defect remains reserved for M3.9.4.1. See [taskbar organisation](taskbar-organisation.md#outstanding-m3941-issue).
+The verified functional baseline at the time of this review was M3.9.4. The outstanding expanded-stack flyout badge defect was reserved for M3.9.4.1. Later M3.9.4.1 and M3.9.5 implementation follows the milestone brief: flyout preview content, then Isometric and Perspective Angled cards. See [taskbar organisation](taskbar-organisation.md#m3941-flyout-preview).
 
 ## How to read this review
 
@@ -221,7 +221,7 @@ A remaining implementation gap is that some unit and offscreen checks still run 
 
 ## Documentation accuracy
 
-[window-inventory.md](window-inventory.md) and [taskbar-organisation.md](taskbar-organisation.md) match the current organisation and flyout design, including the outstanding M3.9.4.1 defect.
+[window-inventory.md](window-inventory.md) and [taskbar-organisation.md](taskbar-organisation.md) match the current organisation and flyout design. This assessment recorded the then-outstanding M3.9.4.1 defect; later implementation is noted at the top of this page.
 
 [scheduling.md](scheduling.md) still opens as an M3.2 experiment record. The scheduler is production code. `ScheduledBar` is the production engine. Historical commands and component names remain useful if the current role is stated first.
 
@@ -255,3 +255,5 @@ Logical and physical size, High-DPI rendering and user-configurable presentation
 4. Before M3.9.7, settle taskbar geometry ownership.
 
 Do not attach those later decompositions to the M3.9.4.1 correction unless the correction cannot be made safely without them.
+
+Later implementation followed the M3.9.4.1 and M3.9.5 brief: flyout preview content, isolated OpenGL workloads for feature validation, and Isometric and Perspective Angled cards. This page remains the post-M3.9.4 assessment.

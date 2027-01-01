@@ -26,8 +26,8 @@ import m33  # noqa: E402
 RESOLUTIONS = ("1280x720", "1920x1080", "1920x1200", "3840x2160")
 COMPOSITIONS = ("compact", "full-width", "floating-islands")
 HEIGHTS = (("small", 80), ("medium", 104), ("large", 136), ("spacious", 168))
-PRESENTATIONS = ("flat", "stacked", "angled")
-DEFAULT_OUT = ROOT / "experiments/m3.9.2-results/desktop-showcase"
+PRESENTATIONS = ("flat", "stacked", "angled-isometric", "angled-perspective")
+DEFAULT_OUT = ROOT / "experiments/m3.9.5-results/desktop-showcase"
 SCALED = (
     ("1920x1080", 1.25),
     ("1920x1200", 1.25),
@@ -40,11 +40,11 @@ SHOWCASES = (
     {"id": "B-everyday-desktop", "size": "1920x1080", "composition": "full-width", "height": "104", "presentation": "flat",
      "scenario": "comparison"},
     {"id": "C-productivity-laptop", "size": "1920x1200", "composition": "floating-islands", "height": "104",
-     "presentation": "angled", "scenario": "comparison"},
+     "presentation": "angled-isometric", "scenario": "comparison"},
     {"id": "D-creative-workstation", "size": "3840x2160", "composition": "floating-islands", "height": "168",
      "presentation": "stacked", "scenario": "comparison"},
     {"id": "E-signature", "size": "1920x1080", "composition": "floating-islands", "height": "136",
-     "presentation": "angled", "scenario": "comparison"},
+     "presentation": "angled-isometric", "scenario": "comparison"},
     {"id": "F-high-dpi", "size": "3840x2160", "composition": "floating-islands", "height": "104", "presentation": "flat",
      "scenario": "comparison", "scale": 2.0},
     {"id": "G-power-user", "size": "1920x1080", "composition": "full-width", "height": "136", "presentation": "stacked",

@@ -580,6 +580,8 @@ Window {
             chrome: shell.chromeRect(),
             chrome_color: Theme.rgb(look.chromeBase),
             composition: composition,
+            layout: desktopConfig.taskbarLayout,
+            angled_style: desktopConfig.taskbarAngledStyle,
             height_preset: metrics.preset,
             metrics: metrics,
             compact_width: compactWidth,
@@ -748,6 +750,8 @@ Window {
         windows: shell.windowRows()
         hiddenWindows: shell.hiddenWindows()
         relations: relationModel
+        stackExpanded: bar.expandedStack !== ""
+        onCollapseStackRequested: shell.collapseStack()
         onActivateWindow: function(id) { shell.activateWindow(id) }
         onCloseWindow: function(id) { shell.closeWindow(id) }
         onShowApplication: function(id) { shell.showApplication(id) }
@@ -1300,7 +1304,8 @@ Window {
                         snapshot = ""
                         if (!cell)
                             return
-                        cell.grabToImage(function(result) {
+                        var target = cell.contentPreview || cell.view || cell
+                        target.grabToImage(function(result) {
                             if (result && String(result.url) !== "")
                                 representativeTile.snapshot = result.url
                         })

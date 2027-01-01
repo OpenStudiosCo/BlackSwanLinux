@@ -61,7 +61,7 @@ private Q_SLOTS:
         for (const char *name : {"ScheduledShell.qml", "qml/ScheduledBar.qml", "qml/ScheduledCell.qml",
                                  "qml/CaptureView.qml", "qml/StreamGraveyard.qml", "qml/TestChannel.qml",
                                  "qml/ServicesButton.qml", "qml/ServicesDrawer.qml", "PresentationShell.qml",
-                                 "qml/PresentationBar.qml", "qml/PresentationCell.qml",
+                                 "qml/PresentationBar.qml", "qml/PresentationCell.qml", "qml/PreviewContent.qml",
                                  "qml/PresentationControls.qml", "qml/WindowControl.qml",
                                  "qml/SystemTray.qml", "qml/QuickSettings.qml", "qml/TaskbarConfig.qml",
                                  "qml/SwanSurface.qml", "qml/Look.qml"})
