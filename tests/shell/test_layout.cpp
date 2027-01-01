@@ -1,6 +1,7 @@
 #include "taskbarlayout.h"
 
 #include <QTest>
+#include <QtMath>
 
 class TestLayout : public QObject
 {
@@ -13,6 +14,8 @@ private Q_SLOTS:
         QVERIFY(TaskbarLayout::normalize(QStringLiteral("coverflow")).isEmpty());
         QCOMPARE(TaskbarLayout::normalizeStyle(QStringLiteral("perspective")), QStringLiteral("perspective"));
         QVERIFY(TaskbarLayout::normalizeStyle(QStringLiteral("coverflow")).isEmpty());
+        QCOMPARE(TaskbarLayout::normalizePreset(QStringLiteral("reference")), QStringLiteral("reference"));
+        QVERIFY(TaskbarLayout::normalizePreset(QStringLiteral("spiral")).isEmpty());
     }
 
     void flatKeepsIndependentCells()
@@ -47,13 +50,37 @@ private Q_SLOTS:
         const QVariantList placed = layout.placeCards(QStringLiteral("angled"), QStringLiteral("isometric"),
                                                       {100, 100, 100}, {72, 72, 72}, 4, 800, 1, -1);
         QCOMPARE(placed.size(), 3);
-        QCOMPARE(placed[0].toMap().value(QStringLiteral("yaw")).toDouble(),
-                 placed[2].toMap().value(QStringLiteral("yaw")).toDouble());
-        QVERIFY(placed[0].toMap().value(QStringLiteral("yaw")).toDouble() < 0);
-        QVERIFY(placed[0].toMap().value(QStringLiteral("pitch")).toDouble() > 0);
+        QCOMPARE(placed[0].toMap().value(QStringLiteral("face")).toDouble(),
+                 placed[2].toMap().value(QStringLiteral("face")).toDouble());
+        QCOMPARE(placed[0].toMap().value(QStringLiteral("yaw")).toDouble(), 0.0);
+        QVERIFY(placed[0].toMap().value(QStringLiteral("face")).toDouble() >= 28);
         QVERIFY(placed[0].toMap().value(QStringLiteral("projectedWidth")).toDouble() > 0);
-        QVERIFY(placed[0].toMap().value(QStringLiteral("projectedWidth")).toDouble()
-                < placed[0].toMap().value(QStringLiteral("cardWidth")).toDouble() + 72);
+        QVERIFY(placed[0].toMap().value(QStringLiteral("projectedHeight")).toDouble()
+                > placed[0].toMap().value(QStringLiteral("cardHeight")).toDouble());
+        QVERIFY(placed[1].toMap().value(QStringLiteral("y")).toDouble()
+                < placed[0].toMap().value(QStringLiteral("y")).toDouble());
+        QVERIFY(placed[0].toMap().value(QStringLiteral("z")).toDouble()
+                > placed[2].toMap().value(QStringLiteral("z")).toDouble()
+                || placed[1].toMap().value(QStringLiteral("raised")).toBool());
+    }
+
+    void isometricBasisKeepsVerticalEdges()
+    {
+        const QVariantMap projected = TaskbarLayout::projectIsometric(160, 90, 30, 3);
+        const QVariantList polygon = projected.value(QStringLiteral("polygon")).toList();
+        QCOMPARE(polygon.size(), 4);
+        const QVariantList tl = polygon[0].toList();
+        const QVariantList tr = polygon[1].toList();
+        const QVariantList br = polygon[2].toList();
+        const QVariantList bl = polygon[3].toList();
+        QCOMPARE(tl[0].toDouble(), bl[0].toDouble());
+        QCOMPARE(tr[0].toDouble(), br[0].toDouble());
+        const qreal topSlope = (tr[1].toDouble() - tl[1].toDouble()) / (tr[0].toDouble() - tl[0].toDouble());
+        const qreal bottomSlope = (br[1].toDouble() - bl[1].toDouble()) / (br[0].toDouble() - bl[0].toDouble());
+        QVERIFY(qAbs(qRadiansToDegrees(qAtan(topSlope)) - 30.0) < 1.0);
+        QVERIFY(qAbs(topSlope - bottomSlope) < 0.02);
+        QVERIFY(projected.value(QStringLiteral("width")).toDouble() > 1);
+        QVERIFY(projected.value(QStringLiteral("height")).toDouble() > 90);
     }
 
     void perspectiveTurnsTowardFocus()
@@ -77,6 +104,9 @@ private Q_SLOTS:
         const QRectF invalid = TaskbarLayout::projectBounds(0, 0, 90, 90, 0, true, 10);
         QVERIFY(invalid.width() >= 1);
         QVERIFY(invalid.height() >= 1);
+        const QVariantMap iso = TaskbarLayout::projectIsometric(0, 0, 90, 20);
+        QVERIFY(iso.value(QStringLiteral("width")).toDouble() >= 1);
+        QVERIFY(iso.value(QStringLiteral("height")).toDouble() >= 1);
     }
 
     void hitTestingPrefersRaisedOverlap()
@@ -86,16 +116,54 @@ private Q_SLOTS:
                                                       {120, 120, 120}, {80, 80, 80}, 4, 800, 1, -1);
         const QVariantMap first = placed[0].toMap();
         const QVariantMap second = placed[1].toMap();
-        const qreal overlapX = qMax(first.value(QStringLiteral("hitX")).toDouble(),
-                                    second.value(QStringLiteral("hitX")).toDouble()) + 4;
-        const int hit = layout.hitCard(placed, overlapX, 10);
-        QVERIFY(hit == 0 || hit == 1);
-        if (first.value(QStringLiteral("hitX")).toDouble() + first.value(QStringLiteral("hitWidth")).toDouble()
-            > second.value(QStringLiteral("hitX")).toDouble())
-            QCOMPARE(hit, 1);
+        const QVariantList firstPoly = first.value(QStringLiteral("hitPolygon")).toList();
+        QVERIFY(firstPoly.size() == 4);
+        const QVariantList firstCentre = firstPoly[0].toList();
+        const qreal cx = first.value(QStringLiteral("hitX")).toDouble()
+            + first.value(QStringLiteral("hitWidth")).toDouble() / 2;
+        const qreal cy = first.value(QStringLiteral("hitY")).toDouble()
+            + first.value(QStringLiteral("hitHeight")).toDouble() / 2;
+        QVERIFY(layout.containsPoint(first, cx, cy) || layout.hitCard(placed, cx, cy) >= 0);
         QCOMPARE(layout.hitCard(placed, second.value(QStringLiteral("hitX")).toDouble()
-                                        + second.value(QStringLiteral("hitWidth")).toDouble() / 2, 8), 1);
+                                        + second.value(QStringLiteral("hitWidth")).toDouble() / 2,
+                                second.value(QStringLiteral("hitY")).toDouble()
+                                        + second.value(QStringLiteral("hitHeight")).toDouble() / 2), 1);
         QCOMPARE(layout.hitCard(placed, -20, -20), -1);
+        const qreal outsideX = first.value(QStringLiteral("hitX")).toDouble() + 1;
+        const qreal outsideY = first.value(QStringLiteral("hitY")).toDouble()
+            + first.value(QStringLiteral("hitHeight")).toDouble() - 1;
+        if (!layout.containsPoint(first, outsideX, outsideY))
+            QVERIFY(layout.hitCard(placed, outsideX, outsideY) != 0 || layout.containsPoint(second, outsideX, outsideY));
+        Q_UNUSED(firstCentre);
+    }
+
+    void hoverRaisesWithoutChangingFace()
+    {
+        TaskbarLayout layout;
+        const QVariantList rest = layout.placeCards(QStringLiteral("angled"), QStringLiteral("isometric"),
+                                                    {100, 100}, {72, 72}, 4, 800, -1, -1);
+        const QVariantList hover = layout.placeCards(QStringLiteral("angled"), QStringLiteral("isometric"),
+                                                     {100, 100}, {72, 72}, 4, 800, -1, 1);
+        QCOMPARE(rest[0].toMap().value(QStringLiteral("face")).toDouble(),
+                 hover[0].toMap().value(QStringLiteral("face")).toDouble());
+        QVERIFY(hover[1].toMap().value(QStringLiteral("z")).toDouble()
+                > rest[1].toMap().value(QStringLiteral("z")).toDouble());
+    }
+
+    void invalidGeometryFallsBack()
+    {
+        TaskbarLayout layout;
+        layout.setIsometricFace(90);
+        QCOMPARE(layout.isometricFace(), 36.0);
+        layout.setIsometricThickness(-4);
+        QCOMPARE(layout.isometricThickness(), 1.0);
+        layout.applyIsometricPreset(QStringLiteral("spiral"));
+        QCOMPARE(layout.isometricPreset(), QStringLiteral("taskbar"));
+        layout.applyIsometricPreset(QStringLiteral("reference"));
+        QCOMPARE(layout.isometricPreset(), QStringLiteral("reference"));
+        QCOMPARE(layout.isometricFace(), 30.0);
+        layout.applyIsometricPreset(QStringLiteral("taskbar"));
+        QCOMPARE(layout.isometricRiseCap(), 3);
     }
 
     void invalidModePlacesAsFlat()

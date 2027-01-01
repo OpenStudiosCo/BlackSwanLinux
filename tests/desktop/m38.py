@@ -84,8 +84,12 @@ def test(s):
     s.check("angled_previews_remain_accessible", len(angled) >= 4, count=len(angled))
     pitches = [abs((w.get("controls") or {}).get("pitch") or 0) for w in angled]
     s.check("angled_yaw_stays_restrained", all(y <= 50.5 for y in yaws), yaws=yaws)
-    s.check("angled_cards_use_depth_rotation", any(y >= 8 for y in yaws) and any(p >= 4 for p in pitches),
-            yaws=yaws, pitches=pitches)
+    faces = [abs((w.get("controls") or {}).get("face") or (w.get("look") or {}).get("face") or 0) for w in angled]
+    isometric = (c("desktop").get("angled_style") or "isometric") != "perspective"
+    rotated = any(y >= 8 for y in yaws) and any(p >= 4 for p in pitches)
+    projected = isometric and any(f >= 8 for f in faces) and all(y <= 1.5 for y in yaws)
+    s.check("angled_cards_use_depth_rotation", rotated or projected,
+            yaws=yaws, pitches=pitches, faces=faces, style=c("desktop").get("angled_style"))
     s.check("layout_change_preserves_active_window",
             any(w.get("active") for w in s.control.windows()), windows=[w.get("id") for w in s.control.windows()])
 

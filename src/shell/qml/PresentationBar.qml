@@ -223,6 +223,10 @@ ScheduledBar {
             else if (id === "angled") bar.servicesHost.desktopConfig.taskbarAngledStyle = arg
             else if (id === "angled_yaw") bar.servicesHost.desktopConfig.taskbarAngledYaw = parseFloat(arg)
             else if (id === "angled_pitch") bar.servicesHost.desktopConfig.taskbarAngledPitch = parseFloat(arg)
+            else if (id === "isometric_preset") bar.servicesHost.desktopConfig.applyIsometricPreset(arg)
+            else if (id === "isometric_material") bar.servicesHost.desktopConfig.taskbarIsometricMaterial = arg
+            else if (id === "isometric_face") bar.servicesHost.desktopConfig.taskbarIsometricFace = parseFloat(arg)
+            else if (id === "isometric_reset") bar.servicesHost.desktopConfig.restoreIsometricDefaults()
             else if (id === "composition") bar.servicesHost.desktopConfig.taskbarComposition = arg
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
             var desktopMenu = bar.servicesHost.desktopSurface.desktopMenu
@@ -236,7 +240,10 @@ ScheduledBar {
                      height: bar.servicesHost.desktopConfig.taskbarHeight,
                      composition: bar.servicesHost.desktopConfig.taskbarComposition,
                      layout: bar.servicesHost.desktopConfig.taskbarLayout,
-                     angled_style: bar.servicesHost.desktopConfig.taskbarAngledStyle }
+                     angled_style: bar.servicesHost.desktopConfig.taskbarAngledStyle,
+                     isometric_preset: bar.servicesHost.desktopConfig.taskbarIsometricPreset,
+                     isometric_material: bar.servicesHost.desktopConfig.taskbarIsometricMaterial,
+                     isometric_face: bar.servicesHost.desktopConfig.taskbarIsometricFace }
         case "launch":
             if (!bar.servicesHost || !bar.servicesHost.launchOperation)
                 return { ok: false, error: "launch unavailable" }

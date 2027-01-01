@@ -229,25 +229,155 @@ Rectangle {
             }
 
             Text {
-                text: "Advanced angled tuning"
+                text: "Isometric geometry"
                 color: Theme.textMuted
                 font: Theme.text10
-                visible: config && config.taskbarLayout === "angled"
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
             }
-            Text { text: "Yaw"; color: Theme.textMuted; font: Theme.text10; visible: config && config.taskbarLayout === "angled" }
+            ThemeComboBox {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                model: ["Taskbar", "Reference"]
+                currentIndex: config && config.taskbarIsometricPreset === "reference" ? 1 : 0
+                onActivated: if (config) config.applyIsometricPreset(currentText.toLowerCase())
+            }
+            ThemeComboBox {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                model: ["Restrained", "Illuminated"]
+                currentIndex: config && config.taskbarIsometricMaterial === "illuminated" ? 1 : 0
+                onActivated: if (config) config.taskbarIsometricMaterial = currentText.toLowerCase()
+            }
+            Text { text: "Face angle"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective" }
             Slider {
                 width: parent.width
-                visible: config && config.taskbarLayout === "angled"
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                from: 8
+                to: 36
+                stepSize: 1
+                value: config && config.taskbarIsometricFace > 0 ? config.taskbarIsometricFace : 30
+                onMoved: if (config) config.taskbarIsometricFace = value
+            }
+            Text { text: "Thickness"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                from: 1
+                to: 8
+                stepSize: 0.5
+                value: config && config.taskbarIsometricThickness > 0 ? config.taskbarIsometricThickness : 3
+                onMoved: if (config) config.taskbarIsometricThickness = value
+            }
+            Text { text: "Depth separation"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                from: 4
+                to: 36
+                stepSize: 1
+                value: config && config.taskbarIsometricDepth > 0 ? config.taskbarIsometricDepth : 14
+                onMoved: if (config) config.taskbarIsometricDepth = value
+            }
+            Text { text: "Vertical rise"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                from: 0
+                to: 20
+                stepSize: 1
+                value: config && config.taskbarIsometricRise > 0 ? config.taskbarIsometricRise : 7
+                onMoved: if (config) config.taskbarIsometricRise = value
+            }
+            Text { text: "Overlap"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                from: 0.12
+                to: 0.58
+                stepSize: 0.02
+                value: config && config.taskbarIsometricOverlap > 0 ? config.taskbarIsometricOverlap
+                       : (config && config.taskbarIsometricPreset === "reference" ? 0.42 : 0.34)
+                onMoved: if (config) config.taskbarIsometricOverlap = value
+            }
+            Text { text: "Hover lift"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                from: 4
+                to: 20
+                stepSize: 1
+                value: config && config.taskbarIsometricHoverLift > 0 ? config.taskbarIsometricHoverLift : 12
+                onMoved: if (config) config.taskbarIsometricHoverLift = value
+            }
+            Text { text: "Hover forward"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                from: 4
+                to: 16
+                stepSize: 1
+                value: config && config.taskbarIsometricHoverForward > 0 ? config.taskbarIsometricHoverForward : 8
+                onMoved: if (config) config.taskbarIsometricHoverForward = value
+            }
+            Text { text: "Edge luminance"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                from: 0.2
+                to: 1
+                stepSize: 0.02
+                value: config && config.taskbarIsometricEdge > 0 ? config.taskbarIsometricEdge
+                       : (config && config.taskbarIsometricMaterial === "illuminated" ? 0.92 : 0.55)
+                onMoved: if (config) config.taskbarIsometricEdge = value
+            }
+            Rectangle {
+                width: 180
+                height: 26
+                radius: 4
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle !== "perspective"
+                color: Theme.control
+                Text {
+                    anchors.centerIn: parent
+                    text: "Reset isometric defaults"
+                    color: Theme.controlText
+                    font: Theme.text10
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: if (config) config.restoreIsometricDefaults()
+                }
+            }
+
+            Text {
+                text: "Perspective tuning"
+                color: Theme.textMuted
+                font: Theme.text10
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle === "perspective"
+            }
+            Text { text: "Yaw"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle === "perspective" }
+            Slider {
+                width: parent.width
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle === "perspective"
                 from: 0
                 to: 60
                 stepSize: 1
                 value: config ? config.taskbarAngledYaw : 0
                 onMoved: if (config) config.taskbarAngledYaw = value
             }
-            Text { text: "Pitch"; color: Theme.textMuted; font: Theme.text10; visible: config && config.taskbarLayout === "angled" }
+            Text { text: "Pitch"; color: Theme.textMuted; font: Theme.text10
+                   visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle === "perspective" }
             Slider {
                 width: parent.width
-                visible: config && config.taskbarLayout === "angled"
+                visible: config && config.taskbarLayout === "angled" && config.taskbarAngledStyle === "perspective"
                 from: 0
                 to: 24
                 stepSize: 1

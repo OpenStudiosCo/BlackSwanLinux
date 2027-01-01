@@ -28,6 +28,15 @@ experiments/m3.9.5-results/functional/
 experiments/m3.9.5-results/regression/
 experiments/m3.9.5-results/public-refresh/
 
+# M3.9.5.1 generated showcase captures and gallery artefacts
+experiments/m3.9.5.1-results/desktop-showcase/
+experiments/m3.9.5.1-results/functional/
+experiments/m3.9.5.1-results/regression/
+experiments/m3.9.5.1-results/public-refresh/
+experiments/m3.9.5.1-results/performance/
+experiments/m3.9.5.1-results/comparisons/
+experiments/m3.9.5.1-results/visual/
+
 # M3.9.2 generated showcase captures and gallery artefacts
 experiments/m3.9.2-results/desktop-showcase/
 experiments/m3.9.2-results/baseline/

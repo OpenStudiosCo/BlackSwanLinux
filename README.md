@@ -8,7 +8,7 @@ Black Swan Linux is an experimental desktop Linux distribution. It changes the d
 
 [![Black Swan desktop at 1920×1080: Floating Islands, Large taskbar, Angled previews, Black Swan Dark and Perth at dusk](docs/screenshots/desktop-signature.webp)](docs/screenshots/desktop-signature.webp)
 
-*Signature desktop, M3.9.5: 1920×1080, Floating Islands, Large (136 px), Angled Isometric, 100% scale.*
+*Signature desktop, M3.9.5.1: 1920×1080, Floating Islands, Large (136 px), Angled Isometric, 100% scale.*
 
 ## About Black Swan Linux
 
@@ -111,7 +111,7 @@ Live previews overlap while each window keeps its own cell.
 
 ### Angled
 
-Angled presents live cards with genuine plane rotation. Isometric keeps a shared orientation. Perspective turns cards toward a shared focal point. The signature capture above uses Angled Isometric presentation. Flat remains the default pending visual review.
+Angled presents live application displays. Isometric projects upright planes with a shared orientation, vertical side edges and a down-right face slope. Perspective turns cards toward a shared focal point. The signature capture above uses Angled Isometric presentation. Flat remains the default pending visual review.
 
 Details are in [docs/architecture/presentation.md](docs/architecture/presentation.md) and [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md).
 
@@ -312,11 +312,11 @@ tests/desktop/m395.py test --size 1280x720
 python3 tests/desktop/m395.py run --size 1920x1080
 ```
 
-The review desktop command opens an isolated nested 1920×1080 session with Floating Islands, Large height and Angled Isometric cards. Equivalent sessions can use `--size 1280x720`, `1920x1080`, `1920x1200` or `3840x2160`. The local comparison gallery is `experiments/m3.9.5-results/desktop-showcase/index.html`.
+The review desktop command opens an isolated nested 1920×1080 session with Floating Islands, Large height and Angled Isometric cards. Equivalent sessions can use `--size 1280x720`, `1920x1080`, `1920x1200` or `3840x2160`. The local comparison gallery is `experiments/m3.9.5.1-results/desktop-showcase/index.html`.
 
 ## Roadmap
 
-Completed desktop work now runs through M3.9.5. The expanded-stack flyout shows each member from reusable preview content, and the taskbar count badge stays on the taskbar anchor. Angled presentation offers Isometric and Perspective live cards. Flat remains the default pending visual review. Later work remains the unfinished Services inspection features, broader application and service integration, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md), [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md) and [docs/architecture/window-inventory.md](docs/architecture/window-inventory.md).
+Completed desktop work now runs through M3.9.5.1. The expanded-stack flyout shows each member from reusable preview content, and the taskbar count badge stays on the taskbar anchor. Angled presentation offers Isometric and Perspective live cards. Isometric cards use a shared parallel projection of upright display planes. Flat remains the default pending visual review. Later work remains the unfinished Services inspection features, broader application and service integration, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md), [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md) and [docs/architecture/window-inventory.md](docs/architecture/window-inventory.md).
 
 | Milestone | Topic |
 | --- | --- |
@@ -328,6 +328,7 @@ Completed desktop work now runs through M3.9.5. The expanded-stack flyout shows 
 | M3.9.4 | Window inventory, taskbar visibility and stack reliability |
 | M3.9.4.1 | Flyout representative uses preview content; the taskbar badge stays on the anchor |
 | M3.9.5 | Isometric and Perspective Angled live cards |
+| M3.9.5.1 | Parallel isometric projection of live application displays |
 | Later | Inspect, Widget/MPRIS, shared object model, physical validation, distribution work |
 
 ## Contributing

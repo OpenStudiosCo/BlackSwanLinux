@@ -247,6 +247,33 @@ private Q_SLOTS:
         QCOMPARE(fallback.taskbarAngledStyle(), QStringLiteral("isometric"));
         QCOMPARE(fallback.taskbarLayout(), QStringLiteral("flat"));
     }
+
+    void persistsIsometricGeometryAndRejectsInvalidPreset()
+    {
+        QFile::remove(path());
+        DesktopConfig config;
+        config.setPath(path());
+        config.setTaskbarLayout(QStringLiteral("angled"));
+        config.applyIsometricPreset(QStringLiteral("reference"));
+        config.setTaskbarIsometricMaterial(QStringLiteral("illuminated"));
+        config.setTaskbarIsometricFace(28);
+        DesktopConfig again;
+        again.setPath(path());
+        QVERIFY(again.loaded());
+        QCOMPARE(again.taskbarIsometricPreset(), QStringLiteral("reference"));
+        QCOMPARE(again.taskbarIsometricMaterial(), QStringLiteral("illuminated"));
+        QCOMPARE(again.taskbarIsometricFace(), 28.0);
+        write(QStringLiteral("version = 1\n\n[taskbar]\nlayout = \"angled\"\nisometric_preset = \"spiral\"\nisometric_face = 90\n"));
+        DesktopConfig fallback;
+        fallback.setPath(path());
+        QVERIFY(fallback.loaded());
+        QCOMPARE(fallback.taskbarIsometricPreset(), QStringLiteral("taskbar"));
+        QCOMPARE(fallback.taskbarIsometricFace(), 36.0);
+        fallback.restoreIsometricDefaults();
+        QCOMPARE(fallback.taskbarIsometricPreset(), QStringLiteral("taskbar"));
+        QCOMPARE(fallback.taskbarIsometricMaterial(), QStringLiteral("restrained"));
+        QCOMPARE(fallback.taskbarIsometricFace(), 0.0);
+    }
 };
 
 QTEST_GUILESS_MAIN(TestConfig)

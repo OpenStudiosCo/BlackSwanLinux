@@ -82,7 +82,23 @@ Window {
     readonly property int chromeHeight: metrics.chromeHeight
     // Keep the bar on the bottom edge when the layer surface grows for menus.
     readonly property real barY: height - closedHeight + metrics.chromeY
-    readonly property real measuredSystem: tray.implicitWidth + showDesktopButton.width + 8 + debugWidth
+    readonly property real tasksFloor: visibleTaskCount > 0 ? Math.max(48, metrics.tasksMin || 48) : 0
+    // Keep a reachable Tasks strip when the user's font enlarges the clock.
+    readonly property real systemCeiling: {
+        var floor = Math.max(48, tasksFloor)
+        var show = metrics.showDesktop + 8 + debugWidth
+        if (islands) {
+            var centre = visibleTaskCount > 0 ? floor + metrics.pad * 2 : 0
+            var gaps = metrics.islandGap * (visibleTaskCount > 0 ? 2 : 1)
+            var room = width - metrics.edge * 2 - leftIslandWidth - centre - gaps - metrics.pad * 2
+            return Math.max(show + metrics.clockWidth, room)
+        }
+        var left = metrics.pad + metrics.launcher + metrics.spacing * 2 + 1
+        var right = metrics.pad + metrics.spacing + 1
+        return Math.max(show + metrics.clockWidth, width - left - floor - right)
+    }
+    readonly property real measuredSystem: Math.min(
+        tray.implicitWidth + showDesktopButton.width + 8 + debugWidth, systemCeiling)
     readonly property real measuredTasks: visibleTaskCount > 0 ? Math.max(48, bar.implicitWidth) : 48
     // Compact chrome must include both splits and the three region gaps so the
     // Tasks area can keep bar.implicitWidth without triggering overflow.
@@ -166,7 +182,10 @@ Window {
         : bar.expandedStack !== "" ? Math.min(Screen.height - closedHeight, stackFlyout.height + 16)
         : taskbarMenuOpen ? Math.min(Screen.height - closedHeight, taskbarMenu.implicitHeight + 8)
         : 0
-    height: closedHeight + overlayRoom
+    readonly property real isoRoom: desktopConfig.taskbarLayout === "angled"
+                                    && desktopConfig.taskbarAngledStyle !== "perspective"
+                                    ? Math.max(0, bar.isometricOverflow || 0) : 0
+    height: closedHeight + Math.max(overlayRoom, isoRoom)
     title: "BlackSwan Taskbar"
 
     LayerShell.Window.layer: LayerShell.Window.LayerTop
@@ -442,10 +461,11 @@ Window {
         if (islands) {
             rects.push([leftIsland.x, leftIsland.y, leftIsland.width, leftIsland.height])
             if (centreIsland.visible)
-                rects.push([centreIsland.x, centreIsland.y, centreIsland.width, centreIsland.height])
+                rects.push([centreIsland.x, centreIsland.y - shell.isoRoom, centreIsland.width,
+                            centreIsland.height + shell.isoRoom])
             rects.push([rightIsland.x, rightIsland.y, rightIsland.width, rightIsland.height])
         } else {
-            rects.push([chrome.x, chrome.y, chrome.width, chrome.height])
+            rects.push([chrome.x, chrome.y - shell.isoRoom, chrome.width, chrome.height + shell.isoRoom])
         }
         metricsEngine.applyInputMask(shell, rects)
     }
@@ -575,7 +595,7 @@ Window {
             desktop_color: Theme.rgb(desktop.color),
             wallpaper: desktop.desktopWallpaper.resolved,
             treatment: desktopConfig.treatment,
-            taskbar: [shell.width, shell.height],
+            taskbar: [shell.width, shell.closedHeight + shell.overlayRoom],
             origin: shell.outputOrigin(),
             chrome: shell.chromeRect(),
             chrome_color: Theme.rgb(look.chromeBase),
@@ -1038,7 +1058,7 @@ Window {
         id: tasksRegion
         x: shell.islands ? centreIsland.x + shell.metrics.pad
                          : servicesSplit.x + servicesSplit.width + shell.metrics.spacing
-        y: (shell.islands ? centreIsland.y : chrome.y) + 4
+        y: (shell.islands ? shell.barY : chrome.y) + 4
         width: shell.islands ? Math.max(0, centreIsland.width - shell.metrics.pad * 2)
                              : Math.max(0, systemRegion.x - x - shell.metrics.spacing)
         height: Math.max(32, chromeHeight - 8)
@@ -1081,7 +1101,8 @@ Window {
 
     Item {
         id: systemRegion
-        width: tray.implicitWidth + showDesktopButton.width + 8 + shell.debugWidth
+        width: Math.min(shell.systemCeiling,
+                        tray.implicitWidth + showDesktopButton.width + 8 + shell.debugWidth)
         height: chromeHeight
         x: shell.islands ? rightIsland.x + rightIsland.width - width - shell.metrics.pad
                          : chrome.x + chrome.width - width - shell.metrics.pad
@@ -1158,6 +1179,8 @@ Window {
             hitPx: shell.metrics.trayHit
             clockMinWidth: shell.metrics.clockWidth
             twoRow: shell.metrics.twoRow
+            maxWidth: Math.max(shell.metrics.clockWidth,
+                               shell.systemCeiling - showDesktopButton.width - 8 - shell.debugWidth)
             anchors.right: showDesktopButton.left
             anchors.rightMargin: 6
             anchors.verticalCenter: parent.verticalCenter
@@ -1212,6 +1235,7 @@ Window {
     onRightIslandWidthChanged: maskSync.restart()
     onCentreIslandWidthChanged: maskSync.restart()
     onBarYChanged: maskSync.restart()
+    onIsoRoomChanged: maskSync.restart()
     onCompositionChanged: {
         shell.dismissTransient("")
         maskSync.restart()

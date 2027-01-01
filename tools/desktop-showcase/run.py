@@ -27,7 +27,7 @@ RESOLUTIONS = ("1280x720", "1920x1080", "1920x1200", "3840x2160")
 COMPOSITIONS = ("compact", "full-width", "floating-islands")
 HEIGHTS = (("small", 80), ("medium", 104), ("large", 136), ("spacious", 168))
 PRESENTATIONS = ("flat", "stacked", "angled-isometric", "angled-perspective")
-DEFAULT_OUT = ROOT / "experiments/m3.9.5-results/desktop-showcase"
+DEFAULT_OUT = ROOT / "experiments/m3.9.5.1-results/desktop-showcase"
 SCALED = (
     ("1920x1080", 1.25),
     ("1920x1200", 1.25),

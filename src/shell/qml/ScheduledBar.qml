@@ -52,12 +52,27 @@ Item {
     TaskbarLayout {
         id: layoutEngine
         angledStyle: bar.angledStyle
-        isometricYaw: bar.config && bar.config.taskbarAngledYaw > 0 ? bar.config.taskbarAngledYaw : 38
-        isometricPitch: bar.config && bar.config.taskbarAngledPitch > 0 ? bar.config.taskbarAngledPitch : 12
+        isometricYaw: 0
+        isometricPitch: bar.config && bar.config.taskbarIsometricFace > 0 ? bar.config.taskbarIsometricFace : 30
+        isometricFace: bar.config && bar.config.taskbarIsometricFace > 0 ? bar.config.taskbarIsometricFace : 30
+        isometricThickness: bar.config && bar.config.taskbarIsometricThickness > 0 ? bar.config.taskbarIsometricThickness
+                            : (bar.height >= 160 ? 4.5 : bar.height >= 128 ? 3.5 : bar.height >= 96 ? 2.5 : 1.5)
+        isometricDepth: bar.config && bar.config.taskbarIsometricDepth > 0 ? bar.config.taskbarIsometricDepth
+                        : (bar.config && bar.config.taskbarIsometricPreset === "reference" ? 22 : 18)
+        isometricRise: bar.config && bar.config.taskbarIsometricRise > 0 ? bar.config.taskbarIsometricRise
+                       : (bar.config && bar.config.taskbarIsometricPreset === "reference" ? 14 : 11)
+        isometricOverlap: bar.config && bar.config.taskbarIsometricOverlap > 0 ? bar.config.taskbarIsometricOverlap
+                          : (bar.config && bar.config.taskbarIsometricPreset === "reference" ? 0.42 : 0.34)
+        isometricRiseCap: bar.config && bar.config.taskbarIsometricPreset === "reference" ? 8 : 3
+        isometricPreset: bar.config && bar.config.taskbarIsometricPreset ? bar.config.taskbarIsometricPreset : "taskbar"
         perspectiveYaw: bar.config && bar.config.taskbarAngledYaw > 0 ? bar.config.taskbarAngledYaw : 42
         perspectivePitch: bar.config && bar.config.taskbarAngledPitch > 0 ? bar.config.taskbarAngledPitch : 10
         cameraDistance: bar.config && bar.config.taskbarAngledDepth > 0 ? bar.config.taskbarAngledDepth : 520
     }
+
+    readonly property real isometricOverflow: layoutMode === "angled" && angledStyle !== "perspective"
+        ? layoutEngine.projectedOverflow(Math.max(24, height - 8), Math.max(48, cellMax))
+        : 0
 
     FrameAnimation {
         running: bar.frameDiag
@@ -102,7 +117,7 @@ Item {
     implicitWidth: stage.width + 8
     implicitHeight: preferredHeight
     height: implicitHeight
-    clip: true
+    clip: !(layoutMode === "angled" && angledStyle !== "perspective")
 
     readonly property bool overflowing: stage.width + 8 > width + 0.5
     readonly property real maxViewport: Math.max(0, flick.contentWidth - flick.width)
@@ -136,7 +151,7 @@ Item {
     Flickable {
         id: flick
         anchors.fill: parent
-        clip: true
+        clip: !(bar.layoutMode === "angled" && bar.angledStyle !== "perspective")
         contentWidth: Math.max(width, stage.width + 8)
         contentHeight: height
         flickableDirection: Flickable.HorizontalFlick
@@ -573,7 +588,7 @@ Item {
         var heights = []
         for (var i = 0; i < visible.length; i++) {
             widths.push(visible[i].cardWidth !== undefined ? visible[i].cardWidth : visible[i].width)
-            heights.push(visible[i].height)
+            heights.push(visible[i].faceHeight !== undefined ? visible[i].faceHeight : visible[i].height)
         }
         var hover = hoverIndex(visible)
         var placed = layoutEngine.placeCards(layoutMode, angledStyle, widths, heights, cellSpacing, flick.width,
@@ -586,8 +601,15 @@ Item {
             cell.z = spot.z
             if (cell.yaw !== undefined) cell.yaw = cell.flyoutMember ? 0 : spot.yaw
             if (cell.pitch !== undefined) cell.pitch = cell.flyoutMember ? 0 : (spot.pitch || 0)
+            if (cell.face !== undefined) cell.face = cell.flyoutMember ? 0 : (spot.face || 0)
+            if (cell.thickness !== undefined) cell.thickness = cell.flyoutMember ? 0 : (spot.thickness || 0)
             if (cell.layoutProjectedWidth !== undefined)
                 cell.layoutProjectedWidth = layoutMode === "angled" ? (spot.projectedWidth || cell.cardWidth || cell.width) : 0
+            if (cell.layoutProjectedHeight !== undefined)
+                cell.layoutProjectedHeight = layoutMode === "angled" && angledStyle !== "perspective"
+                                            ? (spot.projectedHeight || cell.height) : 0
+            if (cell.layoutRise !== undefined)
+                cell.layoutRise = cell.flyoutMember ? 0 : (spot.y || 0)
             end = Math.max(end, spot.x + (layoutMode === "angled" ? (spot.projectedWidth || cell.width) : cell.width))
         }
         stage.width = end
@@ -616,6 +638,7 @@ Item {
         function onChanged() {
             bar.layoutMode = bar.config && bar.config.taskbarLayout ? bar.config.taskbarLayout : "flat"
             bar.angledStyle = bar.config && bar.config.taskbarAngledStyle ? bar.config.taskbarAngledStyle : "isometric"
+            bar.relayout()
         }
     }
 

@@ -23,7 +23,7 @@ angled_style = "isometric"
 | `layout` | `flat`, `stacked`, `angled` | `flat` |
 | `angled_style` | `isometric`, `perspective` | `isometric` |
 
-When Angled is selected, Taskbar settings offer the style choice. Optional `angled_yaw`, `angled_pitch`, `angled_depth` and `angled_hover` tune the cards immediately. Missing or invalid values use the safe defaults. Switching style does not clear stacks or other preferences.
+When Angled is selected, Taskbar settings offer the style choice. Perspective still uses optional `angled_yaw`, `angled_pitch`, `angled_depth` and `angled_hover`. Isometric uses `isometric_preset` (`taskbar` or `reference`), `isometric_material` (`restrained` or `illuminated`) and optional face, thickness, depth, rise, overlap, hover and edge values. Missing or invalid values use the safe defaults. Switching style does not clear stacks or other preferences.
 
 Missing `composition` keeps compatibility with the older `floating` flag: `floating = false` becomes Full Width. Invalid composition names fall back to Compact. Existing keys survive a rewrite. Appearance integration still uses `kdeglobals`.
 
@@ -64,6 +64,8 @@ A full-width exclusive zone is still reserved for Floating Islands because the l
 
 Height drives launcher size, preview inner height, clock and date type, tray hit targets, Show Desktop, padding and split length. Compact and Islands keep a 12 px difference between the closed surface and the visible chrome so the dock can float; Full Width uses the full closed height. Spacious uses a two-row System layout. Smaller presets keep a single row so existing tray geometry stays stable.
 
+The clock and date scale with the user's font. The System region keeps a minimum Tasks width so a large font cannot collapse the window strip to zero. The clock elides when that reservation binds; the tooltip still carries the full time.
+
 Geometry is computed from the actual output size. Screen height is never derived from width or a fixed aspect ratio.
 
 ## Popups
@@ -99,7 +101,7 @@ Primary captures use a visible nested output. Supplementary scale captures use a
 - M3.9.3 promoted selected showcase captures into public `docs/screenshots/`. The bulk gallery remains a generated artefact.
 - M3.9.4 keeps logical task membership independent of arrangement, height and presentation. Changing those preferences must not drop a live window or manual stack from the inventory.
 - The expanded-stack flyout presents each member from reusable preview content. The taskbar count badge stays on the taskbar anchor. See [taskbar organisation](taskbar-organisation.md#m3941-flyout-preview).
-- Angled overlay controls stay upright on the projected cards. Painter's order cannot resolve intersecting card planes. Angled stack counts sit on the visible centre of the card because neighbouring cards can overlap the leading edge. Flat remains the default presentation pending visual review.
+- Angled overlay controls stay upright on the projected cards. Isometric displays may extend above the taskbar chrome; the reserved work area stays the taskbar height. Painter's order cannot resolve intersecting card planes. Angled stack counts sit on the visible face of the card because neighbouring cards can overlap the leading edge. Flat remains the default presentation pending visual review.
 - 1280×720 Floating Islands at Medium is usable but tight. Spacious reserves 168 px, about 23% of a 720 px tall output.
 - Native 4K at 100% scale keeps logical control sizes, so Small and Medium look physically small on a 4K screenshot. Large or Spacious uses that workspace more confidently.
 - Showcase captures wait for a painted clock. A geometry-only pass is not treated as proof that the System region rendered.

@@ -41,7 +41,7 @@ Ordinary click, overflow scrolling and overlay controls keep their existing beha
 
 ## Stack presentation
 
-A manual stack is independent of the Stacked layout. The collapsed entry shows the active member, or the first member, a count badge and restrained overlapping edges so the group is recognisable without hover. Flat and Stacked keep that count at the leading corner. Angled cards place the count on the visible centre of the card, because neighbouring cards can overlap the leading edge. Left-click expands the stack. Right-click opens the representative window menu, which also contains stack actions.
+A manual stack is independent of the Stacked layout. The collapsed entry shows the active member, or the first member, a count badge and restrained overlapping edges so the group is recognisable without hover. Flat and Stacked keep that count at the leading corner. Angled cards place the count on the visible face of the card, because neighbouring cards can overlap the leading edge. The count stays upright. Left-click expands the stack. Right-click opens the representative window menu, which also contains stack actions.
 
 M3.9.4 keeps that collapsed representative in the taskbar when focus moves to another member of the same stack. Activation reapplies organisation so the newly active member becomes visible and the previous representative is hidden. A stack must not disappear merely because its representative changed. Expanding a stack keeps the originating representative on the taskbar until the flyout closes. See [window inventory](window-inventory.md).
 

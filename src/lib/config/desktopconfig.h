@@ -35,6 +35,16 @@ class DesktopConfig : public QObject
     Q_PROPERTY(qreal taskbarAngledPitch READ taskbarAngledPitch WRITE setTaskbarAngledPitch NOTIFY changed)
     Q_PROPERTY(qreal taskbarAngledDepth READ taskbarAngledDepth WRITE setTaskbarAngledDepth NOTIFY changed)
     Q_PROPERTY(bool taskbarAngledHover READ taskbarAngledHover WRITE setTaskbarAngledHover NOTIFY changed)
+    Q_PROPERTY(QString taskbarIsometricPreset READ taskbarIsometricPreset WRITE setTaskbarIsometricPreset NOTIFY changed)
+    Q_PROPERTY(QString taskbarIsometricMaterial READ taskbarIsometricMaterial WRITE setTaskbarIsometricMaterial NOTIFY changed)
+    Q_PROPERTY(qreal taskbarIsometricFace READ taskbarIsometricFace WRITE setTaskbarIsometricFace NOTIFY changed)
+    Q_PROPERTY(qreal taskbarIsometricThickness READ taskbarIsometricThickness WRITE setTaskbarIsometricThickness NOTIFY changed)
+    Q_PROPERTY(qreal taskbarIsometricDepth READ taskbarIsometricDepth WRITE setTaskbarIsometricDepth NOTIFY changed)
+    Q_PROPERTY(qreal taskbarIsometricRise READ taskbarIsometricRise WRITE setTaskbarIsometricRise NOTIFY changed)
+    Q_PROPERTY(qreal taskbarIsometricOverlap READ taskbarIsometricOverlap WRITE setTaskbarIsometricOverlap NOTIFY changed)
+    Q_PROPERTY(qreal taskbarIsometricHoverLift READ taskbarIsometricHoverLift WRITE setTaskbarIsometricHoverLift NOTIFY changed)
+    Q_PROPERTY(qreal taskbarIsometricHoverForward READ taskbarIsometricHoverForward WRITE setTaskbarIsometricHoverForward NOTIFY changed)
+    Q_PROPERTY(qreal taskbarIsometricEdge READ taskbarIsometricEdge WRITE setTaskbarIsometricEdge NOTIFY changed)
 
 public:
     static constexpr int CurrentVersion = 1;
@@ -88,6 +98,28 @@ public:
     void setTaskbarAngledDepth(qreal value);
     bool taskbarAngledHover() const { return m_taskbarAngledHover; }
     void setTaskbarAngledHover(bool value);
+    QString taskbarIsometricPreset() const { return m_taskbarIsometricPreset; }
+    void setTaskbarIsometricPreset(const QString &value);
+    QString taskbarIsometricMaterial() const { return m_taskbarIsometricMaterial; }
+    void setTaskbarIsometricMaterial(const QString &value);
+    qreal taskbarIsometricFace() const { return m_taskbarIsometricFace; }
+    void setTaskbarIsometricFace(qreal value);
+    qreal taskbarIsometricThickness() const { return m_taskbarIsometricThickness; }
+    void setTaskbarIsometricThickness(qreal value);
+    qreal taskbarIsometricDepth() const { return m_taskbarIsometricDepth; }
+    void setTaskbarIsometricDepth(qreal value);
+    qreal taskbarIsometricRise() const { return m_taskbarIsometricRise; }
+    void setTaskbarIsometricRise(qreal value);
+    qreal taskbarIsometricOverlap() const { return m_taskbarIsometricOverlap; }
+    void setTaskbarIsometricOverlap(qreal value);
+    qreal taskbarIsometricHoverLift() const { return m_taskbarIsometricHoverLift; }
+    void setTaskbarIsometricHoverLift(qreal value);
+    qreal taskbarIsometricHoverForward() const { return m_taskbarIsometricHoverForward; }
+    void setTaskbarIsometricHoverForward(qreal value);
+    qreal taskbarIsometricEdge() const { return m_taskbarIsometricEdge; }
+    void setTaskbarIsometricEdge(qreal value);
+    Q_INVOKABLE void applyIsometricPreset(const QString &value);
+    Q_INVOKABLE void restoreIsometricDefaults();
     QString taskbarComposition() const { return m_taskbarComposition; }
     void setTaskbarComposition(const QString &value);
 
@@ -127,6 +159,8 @@ private:
     static QString normalizeTreatment(const QString &value);
     static QString normalizeTaskbarLayout(const QString &value);
     static QString normalizeTaskbarAngledStyle(const QString &value);
+    static QString normalizeTaskbarIsometricPreset(const QString &value);
+    static QString normalizeTaskbarIsometricMaterial(const QString &value);
     static QString normalizeTaskbarComposition(const QString &value);
 
     QString m_path;
@@ -152,6 +186,16 @@ private:
     qreal m_taskbarAngledPitch = 0;
     qreal m_taskbarAngledDepth = 0;
     bool m_taskbarAngledHover = true;
+    QString m_taskbarIsometricPreset = QStringLiteral("taskbar");
+    QString m_taskbarIsometricMaterial = QStringLiteral("restrained");
+    qreal m_taskbarIsometricFace = 0;
+    qreal m_taskbarIsometricThickness = 0;
+    qreal m_taskbarIsometricDepth = 0;
+    qreal m_taskbarIsometricRise = 0;
+    qreal m_taskbarIsometricOverlap = 0;
+    qreal m_taskbarIsometricHoverLift = 0;
+    qreal m_taskbarIsometricHoverForward = 0;
+    qreal m_taskbarIsometricEdge = 0;
     QString m_taskbarComposition = QStringLiteral("compact");
     QHash<QString, AppPrefs> m_apps;
     QStringList m_presentationExtra;

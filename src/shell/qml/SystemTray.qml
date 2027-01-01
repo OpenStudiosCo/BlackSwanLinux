@@ -14,6 +14,17 @@ Item {
     property int hitPx: 28
     property int clockMinWidth: 72
     property bool twoRow: false
+    property real maxWidth: 0
+    readonly property real clockCeiling: {
+        if (maxWidth <= 0)
+            return 10000
+        if (twoRow)
+            return Math.max(clockMinWidth, maxWidth)
+        var used = settingsButton.width + itemRow.width + indicators.width + row.spacing * 3
+        return Math.max(clockMinWidth, maxWidth - used)
+    }
+    readonly property real naturalClock: Math.max(clockMinWidth, timeLabel.implicitWidth + 12,
+                                                  dateLabel.implicitWidth + 12)
     signal quickRequested()
     signal configRequested()
     signal itemActivated(string id)
@@ -43,11 +54,15 @@ Item {
                                           : power.percentage <= 40 ? "battery-low"
                                           : power.percentage <= 70 ? "battery-good" : "battery-full"
 
-    implicitWidth: twoRow ? Math.max(clock.implicitWidth, statusRow.implicitWidth)
-                          : row.implicitWidth
+    implicitWidth: {
+        var natural = twoRow ? Math.max(stackedClockHost.width, statusRow.implicitWidth)
+                             : row.implicitWidth
+        return maxWidth > 0 ? Math.min(natural, maxWidth) : natural
+    }
     implicitHeight: parent ? parent.height : Math.max(hitPx, clockPx + datePx + 8)
     width: implicitWidth
     height: implicitHeight
+    clip: maxWidth > 0
     property string itemTip: ""
     property var itemTipTarget: null
     function showItemTip(text, target) {
@@ -74,7 +89,7 @@ Item {
                 itemRects.push({ id: child.itemId, title: child.itemTitle, status: child.itemStatus,
                                  rect: tray.rectOf(child) })
         }
-        var clockItem = tray.twoRow ? stacked.children[1] : clock
+        var clockItem = tray.twoRow ? stackedClockHost : clock
         var settingsItem = tray.twoRow ? statusRow.children[0] : settingsButton
         var indicatorsItem = tray.twoRow ? statusRow.children[statusRow.children.length - 1] : indicators
         return {
@@ -254,7 +269,7 @@ Item {
 
         Rectangle {
             id: clock
-            width: Math.max(tray.clockMinWidth, clockColumn.implicitWidth + 12)
+            width: Math.max(tray.clockMinWidth, Math.min(tray.naturalClock, tray.clockCeiling))
             height: parent.height
             radius: tray.look && tray.look.treatment === "classic" ? 0 : 4
             color: clockPointer.containsMouse || clock.activeFocus ? Theme.controlHover : "transparent"
@@ -268,20 +283,25 @@ Item {
                 anchors.centerIn: parent
                 spacing: 0
                 Text {
+                    id: timeLabel
+                    width: clock.width - 12
                     anchors.horizontalCenter: parent.horizontalCenter
+                    horizontalAlignment: Text.AlignHCenter
+                    elide: Text.ElideRight
                     text: session.timeText
                     color: Theme.text
                     font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
                                     pixelSize: Theme.size(tray.clockPx) })
                 }
                 Text {
+                    id: dateLabel
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: session.dateText
                     color: Theme.textMuted
                     font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
                                     pixelSize: Theme.size(tray.datePx) })
                     elide: Text.ElideRight
-                    width: Math.min(implicitWidth, tray.clockMinWidth + 24)
+                    width: clock.width - 12
                     horizontalAlignment: Text.AlignHCenter
                 }
             }
@@ -381,7 +401,8 @@ Item {
         }
 
         Rectangle {
-            width: Math.max(tray.clockMinWidth, stackedClock.implicitWidth + 12)
+            id: stackedClockHost
+            width: Math.max(tray.clockMinWidth, Math.min(tray.naturalClock, tray.clockCeiling))
             height: tray.clockPx + tray.datePx + 6
             anchors.horizontalCenter: parent.horizontalCenter
             radius: 4
@@ -390,14 +411,20 @@ Item {
                 id: stackedClock
                 anchors.centerIn: parent
                 Text {
+                    width: stackedClockHost.width - 12
                     anchors.horizontalCenter: parent.horizontalCenter
+                    horizontalAlignment: Text.AlignHCenter
+                    elide: Text.ElideRight
                     text: session.timeText
                     color: Theme.text
                     font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
                                     pixelSize: Theme.size(tray.clockPx) })
                 }
                 Text {
+                    width: stackedClockHost.width - 12
                     anchors.horizontalCenter: parent.horizontalCenter
+                    horizontalAlignment: Text.AlignHCenter
+                    elide: Text.ElideRight
                     text: session.dateText
                     color: Theme.textMuted
                     font: Qt.font({ family: tray.look && tray.look.swan ? Theme.monoFamily : Theme.uiFamily,
@@ -441,10 +468,10 @@ Item {
         visible: (clockPointer.containsMouse || stackedClockPointer.containsMouse)
         enabled: false
         z: 20
-        readonly property point clockAt: (tray.twoRow ? stacked : clock).mapToItem(tray, 0, 0)
+        readonly property point clockAt: (tray.twoRow ? stackedClockHost : clock).mapToItem(tray, 0, 0)
         width: clockTipText.implicitWidth + 12
         height: clockTipText.implicitHeight + 8
-        x: Math.max(0, Math.min(tray.width - width, clockAt.x + (tray.twoRow ? stacked.width : clock.width) - width))
+        x: Math.max(0, Math.min(tray.width - width, clockAt.x + (tray.twoRow ? stackedClockHost.width : clock.width) - width))
         y: clockAt.y - height - 4
         radius: 4
         color: Theme.surface

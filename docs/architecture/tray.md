@@ -13,6 +13,8 @@ The tray shows:
 - a 2×2 status grid for network, audio, battery when a battery is present, and a disclosure chevron
 - the locale clock and date
 
+The clock and date follow the user's font. When that font would otherwise consume the Compact or Full Width bar, the System region yields enough room for a reachable Tasks strip and the clock elides. The full locale time remains available in the clock tooltip.
+
 The clock tooltip is a mouse-transparent label. A Qt ToolTip popup on the 136 px taskbar window covered the clock and swallowed the click.
 
 Quick settings show volume, mute and output device when audio is available; network status and a user-requested scan; battery summary when a battery is present; and shortcuts to Sound, Network, Power and Taskbar settings. Unavailable providers are reported as unavailable. They are not shown as working controls.

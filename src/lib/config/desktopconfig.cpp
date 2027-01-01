@@ -115,6 +115,22 @@ QString DesktopConfig::normalizeTaskbarAngledStyle(const QString &value)
     return {};
 }
 
+QString DesktopConfig::normalizeTaskbarIsometricPreset(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("taskbar") || name == QLatin1String("reference"))
+        return name;
+    return {};
+}
+
+QString DesktopConfig::normalizeTaskbarIsometricMaterial(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("restrained") || name == QLatin1String("illuminated"))
+        return name;
+    return {};
+}
+
 QString DesktopConfig::normalizeTaskbarComposition(const QString &value)
 {
     const QString name = value.trimmed().toLower();
@@ -337,6 +353,137 @@ void DesktopConfig::setTaskbarAngledHover(bool value)
     emit changed();
 }
 
+void DesktopConfig::setTaskbarIsometricPreset(const QString &value)
+{
+    const QString name = normalizeTaskbarIsometricPreset(value);
+    if (name.isEmpty() || name == m_taskbarIsometricPreset)
+        return;
+    m_taskbarIsometricPreset = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarIsometricMaterial(const QString &value)
+{
+    const QString name = normalizeTaskbarIsometricMaterial(value);
+    if (name.isEmpty() || name == m_taskbarIsometricMaterial)
+        return;
+    m_taskbarIsometricMaterial = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarIsometricFace(qreal value)
+{
+    value = value <= 0 ? 0 : qBound(8.0, value, 36.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarIsometricFace + 1.0))
+        return;
+    m_taskbarIsometricFace = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarIsometricThickness(qreal value)
+{
+    value = value <= 0 ? 0 : qBound(1.0, value, 8.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarIsometricThickness + 1.0))
+        return;
+    m_taskbarIsometricThickness = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarIsometricDepth(qreal value)
+{
+    value = value <= 0 ? 0 : qBound(4.0, value, 48.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarIsometricDepth + 1.0))
+        return;
+    m_taskbarIsometricDepth = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarIsometricRise(qreal value)
+{
+    value = value < 0 ? 0 : qBound(0.0, value, 24.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarIsometricRise + 1.0))
+        return;
+    m_taskbarIsometricRise = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarIsometricOverlap(qreal value)
+{
+    value = value <= 0 ? 0 : qBound(0.08, value, 0.62);
+    if (qFuzzyCompare(value + 1.0, m_taskbarIsometricOverlap + 1.0))
+        return;
+    m_taskbarIsometricOverlap = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarIsometricHoverLift(qreal value)
+{
+    value = value <= 0 ? 0 : qBound(4.0, value, 24.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarIsometricHoverLift + 1.0))
+        return;
+    m_taskbarIsometricHoverLift = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarIsometricHoverForward(qreal value)
+{
+    value = value <= 0 ? 0 : qBound(2.0, value, 20.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarIsometricHoverForward + 1.0))
+        return;
+    m_taskbarIsometricHoverForward = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarIsometricEdge(qreal value)
+{
+    value = value <= 0 ? 0 : qBound(0.2, value, 1.0);
+    if (qFuzzyCompare(value + 1.0, m_taskbarIsometricEdge + 1.0))
+        return;
+    m_taskbarIsometricEdge = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::applyIsometricPreset(const QString &value)
+{
+    const QString name = normalizeTaskbarIsometricPreset(value);
+    if (name.isEmpty())
+        return;
+    m_taskbarIsometricPreset = name;
+    m_taskbarIsometricFace = 0;
+    m_taskbarIsometricThickness = 0;
+    m_taskbarIsometricDepth = 0;
+    m_taskbarIsometricRise = 0;
+    m_taskbarIsometricOverlap = 0;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::restoreIsometricDefaults()
+{
+    m_taskbarIsometricPreset = QStringLiteral("taskbar");
+    m_taskbarIsometricMaterial = QStringLiteral("restrained");
+    m_taskbarIsometricFace = 0;
+    m_taskbarIsometricThickness = 0;
+    m_taskbarIsometricDepth = 0;
+    m_taskbarIsometricRise = 0;
+    m_taskbarIsometricOverlap = 0;
+    m_taskbarIsometricHoverLift = 0;
+    m_taskbarIsometricHoverForward = 0;
+    m_taskbarIsometricEdge = 0;
+    save();
+    emit changed();
+}
+
 void DesktopConfig::setTaskbarComposition(const QString &value)
 {
     const QString name = normalizeTaskbarComposition(value);
@@ -416,6 +563,16 @@ void DesktopConfig::resetAppearance()
     m_taskbarAngledPitch = 0;
     m_taskbarAngledDepth = 0;
     m_taskbarAngledHover = true;
+    m_taskbarIsometricPreset = QStringLiteral("taskbar");
+    m_taskbarIsometricMaterial = QStringLiteral("restrained");
+    m_taskbarIsometricFace = 0;
+    m_taskbarIsometricThickness = 0;
+    m_taskbarIsometricDepth = 0;
+    m_taskbarIsometricRise = 0;
+    m_taskbarIsometricOverlap = 0;
+    m_taskbarIsometricHoverLift = 0;
+    m_taskbarIsometricHoverForward = 0;
+    m_taskbarIsometricEdge = 0;
     m_taskbarComposition = QStringLiteral("compact");
 }
 
@@ -596,6 +753,28 @@ bool DesktopConfig::parse(const QString &text)
                 m_taskbarAngledDepth = qBound(0.0, value.toDouble(&ok), 2400.0);
             else if (key == QLatin1String("angled_hover"))
                 m_taskbarAngledHover = parseBool(value, &ok);
+            else if (key == QLatin1String("isometric_preset")) {
+                const QString name = normalizeTaskbarIsometricPreset(value);
+                m_taskbarIsometricPreset = name.isEmpty() ? QStringLiteral("taskbar") : name;
+            } else if (key == QLatin1String("isometric_material")) {
+                const QString name = normalizeTaskbarIsometricMaterial(value);
+                m_taskbarIsometricMaterial = name.isEmpty() ? QStringLiteral("restrained") : name;
+            } else if (key == QLatin1String("isometric_face"))
+                m_taskbarIsometricFace = qBound(0.0, value.toDouble(&ok), 36.0);
+            else if (key == QLatin1String("isometric_thickness"))
+                m_taskbarIsometricThickness = qBound(0.0, value.toDouble(&ok), 8.0);
+            else if (key == QLatin1String("isometric_depth"))
+                m_taskbarIsometricDepth = qBound(0.0, value.toDouble(&ok), 48.0);
+            else if (key == QLatin1String("isometric_rise"))
+                m_taskbarIsometricRise = qBound(0.0, value.toDouble(&ok), 24.0);
+            else if (key == QLatin1String("isometric_overlap"))
+                m_taskbarIsometricOverlap = qBound(0.0, value.toDouble(&ok), 0.62);
+            else if (key == QLatin1String("isometric_hover_lift"))
+                m_taskbarIsometricHoverLift = qBound(0.0, value.toDouble(&ok), 24.0);
+            else if (key == QLatin1String("isometric_hover_forward"))
+                m_taskbarIsometricHoverForward = qBound(0.0, value.toDouble(&ok), 20.0);
+            else if (key == QLatin1String("isometric_edge"))
+                m_taskbarIsometricEdge = qBound(0.0, value.toDouble(&ok), 1.0);
             else
                 m_taskbarExtra << raw;
             if (!ok)
@@ -673,6 +852,24 @@ QString DesktopConfig::serialize() const
     if (m_taskbarAngledDepth > 0)
         out << "angled_depth = " << m_taskbarAngledDepth << "\n";
     out << "angled_hover = " << (m_taskbarAngledHover ? "true" : "false") << "\n";
+    out << "isometric_preset = " << quote(m_taskbarIsometricPreset) << "\n";
+    out << "isometric_material = " << quote(m_taskbarIsometricMaterial) << "\n";
+    if (m_taskbarIsometricFace > 0)
+        out << "isometric_face = " << m_taskbarIsometricFace << "\n";
+    if (m_taskbarIsometricThickness > 0)
+        out << "isometric_thickness = " << m_taskbarIsometricThickness << "\n";
+    if (m_taskbarIsometricDepth > 0)
+        out << "isometric_depth = " << m_taskbarIsometricDepth << "\n";
+    if (m_taskbarIsometricRise > 0)
+        out << "isometric_rise = " << m_taskbarIsometricRise << "\n";
+    if (m_taskbarIsometricOverlap > 0)
+        out << "isometric_overlap = " << m_taskbarIsometricOverlap << "\n";
+    if (m_taskbarIsometricHoverLift > 0)
+        out << "isometric_hover_lift = " << m_taskbarIsometricHoverLift << "\n";
+    if (m_taskbarIsometricHoverForward > 0)
+        out << "isometric_hover_forward = " << m_taskbarIsometricHoverForward << "\n";
+    if (m_taskbarIsometricEdge > 0)
+        out << "isometric_edge = " << m_taskbarIsometricEdge << "\n";
     out << "composition = " << quote(m_taskbarComposition) << "\n";
     for (const QString &extra : m_taskbarExtra)
         out << extra << "\n";

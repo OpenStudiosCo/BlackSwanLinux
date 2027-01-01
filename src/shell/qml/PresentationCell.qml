@@ -26,12 +26,39 @@ Rectangle {
     }
     readonly property size source: view.sourceSize.width > 0 ? view.sourceSize
                                    : Qt.size(handle.geometry.width || 4, handle.geometry.height || 3)
-    readonly property real innerHeight: Math.max(1, height - 8)
+    readonly property real faceHeight: flyoutMember ? 108 : Math.max(24, bar.height - 8)
+    readonly property real innerHeight: Math.max(1, faceHeight - 8)
     property real yaw: 0
     property real pitch: 0
     property real roll: 0
+    property real face: 0
+    property real thickness: 0
     property real layoutProjectedWidth: 0
+    property real layoutProjectedHeight: 0
+    property real layoutRise: 0
     readonly property bool angledCard: !flyoutMember && cell.bar.layoutMode === "angled"
+    readonly property bool isometricCard: angledCard && cell.bar.angledStyle !== "perspective"
+    readonly property bool perspectiveCard: angledCard && cell.bar.angledStyle === "perspective"
+    readonly property real faceAngle: isometricCard
+                                      ? (face > 0 ? face
+                                         : (config && config.taskbarIsometricFace > 0 ? config.taskbarIsometricFace : 30))
+                                      : 0
+    readonly property real faceRad: faceAngle * Math.PI / 180
+    readonly property real displayThickness: isometricCard
+        ? (thickness > 0 ? thickness
+           : (config && config.taskbarIsometricThickness > 0 ? config.taskbarIsometricThickness
+              : (bar.height >= 160 ? 5 : bar.height >= 128 ? 4 : bar.height >= 96 ? 3 : 2)))
+        : 0
+    readonly property real hoverLift: config && config.taskbarIsometricHoverLift > 0 ? config.taskbarIsometricHoverLift
+                                      : Math.max(8, Math.min(16, Math.round(faceHeight * 0.1)))
+    readonly property real hoverForward: config && config.taskbarIsometricHoverForward > 0 ? config.taskbarIsometricHoverForward
+                                         : Math.max(6, Math.min(12, Math.round(faceHeight * 0.07)))
+    readonly property bool hoverMotion: isometricCard && cell.hovered
+                                        && (!cell.config || cell.config.taskbarAngledHover !== false)
+                                        && (!cell.config || cell.config.animations)
+    readonly property bool illuminated: config && config.taskbarIsometricMaterial === "illuminated"
+    readonly property real edgeGain: config && config.taskbarIsometricEdge > 0 ? config.taskbarIsometricEdge
+                                     : (illuminated ? 0.92 : 0.55)
     readonly property bool onScreen: visible && (flyoutMember
                                                 || (x + width > bar.viewportX && x < bar.viewportX + bar.width))
 
@@ -40,16 +67,25 @@ Rectangle {
         yaw = 0
         pitch = 0
         roll = 0
+        face = 0
+        thickness = 0
         layoutProjectedWidth = 0
+        layoutProjectedHeight = 0
+        layoutRise = 0
     }
     readonly property real cardWidth: flyoutMember ? 140
-           : representation === "icon" ? height
+           : representation === "icon" ? faceHeight
            : Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
     width: flyoutMember ? 140
+           : isometricCard && layoutProjectedWidth > 0 ? layoutProjectedWidth
            : angledCard && layoutProjectedWidth > 0 ? layoutProjectedWidth
            : cardWidth
-    height: flyoutMember ? 108 : bar.height - 8
-    y: flyoutMember ? 0 : 4
+    height: flyoutMember ? 108
+            : isometricCard && layoutProjectedHeight > 0 ? layoutProjectedHeight
+            : bar.height - 8
+    y: flyoutMember ? 0
+       : isometricCard ? Math.min(4, (bar.height - 8) - height) + layoutRise
+       : 4
     radius: cell.config && cell.config.treatment === "classic" ? 0
             : cell.config && cell.config.treatment === "glass" ? 8
             : cell.config && cell.config.treatment === "cygnet" ? 5
@@ -82,77 +118,128 @@ Rectangle {
     Item {
         id: card
         width: cell.cardWidth
-        height: cell.height
-        x: (cell.width - width) / 2
-        y: cell.angledCard && cell.hovered && (!cell.config || cell.config.taskbarAngledHover !== false)
-           && (!cell.config || cell.config.animations) ? -4 : 0
+        height: cell.isometricCard ? cell.faceHeight : cell.height
+        x: cell.isometricCard ? (cell.hoverMotion ? -cell.hoverForward * Math.cos(cell.faceRad) : 0)
+           : (cell.width - width) / 2
+        y: cell.isometricCard
+           ? cell.displayThickness * Math.sin(cell.faceRad) + (cell.hoverMotion ? -cell.hoverLift : 0)
+           : (cell.angledCard && cell.hovered && (!cell.config || cell.config.taskbarAngledHover !== false)
+              && (!cell.config || cell.config.animations) ? -4 : 0)
+        transformOrigin: cell.isometricCard ? Item.TopLeft : Item.Center
         Behavior on y {
             enabled: !cell.config || cell.config.animations
-            NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: cell.isometricCard ? 150 : 180; easing.type: Easing.OutCubic }
         }
-        transform: [
-            Rotation {
-                origin.x: card.width / 2
-                origin.y: card.height / 2
-                axis { x: 0; y: 1; z: 0 }
-                angle: cell.angledCard ? (cell.hovered ? cell.yaw * 0.45 : cell.yaw) : 0
-                Behavior on angle { enabled: !cell.config || cell.config.animations; NumberAnimation { duration: 180 } }
-            },
-            Rotation {
-                origin.x: card.width / 2
-                origin.y: card.height / 2
-                axis { x: 1; y: 0; z: 0 }
-                angle: cell.angledCard ? (cell.hovered ? cell.pitch * 0.45 : cell.pitch) : 0
-                Behavior on angle { enabled: !cell.config || cell.config.animations; NumberAnimation { duration: 180 } }
-            }
-        ]
+        Behavior on x {
+            enabled: cell.isometricCard && (!cell.config || cell.config.animations)
+            NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+        }
+        transform: cell.isometricCard
+                   ? [isoProjection]
+                   : cell.perspectiveCard ? [perspectiveYaw, perspectivePitch]
+                   : []
+        Matrix4x4 {
+            id: isoProjection
+            matrix: Qt.matrix4x4(Math.cos(cell.faceRad), 0, 0, 0,
+                                 Math.sin(cell.faceRad), 1, 0, 0,
+                                 0, 0, 1, 0,
+                                 0, 0, 0, 1)
+        }
+        Rotation {
+            id: perspectiveYaw
+            origin.x: card.width / 2
+            origin.y: card.height / 2
+            axis { x: 0; y: 1; z: 0 }
+            angle: cell.perspectiveCard ? (cell.hovered ? cell.yaw * 0.45 : cell.yaw) : 0
+            Behavior on angle { enabled: !cell.config || cell.config.animations; NumberAnimation { duration: 180 } }
+        }
+        Rotation {
+            id: perspectivePitch
+            origin.x: card.width / 2
+            origin.y: card.height / 2
+            axis { x: 1; y: 0; z: 0 }
+            angle: cell.perspectiveCard ? (cell.hovered ? cell.pitch * 0.45 : cell.pitch) : 0
+            Behavior on angle { enabled: !cell.config || cell.config.animations; NumberAnimation { duration: 180 } }
+        }
 
         Rectangle {
             visible: cell.stackCount > 1 && !cell.flyoutMember
-            x: 5
-            y: -4
+            x: cell.isometricCard ? cell.displayThickness + 3 : 5
+            y: cell.isometricCard ? -cell.displayThickness - 3 : -4
             width: parent.width
             height: parent.height
             radius: cell.radius
-            color: Theme.surfaceRaised
+            color: Theme.mix(Theme.surfaceRaised, Theme.surfaceSunken, 0.35)
             border.width: 1
             border.color: Theme.separator
+            opacity: cell.isometricCard ? 0.82 : 1
             z: -2
         }
         Rectangle {
             visible: cell.stackCount > 2 && !cell.flyoutMember
-            x: 10
-            y: -7
+            x: cell.isometricCard ? cell.displayThickness * 2 + 6 : 10
+            y: cell.isometricCard ? -cell.displayThickness * 2 - 6 : -7
             width: parent.width
             height: parent.height
             radius: cell.radius
             color: Theme.surface
             border.width: 1
             border.color: Theme.separator
+            opacity: cell.isometricCard ? 0.7 : 1
             z: -3
         }
         Rectangle {
             id: cardFill
             anchors.fill: parent
             radius: cell.radius
+            clip: cell.isometricCard
             color: cell.presentation.inFlight ? Theme.surfaceSunken
                    : cell.handle.minimized ? Theme.surfaceSunken
                    : cell.handle.active ? Theme.surface
-                   : Theme.surfaceRaised
-            border.width: cell.bar.dropTarget === cell ? 3
+                   : Theme.mix(Theme.surfaceRaised, Theme.surfaceSunken, cell.isometricCard ? 0.22 : 0)
+            border.width: cell.bar.dropTarget === cell ? 2
                           : cell.stackExpanded && cell.stackAnchor ? 2
-                          : cell.config && cell.config.treatment === "swan" ? 1 : (cell.handle.active ? 1 : 0)
+                          : cell.activeFocus ? 2
+                          : cell.handle.active ? 1.5
+                          : cell.hovered ? 1.25
+                          : 1
             border.color: cell.bar.dropTarget === cell ? Theme.accent
                           : cell.stackExpanded && cell.stackAnchor ? Theme.accent
-                          : cell.handle.active ? Theme.accent
-                          : cell.hovered && !cell.handle.active ? Theme.mix(Theme.surface, Theme.text, 0.45)
-                          : Theme.separator
-        }
+                          : cell.activeFocus ? Theme.focusRing
+                          : cell.handle.active ? Theme.mix(Theme.accent, Theme.surface, 1 - cell.edgeGain)
+                          : cell.hovered ? Theme.mix(Theme.accent, Theme.text, cell.illuminated ? 0.15 : 0.45)
+                          : Theme.mix(Theme.separator, Theme.text, cell.isometricCard ? 0.12 : 0)
+            opacity: cell.isometricCard ? 0.98 : 1
 
-        PreviewContent {
-            id: previewContent
+            PreviewContent {
+                id: previewContent
+                anchors.fill: parent
+                cell: cell
+            }
+        }
+    }
+
+    Item {
+        id: thicknessPlate
+        visible: cell.isometricCard
+        width: cell.cardWidth
+        height: cell.faceHeight
+        x: card.x + cell.displayThickness * Math.cos(cell.faceRad)
+        y: card.y - cell.displayThickness * Math.sin(cell.faceRad)
+        z: -2
+        transformOrigin: Item.TopLeft
+        transform: Matrix4x4 {
+            matrix: Qt.matrix4x4(Math.cos(cell.faceRad), 0, 0, 0,
+                                 Math.sin(cell.faceRad), 1, 0, 0,
+                                 0, 0, 1, 0,
+                                 0, 0, 0, 1)
+        }
+        Rectangle {
             anchors.fill: parent
-            cell: cell
+            radius: cell.radius
+            color: Theme.mix(Theme.surfaceSunken, "#000000", cell.illuminated ? 0.12 : 0.38)
+            border.width: 1
+            border.color: Theme.mix(Theme.separator, Theme.text, 0.18)
         }
     }
 
@@ -189,8 +276,9 @@ Rectangle {
 
     Rectangle {
         // Angled cards overlap, so the count sits on the visible centre of the card.
-        x: cell.angledCard ? Math.max(4, (cell.width - width) / 2) : 4
-        y: 4
+        x: cell.isometricCard ? Math.max(4, card.x + cell.cardWidth * Math.cos(cell.faceRad) * 0.42 - width / 2)
+           : cell.angledCard ? Math.max(4, (cell.width - width) / 2) : 4
+        y: cell.isometricCard ? Math.max(2, card.y + cell.cardWidth * Math.sin(cell.faceRad) * 0.42 - 4) : 4
         width: Math.max(18, stackLabel.implicitWidth + 10)
         height: 18
         radius: 9
@@ -236,7 +324,7 @@ Rectangle {
         anchors.margins: 1
         height: 3
         color: Theme.accent
-        visible: cell.handle.active && !presentation.inFlight
+        visible: cell.handle.active && !presentation.inFlight && !cell.isometricCard
     }
 
     Rectangle {
@@ -247,6 +335,13 @@ Rectangle {
         height: 3
         color: Theme.secondary
         visible: !cell.handle.onAllWorkspaces && cell.handle.workspace !== cell.bar.adapter.currentDesktop
+    }
+
+    function facePoint(lx, ly) {
+        if (!cell.isometricCard)
+            return Qt.point(lx, ly)
+        return Qt.point(card.x + lx * Math.cos(cell.faceRad),
+                        card.y + lx * Math.sin(cell.faceRad) + ly)
     }
 
     function controlRect(item) {
@@ -260,7 +355,8 @@ Rectangle {
                  coarse: coarsePointer, hover_effects: Qt.styleHints.useHoverEffects,
                  menu: controlRect(menuButton), close: controlRect(closeButton), add: controlRect(newButton),
                  more: controlRect(moreButton), layout: cell.bar.layoutMode || "flat",
-                 yaw: cell.yaw, pitch: cell.pitch, style: cell.bar.angledStyle || "" }
+                 yaw: cell.yaw, pitch: cell.pitch, face: cell.faceAngle, thickness: cell.displayThickness,
+                 style: cell.bar.angledStyle || "", isometric: cell.isometricCard }
     }
 
     function look() {
@@ -269,7 +365,8 @@ Rectangle {
                  label: previewContent.labelText, icon: previewContent.iconVisible, badge: debugBadge.active,
                  active: cell.handle.active, accent: activeMark.visible,
                  border: Theme.rgb(border.color),
-                 yaw: cell.yaw, pitch: cell.pitch, style: cell.bar.angledStyle || "",
+                 yaw: cell.yaw, pitch: cell.pitch, face: cell.faceAngle, thickness: cell.displayThickness,
+                 style: cell.bar.angledStyle || "", isometric: cell.isometricCard,
                  label_rect: previewContent.labelRect,
                  placeholder_rect: previewContent.placeholderRect }
     }
@@ -336,6 +433,7 @@ Rectangle {
 
     HoverHandler {
         id: hover
+        // Overlay controls are cell children, so hover must stay on the cell.
         onHoveredChanged: if (cell.bar.noteHover) cell.bar.noteHover(cell, hovered)
     }
 
@@ -384,11 +482,11 @@ Rectangle {
         visible: cell.controlsShown && cell.roomForMenu
         width: cell.controlSize
         height: cell.controlSize
-        anchors.left: parent.left
-        anchors.bottom: parent.bottom
-        anchors.margins: 3
+        x: cell.isometricCard ? cell.facePoint(3, card.height - height - 3).x : 3
+        y: cell.isometricCard ? cell.facePoint(3, card.height - height - 3).y : cell.height - height - 3
         icon: "application-menu"
         label: "Window menu"
+        z: 8
         onActivated: cell.openMenu()
     }
 
@@ -397,11 +495,11 @@ Rectangle {
         visible: cell.controlsShown && cell.roomForClose
         width: cell.controlSize
         height: cell.controlSize
-        anchors.right: parent.right
-        anchors.top: parent.top
-        anchors.margins: 3
+        x: cell.isometricCard ? cell.facePoint(card.width - width - 3, 3).x : cell.width - width - 3
+        y: cell.isometricCard ? cell.facePoint(card.width - width - 3, 3).y : 3
         icon: "dialog-close"
         label: "Close window"
+        z: 8
         onActivated: cell.handle.close()
     }
 
@@ -410,11 +508,11 @@ Rectangle {
         visible: cell.controlsShown && cell.roomForNew
         width: cell.controlSize
         height: cell.controlSize
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.margins: 3
+        x: cell.isometricCard ? cell.facePoint(card.width - width - 3, card.height - height - 3).x : cell.width - width - 3
+        y: cell.isometricCard ? cell.facePoint(card.width - width - 3, card.height - height - 3).y : cell.height - height - 3
         icon: "list-add"
         label: "New window"
+        z: 8
         onActivated: cell.handle.newInstance()
     }
 
@@ -423,11 +521,11 @@ Rectangle {
         visible: cell.roomForMore
         width: cell.controlSize
         height: cell.controlSize
-        anchors.left: parent.left
-        anchors.bottom: parent.bottom
-        anchors.margins: 3
+        x: cell.isometricCard ? cell.facePoint(3, card.height - height - 3).x : 3
+        y: cell.isometricCard ? cell.facePoint(3, card.height - height - 3).y : cell.height - height - 3
         icon: "application-menu"
         label: "Window actions"
+        z: 8
         onActivated: cell.openMenu()
     }
 
@@ -464,7 +562,7 @@ Rectangle {
         color: "transparent"
         border.width: cell.activeFocus ? 2 : 0
         border.color: Theme.focusRing
-        visible: cell.activeFocus
+        visible: cell.activeFocus && !cell.isometricCard
     }
 
     component Choice: MenuItem {

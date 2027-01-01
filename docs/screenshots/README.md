@@ -2,7 +2,7 @@
 
 This page is a visual tour of the current Black Swan desktop. The root [README](../../README.md) stays shorter and uses a subset of these images.
 
-All public production captures here are genuine nested-desktop screenshots. Arrangement, Flat and Stacked captures remain the M3.9.2 set. Angled captures were refreshed in M3.9.5 after Isometric cards replaced the earlier yaw-only presentation. They were taken with repository content in Kate, Konsole, Dolphin and System Settings, Black Swan Dark, and the Perth dusk wallpaper. They are not mockups, composites or prototype captures. Static images illustrate the interface; live previews continue to update in the running shell.
+All public production captures here are genuine nested-desktop screenshots. Arrangement, Flat and Stacked captures remain the M3.9.2 set. Angled captures were refreshed in M3.9.5.1 after Isometric cards were reprojected as upright display planes. They were taken with repository content in Kate, Konsole, Dolphin and System Settings, Black Swan Dark, and the Perth dusk wallpaper. They are not mockups, composites or prototype captures. Static images illustrate the interface; live previews continue to update in the running shell.
 
 Click an image to open the full-resolution WebP.
 
@@ -10,7 +10,7 @@ The HTML prototype gallery remains in [docs/design/gallery.md](../design/gallery
 
 ## How the screenshots were generated
 
-M3.9.2 and M3.9.5 captured the nested desktop with [`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py). The generated matrix, curated scenarios, JSON metadata and local gallery stay under `experiments/m3.9.2-results/desktop-showcase/` and `experiments/m3.9.5-results/desktop-showcase/` and are not production source. Selected captures were inspected, converted to quality-92 WebP at native resolution, and copied here.
+M3.9.2, M3.9.5 and M3.9.5.1 captured the nested desktop with [`tools/desktop-showcase/run.py`](../../tools/desktop-showcase/run.py). The generated matrix, curated scenarios, JSON metadata and local gallery stay under `experiments/m3.9.2-results/desktop-showcase/`, `experiments/m3.9.5-results/desktop-showcase/` and `experiments/m3.9.5.1-results/desktop-showcase/` and are not production source. Selected captures were inspected, converted to quality-92 WebP at native resolution, and copied here.
 
 Showcase captures use isolated nested KWin sessions. They measure layout and appearance on the development host. They are not physical hardware results.
 
@@ -22,7 +22,7 @@ Interaction captures from scenario I were reviewed and withheld from this public
 
 | | |
 | --- | --- |
-| Milestone | M3.9.5 |
+| Milestone | M3.9.5.1 |
 | Scenario | E — Signature desktop |
 | Resolution | 1920×1080 |
 | Output scale | 100% |

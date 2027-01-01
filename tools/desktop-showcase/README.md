@@ -2,7 +2,7 @@
 
 Reusable nested-desktop capture, comparison and demonstration tooling.
 
-The production shell is unchanged by these scripts. Generated screenshots, reports and session data stay under `experiments/m3.9.5-results/desktop-showcase/` and are not production source.
+The production shell is unchanged by these scripts. Generated screenshots, reports and session data stay under `experiments/m3.9.5.1-results/desktop-showcase/` and are not production source.
 
 ## Commands
 
@@ -31,7 +31,7 @@ python3 tools/desktop-showcase/run.py --leave-running \
 
 The complete primary matrix is 4 resolutions × 3 arrangements × 4 heights × 4 treatments = 192 configurations. Each resolution reuses one nested session.
 
-Open `experiments/m3.9.5-results/desktop-showcase/index.html` locally to review the gallery. The page loads `gallery-data.js` so it works from a file URL without a web server.
+Open `experiments/m3.9.5.1-results/desktop-showcase/index.html` locally to review the gallery. The page loads `gallery-data.js` so it works from a file URL without a web server.
 
 `--leave-running` starts one visible nested desktop and keeps it open for interactive review. Stop that session by writing a `stop` file in the matching `.sandbox/<session>/` directory or ending the sandbox process.
 

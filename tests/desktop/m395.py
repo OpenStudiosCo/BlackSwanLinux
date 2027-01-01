@@ -116,11 +116,16 @@ def test(s):
     angled = taskbar_cells(s)
     yaws = [(w.get("controls") or {}).get("yaw") or 0 for w in angled]
     pitches = [(w.get("controls") or {}).get("pitch") or 0 for w in angled]
+    faces = [(w.get("controls") or {}).get("face") or (w.get("look") or {}).get("face") or 0 for w in angled]
     s.check("isometric_layout_applies", c("desktop").get("layout") == "angled"
             and c("desktop").get("angled_style") == "isometric", desktop=c("desktop"))
     s.check("isometric_cards_share_orientation",
-            len(set(round(y, 1) for y in yaws if abs(y) > 1)) <= 2, yaws=yaws)
-    s.check("isometric_cards_have_pitch", any(abs(p) >= 4 for p in pitches), pitches=pitches)
+            len(set(round(f, 1) for f in faces if abs(f) > 1)) <= 2
+            and all(abs(y) <= 1.5 for y in yaws), yaws=yaws, faces=faces)
+    s.check("isometric_cards_have_pitch", any(abs(p) >= 4 or abs(f) >= 8 for p, f in zip(pitches, faces)),
+            pitches=pitches, faces=faces)
+    s.check("isometric_vertical_edges", all(abs(y) <= 1.5 for y in yaws), yaws=yaws)
+    s.check("isometric_face_near_reference", all(abs(f) < 1 or abs(f - 30) <= 8 for f in faces), faces=faces)
     s.check("isometric_cards_stay_in_tasks_region",
             all(w["cell"][0] >= (c("layout").get("tasks_region") or [0, 0, 0, 0])[0] - 2 for w in angled),
             cells=[w["cell"] for w in angled], region=c("layout").get("tasks_region"))
