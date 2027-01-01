@@ -33,6 +33,14 @@ def show(wid):
     _on(wid, "w.minimized = false;")
 
 
+def activate(wid):
+    _on(wid, "w.minimized = false; workspace.activeWindow = w;")
+
+
+def minimize(wid):
+    _on(wid, "w.minimized = true;")
+
+
 def add_workspace(name="Second"):
     kwin_script(f"workspace.createDesktop(workspace.desktops.length, {json.dumps(name)});")
 

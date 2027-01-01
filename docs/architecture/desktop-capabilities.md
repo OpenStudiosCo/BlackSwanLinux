@@ -47,7 +47,7 @@ Presentation does not interpret desktop files, Exec field codes, D-Bus names, KS
 | Tray items | Host third-party items | `StatusNotifierHost` | In-process watcher | StatusNotifierItem | Session D-Bus | kded watcher unused | No third-party items | `tray:*` `providers:*` | Works without plasmashell |
 | Windows | List, activate, close | Handle contract | `KWinAdapter` | KWin / plasma-workspace | `org.kde.taskmanager` | None | Empty taskbar | desktop suites | Another compositor must reimplement |
 | Show Desktop | Show or restore the desktop | `ShowDesktop` | KWin D-Bus `showDesktop` / `showingDesktop` | KWin | `org.kde.KWin` | None | Control reports unavailable | `organise:show_desktop_*` | Another compositor must reimplement |
-| Taskbar organisation | User order and manual stacks | `TaskbarOrganisation` | Session runtime file | Black Swan | Window UUIDs | None | Discovery order | `unit:organisation` `organise:*` | Independent of KDE |
+| Taskbar organisation | User order and manual stacks | `TaskbarOrganisation` | Session runtime file | Black Swan | Window UUIDs | None | Discovery order | `unit:organisation` `organise:*` `inventory:*` | Independent of KDE |
 | Capture | Live previews | `CaptureView` + adapter stream | `CaptureStream` | KWin screencast, KPipeWire | KPipeWire, PipeWire | DMA-BUF | Cell placeholder | capture suites | Another compositor must reimplement |
 | Settings | Open existing modules | `DesktopSession.openSettings` | `systemsettings` / `kcmshell6` | KDE System Settings | System Settings | Individual KCMs | Open fails without inventing modules | `theme:settings_without_review_window` | KDE-specific |
 

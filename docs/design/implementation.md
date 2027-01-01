@@ -28,6 +28,10 @@ The Services launcher, live previews and System controls share one height-driven
 
 An expanded manual stack keeps its taskbar anchor, count and neighbouring positions. The flyout sits above that anchor. Overlapping surface edges mark a group without decorative graphics.
 
+## M3.9.4 window inventory
+
+Manual stacks remain visible when focus moves between members or to another application. The taskbar appearance is unchanged. Nested visual review of this reliability work is still outstanding.
+
 ## Implemented work
 
 - Map v0.2 roles onto existing theme tokens without copying every CSS pixel.

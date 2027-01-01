@@ -12,6 +12,7 @@ Black Swan Linux documentation lives in this directory. The root [README](../REA
 
 - [Taskbar composition](architecture/taskbar-composition.md) — arrangements, heights and persistence
 - [Taskbar organisation](architecture/taskbar-organisation.md) — order and manual stacks
+- [Window inventory](architecture/window-inventory.md) — stable identity, stack ownership and taskbar accounting
 - [Presentation](architecture/presentation.md) — Scale, Reflow and preview layouts
 - [Scheduling](architecture/scheduling.md) — capture policy and resource use
 - [Tray and quick settings](architecture/tray.md)

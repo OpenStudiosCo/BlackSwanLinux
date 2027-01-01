@@ -9,7 +9,13 @@ QtObject {
     required property int index
     required property var model
 
-    readonly property string id: model.WinIdList && model.WinIdList.length ? String(model.WinIdList[0]) : ""
+    // Keep the first non-empty KWin UUID for this handle. A brief empty
+    // WinIdList must not drop the window from the taskbar inventory.
+    readonly property string rawId: model.WinIdList && model.WinIdList.length ? String(model.WinIdList[0]) : ""
+    property string stableId: ""
+    readonly property string id: stableId !== "" ? stableId : rawId
+    onRawIdChanged: if (rawId !== "") stableId = rawId
+    Component.onCompleted: if (rawId !== "") stableId = rawId
     readonly property string title: String(model.display)
     readonly property string appId: String(model.AppId || "")
     readonly property string appName: String(model.AppName || appId)

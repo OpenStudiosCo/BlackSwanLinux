@@ -28,7 +28,11 @@ QVariantList TaskbarOrganisation::entries() const
 
 void TaskbarOrganisation::sync(const QStringList &liveWindowIds)
 {
-    const QSet<QString> live(liveWindowIds.begin(), liveWindowIds.end());
+    QSet<QString> live;
+    for (const QString &id : liveWindowIds) {
+        if (!id.isEmpty())
+            live.insert(id);
+    }
     bool dirty = false;
     for (int i = m_entries.size() - 1; i >= 0; --i) {
         QStringList kept;
@@ -55,7 +59,7 @@ void TaskbarOrganisation::sync(const QStringList &liveWindowIds)
             known.insert(id);
 
     for (const QString &id : liveWindowIds) {
-        if (known.contains(id))
+        if (id.isEmpty() || known.contains(id))
             continue;
         Entry entry;
         entry.id = id;
@@ -293,6 +297,80 @@ void TaskbarOrganisation::collapse(int index)
         return;
     m_entries[index].stack = false;
     m_entries[index].id = m_entries[index].windows.first();
+}
+
+QString TaskbarOrganisation::representative(const QString &entryId, const QStringList &shownIds,
+                                            const QString &activeId) const
+{
+    const QStringList windows = members(entryId);
+    if (windows.isEmpty())
+        return {};
+    const QSet<QString> shown(shownIds.begin(), shownIds.end());
+    if (!activeId.isEmpty() && windows.contains(activeId) && (shown.isEmpty() || shown.contains(activeId)))
+        return activeId;
+    for (const QString &id : windows) {
+        if (shown.isEmpty() || shown.contains(id))
+            return id;
+    }
+    return windows.first();
+}
+
+QVariantMap TaskbarOrganisation::snapshot() const
+{
+    QVariantMap out;
+    out.insert(QStringLiteral("revision"), m_revision);
+    out.insert(QStringLiteral("entries"), entries());
+    out.insert(QStringLiteral("orderedWindowIds"), orderedWindowIds());
+    QVariantList stacks;
+    for (const Entry &entry : m_entries) {
+        if (!entry.stack)
+            continue;
+        QVariantMap row;
+        row.insert(QStringLiteral("id"), entry.id);
+        row.insert(QStringLiteral("windows"), entry.windows);
+        row.insert(QStringLiteral("count"), entry.windows.size());
+        stacks.push_back(row);
+    }
+    out.insert(QStringLiteral("stacks"), stacks);
+    return out;
+}
+
+QStringList TaskbarOrganisation::invariantErrors(const QStringList &eligibleWindowIds) const
+{
+    QStringList errors;
+    QSet<QString> eligible;
+    for (const QString &id : eligibleWindowIds) {
+        if (!id.isEmpty())
+            eligible.insert(id);
+    }
+    QSet<QString> owned;
+    QSet<QString> stackIds;
+    for (const Entry &entry : m_entries) {
+        if (entry.id.isEmpty())
+            errors.push_back(QStringLiteral("empty entry id"));
+        if (entry.windows.isEmpty())
+            errors.push_back(QStringLiteral("empty entry %1").arg(entry.id));
+        if (entry.stack && entry.windows.size() < 2)
+            errors.push_back(QStringLiteral("stack %1 has fewer than two members").arg(entry.id));
+        if (entry.stack && stackIds.contains(entry.id))
+            errors.push_back(QStringLiteral("duplicate stack id %1").arg(entry.id));
+        if (entry.stack)
+            stackIds.insert(entry.id);
+        if (!entry.stack && (entry.windows.size() != 1 || entry.windows.first() != entry.id))
+            errors.push_back(QStringLiteral("independent entry %1 is malformed").arg(entry.id));
+        for (const QString &id : entry.windows) {
+            if (owned.contains(id))
+                errors.push_back(QStringLiteral("window %1 belongs to more than one entry").arg(id));
+            owned.insert(id);
+            if (!eligible.isEmpty() && !eligible.contains(id))
+                errors.push_back(QStringLiteral("window %1 is organised but not eligible").arg(id));
+        }
+    }
+    for (const QString &id : eligible) {
+        if (!owned.contains(id))
+            errors.push_back(QStringLiteral("eligible window %1 is missing from the inventory").arg(id));
+    }
+    return errors;
 }
 
 void TaskbarOrganisation::bump()

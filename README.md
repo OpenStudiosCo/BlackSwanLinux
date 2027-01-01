@@ -196,7 +196,7 @@ Earlier candidate studies — Enlightenment, a Plasma applet on KWin, and compos
 
 **Implemented.** Nested desktop shell, live previews, window controls, presentation preferences, overflow, tray, Services, wallpaper, visual identity, capture reliability, capability boundaries, Flat/Stacked/Angled layouts, taskbar organisation, expanded-stack usability, and M3.9.2 arrangements and heights.
 
-**Under development.** Visual review of the default arrangement, further Services depth, and continued isolated testing.
+**Under development.** Window inventory and manual-stack reliability, visual review of the default arrangement, further Services depth, and continued isolated testing.
 
 **Planned or deferred.** Inspect as a completed object view, Widget/MPRIS controls, a shared object model, native physical installation, and a public distribution release. M3.5 later and M4 remain later integration work.
 
@@ -288,11 +288,12 @@ tests/desktop/m342.py display --headless
 tests/desktop/m39.py test --size 1280x720
 tests/desktop/m391.py test --size 1280x720
 tests/desktop/m392.py test --size 1280x720
+tests/desktop/m394.py test --size 1280x720
 ```
 
 ## Roadmap
 
-Completed desktop work now runs through M3.9.2. Later work remains the unfinished Services inspection features, broader application and service integration, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md) and [docs/architecture/presentation.md](docs/architecture/presentation.md).
+Completed desktop work now runs through M3.9.2. M3.9.4 inventory and stack-reliability corrections are in the tree and still need nested verification. Later work remains the unfinished Services inspection features, broader application and service integration, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md) and [docs/architecture/presentation.md](docs/architecture/presentation.md).
 
 | Milestone | Topic |
 | --- | --- |
@@ -301,6 +302,7 @@ Completed desktop work now runs through M3.9.2. Later work remains the unfinishe
 | M3.9 | Contained menus, Show Desktop, taskbar reordering and manual stacks |
 | M3.9.1 | Expanded-stack identity and flyout dismissal |
 | M3.9.2 | Compact, Full Width, Floating Islands and configurable heights |
+| M3.9.4 | Window inventory, taskbar visibility and stack reliability |
 | Later | Inspect, Widget/MPRIS, shared object model, physical validation, distribution work |
 
 ## Contributing

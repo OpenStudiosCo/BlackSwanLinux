@@ -158,6 +158,8 @@ ScheduledBar {
             else if (id === "0" || id === "restore") bar.servicesHost.showDesktopControl.setActive(false)
             else bar.servicesHost.showDesktopControl.refresh()
             return { ok: true, active: bar.servicesHost.showDesktopControl.active, available: bar.servicesHost.showDesktopControl.available }
+        case "inventory":
+            return bar.inventorySnapshot()
         case "organise":
             if (!bar.organisation) return { ok: false, error: "organisation unavailable" }
             if (id === "move") {

@@ -27,6 +27,10 @@ Item {
     property var organisation: null
     property string expandedStack: ""
     property bool applyingOrganisation: false
+    property int organisationTick: 0
+    property bool frameDiag: false
+    property var frameLog: []
+    property int frameSeq: 0
     property var dragCell: null
     property int dragIndex: -1
     property bool dragGrouping: false
@@ -41,6 +45,11 @@ Item {
 
     TaskbarLayout {
         id: layoutEngine
+    }
+
+    FrameAnimation {
+        running: bar.frameDiag
+        onTriggered: bar.recordFrame()
     }
 
     CaptureRuntime {
@@ -178,7 +187,8 @@ Item {
     function liveWindowIds() {
         var ids = []
         for (var i = 0; i < cells.length; i++)
-            if (cells[i].handle && cells[i].handle.isWindow) ids.push(cells[i].handle.id)
+            if (cells[i].handle && cells[i].handle.isWindow && cells[i].handle.id)
+                ids.push(cells[i].handle.id)
         return ids
     }
 
@@ -198,17 +208,19 @@ Item {
         if (!organisation) return entryId
         var members = organisation.members(entryId)
         if (!members.length) return entryId
-        var fallback = ""
+        var shown = []
+        var activeId = ""
         for (var i = 0; i < members.length; i++) {
             var cell = find(members[i])
             if (!cellShownOnTaskbar(cell))
                 continue
+            shown.push(members[i])
             if (cell.handle.active)
-                return members[i]
-            if (!fallback)
-                fallback = members[i]
+                activeId = members[i]
         }
-        return fallback || members[0]
+        if (organisation.representative)
+            return organisation.representative(entryId, shown, activeId)
+        return activeId || shown[0] || members[0]
     }
 
     function applyOrganisation() {
@@ -239,6 +251,7 @@ Item {
             applyOrganisation()
             applyingOrganisation = false
         }
+        organisationTick++
     }
 
     function collapseStack() {
@@ -263,6 +276,17 @@ Item {
         if (stackId === "")
             return []
         var cell = find(representativeId(stackId))
+        if (!cell || !cell.visible || cell.flyoutMember) {
+            cell = null
+            var members = organisation.members(stackId)
+            for (var i = 0; i < members.length; i++) {
+                var fallback = find(members[i])
+                if (fallback && fallback.visible && !fallback.flyoutMember) {
+                    cell = fallback
+                    break
+                }
+            }
+        }
         if (!cell || !cell.visible)
             return []
         var at = cell.mapToItem(null, 0, 0)
@@ -276,13 +300,30 @@ Item {
             for (var r = 0; r < rows.length; r++) {
                 var id = representativeId(rows[r].id)
                 var cell = find(id)
-                if (cell && cell.visible) list.push(cell)
+                if (cell && cell.visible) {
+                    list.push(cell)
+                    continue
+                }
+                var members = organisation.members(rows[r].id)
+                for (var m = 0; m < members.length; m++) {
+                    var fallback = find(members[m])
+                    if (fallback && fallback.visible && !fallback.flyoutMember) {
+                        list.push(fallback)
+                        break
+                    }
+                }
             }
             return list
         }
         for (var i = 0; i < cells.length; i++)
             if (cells[i].visible) list.push(cells[i])
         return list
+    }
+
+    function noteActivation() {
+        if (!organisation) return
+        applyOrganisation()
+        relayout()
     }
 
     function entryIdForCell(cell) {
@@ -421,6 +462,8 @@ Item {
     }
 
     function applyLayout() {
+        if (organisation && !applyingOrganisation)
+            applyOrganisation()
         var visible = visibleCells()
         var widths = []
         for (var i = 0; i < visible.length; i++)
@@ -534,8 +577,9 @@ Item {
     }
 
     function find(id) {
+        if (!id) return null
         for (var i = 0; i < cells.length; i++)
-            if (cells[i].handle.id === id) return cells[i]
+            if (cells[i].handle && cells[i].handle.id === id) return cells[i]
         return null
     }
 
@@ -578,6 +622,112 @@ Item {
     }
 
     // Entry point for instrumentation. Every verb maps onto a runtime or window action.
+    function hiddenStackMembers() {
+        var hidden = []
+        for (var i = 0; i < cells.length; i++) {
+            var cell = cells[i]
+            if (cell.handle && cell.handle.isWindow && cell.organisationHidden)
+                hidden.push(cell.handle.id)
+        }
+        return hidden
+    }
+
+    function captureStates() {
+        var states = {}
+        for (var i = 0; i < cells.length; i++) {
+            var cell = cells[i]
+            if (!cell.handle || !cell.handle.isWindow || !cell.capture)
+                continue
+            var report = cell.capture.report()
+            states[cell.handle.id] = {
+                content: report.content,
+                state: report.state,
+                visible: !!cell.visible,
+                organisationHidden: !!cell.organisationHidden
+            }
+        }
+        return states
+    }
+
+    function recordFrame() {
+        if (!frameDiag)
+            return
+        var shown = visibleCells()
+        var ids = []
+        var frames = []
+        for (var i = 0; i < shown.length; i++) {
+            var cell = shown[i]
+            var at = cell.mapToItem(null, 0, 0)
+            ids.push(cell.handle.id)
+            frames.push({
+                id: cell.handle.id,
+                visible: !!cell.visible,
+                opacity: cell.opacity,
+                geometry: [at.x, at.y, cell.width, cell.height],
+                stack: cell.stackId || "",
+                anchor: !!cell.stackAnchor
+            })
+        }
+        frameSeq++
+        var log = frameLog.slice()
+        log.push({
+            frame: frameSeq,
+            tick: organisationTick,
+            visible: ids,
+            cells: frames,
+            expandedStack: expandedStack,
+            taskCount: liveWindowIds().length,
+            visibleCount: ids.length
+        })
+        if (log.length > 1200)
+            log = log.slice(log.length - 1200)
+        frameLog = log
+    }
+
+    function individualTaskIds() {
+        var ids = []
+        if (!organisation)
+            return liveWindowIds()
+        var rows = organisation.entries
+        for (var i = 0; i < rows.length; i++)
+            if (!rows[i].stack)
+                ids.push(rows[i].id)
+        return ids
+    }
+
+    function inventorySnapshot() {
+        var windows = snapshot()
+        var visible = []
+        var shown = visibleCells()
+        for (var i = 0; i < shown.length; i++)
+            visible.push(shown[i].handle.id)
+        var stacks = organisation ? organisation.snapshot().stacks : []
+        var eligible = liveWindowIds()
+        var activeWindow = null
+        for (var w = 0; w < windows.length; w++)
+            if (windows[w].active) activeWindow = windows[w].id
+        var overflow = overflowState()
+        return {
+            ok: true,
+            windows: windows,
+            eligibleWindows: eligible,
+            individualTasks: individualTaskIds(),
+            stacks: stacks,
+            visibleTasks: visible,
+            hiddenStackMembers: hiddenStackMembers(),
+            overflowTasks: overflow.active ? visible : [],
+            overflow: overflow,
+            activeWindow: activeWindow,
+            expandedStack: expandedStack,
+            captureStates: captureStates(),
+            layout: layoutMode,
+            revision: organisation ? organisation.revision : 0,
+            layoutGeneration: organisationTick,
+            frameSeq: frameSeq,
+            invariants: organisation ? organisation.invariantErrors(eligible) : []
+        }
+    }
+
     function command(verb, id, arg) {
         if (extendCommand) {
             var extended = extendCommand(verb, id, arg)
@@ -589,6 +739,20 @@ Item {
             return JSON.stringify({ ok: true, workspace: adapter.currentDesktop, visible: taskbarShown,
                                     locked: runtime.locked, overflow: overflowState(), layout: layoutMode,
                                     windows: snapshot() })
+        case "inventory":
+            return JSON.stringify(inventorySnapshot())
+        case "frames":
+            if (id === "1" || id === "start") {
+                frameDiag = true
+                frameLog = []
+                frameSeq = 0
+                return JSON.stringify({ ok: true, recording: true })
+            }
+            if (id === "0" || id === "stop") {
+                frameDiag = false
+                return JSON.stringify({ ok: true, recording: false, frames: frameLog })
+            }
+            return JSON.stringify({ ok: true, recording: frameDiag, frames: frameLog })
         case "policy":
             return JSON.stringify({ ok: policy(id, parseFloat(arg) || 10), policy: runtime.describe() })
         case "configure": return JSON.stringify({ ok: runtime.configure(id, arg) })

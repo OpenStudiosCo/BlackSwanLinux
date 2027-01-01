@@ -5,6 +5,7 @@
 #include <QString>
 #include <QStringList>
 #include <QVariantList>
+#include <QVariantMap>
 #include <QVector>
 
 class TaskbarOrganisation : public QObject
@@ -35,6 +36,13 @@ public:
 
     Q_INVOKABLE bool load(const QString &path);
     Q_INVOKABLE bool save(const QString &path) const;
+
+    // Representative selection is independent of QML delegate lifetime.
+    // shownIds are currently taskbar-eligible members. activeId may be empty.
+    Q_INVOKABLE QString representative(const QString &entryId, const QStringList &shownIds,
+                                       const QString &activeId) const;
+    Q_INVOKABLE QVariantMap snapshot() const;
+    Q_INVOKABLE QStringList invariantErrors(const QStringList &eligibleWindowIds) const;
 
 Q_SIGNALS:
     void changed();

@@ -809,6 +809,17 @@ Rectangle {
             cell.applyStoredPreview()
         }
     }
+    Connections {
+        target: cell.handle
+        function onActiveChanged() {
+            if (cell.bar && cell.bar.noteActivation)
+                cell.bar.noteActivation()
+        }
+        function onIdChanged() {
+            if (cell.bar && cell.bar.syncOrganisation)
+                cell.bar.syncOrganisation()
+        }
+    }
     Component.onDestruction: {
         if (menu && menu.visible) bar.menuOpen = false
         capture.close()

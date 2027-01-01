@@ -131,7 +131,7 @@ Groups of windows may be shown as a tilted, overlapping stack of live representa
 
 M3.8 implements three taskbar presentation layouts: Flat, Stacked and Angled. Flat remains the default. Layout is a presentation-geometry choice. It does not change Preview / Icon / Hidden representation, Scale or Reflow rendering, capture streams or window identity. See [specification](../specification.md).
 
-M3.9 adds user taskbar order and manual stacks. Those groups are independent of the Stacked layout. A manual stack can appear in Flat, Stacked or Angled. M3.9.1 keeps a visible stack anchor while the group is expanded and treats the flyout as a transient popup. See [taskbar organisation](taskbar-organisation.md). M3.9.2 adds independent arrangement and height preferences. See [taskbar composition](taskbar-composition.md).
+M3.9 adds user taskbar order and manual stacks. Those groups are independent of the Stacked layout. A manual stack can appear in Flat, Stacked or Angled. M3.9.1 keeps a visible stack anchor while the group is expanded and treats the flyout as a transient popup. See [taskbar organisation](taskbar-organisation.md). M3.9.2 adds independent arrangement and height preferences. See [taskbar composition](taskbar-composition.md). M3.9.4 keeps logical window membership independent of focus, capture availability and presentation. See [window inventory](window-inventory.md).
 
 `TaskbarLayout` places each visible cell. Flat keeps independent cells and existing spacing. Stacked overlaps neighbouring live previews. Overlap increases with window count, and each overlapped neighbour keeps a minimum visible strip. Angled uses the same compact placement and a restrained Y-axis rotation, clamped to 18 degrees. Invalid persisted layout names place as Flat.
 

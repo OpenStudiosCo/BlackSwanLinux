@@ -79,6 +79,7 @@ tests/desktop/m342.py run --size 1280x720
 tests/desktop/m342.py regression
 tests/desktop/m39.py test --size 1280x720
 tests/desktop/m391.py test --size 1280x720
+tests/desktop/m394.py test --size 1280x720
 ```
 
 On 30 December 2026 this Yoga host completed that baseline. Nested sessions composited with OpenGL on Mesa Intel Iris Xe, and live previews used `pipewire-dmabuf`. The second full regression matched the committed M3.4.2 suite counts at 1280x720 and 1920x1080. An earlier run of the same suite failed `lifecycle` concurrent reflow and `capture:repeated_suspend_resume` at 1280x720; both checks passed on an isolated rerun and on the second full run. Those first-run failures were not treated as assertion changes.
@@ -190,6 +191,9 @@ tests/desktop/m38.py test --headless
 tests/desktop/m39.py test --headless
 tests/desktop/m391.py test --headless
 tests/desktop/m392.py test --headless
+tests/desktop/m394.py test --headless
+tests/desktop/m394.py stress --headless --seed 1 --operations 200
+tests/desktop/m394.py matrix --headless
 python3 tools/desktop-showcase/run.py --matrix
 python3 tools/desktop-showcase/run.py --scaled
 python3 tools/desktop-showcase/run.py --gallery
