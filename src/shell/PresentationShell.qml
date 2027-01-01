@@ -57,12 +57,18 @@ Window {
     readonly property int visibleTaskCount: {
         organisation.revision
         bar.organisationTick
+        bar.presentedTaskCount
         bar.cells
+        if (bar.presentedTaskCount !== undefined)
+            return bar.presentedTaskCount
+        if (bar.logicalTaskCount)
+            return bar.logicalTaskCount()
         if (bar.visibleCells)
             return bar.visibleCells().length
         var n = 0
         for (var i = 0; i < bar.cells.length; i++)
-            if (bar.cells[i].visible && !bar.cells[i].flyoutMember) n++
+            if (bar.cells[i].handle && bar.cells[i].handle.isWindow && bar.cells[i].representation !== "hidden"
+                    && !bar.cells[i].flyoutMember) n++
         return n
     }
 
@@ -104,8 +110,10 @@ Window {
     function collapseStack() {
         if (bar.collapseStack)
             bar.collapseStack()
-        else if (bar.expandedStack)
+        else if (bar.expandedStack) {
             bar.expandedStack = ""
+            bar.expandedRepresentative = ""
+        }
     }
 
     function dismissTransient(keep) {

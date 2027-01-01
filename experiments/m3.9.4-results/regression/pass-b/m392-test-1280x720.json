@@ -1,0 +1,3537 @@
+{
+  "mode": "test",
+  "size": "1280x720",
+  "session": "headless",
+  "checks": {
+    "default_composition_is_compact": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          401,
+          6,
+          454,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 454,
+        "composition": "compact",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "large",
+        "island_place": {
+          "centreVisible": false,
+          "centreWidth": 0,
+          "centreX": 628,
+          "leftWidth": 124,
+          "leftX": 12,
+          "rightWidth": 279,
+          "rightX": 965,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "centreVisible": true,
+          "chromeHeight": 124,
+          "chromeWidth": 468,
+          "chromeX": 394,
+          "chromeY": 6,
+          "clockPx": 28,
+          "clockWidth": 101,
+          "composition": "compact",
+          "datePx": 14,
+          "edge": 12,
+          "exclusiveZone": 136,
+          "floating": true,
+          "fullWidth": false,
+          "height": 136,
+          "islandGap": 11,
+          "islands": false,
+          "launcher": 104,
+          "launcherIcon": 60,
+          "launcherLabel": true,
+          "left": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "pad": 10,
+          "preset": "large",
+          "previewInner": 110,
+          "previewPad": 7,
+          "radius": 8,
+          "reservedPercent": 18.88888888888889,
+          "right": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 104,
+          "showDesktop": 36,
+          "spacing": 7,
+          "splitHeight": 94,
+          "surfaceHeight": 136,
+          "surfaceWidth": 1256,
+          "systemWidth": 273,
+          "tasksMin": 0,
+          "trayHit": 36,
+          "trayIcon": 28,
+          "twoRow": false,
+          "workAreaHeight": 584
+        },
+        "ok": true,
+        "origin": [
+          12,
+          584
+        ],
+        "services_region": [
+          411,
+          6,
+          104,
+          124
+        ],
+        "show_desktop": [
+          809,
+          16,
+          36,
+          104
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          586,
+          6,
+          259,
+          124
+        ],
+        "taskbar": [
+          1256,
+          136
+        ],
+        "tasks_region": [
+          530,
+          10,
+          49,
+          116
+        ],
+        "tray": [
+          588,
+          6,
+          215,
+          124
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "default_height_is_136": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          401,
+          6,
+          454,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 454,
+        "composition": "compact",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "large",
+        "island_place": {
+          "centreVisible": false,
+          "centreWidth": 0,
+          "centreX": 628,
+          "leftWidth": 124,
+          "leftX": 12,
+          "rightWidth": 279,
+          "rightX": 965,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "centreVisible": true,
+          "chromeHeight": 124,
+          "chromeWidth": 468,
+          "chromeX": 394,
+          "chromeY": 6,
+          "clockPx": 28,
+          "clockWidth": 101,
+          "composition": "compact",
+          "datePx": 14,
+          "edge": 12,
+          "exclusiveZone": 136,
+          "floating": true,
+          "fullWidth": false,
+          "height": 136,
+          "islandGap": 11,
+          "islands": false,
+          "launcher": 104,
+          "launcherIcon": 60,
+          "launcherLabel": true,
+          "left": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "pad": 10,
+          "preset": "large",
+          "previewInner": 110,
+          "previewPad": 7,
+          "radius": 8,
+          "reservedPercent": 18.88888888888889,
+          "right": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 104,
+          "showDesktop": 36,
+          "spacing": 7,
+          "splitHeight": 94,
+          "surfaceHeight": 136,
+          "surfaceWidth": 1256,
+          "systemWidth": 273,
+          "tasksMin": 0,
+          "trayHit": 36,
+          "trayIcon": 28,
+          "twoRow": false,
+          "workAreaHeight": 584
+        },
+        "ok": true,
+        "origin": [
+          12,
+          584
+        ],
+        "services_region": [
+          411,
+          6,
+          104,
+          124
+        ],
+        "show_desktop": [
+          809,
+          16,
+          36,
+          104
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          586,
+          6,
+          259,
+          124
+        ],
+        "taskbar": [
+          1256,
+          136
+        ],
+        "tasks_region": [
+          530,
+          10,
+          49,
+          116
+        ],
+        "tray": [
+          588,
+          6,
+          215,
+          124
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "services_region_visible": {
+      "ok": true,
+      "button": [
+        411,
+        16,
+        104,
+        104
+      ]
+    },
+    "system_region_visible": {
+      "ok": true,
+      "tray": [
+        588,
+        6,
+        215,
+        124
+      ]
+    },
+    "empty_tasks_island_hidden": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          12,
+          6,
+          92,
+          92
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 388,
+        "composition": "floating-islands",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "medium",
+        "island_place": {
+          "centreVisible": false,
+          "centreWidth": 0,
+          "centreX": 640,
+          "leftWidth": 92,
+          "leftX": 12,
+          "rightWidth": 242,
+          "rightX": 1026,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 92,
+            "width": 0,
+            "x": 640,
+            "y": 6
+          },
+          "centreVisible": false,
+          "chromeHeight": 92,
+          "chromeWidth": 92,
+          "chromeX": 92,
+          "chromeY": 6,
+          "clockPx": 22,
+          "clockWidth": 86,
+          "composition": "floating-islands",
+          "datePx": 12,
+          "edge": 12,
+          "exclusiveZone": 104,
+          "floating": true,
+          "fullWidth": false,
+          "height": 104,
+          "islandGap": 10,
+          "islands": true,
+          "launcher": 78,
+          "launcherIcon": 45,
+          "launcherLabel": false,
+          "left": {
+            "height": 92,
+            "width": 92,
+            "x": 12,
+            "y": 6
+          },
+          "pad": 7,
+          "preset": "medium",
+          "previewInner": 80,
+          "previewPad": 6,
+          "radius": 6,
+          "reservedPercent": 14.444444444444443,
+          "right": {
+            "height": 92,
+            "width": 252,
+            "x": 1016,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 78,
+          "showDesktop": 32,
+          "spacing": 6,
+          "splitHeight": 71,
+          "surfaceHeight": 104,
+          "surfaceWidth": 1280,
+          "systemWidth": 238,
+          "tasksMin": 0,
+          "trayHit": 32,
+          "trayIcon": 24,
+          "twoRow": false,
+          "workAreaHeight": 616
+        },
+        "ok": true,
+        "origin": [
+          0,
+          616
+        ],
+        "services_region": [
+          19,
+          6,
+          78,
+          92
+        ],
+        "show_desktop": [
+          1229,
+          13,
+          32,
+          78
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1033,
+          6,
+          228,
+          92
+        ],
+        "taskbar": [
+          1280,
+          104
+        ],
+        "tasks_region": [
+          647,
+          10,
+          0,
+          84
+        ],
+        "tray": [
+          1035,
+          6,
+          188,
+          92
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "empty_islands_keep_services_and_system": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          12,
+          6,
+          92,
+          92
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 388,
+        "composition": "floating-islands",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "medium",
+        "island_place": {
+          "centreVisible": false,
+          "centreWidth": 0,
+          "centreX": 640,
+          "leftWidth": 92,
+          "leftX": 12,
+          "rightWidth": 242,
+          "rightX": 1026,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 92,
+            "width": 0,
+            "x": 640,
+            "y": 6
+          },
+          "centreVisible": false,
+          "chromeHeight": 92,
+          "chromeWidth": 92,
+          "chromeX": 92,
+          "chromeY": 6,
+          "clockPx": 22,
+          "clockWidth": 86,
+          "composition": "floating-islands",
+          "datePx": 12,
+          "edge": 12,
+          "exclusiveZone": 104,
+          "floating": true,
+          "fullWidth": false,
+          "height": 104,
+          "islandGap": 10,
+          "islands": true,
+          "launcher": 78,
+          "launcherIcon": 45,
+          "launcherLabel": false,
+          "left": {
+            "height": 92,
+            "width": 92,
+            "x": 12,
+            "y": 6
+          },
+          "pad": 7,
+          "preset": "medium",
+          "previewInner": 80,
+          "previewPad": 6,
+          "radius": 6,
+          "reservedPercent": 14.444444444444443,
+          "right": {
+            "height": 92,
+            "width": 252,
+            "x": 1016,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 78,
+          "showDesktop": 32,
+          "spacing": 6,
+          "splitHeight": 71,
+          "surfaceHeight": 104,
+          "surfaceWidth": 1280,
+          "systemWidth": 238,
+          "tasksMin": 0,
+          "trayHit": 32,
+          "trayIcon": 24,
+          "twoRow": false,
+          "workAreaHeight": 616
+        },
+        "ok": true,
+        "origin": [
+          0,
+          616
+        ],
+        "services_region": [
+          19,
+          6,
+          78,
+          92
+        ],
+        "show_desktop": [
+          1229,
+          13,
+          32,
+          78
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1033,
+          6,
+          228,
+          92
+        ],
+        "taskbar": [
+          1280,
+          104
+        ],
+        "tasks_region": [
+          647,
+          10,
+          0,
+          84
+        ],
+        "tray": [
+          1035,
+          6,
+          188,
+          92
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "applications_launched": {
+      "ok": true,
+      "windows": 3,
+      "tasks": [
+        495.6297286045628,
+        10,
+        288.7405427908744,
+        84
+      ]
+    },
+    "compact_is_centred": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          184.5,
+          6,
+          887,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 887,
+        "composition": "compact",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "large",
+        "island_place": {
+          "available": 807,
+          "centreVisible": true,
+          "centreWidth": 501,
+          "centreX": 377.5,
+          "leftWidth": 124,
+          "leftX": 12,
+          "rightWidth": 279,
+          "rightX": 965,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "centreVisible": true,
+          "chromeHeight": 124,
+          "chromeWidth": 468,
+          "chromeX": 394,
+          "chromeY": 6,
+          "clockPx": 28,
+          "clockWidth": 101,
+          "composition": "compact",
+          "datePx": 14,
+          "edge": 12,
+          "exclusiveZone": 136,
+          "floating": true,
+          "fullWidth": false,
+          "height": 136,
+          "islandGap": 11,
+          "islands": false,
+          "launcher": 104,
+          "launcherIcon": 60,
+          "launcherLabel": true,
+          "left": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "pad": 10,
+          "preset": "large",
+          "previewInner": 110,
+          "previewPad": 7,
+          "radius": 8,
+          "reservedPercent": 18.88888888888889,
+          "right": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 104,
+          "showDesktop": 36,
+          "spacing": 7,
+          "splitHeight": 94,
+          "surfaceHeight": 136,
+          "surfaceWidth": 1256,
+          "systemWidth": 273,
+          "tasksMin": 0,
+          "trayHit": 36,
+          "trayIcon": 28,
+          "twoRow": false,
+          "workAreaHeight": 584
+        },
+        "ok": true,
+        "origin": [
+          12,
+          584
+        ],
+        "services_region": [
+          194.5,
+          6,
+          104,
+          124
+        ],
+        "show_desktop": [
+          1025.5,
+          16,
+          36,
+          104
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          802.5,
+          6,
+          259,
+          124
+        ],
+        "taskbar": [
+          1256,
+          136
+        ],
+        "tasks_region": [
+          313.5,
+          10,
+          482,
+          116
+        ],
+        "tray": [
+          804.5,
+          6,
+          215,
+          124
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "compact_stays_inside_surface": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          184.5,
+          6,
+          887,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 887,
+        "composition": "compact",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "large",
+        "island_place": {
+          "available": 807,
+          "centreVisible": true,
+          "centreWidth": 501,
+          "centreX": 377.5,
+          "leftWidth": 124,
+          "leftX": 12,
+          "rightWidth": 279,
+          "rightX": 965,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "centreVisible": true,
+          "chromeHeight": 124,
+          "chromeWidth": 468,
+          "chromeX": 394,
+          "chromeY": 6,
+          "clockPx": 28,
+          "clockWidth": 101,
+          "composition": "compact",
+          "datePx": 14,
+          "edge": 12,
+          "exclusiveZone": 136,
+          "floating": true,
+          "fullWidth": false,
+          "height": 136,
+          "islandGap": 11,
+          "islands": false,
+          "launcher": 104,
+          "launcherIcon": 60,
+          "launcherLabel": true,
+          "left": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "pad": 10,
+          "preset": "large",
+          "previewInner": 110,
+          "previewPad": 7,
+          "radius": 8,
+          "reservedPercent": 18.88888888888889,
+          "right": {
+            "height": 124,
+            "width": 468,
+            "x": 394,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 104,
+          "showDesktop": 36,
+          "spacing": 7,
+          "splitHeight": 94,
+          "surfaceHeight": 136,
+          "surfaceWidth": 1256,
+          "systemWidth": 273,
+          "tasksMin": 0,
+          "trayHit": 36,
+          "trayIcon": 28,
+          "twoRow": false,
+          "workAreaHeight": 584
+        },
+        "ok": true,
+        "origin": [
+          12,
+          584
+        ],
+        "services_region": [
+          194.5,
+          6,
+          104,
+          124
+        ],
+        "show_desktop": [
+          1025.5,
+          16,
+          36,
+          104
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          802.5,
+          6,
+          259,
+          124
+        ],
+        "taskbar": [
+          1256,
+          136
+        ],
+        "tasks_region": [
+          313.5,
+          10,
+          482,
+          116
+        ],
+        "tray": [
+          804.5,
+          6,
+          215,
+          124
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "compact_grows_with_windows": {
+      "ok": true,
+      "before": 887,
+      "after": 1058
+    },
+    "compact_contracts_after_close": {
+      "ok": true,
+      "after": 887,
+      "grown": 1058
+    },
+    "full_width_uses_output_width": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          0,
+          0,
+          1280,
+          136
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 955,
+        "composition": "full-width",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "large",
+        "island_place": {
+          "available": 817,
+          "centreVisible": true,
+          "centreWidth": 556,
+          "centreX": 362,
+          "leftWidth": 136,
+          "leftX": 11,
+          "rightWidth": 281,
+          "rightX": 988,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 0,
+          "centre": {},
+          "centreVisible": true,
+          "chromeHeight": 136,
+          "chromeWidth": 1280,
+          "chromeX": 0,
+          "chromeY": 0,
+          "clockPx": 28,
+          "clockWidth": 101,
+          "composition": "full-width",
+          "datePx": 14,
+          "edge": 11,
+          "exclusiveZone": 136,
+          "floating": false,
+          "fullWidth": true,
+          "height": 136,
+          "islandGap": 12,
+          "islands": false,
+          "launcher": 114,
+          "launcherIcon": 66,
+          "launcherLabel": true,
+          "left": {},
+          "pad": 11,
+          "preset": "large",
+          "previewInner": 120,
+          "previewPad": 8,
+          "radius": 8,
+          "reservedPercent": 18.88888888888889,
+          "right": {},
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 114,
+          "showDesktop": 36,
+          "spacing": 8,
+          "splitHeight": 103,
+          "surfaceHeight": 136,
+          "surfaceWidth": 1280,
+          "systemWidth": 277,
+          "tasksMin": 0,
+          "trayHit": 36,
+          "trayIcon": 28,
+          "twoRow": false,
+          "workAreaHeight": 584
+        },
+        "ok": true,
+        "origin": [
+          0,
+          584
+        ],
+        "services_region": [
+          11,
+          0,
+          114,
+          136
+        ],
+        "show_desktop": [
+          1233,
+          11,
+          36,
+          114
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1010,
+          0,
+          259,
+          136
+        ],
+        "taskbar": [
+          1280,
+          136
+        ],
+        "tasks_region": [
+          142,
+          4,
+          860,
+          128
+        ],
+        "tray": [
+          1012,
+          0,
+          215,
+          136
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "full_width_anchors_services_left": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          0,
+          0,
+          1280,
+          136
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 955,
+        "composition": "full-width",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "large",
+        "island_place": {
+          "available": 817,
+          "centreVisible": true,
+          "centreWidth": 556,
+          "centreX": 362,
+          "leftWidth": 136,
+          "leftX": 11,
+          "rightWidth": 281,
+          "rightX": 988,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 0,
+          "centre": {},
+          "centreVisible": true,
+          "chromeHeight": 136,
+          "chromeWidth": 1280,
+          "chromeX": 0,
+          "chromeY": 0,
+          "clockPx": 28,
+          "clockWidth": 101,
+          "composition": "full-width",
+          "datePx": 14,
+          "edge": 11,
+          "exclusiveZone": 136,
+          "floating": false,
+          "fullWidth": true,
+          "height": 136,
+          "islandGap": 12,
+          "islands": false,
+          "launcher": 114,
+          "launcherIcon": 66,
+          "launcherLabel": true,
+          "left": {},
+          "pad": 11,
+          "preset": "large",
+          "previewInner": 120,
+          "previewPad": 8,
+          "radius": 8,
+          "reservedPercent": 18.88888888888889,
+          "right": {},
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 114,
+          "showDesktop": 36,
+          "spacing": 8,
+          "splitHeight": 103,
+          "surfaceHeight": 136,
+          "surfaceWidth": 1280,
+          "systemWidth": 277,
+          "tasksMin": 0,
+          "trayHit": 36,
+          "trayIcon": 28,
+          "twoRow": false,
+          "workAreaHeight": 584
+        },
+        "ok": true,
+        "origin": [
+          0,
+          584
+        ],
+        "services_region": [
+          11,
+          0,
+          114,
+          136
+        ],
+        "show_desktop": [
+          1233,
+          11,
+          36,
+          114
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1010,
+          0,
+          259,
+          136
+        ],
+        "taskbar": [
+          1280,
+          136
+        ],
+        "tasks_region": [
+          142,
+          4,
+          860,
+          128
+        ],
+        "tray": [
+          1012,
+          0,
+          215,
+          136
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "full_width_anchors_system_right": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          0,
+          0,
+          1280,
+          136
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 955,
+        "composition": "full-width",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "large",
+        "island_place": {
+          "available": 817,
+          "centreVisible": true,
+          "centreWidth": 556,
+          "centreX": 362,
+          "leftWidth": 136,
+          "leftX": 11,
+          "rightWidth": 281,
+          "rightX": 988,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 0,
+          "centre": {},
+          "centreVisible": true,
+          "chromeHeight": 136,
+          "chromeWidth": 1280,
+          "chromeX": 0,
+          "chromeY": 0,
+          "clockPx": 28,
+          "clockWidth": 101,
+          "composition": "full-width",
+          "datePx": 14,
+          "edge": 11,
+          "exclusiveZone": 136,
+          "floating": false,
+          "fullWidth": true,
+          "height": 136,
+          "islandGap": 12,
+          "islands": false,
+          "launcher": 114,
+          "launcherIcon": 66,
+          "launcherLabel": true,
+          "left": {},
+          "pad": 11,
+          "preset": "large",
+          "previewInner": 120,
+          "previewPad": 8,
+          "radius": 8,
+          "reservedPercent": 18.88888888888889,
+          "right": {},
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 114,
+          "showDesktop": 36,
+          "spacing": 8,
+          "splitHeight": 103,
+          "surfaceHeight": 136,
+          "surfaceWidth": 1280,
+          "systemWidth": 277,
+          "tasksMin": 0,
+          "trayHit": 36,
+          "trayIcon": 28,
+          "twoRow": false,
+          "workAreaHeight": 584
+        },
+        "ok": true,
+        "origin": [
+          0,
+          584
+        ],
+        "services_region": [
+          11,
+          0,
+          114,
+          136
+        ],
+        "show_desktop": [
+          1233,
+          11,
+          36,
+          114
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1010,
+          0,
+          259,
+          136
+        ],
+        "taskbar": [
+          1280,
+          136
+        ],
+        "tasks_region": [
+          142,
+          4,
+          860,
+          128
+        ],
+        "tray": [
+          1012,
+          0,
+          215,
+          136
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "islands_left_anchored": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          463,
+          6,
+          354,
+          92
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 680,
+        "composition": "floating-islands",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "medium",
+        "island_place": {
+          "available": 902,
+          "centreVisible": true,
+          "centreWidth": 354,
+          "centreX": 463,
+          "leftWidth": 92,
+          "leftX": 12,
+          "rightWidth": 242,
+          "rightX": 1026,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 92,
+            "width": 0,
+            "x": 640,
+            "y": 6
+          },
+          "centreVisible": false,
+          "chromeHeight": 92,
+          "chromeWidth": 92,
+          "chromeX": 92,
+          "chromeY": 6,
+          "clockPx": 22,
+          "clockWidth": 86,
+          "composition": "floating-islands",
+          "datePx": 12,
+          "edge": 12,
+          "exclusiveZone": 104,
+          "floating": true,
+          "fullWidth": false,
+          "height": 104,
+          "islandGap": 10,
+          "islands": true,
+          "launcher": 78,
+          "launcherIcon": 45,
+          "launcherLabel": false,
+          "left": {
+            "height": 92,
+            "width": 92,
+            "x": 12,
+            "y": 6
+          },
+          "pad": 7,
+          "preset": "medium",
+          "previewInner": 80,
+          "previewPad": 6,
+          "radius": 6,
+          "reservedPercent": 14.444444444444443,
+          "right": {
+            "height": 92,
+            "width": 252,
+            "x": 1016,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 78,
+          "showDesktop": 32,
+          "spacing": 6,
+          "splitHeight": 71,
+          "surfaceHeight": 104,
+          "surfaceWidth": 1280,
+          "systemWidth": 238,
+          "tasksMin": 0,
+          "trayHit": 32,
+          "trayIcon": 24,
+          "twoRow": false,
+          "workAreaHeight": 616
+        },
+        "ok": true,
+        "origin": [
+          0,
+          616
+        ],
+        "services_region": [
+          19,
+          6,
+          78,
+          92
+        ],
+        "show_desktop": [
+          1229,
+          13,
+          32,
+          78
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1033,
+          6,
+          228,
+          92
+        ],
+        "taskbar": [
+          1280,
+          104
+        ],
+        "tasks_region": [
+          470,
+          10,
+          340,
+          84
+        ],
+        "tray": [
+          1035,
+          6,
+          188,
+          92
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "islands_right_anchored": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          463,
+          6,
+          354,
+          92
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 680,
+        "composition": "floating-islands",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "medium",
+        "island_place": {
+          "available": 902,
+          "centreVisible": true,
+          "centreWidth": 354,
+          "centreX": 463,
+          "leftWidth": 92,
+          "leftX": 12,
+          "rightWidth": 242,
+          "rightX": 1026,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 92,
+            "width": 0,
+            "x": 640,
+            "y": 6
+          },
+          "centreVisible": false,
+          "chromeHeight": 92,
+          "chromeWidth": 92,
+          "chromeX": 92,
+          "chromeY": 6,
+          "clockPx": 22,
+          "clockWidth": 86,
+          "composition": "floating-islands",
+          "datePx": 12,
+          "edge": 12,
+          "exclusiveZone": 104,
+          "floating": true,
+          "fullWidth": false,
+          "height": 104,
+          "islandGap": 10,
+          "islands": true,
+          "launcher": 78,
+          "launcherIcon": 45,
+          "launcherLabel": false,
+          "left": {
+            "height": 92,
+            "width": 92,
+            "x": 12,
+            "y": 6
+          },
+          "pad": 7,
+          "preset": "medium",
+          "previewInner": 80,
+          "previewPad": 6,
+          "radius": 6,
+          "reservedPercent": 14.444444444444443,
+          "right": {
+            "height": 92,
+            "width": 252,
+            "x": 1016,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 78,
+          "showDesktop": 32,
+          "spacing": 6,
+          "splitHeight": 71,
+          "surfaceHeight": 104,
+          "surfaceWidth": 1280,
+          "systemWidth": 238,
+          "tasksMin": 0,
+          "trayHit": 32,
+          "trayIcon": 24,
+          "twoRow": false,
+          "workAreaHeight": 616
+        },
+        "ok": true,
+        "origin": [
+          0,
+          616
+        ],
+        "services_region": [
+          19,
+          6,
+          78,
+          92
+        ],
+        "show_desktop": [
+          1229,
+          13,
+          32,
+          78
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1033,
+          6,
+          228,
+          92
+        ],
+        "taskbar": [
+          1280,
+          104
+        ],
+        "tasks_region": [
+          470,
+          10,
+          340,
+          84
+        ],
+        "tray": [
+          1035,
+          6,
+          188,
+          92
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "islands_do_not_overlap": {
+      "ok": true,
+      "left": [
+        19,
+        6,
+        78,
+        92
+      ],
+      "tasks": [
+        470,
+        10,
+        340,
+        84
+      ],
+      "system": [
+        1033,
+        6,
+        228,
+        92
+      ]
+    },
+    "islands_centre_when_space_allows": {
+      "ok": true,
+      "centre": 640.0,
+      "shifted": false,
+      "tasks": [
+        470,
+        10,
+        340,
+        84
+      ]
+    },
+    "islands_share_vertical_alignment": {
+      "ok": true,
+      "left": [
+        19,
+        6,
+        78,
+        92
+      ],
+      "tasks": [
+        470,
+        10,
+        340,
+        84
+      ],
+      "system": [
+        1033,
+        6,
+        228,
+        92
+      ]
+    },
+    "height_80_closed_surface": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          517,
+          6,
+          246,
+          68
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 521,
+        "composition": "floating-islands",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "small",
+        "island_place": {
+          "available": 951,
+          "centreVisible": true,
+          "centreWidth": 246,
+          "centreX": 517,
+          "leftWidth": 68,
+          "leftX": 12,
+          "rightWidth": 217,
+          "rightX": 1051,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 68,
+            "width": 0,
+            "x": 640,
+            "y": 6
+          },
+          "centreVisible": false,
+          "chromeHeight": 68,
+          "chromeWidth": 68,
+          "chromeX": 68,
+          "chromeY": 6,
+          "clockPx": 18,
+          "clockWidth": 79,
+          "composition": "floating-islands",
+          "datePx": 11,
+          "edge": 12,
+          "exclusiveZone": 80,
+          "floating": true,
+          "fullWidth": false,
+          "height": 80,
+          "islandGap": 10,
+          "islands": true,
+          "launcher": 56,
+          "launcherIcon": 32,
+          "launcherLabel": false,
+          "left": {
+            "height": 68,
+            "width": 68,
+            "x": 12,
+            "y": 6
+          },
+          "pad": 6,
+          "preset": "small",
+          "previewInner": 60,
+          "previewPad": 4,
+          "radius": 5,
+          "reservedPercent": 11.11111111111111,
+          "right": {
+            "height": 68,
+            "width": 219,
+            "x": 1049,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 56,
+          "showDesktop": 28,
+          "spacing": 4,
+          "splitHeight": 50,
+          "surfaceHeight": 80,
+          "surfaceWidth": 1280,
+          "systemWidth": 207,
+          "tasksMin": 0,
+          "trayHit": 28,
+          "trayIcon": 20,
+          "twoRow": false,
+          "workAreaHeight": 640
+        },
+        "ok": true,
+        "origin": [
+          0,
+          640
+        ],
+        "services_region": [
+          18,
+          6,
+          56,
+          68
+        ],
+        "show_desktop": [
+          1234,
+          12,
+          28,
+          56
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1057,
+          6,
+          205,
+          68
+        ],
+        "taskbar": [
+          1280,
+          80
+        ],
+        "tasks_region": [
+          523,
+          10,
+          234,
+          60
+        ],
+        "tray": [
+          1059,
+          6,
+          169,
+          68
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "height_80_launcher_grows": {
+      "ok": true,
+      "button": [
+        18,
+        12,
+        56,
+        56
+      ]
+    },
+    "height_80_clock_visible": {
+      "ok": true,
+      "clock": [
+        1149,
+        6,
+        79,
+        68
+      ]
+    },
+    "height_104_closed_surface": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          463,
+          6,
+          354,
+          92
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 680,
+        "composition": "floating-islands",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "medium",
+        "island_place": {
+          "available": 902,
+          "centreVisible": true,
+          "centreWidth": 354,
+          "centreX": 463,
+          "leftWidth": 92,
+          "leftX": 12,
+          "rightWidth": 242,
+          "rightX": 1026,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 92,
+            "width": 0,
+            "x": 640,
+            "y": 6
+          },
+          "centreVisible": false,
+          "chromeHeight": 92,
+          "chromeWidth": 92,
+          "chromeX": 92,
+          "chromeY": 6,
+          "clockPx": 22,
+          "clockWidth": 86,
+          "composition": "floating-islands",
+          "datePx": 12,
+          "edge": 12,
+          "exclusiveZone": 104,
+          "floating": true,
+          "fullWidth": false,
+          "height": 104,
+          "islandGap": 10,
+          "islands": true,
+          "launcher": 78,
+          "launcherIcon": 45,
+          "launcherLabel": false,
+          "left": {
+            "height": 92,
+            "width": 92,
+            "x": 12,
+            "y": 6
+          },
+          "pad": 7,
+          "preset": "medium",
+          "previewInner": 80,
+          "previewPad": 6,
+          "radius": 6,
+          "reservedPercent": 14.444444444444443,
+          "right": {
+            "height": 92,
+            "width": 252,
+            "x": 1016,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 78,
+          "showDesktop": 32,
+          "spacing": 6,
+          "splitHeight": 71,
+          "surfaceHeight": 104,
+          "surfaceWidth": 1280,
+          "systemWidth": 238,
+          "tasksMin": 0,
+          "trayHit": 32,
+          "trayIcon": 24,
+          "twoRow": false,
+          "workAreaHeight": 616
+        },
+        "ok": true,
+        "origin": [
+          0,
+          616
+        ],
+        "services_region": [
+          19,
+          6,
+          78,
+          92
+        ],
+        "show_desktop": [
+          1229,
+          13,
+          32,
+          78
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1033,
+          6,
+          228,
+          92
+        ],
+        "taskbar": [
+          1280,
+          104
+        ],
+        "tasks_region": [
+          470,
+          10,
+          340,
+          84
+        ],
+        "tray": [
+          1035,
+          6,
+          188,
+          92
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "height_104_launcher_grows": {
+      "ok": true,
+      "button": [
+        19,
+        13,
+        78,
+        78
+      ]
+    },
+    "height_104_clock_visible": {
+      "ok": true,
+      "clock": [
+        1137,
+        6,
+        86,
+        92
+      ]
+    },
+    "height_136_closed_surface": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          389.5,
+          6,
+          501,
+          124
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 887,
+        "composition": "floating-islands",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "large",
+        "island_place": {
+          "available": 831,
+          "centreVisible": true,
+          "centreWidth": 501,
+          "centreX": 389.5,
+          "leftWidth": 124,
+          "leftX": 12,
+          "rightWidth": 279,
+          "rightX": 989,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 124,
+            "width": 0,
+            "x": 640,
+            "y": 6
+          },
+          "centreVisible": false,
+          "chromeHeight": 124,
+          "chromeWidth": 124,
+          "chromeX": 124,
+          "chromeY": 6,
+          "clockPx": 28,
+          "clockWidth": 101,
+          "composition": "floating-islands",
+          "datePx": 14,
+          "edge": 12,
+          "exclusiveZone": 136,
+          "floating": true,
+          "fullWidth": false,
+          "height": 136,
+          "islandGap": 11,
+          "islands": true,
+          "launcher": 104,
+          "launcherIcon": 60,
+          "launcherLabel": true,
+          "left": {
+            "height": 124,
+            "width": 124,
+            "x": 12,
+            "y": 6
+          },
+          "pad": 10,
+          "preset": "large",
+          "previewInner": 110,
+          "previewPad": 7,
+          "radius": 8,
+          "reservedPercent": 18.88888888888889,
+          "right": {
+            "height": 124,
+            "width": 293,
+            "x": 975,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 104,
+          "showDesktop": 36,
+          "spacing": 7,
+          "splitHeight": 94,
+          "surfaceHeight": 136,
+          "surfaceWidth": 1280,
+          "systemWidth": 273,
+          "tasksMin": 0,
+          "trayHit": 36,
+          "trayIcon": 28,
+          "twoRow": false,
+          "workAreaHeight": 584
+        },
+        "ok": true,
+        "origin": [
+          0,
+          584
+        ],
+        "services_region": [
+          22,
+          6,
+          104,
+          124
+        ],
+        "show_desktop": [
+          1222,
+          16,
+          36,
+          104
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          999,
+          6,
+          259,
+          124
+        ],
+        "taskbar": [
+          1280,
+          136
+        ],
+        "tasks_region": [
+          399.5,
+          10,
+          481,
+          116
+        ],
+        "tray": [
+          1001,
+          6,
+          215,
+          124
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "height_136_launcher_grows": {
+      "ok": true,
+      "button": [
+        22,
+        16,
+        104,
+        104
+      ]
+    },
+    "height_136_clock_visible": {
+      "ok": true,
+      "clock": [
+        1115,
+        6,
+        101,
+        124
+      ]
+    },
+    "height_168_closed_surface": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          317.5,
+          6,
+          645,
+          156
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 974,
+        "composition": "floating-islands",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "spacious",
+        "island_place": {
+          "available": 882,
+          "centreVisible": true,
+          "centreWidth": 645,
+          "centreX": 317.5,
+          "leftWidth": 156,
+          "leftX": 12,
+          "rightWidth": 192,
+          "rightX": 1076,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 156,
+            "width": 0,
+            "x": 640,
+            "y": 6
+          },
+          "centreVisible": false,
+          "chromeHeight": 156,
+          "chromeWidth": 156,
+          "chromeX": 156,
+          "chromeY": 6,
+          "clockPx": 34,
+          "clockWidth": 122,
+          "composition": "floating-islands",
+          "datePx": 16,
+          "edge": 12,
+          "exclusiveZone": 168,
+          "floating": true,
+          "fullWidth": false,
+          "height": 168,
+          "islandGap": 13,
+          "islands": true,
+          "launcher": 132,
+          "launcherIcon": 77,
+          "launcherLabel": true,
+          "left": {
+            "height": 156,
+            "width": 156,
+            "x": 12,
+            "y": 6
+          },
+          "pad": 12,
+          "preset": "spacious",
+          "previewInner": 138,
+          "previewPad": 9,
+          "radius": 10,
+          "reservedPercent": 23.333333333333332,
+          "right": {
+            "height": 156,
+            "width": 344,
+            "x": 924,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 132,
+          "showDesktop": 42,
+          "spacing": 9,
+          "splitHeight": 120,
+          "surfaceHeight": 168,
+          "surfaceWidth": 1280,
+          "systemWidth": 320,
+          "tasksMin": 0,
+          "trayHit": 40,
+          "trayIcon": 32,
+          "twoRow": true,
+          "workAreaHeight": 552
+        },
+        "ok": true,
+        "origin": [
+          0,
+          552
+        ],
+        "services_region": [
+          24,
+          6,
+          132,
+          156
+        ],
+        "show_desktop": [
+          1214,
+          18,
+          42,
+          132
+        ],
+        "stack_anchor": [],
+        "system_region": [
+          1088,
+          6,
+          168,
+          156
+        ],
+        "taskbar": [
+          1280,
+          168
+        ],
+        "tasks_region": [
+          329.5,
+          10,
+          621,
+          148
+        ],
+        "tray": [
+          1090,
+          6,
+          118,
+          156
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "height_168_launcher_grows": {
+      "ok": true,
+      "button": [
+        24,
+        18,
+        132,
+        132
+      ]
+    },
+    "height_168_clock_visible": {
+      "ok": true,
+      "clock": [
+        1088,
+        77,
+        122,
+        56
+      ]
+    },
+    "clock_grows_with_height": {
+      "ok": true,
+      "medium": 22,
+      "large": 34
+    },
+    "presentation_changes_independently": {
+      "ok": true,
+      "desktop": {
+        "composition": "compact",
+        "height": 136,
+        "layout": "stacked",
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "arrangement_does_not_reset_presentation": {
+      "ok": true,
+      "desktop": {
+        "composition": "floating-islands",
+        "height": 104,
+        "layout": "angled",
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "invalid_composition_is_ignored": {
+      "ok": true,
+      "desktop": {
+        "composition": "compact",
+        "height": 136,
+        "layout": "flat",
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "services_opens_in_islands": {
+      "ok": true,
+      "drawer": [
+        0,
+        0,
+        920,
+        580
+      ]
+    },
+    "quick_settings_control_present": {
+      "ok": true,
+      "tray": {
+        "action": "",
+        "audio": {
+          "available": true,
+          "muted": false,
+          "name": "Dummy Output",
+          "volume": 1
+        },
+        "battery": false,
+        "clock": [
+          1126,
+          0,
+          101,
+          136
+        ],
+        "config": {
+          "open": false
+        },
+        "date": "01/01/2027",
+        "fake": false,
+        "height": 136,
+        "indicators": [
+          1054,
+          0,
+          66,
+          136
+        ],
+        "items": [],
+        "menu": [],
+        "network": {
+          "available": false,
+          "connected": false,
+          "kind": "",
+          "name": "",
+          "strength": -1
+        },
+        "ok": true,
+        "overflow": 0,
+        "power": {
+          "available": false,
+          "charging": false,
+          "low": false,
+          "percentage": -1,
+          "present": false
+        },
+        "quick": {
+          "open": false
+        },
+        "rect": [
+          1012,
+          0,
+          215,
+          136
+        ],
+        "settings": [
+          1012,
+          0,
+          36,
+          136
+        ],
+        "snapshot": {
+          "audio": {
+            "available": true,
+            "devices": [
+              {
+                "id": "35",
+                "name": "Dummy Output"
+              }
+            ],
+            "id": "35",
+            "muted": false,
+            "name": "Dummy Output",
+            "volume": 1
+          },
+          "date": "01/01/2027",
+          "fake": false,
+          "network": {
+            "available": false,
+            "connected": false,
+            "kind": "",
+            "name": "",
+            "networks": [],
+            "strength": -1
+          },
+          "power": {
+            "available": false,
+            "charging": false,
+            "devices": [],
+            "low": false,
+            "percentage": -1,
+            "present": false,
+            "remaining": -1
+          },
+          "time": "12:07",
+          "tooltip": "Friday, 1 January 2027 12:07:00 Australian Western Standard Time\nAustralia/Perth",
+          "tray": {
+            "available": true,
+            "items": [],
+            "overflow": 0
+          }
+        },
+        "time": "12:07",
+        "tooltip": "Friday, 1 January 2027 12:07:00 Australian Western Standard Time\nAustralia/Perth"
+      }
+    },
+    "taskbar_settings_control_present": {
+      "ok": true,
+      "settings": [
+        1012,
+        0,
+        36,
+        136
+      ]
+    },
+    "task_activation_in_islands": {
+      "ok": true,
+      "target": {
+        "active": false,
+        "app_id": "org.kde.konsole",
+        "application_id": "org.kde.konsole",
+        "cell": [
+          474,
+          14,
+          120,
+          76
+        ],
+        "controls": {
+          "add": [],
+          "can_new": true,
+          "close": [],
+          "coarse": false,
+          "focused": false,
+          "hover_effects": true,
+          "layout": "flat",
+          "menu": [],
+          "more": [],
+          "shown": false,
+          "yaw": 0
+        },
+        "elsewhere": false,
+        "flyout": false,
+        "fullscreen": false,
+        "geometry": [
+          184,
+          32,
+          911,
+          552
+        ],
+        "hidden": false,
+        "id": "{2cc772af-bdd3-4002-8a18-7264a976e073}",
+        "look": {
+          "accent": false,
+          "active": false,
+          "badge": false,
+          "border": [
+            75,
+            77,
+            78
+          ],
+          "color": [
+            53,
+            59,
+            62
+          ],
+          "icon": true,
+          "label": "",
+          "label_rect": [],
+          "opacity": 1,
+          "placeholder": "",
+          "placeholder_rect": []
+        },
+        "maximized": false,
+        "minimized": false,
+        "pid": 119,
+        "presentation": {
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "busy": false,
+          "choice": "default",
+          "fallback": false,
+          "frame": [
+            0,
+            0
+          ],
+          "hidden_at": 0,
+          "in_flight": false,
+          "known": true,
+          "max": [
+            0,
+            0
+          ],
+          "min": [
+            176,
+            150
+          ],
+          "mode": "scale",
+          "original": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "published": "478,18,112,68",
+          "publishes": true,
+          "reason": "default",
+          "reflowed": false,
+          "refresh": "",
+          "refresh_ms": -1,
+          "requested": [
+            0,
+            0
+          ],
+          "resizable": true,
+          "restore_ms": 0,
+          "restored": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "settle_ms": 0,
+          "shown_at": 0,
+          "target": [
+            911,
+            552
+          ],
+          "wake": false
+        },
+        "preview": {
+          "age_kind": "measured",
+          "age_ms": 3514,
+          "cached": false,
+          "captured": 5,
+          "content": "live",
+          "discarded": 0,
+          "drawn": [
+            478,
+            18.068057080131723,
+            112,
+            67.86388583973655
+          ],
+          "eligible": true,
+          "failures": 0,
+          "fps": 10,
+          "generation": 1,
+          "mode": "limited",
+          "negotiation_ms": 75,
+          "path": "pipewire-dmabuf",
+          "period_ms": 0,
+          "ready": true,
+          "reason": "visible",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 5,
+          "source": [
+            911,
+            552
+          ],
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 1,
+          "wakeup_ms": -1
+        },
+        "representation": "preview",
+        "stack": "",
+        "stack_anchor": false,
+        "stack_count": 0,
+        "title": "repo : bash \u2014 Konsole",
+        "workspace": 0
+      }
+    },
+    "manual_stack_visible_in_islands": {
+      "ok": true,
+      "anchor": {
+        "active": true,
+        "app_id": "org.kde.konsole",
+        "application_id": "org.kde.konsole",
+        "cell": [
+          531,
+          14,
+          120,
+          76
+        ],
+        "controls": {
+          "add": [
+            626,
+            65,
+            22,
+            22
+          ],
+          "can_new": true,
+          "close": [
+            626,
+            17,
+            22,
+            22
+          ],
+          "coarse": false,
+          "focused": true,
+          "hover_effects": true,
+          "layout": "flat",
+          "menu": [
+            534,
+            65,
+            22,
+            22
+          ],
+          "more": [],
+          "shown": true,
+          "yaw": 0
+        },
+        "elsewhere": false,
+        "flyout": false,
+        "fullscreen": false,
+        "geometry": [
+          184,
+          32,
+          911,
+          552
+        ],
+        "hidden": false,
+        "id": "{2cc772af-bdd3-4002-8a18-7264a976e073}",
+        "look": {
+          "accent": true,
+          "active": true,
+          "badge": false,
+          "border": [
+            255,
+            121,
+            103
+          ],
+          "color": [
+            32,
+            36,
+            39
+          ],
+          "icon": true,
+          "label": "",
+          "label_rect": [],
+          "opacity": 1,
+          "placeholder": "",
+          "placeholder_rect": []
+        },
+        "maximized": false,
+        "minimized": false,
+        "pid": 119,
+        "presentation": {
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "busy": false,
+          "choice": "default",
+          "fallback": false,
+          "frame": [
+            0,
+            0
+          ],
+          "hidden_at": 0,
+          "in_flight": false,
+          "known": true,
+          "max": [
+            0,
+            0
+          ],
+          "min": [
+            176,
+            150
+          ],
+          "mode": "scale",
+          "original": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "published": "537,18,107,65",
+          "publishes": true,
+          "reason": "default",
+          "reflowed": false,
+          "refresh": "",
+          "refresh_ms": -1,
+          "requested": [
+            0,
+            0
+          ],
+          "resizable": true,
+          "restore_ms": 0,
+          "restored": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "settle_ms": 0,
+          "shown_at": 0,
+          "target": [
+            911,
+            552
+          ],
+          "wake": false
+        },
+        "preview": {
+          "age_kind": "measured",
+          "age_ms": 574,
+          "cached": false,
+          "captured": 8,
+          "content": "live",
+          "discarded": 0,
+          "drawn": [
+            537.3632246376811,
+            18,
+            107.27355072463767,
+            65
+          ],
+          "eligible": true,
+          "failures": 0,
+          "fps": 30,
+          "generation": 1,
+          "mode": "limited",
+          "negotiation_ms": 75,
+          "path": "pipewire-dmabuf",
+          "period_ms": 0,
+          "ready": true,
+          "reason": "focused",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 8,
+          "source": [
+            911,
+            552
+          ],
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 1,
+          "wakeup_ms": -1
+        },
+        "representation": "preview",
+        "stack": "stack:1",
+        "stack_anchor": true,
+        "stack_count": 2,
+        "title": "repo : bash \u2014 Konsole",
+        "workspace": 0
+      }
+    },
+    "stack_anchor_remains_visible": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          520,
+          118,
+          240,
+          92
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 566,
+        "composition": "floating-islands",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "stack:1",
+        "flyout": [
+          439,
+          518,
+          304,
+          96
+        ],
+        "height_preset": "medium",
+        "island_place": {
+          "available": 902,
+          "centreVisible": true,
+          "centreWidth": 240,
+          "centreX": 520,
+          "leftWidth": 92,
+          "leftX": 12,
+          "rightWidth": 242,
+          "rightX": 1026,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 92,
+            "width": 0,
+            "x": 640,
+            "y": 6
+          },
+          "centreVisible": false,
+          "chromeHeight": 92,
+          "chromeWidth": 92,
+          "chromeX": 92,
+          "chromeY": 6,
+          "clockPx": 22,
+          "clockWidth": 86,
+          "composition": "floating-islands",
+          "datePx": 12,
+          "edge": 12,
+          "exclusiveZone": 104,
+          "floating": true,
+          "fullWidth": false,
+          "height": 104,
+          "islandGap": 10,
+          "islands": true,
+          "launcher": 78,
+          "launcherIcon": 45,
+          "launcherLabel": false,
+          "left": {
+            "height": 92,
+            "width": 92,
+            "x": 12,
+            "y": 6
+          },
+          "pad": 7,
+          "preset": "medium",
+          "previewInner": 80,
+          "previewPad": 6,
+          "radius": 6,
+          "reservedPercent": 14.444444444444443,
+          "right": {
+            "height": 92,
+            "width": 252,
+            "x": 1016,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 78,
+          "showDesktop": 32,
+          "spacing": 6,
+          "splitHeight": 71,
+          "surfaceHeight": 104,
+          "surfaceWidth": 1280,
+          "systemWidth": 238,
+          "tasksMin": 0,
+          "trayHit": 32,
+          "trayIcon": 24,
+          "twoRow": false,
+          "workAreaHeight": 616
+        },
+        "ok": true,
+        "origin": [
+          0,
+          504
+        ],
+        "services_region": [
+          19,
+          118,
+          78,
+          92
+        ],
+        "show_desktop": [
+          1229,
+          125,
+          32,
+          78
+        ],
+        "stack_anchor": [
+          531,
+          126,
+          120,
+          76
+        ],
+        "system_region": [
+          1033,
+          118,
+          228,
+          92
+        ],
+        "taskbar": [
+          1280,
+          216
+        ],
+        "tasks_region": [
+          527,
+          122,
+          226,
+          84
+        ],
+        "tray": [
+          1035,
+          118,
+          188,
+          92
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "stack_flyout_stays_on_output": {
+      "ok": true,
+      "flyout": [
+        439,
+        518,
+        304,
+        96
+      ]
+    },
+    "island_gap_click_reaches_desktop_or_window": {
+      "ok": true,
+      "gap": [
+        312.0,
+        668.0
+      ],
+      "window": {
+        "active": true,
+        "app_id": "org.qt-project.qml",
+        "application_id": "org.qt-project.qml",
+        "cell": [
+          703,
+          14,
+          86,
+          76
+        ],
+        "controls": {
+          "add": [],
+          "can_new": false,
+          "close": [],
+          "coarse": false,
+          "focused": false,
+          "hover_effects": true,
+          "layout": "flat",
+          "menu": [],
+          "more": [],
+          "shown": false,
+          "yaw": 0
+        },
+        "elsewhere": false,
+        "flyout": false,
+        "fullscreen": false,
+        "geometry": [
+          232,
+          488,
+          160,
+          140
+        ],
+        "hidden": false,
+        "id": "{fd714391-b75a-48d9-b851-2e714070e568}",
+        "look": {
+          "accent": true,
+          "active": true,
+          "badge": false,
+          "border": [
+            255,
+            121,
+            103
+          ],
+          "color": [
+            32,
+            36,
+            39
+          ],
+          "icon": true,
+          "label": "",
+          "label_rect": [],
+          "opacity": 1,
+          "placeholder": "",
+          "placeholder_rect": []
+        },
+        "maximized": false,
+        "minimized": false,
+        "pid": 299,
+        "presentation": {
+          "accepted": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "busy": false,
+          "choice": "default",
+          "fallback": false,
+          "frame": [
+            0,
+            0
+          ],
+          "hidden_at": 0,
+          "in_flight": false,
+          "known": true,
+          "max": [
+            0,
+            0
+          ],
+          "min": [
+            150,
+            150
+          ],
+          "mode": "scale",
+          "original": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "published": "709,18,74,65",
+          "publishes": true,
+          "reason": "default",
+          "reflowed": false,
+          "refresh": "",
+          "refresh_ms": -1,
+          "requested": [
+            0,
+            0
+          ],
+          "resizable": true,
+          "restore_ms": 0,
+          "restored": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "settle_ms": 0,
+          "shown_at": 0,
+          "target": [
+            480,
+            348
+          ],
+          "wake": false
+        },
+        "preview": {
+          "age_kind": "measured",
+          "age_ms": 30,
+          "cached": false,
+          "captured": 9,
+          "content": "live",
+          "discarded": 0,
+          "drawn": [
+            708.8571428571429,
+            18,
+            74.28571428571429,
+            65
+          ],
+          "eligible": true,
+          "failures": 0,
+          "fps": 10,
+          "generation": 1,
+          "mode": "limited",
+          "negotiation_ms": 364,
+          "path": "pipewire-dmabuf",
+          "period_ms": 0,
+          "ready": true,
+          "reason": "visible",
+          "refreshes": 0,
+          "refreshing": false,
+          "shown": 9,
+          "source": [
+            160,
+            140
+          ],
+          "stale_refreshes": 0,
+          "state": "streaming",
+          "stream": true,
+          "stream_active": true,
+          "streams": 1,
+          "wakeup_ms": -1
+        },
+        "representation": "preview",
+        "stack": "",
+        "stack_anchor": false,
+        "stack_count": 0,
+        "title": "BlackSwanProbe 9",
+        "workspace": 0
+      },
+      "geometry": [
+        232,
+        488,
+        160,
+        140
+      ]
+    },
+    "maximized_respects_taskbar_height": {
+      "ok": true,
+      "geometry": [
+        320,
+        54,
+        640,
+        508
+      ]
+    },
+    "spacious_full_width_stays_usable": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          0,
+          0,
+          1280,
+          168
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 760.88,
+        "composition": "full-width",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "spacious",
+        "island_place": {
+          "available": 864,
+          "centreVisible": true,
+          "centreWidth": 418.88,
+          "centreX": 430.56,
+          "leftWidth": 168,
+          "leftX": 13,
+          "rightWidth": 194,
+          "rightX": 1073,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 0,
+          "centre": {},
+          "centreVisible": true,
+          "chromeHeight": 168,
+          "chromeWidth": 1280,
+          "chromeX": 0,
+          "chromeY": 0,
+          "clockPx": 34,
+          "clockWidth": 122,
+          "composition": "full-width",
+          "datePx": 16,
+          "edge": 13,
+          "exclusiveZone": 168,
+          "floating": false,
+          "fullWidth": true,
+          "height": 168,
+          "islandGap": 14,
+          "islands": false,
+          "launcher": 142,
+          "launcherIcon": 82,
+          "launcherLabel": true,
+          "left": {},
+          "pad": 13,
+          "preset": "spacious",
+          "previewInner": 148,
+          "previewPad": 10,
+          "radius": 10,
+          "reservedPercent": 23.333333333333332,
+          "right": {},
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 142,
+          "showDesktop": 42,
+          "spacing": 10,
+          "splitHeight": 129,
+          "surfaceHeight": 168,
+          "surfaceWidth": 1280,
+          "systemWidth": 324,
+          "tasksMin": 0,
+          "trayHit": 40,
+          "trayIcon": 32,
+          "twoRow": true,
+          "workAreaHeight": 552
+        },
+        "ok": true,
+        "origin": [
+          0,
+          552
+        ],
+        "services_region": [
+          13,
+          0,
+          142,
+          168
+        ],
+        "show_desktop": [
+          1225,
+          13,
+          42,
+          142
+        ],
+        "stack_anchor": [
+          440.05999755859375,
+          8,
+          246,
+          152
+        ],
+        "system_region": [
+          1099,
+          0,
+          168,
+          168
+        ],
+        "taskbar": [
+          1280,
+          168
+        ],
+        "tasks_region": [
+          176,
+          4,
+          913,
+          160
+        ],
+        "tray": [
+          1101,
+          0,
+          118,
+          168
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      }
+    },
+    "small_compact_stays_usable": {
+      "ok": true,
+      "layout": {
+        "chrome": [
+          415.78999999999996,
+          6,
+          424.42,
+          68
+        ],
+        "chrome_color": [
+          32,
+          36,
+          39
+        ],
+        "compact_width": 424.42,
+        "composition": "compact",
+        "controls": [],
+        "desktop": [
+          1280,
+          720
+        ],
+        "desktop_color": [
+          54,
+          57,
+          59
+        ],
+        "drag": "",
+        "drag_grouping": false,
+        "drag_index": -1,
+        "drop_x": 0,
+        "expanded_stack": "",
+        "flyout": [],
+        "height_preset": "small",
+        "island_place": {
+          "available": 927,
+          "centreVisible": true,
+          "centreWidth": 149.42000000000002,
+          "centreX": 553.29,
+          "leftWidth": 68,
+          "leftX": 12,
+          "rightWidth": 217,
+          "rightX": 1027,
+          "shifted": false
+        },
+        "metrics": {
+          "bottomMargin": 6,
+          "centre": {
+            "height": 68,
+            "width": 337,
+            "x": 459.5,
+            "y": 6
+          },
+          "centreVisible": true,
+          "chromeHeight": 68,
+          "chromeWidth": 337,
+          "chromeX": 459.5,
+          "chromeY": 6,
+          "clockPx": 18,
+          "clockWidth": 79,
+          "composition": "compact",
+          "datePx": 11,
+          "edge": 12,
+          "exclusiveZone": 80,
+          "floating": true,
+          "fullWidth": false,
+          "height": 80,
+          "islandGap": 10,
+          "islands": false,
+          "launcher": 56,
+          "launcherIcon": 32,
+          "launcherLabel": false,
+          "left": {
+            "height": 68,
+            "width": 337,
+            "x": 459.5,
+            "y": 6
+          },
+          "pad": 6,
+          "preset": "small",
+          "previewInner": 60,
+          "previewPad": 4,
+          "radius": 5,
+          "reservedPercent": 11.11111111111111,
+          "right": {
+            "height": 68,
+            "width": 337,
+            "x": 459.5,
+            "y": 6
+          },
+          "screenHeight": 720,
+          "screenWidth": 1280,
+          "servicesWidth": 56,
+          "showDesktop": 28,
+          "spacing": 4,
+          "splitHeight": 50,
+          "surfaceHeight": 80,
+          "surfaceWidth": 1256,
+          "systemWidth": 207,
+          "tasksMin": 0,
+          "trayHit": 28,
+          "trayIcon": 20,
+          "twoRow": false,
+          "workAreaHeight": 640
+        },
+        "ok": true,
+        "origin": [
+          12,
+          640
+        ],
+        "services_region": [
+          421.78999999999996,
+          6,
+          56,
+          68
+        ],
+        "show_desktop": [
+          806.21,
+          12,
+          28,
+          56
+        ],
+        "stack_anchor": [
+          491.90373859099145,
+          14.142332072127058,
+          81,
+          52
+        ],
+        "system_region": [
+          629.21,
+          6,
+          205,
+          68
+        ],
+        "taskbar": [
+          1256,
+          80
+        ],
+        "tasks_region": [
+          486.78999999999996,
+          10,
+          138.42000000000007,
+          60
+        ],
+        "tray": [
+          631.21,
+          6,
+          169,
+          68
+        ],
+        "treatment": "swan",
+        "wallpaper": "/home/repo/wallpapers/DSC_0080.JPG"
+      },
+      "button": [
+        421.78999999999996,
+        12,
+        56,
+        56
+      ]
+    },
+    "composition_persists_across_shell_restart": {
+      "ok": true,
+      "desktop": {
+        "composition": "compact",
+        "height": 104,
+        "layout": "flat",
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "runtime_preferences_apply_without_restart": {
+      "ok": true,
+      "desktop": {
+        "composition": "floating-islands",
+        "height": 104,
+        "layout": "angled",
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "restore_defaults_keeps_compact_136": {
+      "ok": true,
+      "desktop": {
+        "composition": "compact",
+        "height": 136,
+        "layout": "flat",
+        "menu": false,
+        "menu_screen": [],
+        "ok": true,
+        "treatment": "swan"
+      }
+    },
+    "no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

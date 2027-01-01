@@ -45,7 +45,7 @@ Implemented today:
 - Live application previews, including independent windows of the same process
 - Window activation, minimise, restore and close from the taskbar
 - Hover and keyboard window controls
-- Task reordering and manual window stacks, with an expandable flyout
+- Task reordering and manual window stacks, with an expandable flyout that keeps every member accounted for
 - Compact, Full Width and Floating Islands arrangements
 - Small, Medium, Large and Spacious taskbar heights
 - Flat, Stacked and Angled preview presentation
@@ -83,7 +83,7 @@ Three independently placed groups: Services, Tasks and System. Wallpaper remains
 
 ## Task presentation
 
-Flat, Stacked and Angled change how previews are drawn in the Tasks region. They are visual layouts. Manual window stacking is a separate organisation feature: users can group windows into a stack, expand that stack, and keep the group identifiable while it is open.
+Flat, Stacked and Angled change how previews are drawn in the Tasks region. They are visual layouts. Manual window stacking is a separate organisation feature: users can group windows into a stack, expand that stack, and keep the group identifiable while it is open. Focus changes, unrelated launches and preview failure do not remove a live stack or independent task from the inventory.
 
 ### Flat
 
@@ -186,6 +186,7 @@ Earlier candidate studies — Enlightenment, a Plasma applet on KWin, and compos
 
 - [Desktop specification](docs/specification.md)
 - [Taskbar composition](docs/architecture/taskbar-composition.md)
+- [Window inventory](docs/architecture/window-inventory.md)
 - [Desktop capabilities](docs/architecture/desktop-capabilities.md)
 - [Preview scheduling](docs/architecture/scheduling.md)
 - [System tray](docs/architecture/tray.md)
@@ -194,9 +195,9 @@ Earlier candidate studies — Enlightenment, a Plasma applet on KWin, and compos
 
 ## Development status
 
-**Implemented.** Nested desktop shell, live previews, window controls, presentation preferences, overflow, tray, Services, wallpaper, visual identity, capture reliability, capability boundaries, Flat/Stacked/Angled layouts, taskbar organisation, expanded-stack usability, and M3.9.2 arrangements and heights.
+**Implemented.** Nested desktop shell, live previews, window controls, presentation preferences, overflow, tray, Services, wallpaper, visual identity, capture reliability, capability boundaries, Flat/Stacked/Angled layouts, taskbar organisation, expanded-stack usability, M3.9.2 arrangements and heights, and M3.9.4 window-inventory reliability.
 
-**Under development.** Window inventory and manual-stack reliability, visual review of the default arrangement, further Services depth, and continued isolated testing.
+**Under development.** Visual review of the default arrangement, further Services depth, and continued isolated testing.
 
 **Planned or deferred.** Inspect as a completed object view, Widget/MPRIS controls, a shared object model, native physical installation, and a public distribution release. M3.5 later and M4 remain later integration work.
 
@@ -206,7 +207,7 @@ There is no installable distribution yet.
 
 ## Testing and validation
 
-M3.9.2 recorded nested layout and regression evidence. These figures are milestone results, not continuously updated CI status.
+M3.9.4 recorded nested inventory, layout and regression evidence. These figures are milestone results, not continuously updated CI status.
 
 | Check | Result |
 | --- | --- |
@@ -289,11 +290,13 @@ tests/desktop/m39.py test --size 1280x720
 tests/desktop/m391.py test --size 1280x720
 tests/desktop/m392.py test --size 1280x720
 tests/desktop/m394.py test --size 1280x720
+tests/desktop/m394.py stress --size 1280x720 --seed 1 --operations 200
+tests/desktop/m394.py matrix --size 1280x720
 ```
 
 ## Roadmap
 
-Completed desktop work now runs through M3.9.2. M3.9.4 inventory and stack-reliability corrections are in the tree and still need nested verification. Later work remains the unfinished Services inspection features, broader application and service integration, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md) and [docs/architecture/presentation.md](docs/architecture/presentation.md).
+Completed desktop work now runs through M3.9.4. Later work remains the unfinished Services inspection features, broader application and service integration, rendering-workload restoration in M3.9.5, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md) and [docs/architecture/window-inventory.md](docs/architecture/window-inventory.md).
 
 | Milestone | Topic |
 | --- | --- |

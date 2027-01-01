@@ -30,7 +30,7 @@ An expanded manual stack keeps its taskbar anchor, count and neighbouring positi
 
 ## M3.9.4 window inventory
 
-Manual stacks remain visible when focus moves between members or to another application. The taskbar appearance is unchanged. Nested visual review of this reliability work is still outstanding.
+Manual stacks remain visible when focus moves between members or to another application. The taskbar appearance is unchanged. Logical membership stays independent of preview capture, arrangement and delegate lifetime.
 
 ## Implemented work
 

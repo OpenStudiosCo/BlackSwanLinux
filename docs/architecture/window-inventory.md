@@ -2,13 +2,20 @@
 
 M3.9.4 treats the taskbar as a trustworthy account of the windows the desktop currently manages. Logical membership is kept separate from visual presentation.
 
-The production shell remains [`PresentationShell.qml`](../../src/shell/PresentationShell.qml). Nested verification of this milestone is still outstanding on the current Yoga host.
+The production shell remains [`PresentationShell.qml`](../../src/shell/PresentationShell.qml). [`TaskbarOrganisation`](../../src/lib/presentation/taskbarorganisation.cpp) remains the single organisation model. The shell does not keep a second competing inventory.
 
 ## Authority
 
-[`TaskbarOrganisation`](../../src/lib/presentation/taskbarorganisation.cpp) remains the single source of user order and manual stack membership. The compositor remains the source of window lifetime, focus and minimisation. [`KWinWindow`](../../src/platform/kwin/qml/BlackSwan/KWinWindow.qml) keeps a stable KWin UUID for each handle.
+| Concern | Owner |
+| --- | --- |
+| Window lifetime, focus, minimisation | KWin |
+| Window identity | KWin UUID on [`KWinWindow`](../../src/platform/kwin/qml/BlackSwan/KWinWindow.qml) |
+| User order and manual stacks | `TaskbarOrganisation` |
+| Representative, flyout and hidden members | Presentation bar organisation pass |
+| Arrangement, height and preview layout | Taskbar preferences |
+| Preview capture | Capture runtime |
 
-The shell does not keep a second competing inventory. Presentation code asks the organisation model which windows belong together, then decides which cell is the visible representative.
+Presentation code asks the organisation model which windows belong together, then decides which cell is the visible representative.
 
 ## Window identity
 
@@ -27,13 +34,37 @@ Every eligible window belongs to exactly one logical entry:
 
 An expanded flyout may show stack members again. That extra visual appearance does not create a second logical owner.
 
-Collapsed stacks show one representative. The representative is the active shown member, otherwise the first shown member, otherwise the first remaining member. Changing the representative must not dissolve the stack or move it.
+Collapsed stacks show one representative. When the stack is collapsed, the representative is the active shown member, otherwise the first shown member, otherwise the first remaining member. Changing the representative must not dissolve the stack or move it.
 
-## Activation
+While a stack is expanded, the representative that was visible at expansion stays on the taskbar. Focus may move, but the originating anchor does not disappear into the flyout.
 
-Focus changes update the active window and the collapsed representative. They must not rebuild the inventory, reorder manually placed tasks or hide an entire stack.
+## Previous disappearance
 
-`PresentationCell` reapplies organisation when a window activates or deactivates. Layout also reapplies organisation before placing cells. `visibleCells()` no longer requires the current representative to already be visible: if that cell is temporarily hidden, any other visible non-flyout member keeps the stack on the taskbar.
+The reported failure was that a manually created stack could vanish from the taskbar after an unrelated focus change and later reappear when another application was launched.
+
+The nested reproduction matched this M3.9.3 sequence:
+
+1. A collapsed stack was shown only when `visibleCells()` found the current representative cell already visible.
+2. The representative followed the active stack member.
+3. Native activation did not reapply organisation, so a newly active member could remain `organisationHidden`.
+4. `visibleCells()` then dropped the stack.
+5. A later launch ran organisation sync, which reapplied organisation and made the stack reappear.
+
+A second related failure appeared after hidden-member activation: a later layout pass could run without reapplying organisation, so the Tasks region collapsed even though the windows still existed.
+
+Floating Islands also hid the Tasks island when `visibleTaskCount` counted Qt effective visibility. A hidden ancestor made live tasks look absent.
+
+Existing M3.9 and M3.9.1 tests did not catch the original report because harness `organise` commands always reapplied organisation, and they did not activate a collapsed non-representative member through compositor focus.
+
+## Activation and layout
+
+Focus changes update the active window and, when the stack is collapsed, the representative. They must not rebuild the inventory, reorder manually placed tasks or hide an entire stack.
+
+`PresentationCell` reapplies organisation when a window activates or deactivates. Layout also reapplies organisation before placing cells. `visibleCells()` no longer requires the current representative to already be visible: if that cell is temporarily hidden, any other shown non-flyout member keeps the stack on the taskbar.
+
+Logical task count is independent of Qt effective visibility. Floating Islands uses that count to keep a populated Tasks island present.
+
+Cell width still follows the preview aspect and the available taskbar room. The per-cell maximum uses a membership count that is not rewritten from a width-driven layout pass, so cell-width bindings cannot loop. A later layout turn refreshes that sizing count after membership has settled.
 
 ## Capture and presentation
 
@@ -45,7 +76,7 @@ Overflow on this desktop is a scrollable taskbar strip. Off-screen tasks remain 
 
 ## Invariants
 
-The organisation model can report invariant errors for the current eligible set:
+The organisation model reports invariant errors for the current eligible set:
 
 - every eligible window is owned by exactly one entry
 - a window is not a member of two stacks
@@ -53,10 +84,28 @@ The organisation model can report invariant errors for the current eligible set:
 - a stack contains at least two members
 - organised windows remain in the eligible set
 
-The nested harness can retrieve a structured inventory snapshot with `inventory`. Frame recording stays off unless a test starts it with `frames start`.
+The nested harness retrieves a structured inventory snapshot with `inventory`. Frame recording stays off unless a test starts it with `frames start`. Ordinary desktop sessions do not record frames or emit inventory diagnostics.
+
+## Diagnostics
+
+The inventory snapshot distinguishes:
+
+- eligible windows
+- independent tasks
+- stack membership
+- visible representatives
+- hidden stack members
+- overflowed strip members
+- capture state
+- invariant errors
+
+A closed window disappears from the compositor and from the eligible set. A hidden stack member remains eligible and accounted for. A failed preview remains an eligible task. An overflowed task remains a logical entry on the scrollable strip.
 
 ## Known limitations
 
-The reported stack disappearance was diagnosed from the production source. It has not yet been reproduced or re-verified in a nested session on this host, because this session is running on the production Yoga laptop.
-
-M3.9.5 remains responsible for restoring complete rendering-workload coverage.
+- Nested geometry, scaling and interaction checks are not physical hardware results.
+- Overflow remains a scrollable strip rather than a separate overflow menu.
+- Frame recording inspects QML presentation state. It is not a pixel-level recording of every compositor frame.
+- Hidden remains an application presentation preference. A stack whose members are all Hidden stays organised and absent from the taskbar until one of those applications is restored.
+- The M3.3.1 concurrent reflow check records each static preview hue only after that preview is filled. A placeholder sample is not a valid reference for the later hue comparison.
+- M3.9.5 remains responsible for restoring complete rendering-workload coverage. No WebGL browser workload is present in this repository.

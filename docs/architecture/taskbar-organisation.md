@@ -43,7 +43,7 @@ Ordinary click, overflow scrolling and overlay controls keep their existing beha
 
 A manual stack is independent of the Stacked layout. The collapsed entry shows the active member, or the first member, a count badge and restrained overlapping edges so the group is recognisable without hover. Left-click expands the stack. Right-click opens the representative window menu, which also contains stack actions.
 
-M3.9.4 keeps that collapsed representative in the taskbar when focus moves to another member of the same stack. Activation reapplies organisation so the newly active member becomes visible and the previous representative is hidden. A stack must not disappear merely because its representative changed. See [window inventory](window-inventory.md).
+M3.9.4 keeps that collapsed representative in the taskbar when focus moves to another member of the same stack. Activation reapplies organisation so the newly active member becomes visible and the previous representative is hidden. A stack must not disappear merely because its representative changed. Expanding a stack keeps the originating representative on the taskbar until the flyout closes. See [window inventory](window-inventory.md).
 
 M3.9.2 keeps those stacks working in Compact, Full Width and Floating Islands. M3.9.1 keeps that representative in the taskbar while the stack is expanded. The anchor stays at the same place, keeps its count, and uses a restrained accent so the flyout remains attached to its origin. Neighbouring entries do not shift. Expanding no longer reparents the representative into the flyout.
 

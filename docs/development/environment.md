@@ -80,6 +80,8 @@ tests/desktop/m342.py regression
 tests/desktop/m39.py test --size 1280x720
 tests/desktop/m391.py test --size 1280x720
 tests/desktop/m394.py test --size 1280x720
+tests/desktop/m394.py stress --headless --size 1280x720 --seed 1 --operations 200
+tests/desktop/m394.py matrix --headless --size 1280x720
 ```
 
 On 30 December 2026 this Yoga host completed that baseline. Nested sessions composited with OpenGL on Mesa Intel Iris Xe, and live previews used `pipewire-dmabuf`. The second full regression matched the committed M3.4.2 suite counts at 1280x720 and 1920x1080. An earlier run of the same suite failed `lifecycle` concurrent reflow and `capture:repeated_suspend_resume` at 1280x720; both checks passed on an isolated rerun and on the second full run. Those first-run failures were not treated as assertion changes.
@@ -194,6 +196,9 @@ tests/desktop/m392.py test --headless
 tests/desktop/m394.py test --headless
 tests/desktop/m394.py stress --headless --seed 1 --operations 200
 tests/desktop/m394.py matrix --headless
+tests/desktop/m394.py matrix --headless --size 1920x1080
+tests/desktop/m394.py matrix --headless --size 1920x1200
+tests/desktop/m394.py matrix --headless --size 3840x2160
 python3 tools/desktop-showcase/run.py --matrix
 python3 tools/desktop-showcase/run.py --scaled
 python3 tools/desktop-showcase/run.py --gallery
@@ -209,6 +214,10 @@ python3 tools/sandbox.py kwin --name m39-review-1280x720 --size 1280x720 \
   --env KDE_FULL_SESSION=true --setup src/platform/kwin/setup.sh \
   --env QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins \
   -- python3 /home/repo/experiments/m3.9-results/review_session.py
+python3 tools/sandbox.py kwin --name m394-review-1280x720 --size 1280x720 \
+  --env KDE_FULL_SESSION=true --setup src/platform/kwin/setup.sh \
+  --env QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins \
+  -- python3 /home/repo/experiments/m3.9.4-results/review_session.py
 tests/desktop/m33.py run --demo --debug
 ```
 

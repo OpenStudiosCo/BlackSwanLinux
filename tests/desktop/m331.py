@@ -397,7 +397,12 @@ def lifecycle(s):
     for i in range(6):
         opts = ("--pulse", 1000) if i >= 4 else ("--static",)
         q, wq = s.window_probe(i, (40 + 30 * i, 30, 800, 500), *opts)
-        probes.append((q, wq, opts[0] == "--pulse", s.preview(wq, True)["rgb"]))
+        want = s.preview(wq, True)["rgb"]
+        if opts[0] != "--pulse":
+            ready = wait_for(lambda: (lambda pv: pv if pv and filled(pv["rgb"]) else None)(s.preview(wq, True)), 4)
+            if ready:
+                want = ready["rgb"]
+        probes.append((q, wq, opts[0] == "--pulse", want))
     s.settings("default", "reflow")
     bad, refreshes = [], []
     for r in range(2):

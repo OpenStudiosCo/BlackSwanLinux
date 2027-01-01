@@ -26,8 +26,12 @@ Item {
     property var extendCommand: null
     property var organisation: null
     property string expandedStack: ""
+    property string expandedRepresentative: ""
     property bool applyingOrganisation: false
+    property bool applyingLayout: false
     property int organisationTick: 0
+    property int presentedTaskCount: 0
+    property string organisationSignature: ""
     property bool frameDiag: false
     property var frameLog: []
     property int frameSeq: 0
@@ -38,6 +42,7 @@ Item {
     property real dropX: 0
     readonly property alias runtime: runtime
     readonly property alias stage: stage
+    readonly property alias layoutTimer: layoutTimer
     property var config: null
     property string layoutMode: config && config.taskbarLayout ? config.taskbarLayout : "flat"
     property var hoverCell: null
@@ -74,11 +79,11 @@ Item {
         onLoaded: item.bar = bar
     }
 
+    // Size from the last membership count. cellMax must not read properties
+    // that a width-driven relayout rewrites, or cell width bindings loop.
+    property int sizingTaskCount: 1
     readonly property real cellMax: {
-        var n = 0
-        for (var i = 0; i < cells.length; i++)
-            if (cells[i].visible && !cells[i].flyoutMember) n++
-        n = Math.max(1, n)
+        var n = Math.max(1, sizingTaskCount)
         var room = availableWidth > 0 ? availableWidth : width
         if (layoutMode !== "flat")
             return Math.max(48, Math.min((height - 16) * 2.2, Math.max(72, room * 0.72)))
@@ -196,12 +201,68 @@ Item {
         if (!organisation) return
         organisation.sync(liveWindowIds())
         applyOrganisation()
+        refreshPresentedTaskCount()
+        refreshSizingTaskCount()
         if (bar.servicesHost && bar.servicesHost.saveOrganisation)
             bar.servicesHost.saveOrganisation()
     }
 
     function cellShownOnTaskbar(cell) {
         return !!(cell && cell.handle && cell.handle.isWindow && cell.representation !== "hidden")
+    }
+
+    // Presentation membership is independent of Qt effective visibility.
+    // A hidden ancestor must not make a live task look absent from the inventory.
+    function cellPresentedOnTaskbar(cell) {
+        return cellShownOnTaskbar(cell) && !cell.organisationHidden && !cell.flyoutMember
+    }
+
+    function logicalTaskCount() {
+        if (!organisation) {
+            var loose = 0
+            for (var i = 0; i < cells.length; i++)
+                if (cellPresentedOnTaskbar(cells[i])) loose++
+            return loose
+        }
+        var n = 0
+        var rows = organisation.entries
+        for (var r = 0; r < rows.length; r++) {
+            var members = organisation.members(rows[r].id)
+            for (var m = 0; m < members.length; m++) {
+                if (cellShownOnTaskbar(find(members[m]))) {
+                    n++
+                    break
+                }
+            }
+        }
+        return n
+    }
+
+    function refreshPresentedTaskCount() {
+        var n = logicalTaskCount()
+        if (presentedTaskCount !== n)
+            presentedTaskCount = n
+        return n
+    }
+
+    function refreshSizingTaskCount() {
+        var n = Math.max(1, logicalTaskCount())
+        if (sizingTaskCount !== n)
+            sizingTaskCount = n
+        return n
+    }
+
+    function presentationSignature() {
+        var parts = [expandedStack]
+        for (var i = 0; i < cells.length; i++) {
+            var cell = cells[i]
+            if (!cell.handle || !cell.handle.isWindow)
+                continue
+            parts.push(cell.handle.id + ":" + (cell.organisationHidden ? "h" : "v")
+                       + (cell.flyoutMember ? "f" : "") + (cell.stackAnchor ? "a" : "")
+                       + ":" + (cell.stackId || "") + ":" + (cell.representation || ""))
+        }
+        return parts.join("|")
     }
 
     function representativeId(entryId) {
@@ -218,6 +279,10 @@ Item {
             if (cell.handle.active)
                 activeId = members[i]
         }
+        if (expandedStack === entryId && expandedRepresentative !== ""
+                && (shown.indexOf(expandedRepresentative) >= 0 || members.indexOf(expandedRepresentative) >= 0)
+                && cellShownOnTaskbar(find(expandedRepresentative)))
+            return expandedRepresentative
         if (organisation.representative)
             return organisation.representative(entryId, shown, activeId)
         return activeId || shown[0] || members[0]
@@ -247,17 +312,25 @@ Item {
         if (!applyingOrganisation && expandedStack !== "" && (!organisation || !organisation.isStack(expandedStack)
                                                               || organisation.members(expandedStack).length < 2)) {
             expandedStack = ""
+            expandedRepresentative = ""
             applyingOrganisation = true
             applyOrganisation()
             applyingOrganisation = false
+            return
         }
-        organisationTick++
+        refreshPresentedTaskCount()
+        var signature = presentationSignature()
+        if (organisationSignature !== signature) {
+            organisationSignature = signature
+            organisationTick++
+        }
     }
 
     function collapseStack() {
         if (expandedStack === "")
             return
         expandedStack = ""
+        expandedRepresentative = ""
         applyOrganisation()
         relayout()
         if (bar.servicesHost && bar.servicesHost.syncStackFlyout)
@@ -276,18 +349,18 @@ Item {
         if (stackId === "")
             return []
         var cell = find(representativeId(stackId))
-        if (!cell || !cell.visible || cell.flyoutMember) {
+        if (!cellPresentedOnTaskbar(cell)) {
             cell = null
             var members = organisation.members(stackId)
             for (var i = 0; i < members.length; i++) {
                 var fallback = find(members[i])
-                if (fallback && fallback.visible && !fallback.flyoutMember) {
+                if (cellPresentedOnTaskbar(fallback) || (cellShownOnTaskbar(fallback) && !fallback.flyoutMember)) {
                     cell = fallback
                     break
                 }
             }
         }
-        if (!cell || !cell.visible)
+        if (!cellShownOnTaskbar(cell) || cell.flyoutMember)
             return []
         var at = cell.mapToItem(null, 0, 0)
         return [at.x, at.y, cell.width, cell.height]
@@ -300,23 +373,28 @@ Item {
             for (var r = 0; r < rows.length; r++) {
                 var id = representativeId(rows[r].id)
                 var cell = find(id)
-                if (cell && cell.visible) {
+                if (cellPresentedOnTaskbar(cell)) {
                     list.push(cell)
                     continue
                 }
                 var members = organisation.members(rows[r].id)
+                var fallback = null
                 for (var m = 0; m < members.length; m++) {
-                    var fallback = find(members[m])
-                    if (fallback && fallback.visible && !fallback.flyoutMember) {
-                        list.push(fallback)
+                    var candidate = find(members[m])
+                    if (cellPresentedOnTaskbar(candidate)) {
+                        fallback = candidate
                         break
                     }
+                    if (!fallback && cellShownOnTaskbar(candidate) && !candidate.flyoutMember)
+                        fallback = candidate
                 }
+                if (fallback)
+                    list.push(fallback)
             }
             return list
         }
         for (var i = 0; i < cells.length; i++)
-            if (cells[i].visible) list.push(cells[i])
+            if (cellPresentedOnTaskbar(cells[i])) list.push(cells[i])
         return list
     }
 
@@ -413,14 +491,18 @@ Item {
                 if (dragIndex >= 0)
                     organisation.move(cell.handle.id, dragIndex)
             }
-            if (expandedStack === fromStack)
+            if (expandedStack === fromStack) {
                 expandedStack = ""
+                expandedRepresentative = ""
+            }
         } else if (dragGrouping && dragIndex >= 0) {
             var target = organisation.entries[dragIndex]
             if (target)
                 mergeInto(sourceEntry, target.id, representativeId(target.id))
-            if (expandedStack !== "")
+            if (expandedStack !== "") {
                 expandedStack = ""
+                expandedRepresentative = ""
+            }
         } else if (dragIndex >= 0) {
             organisation.move(sourceEntry, dragIndex)
         }
@@ -453,7 +535,11 @@ Item {
     Timer {
         id: layoutTimer
         interval: 0
-        onTriggered: bar.applyLayout()
+        onTriggered: {
+            bar.applyLayout()
+            bar.refreshPresentedTaskCount()
+            bar.refreshSizingTaskCount()
+        }
     }
 
     function relayout() {
@@ -462,6 +548,11 @@ Item {
     }
 
     function applyLayout() {
+        if (applyingLayout) {
+            layoutTimer.restart()
+            return
+        }
+        applyingLayout = true
         if (organisation && !applyingOrganisation)
             applyOrganisation()
         var visible = visibleCells()
@@ -480,6 +571,7 @@ Item {
         }
         stage.width = end
         if (bar.publishPreviewGeometry) bar.publishPreviewGeometry()
+        applyingLayout = false
     }
 
     function noteHover(cell, on) {
@@ -707,6 +799,32 @@ Item {
         for (var w = 0; w < windows.length; w++)
             if (windows[w].active) activeWindow = windows[w].id
         var overflow = overflowState()
+        var overflowed = []
+        if (overflow.active) {
+            for (var o = 0; o < shown.length; o++) {
+                var oc = shown[o]
+                var oat = oc.mapToItem(flick, 0, 0)
+                if (oat.x + oc.width < 1 || oat.x > flick.width - 1)
+                    overflowed.push(oc.handle.id)
+            }
+        }
+        var cellDebug = []
+        for (var c = 0; c < cells.length; c++) {
+            var cell = cells[c]
+            cellDebug.push({
+                id: cell.handle ? cell.handle.id : "",
+                visible: !!cell.visible,
+                isWindow: !!(cell.handle && cell.handle.isWindow),
+                representation: cell.representation || "",
+                organisationHidden: !!cell.organisationHidden,
+                width: cell.width,
+                height: cell.height,
+                parentVisible: cell.parent ? !!cell.parent.visible : null,
+                barVisible: !!bar.visible,
+                barWidth: bar.width,
+                barHeight: bar.height
+            })
+        }
         return {
             ok: true,
             windows: windows,
@@ -715,7 +833,8 @@ Item {
             stacks: stacks,
             visibleTasks: visible,
             hiddenStackMembers: hiddenStackMembers(),
-            overflowTasks: overflow.active ? visible : [],
+            overflowTasks: overflowed,
+            logicalTaskCount: logicalTaskCount(),
             overflow: overflow,
             activeWindow: activeWindow,
             expandedStack: expandedStack,
@@ -724,7 +843,9 @@ Item {
             revision: organisation ? organisation.revision : 0,
             layoutGeneration: organisationTick,
             frameSeq: frameSeq,
-            invariants: organisation ? organisation.invariantErrors(eligible) : []
+            invariants: organisation ? organisation.invariantErrors(eligible) : [],
+            cellDebug: cellDebug,
+            organisationEntries: organisation ? organisation.entries : []
         }
     }
 

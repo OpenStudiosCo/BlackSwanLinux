@@ -283,6 +283,28 @@ private Q_SLOTS:
                  QStringLiteral("b"));
         QVERIFY(org.invariantErrors({QStringLiteral("b"), QStringLiteral("c")}).isEmpty());
     }
+
+    void minimisedOrInactiveMembersStayOwned()
+    {
+        TaskbarOrganisation org;
+        org.sync({QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c")});
+        const QString stack = org.group(QStringLiteral("b"), QStringLiteral("a"));
+        QCOMPARE(org.representative(stack, {QStringLiteral("a"), QStringLiteral("b")}, QString()),
+                 QStringLiteral("a"));
+        QCOMPARE(org.entryForWindow(QStringLiteral("b")), stack);
+        QVERIFY(org.invariantErrors({QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c")}).isEmpty());
+    }
+
+    void staleIdentifiersAreIgnoredAfterReuseWindow()
+    {
+        TaskbarOrganisation org;
+        org.sync({QStringLiteral("old")});
+        org.sync({QStringLiteral("new")});
+        QVERIFY(org.entryForWindow(QStringLiteral("old")).isEmpty());
+        QCOMPARE(org.entryForWindow(QStringLiteral("new")), QStringLiteral("new"));
+        QVERIFY(!org.detach(QStringLiteral("old")));
+        QVERIFY(org.invariantErrors({QStringLiteral("new")}).isEmpty());
+    }
 };
 
 QTEST_MAIN(TestOrganisation)

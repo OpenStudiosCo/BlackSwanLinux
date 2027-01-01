@@ -46,7 +46,10 @@ ScheduledBar {
     function ungroupStack(stackId) {
         if (!bar.organisation) return
         bar.organisation.ungroup(stackId)
-        if (bar.expandedStack === stackId) bar.expandedStack = ""
+        if (bar.expandedStack === stackId) {
+            bar.expandedStack = ""
+            bar.expandedRepresentative = ""
+        }
         bar.applyOrganisation()
         bar.relayout()
         if (bar.servicesHost && bar.servicesHost.saveOrganisation)
@@ -57,6 +60,7 @@ ScheduledBar {
         if (bar.expandedStack === "")
             return
         bar.expandedStack = ""
+        bar.expandedRepresentative = ""
         bar.applyOrganisation()
         bar.relayout()
         if (bar.servicesHost && bar.servicesHost.syncStackFlyout)
@@ -78,6 +82,7 @@ ScheduledBar {
             var at = representative.mapToItem(host && host.contentItem ? host.contentItem : null, 0, 0)
             bar.servicesHost.stackFlyoutAnchor = at.x + representative.width / 2
         }
+        bar.expandedRepresentative = bar.representativeId(stackId)
         bar.expandedStack = stackId
         bar.applyOrganisation()
         bar.relayout()
@@ -96,7 +101,8 @@ ScheduledBar {
     function moveFocus(cell, step) {
         var visible = []
         for (var i = 0; i < cells.length; i++)
-            if (cells[i].handle.isWindow && cells[i].visible) visible.push(cells[i])
+            if (bar.cellPresentedOnTaskbar ? bar.cellPresentedOnTaskbar(cells[i])
+                    : (cells[i].handle.isWindow && cells[i].visible)) visible.push(cells[i])
         var at = visible.indexOf(cell)
         if (at < 0 || !visible.length) return
         var next = visible[(at + step + visible.length) % visible.length]

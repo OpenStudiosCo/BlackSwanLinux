@@ -1,0 +1,141 @@
+{
+  "mode": "animations",
+  "size": "1920x1080",
+  "session": "headless",
+  "checks": {
+    "enabled_effect_state": {
+      "ok": true,
+      "flight": 280
+    },
+    "enabled_minimizes": {
+      "ok": true,
+      "flying": true
+    },
+    "enabled_restores": {
+      "ok": true
+    },
+    "enabled_reflows": {
+      "ok": true,
+      "reason": "override"
+    },
+    "enabled_rapid_scale": {
+      "ok": true
+    },
+    "enabled_rapid_reflow": {
+      "ok": true
+    },
+    "enabled_menu": {
+      "ok": true
+    },
+    "enabled_taskbar_state": {
+      "ok": true
+    },
+    "unloaded_effect_noticed": {
+      "ok": true
+    },
+    "immediate_after_effect_unloaded": {
+      "ok": true
+    },
+    "effect_reloaded": {
+      "ok": true
+    },
+    "settings_disable_animations": {
+      "ok": true
+    },
+    "system_off_effect_state": {
+      "ok": true,
+      "flight": 0
+    },
+    "system_off_minimizes": {
+      "ok": true,
+      "flying": false
+    },
+    "system_off_restores": {
+      "ok": true
+    },
+    "system_off_reflows": {
+      "ok": true,
+      "reason": "override"
+    },
+    "system_off_rapid_scale": {
+      "ok": true
+    },
+    "system_off_rapid_reflow": {
+      "ok": true
+    },
+    "system_off_menu": {
+      "ok": true
+    },
+    "system_off_taskbar_state": {
+      "ok": true
+    },
+    "settings_restore_animations": {
+      "ok": true
+    },
+    "shell_off_effect_state": {
+      "ok": true,
+      "flight": 0
+    },
+    "shell_off_minimizes": {
+      "ok": true,
+      "flying": false
+    },
+    "shell_off_restores": {
+      "ok": true
+    },
+    "shell_off_reflows": {
+      "ok": true,
+      "reason": "override"
+    },
+    "shell_off_rapid_scale": {
+      "ok": true
+    },
+    "shell_off_rapid_reflow": {
+      "ok": true
+    },
+    "shell_off_menu": {
+      "ok": true
+    },
+    "shell_off_taskbar_state": {
+      "ok": true
+    },
+    "animations_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    },
+    "compositor_animations_disabled": {
+      "ok": true
+    },
+    "compositor_off_effect_state": {
+      "ok": true,
+      "flight": 0
+    },
+    "compositor_off_minimizes": {
+      "ok": true,
+      "flying": false
+    },
+    "compositor_off_restores": {
+      "ok": true
+    },
+    "compositor_off_reflows": {
+      "ok": true,
+      "reason": "override"
+    },
+    "compositor_off_rapid_scale": {
+      "ok": true
+    },
+    "compositor_off_rapid_reflow": {
+      "ok": true
+    },
+    "compositor_off_menu": {
+      "ok": true
+    },
+    "compositor_off_taskbar_state": {
+      "ok": true
+    },
+    "animations_disabled_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

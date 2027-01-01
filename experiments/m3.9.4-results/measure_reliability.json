@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "before": {
+    "shell_pid": 89,
+    "kwin_pid": 61,
+    "shell_rss_kb": 348532,
+    "kwin_rss_kb": 363912,
+    "shell_cpu_ticks": 117,
+    "kwin_cpu_ticks": 92
+  },
+  "populated": {
+    "shell_pid": 89,
+    "kwin_pid": 61,
+    "shell_rss_kb": 351508,
+    "kwin_rss_kb": 405792,
+    "shell_cpu_ticks": 194,
+    "kwin_cpu_ticks": 112
+  },
+  "after_close": {
+    "shell_pid": 89,
+    "kwin_pid": 61,
+    "shell_rss_kb": 349228,
+    "kwin_rss_kb": 389900,
+    "shell_cpu_ticks": 200,
+    "kwin_cpu_ticks": 115
+  },
+  "inventory": {
+    "stacks": [
+      {
+        "count": 3,
+        "id": "stack:1",
+        "windows": [
+          "{564b506e-a772-4ddd-a94e-74cb5c03572f}",
+          "{8fe77130-d4d7-490b-baf6-5dbca8692ef3}",
+          "{866d0f91-56d1-44cc-b1e8-0628913ac9e0}"
+        ]
+      }
+    ],
+    "visibleTasks": [
+      "{97864035-ee66-49a3-a28d-1d528c6adf08}",
+      "{564b506e-a772-4ddd-a94e-74cb5c03572f}"
+    ],
+    "logicalTaskCount": 2,
+    "invariants": [],
+    "layoutGeneration": 8
+  },
+  "capture_streams": 2,
+  "glwork": true,
+  "grouped_inventory": [
+    {
+      "count": 2,
+      "id": "stack:1",
+      "windows": [
+        "{564b506e-a772-4ddd-a94e-74cb5c03572f}",
+        "{8fe77130-d4d7-490b-baf6-5dbca8692ef3}"
+      ]
+    }
+  ]
+}

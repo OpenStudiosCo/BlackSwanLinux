@@ -62,6 +62,9 @@ def accounted_ids(snap):
 
 
 def account(s, label, expected=None):
+    if expected is not None:
+        wanted = set(expected)
+        wait_for(lambda: wanted <= compositor_ids() and wanted <= {w["id"] for w in shell_windows(s)}, 4)
     live = compositor_ids()
     snap = inventory(s)
     eligible = set(snap.get("eligibleWindows") or [])
@@ -78,11 +81,19 @@ def account(s, label, expected=None):
     return snap
 
 
+def layout_state(s):
+    return s.control("layout")
+
+
 def stack_still_visible(s, members):
     visible = {w["id"] for w in taskbar_cells(s)}
     snap = inventory(s)
     shown = set(snap.get("visibleTasks") or [])
-    return bool((visible | shown) & set(members))
+    region = layout_state(s).get("tasks_region") or [0, 0, 0, 0]
+    logical = snap.get("logicalTaskCount")
+    accessible = bool((visible | shown) & set(members))
+    island_ok = region[2] > 40 and (logical is None or logical > 0)
+    return accessible and island_ok
 
 
 def launch_named(apps, name, command):
@@ -148,6 +159,10 @@ def inspect_frames(s, label, frames):
                 invalid.append({"frame": frame.get("frame"), "reason": "transparent", "id": cell.get("id")})
         if previous and previous.get("visible") and not visible and frame.get("taskCount", 0) > 0:
             invalid.append({"frame": frame.get("frame"), "reason": "transient-empty"})
+        if previous:
+            lost = [wid for wid in (previous.get("visible") or []) if wid not in visible]
+            if lost and frame.get("taskCount", 0) >= previous.get("taskCount", 0) and frame.get("visibleCount", 0) == 0:
+                invalid.append({"frame": frame.get("frame"), "reason": "lost-visible-tasks", "lost": lost})
         previous = frame
     s.check(f"{label}_no_invalid_frames", not invalid, invalid=invalid[:12], frames=len(frames or []))
     s.check(f"{label}_frame_log_recorded", bool(frames), frames=len(frames or []))
@@ -196,6 +211,15 @@ def test(s):
         snap = account(s, "scenario_a_activate_stack_member", expected)
         s.check("scenario_a_stack_survives_member_activation", stack_still_visible(s, members),
                 visible=snap.get("visibleTasks"), members=members, activated=hidden)
+        independent_live = [w for w in shell_windows(s) if w["id"] not in members]
+        if independent_live:
+            compositor.place(independent_live[0]["id"], 40, 40, 980, 260)
+            time.sleep(0.35)
+            snap = account(s, "scenario_a_relayout_after_member_activation", expected)
+            s.check("scenario_a_stack_survives_relayout_after_member_activation",
+                    stack_still_visible(s, members),
+                    visible=snap.get("visibleTasks"), tasks=layout_state(s).get("tasks_region"),
+                    members=members)
 
     if stack:
         s.control("organise", "expand", stack)
@@ -322,6 +346,14 @@ def test(s):
         s.control("desktop", "layout", layout)
         time.sleep(0.1)
         account(s, f"scenario_g_layout_{layout}", expected)
+    s.control("desktop", "composition", "floating-islands")
+    s.control("desktop", "height", "104")
+    time.sleep(0.2)
+    account(s, "scenario_g_islands_populated", expected)
+    s.check("scenario_g_islands_keep_logical_tasks",
+            (inventory(s).get("logicalTaskCount") or 0) > 0
+            and (layout_state(s).get("tasks_region") or [0, 0, 0, 0])[2] > 40,
+            inventory=inventory(s), tasks=layout_state(s).get("tasks_region"))
     s.control("desktop", "composition", "compact")
     s.control("desktop", "height", "136")
     s.control("desktop", "layout", "flat")
@@ -337,6 +369,8 @@ def test(s):
         s.control("services", "open")
         time.sleep(0.2)
         s.control("services", "close")
+        wait_for(lambda: not any((w.get("title") or "") == "Services" for w in shell_windows(s)), 4)
+        time.sleep(0.15)
         account(s, "scenario_h_popup", {w["id"] for w in shell_windows(s)})
         s.check("scenario_h_stack_anchor_or_member_accessible",
                 bool(taskbar_cells(s)), cells=taskbar_cells(s))
@@ -352,6 +386,12 @@ def test(s):
                 and target["id"] in accounted_ids(snap),
                 capture=(snap.get("captureStates") or {}).get(target["id"]),
                 visible=snap.get("visibleTasks"))
+        time.sleep(0.4)
+        snap = inventory(s)
+        s.check("scenario_i_preview_restore_keeps_task",
+                target["id"] in (snap.get("eligibleWindows") or [])
+                and target["id"] in accounted_ids(snap),
+                capture=(snap.get("captureStates") or {}).get(target["id"]))
         account(s, "scenario_i_capture", {w["id"] for w in shell_windows(s)})
 
     # Scenario J: rapid launch, focus and close.
@@ -375,78 +415,164 @@ def test(s):
     stop_apps(apps)
 
 
-def stress(s, seed, operations):
-    apps = []
-    launch_named(apps, "kate-a", ["kate", "--startanon", str(ROOT / "README.md")])
-    launch_named(apps, "dolphin-a", ["dolphin", "--new-window", "/home/repo"])
-    wait_shell_count(s, 2)
-    probes = []
+def generate_stress_ops(seed, operations, live_hint=8):
     state = seed
-    log = []
+    ops = []
 
     def nxt():
         nonlocal state
         state = (state * 1664525 + 1013904223) & 0xFFFFFFFF
         return state
 
-    start_frames(s)
     for step in range(operations):
-        live = shell_windows(s)
-        action = nxt() % 8
-        record = {"step": step, "action": action, "live": [w["id"] for w in live]}
+        action = nxt() % 17
+        op = {"step": step, "action": action, "choice": nxt()}
+        if action == 0:
+            op["name"] = "launch"
+        elif action == 1:
+            op["name"] = "activate"
+        elif action == 2:
+            op["name"] = "group"
+        elif action == 3:
+            op["name"] = "expand_collapse"
+        elif action == 4:
+            op["name"] = "composition"
+            op["value"] = COMPOSITIONS[op["choice"] % 3]
+        elif action == 5:
+            op["name"] = "close"
+        elif action == 6:
+            op["name"] = "minimise"
+        elif action == 7:
+            op["name"] = "ungroup"
+        elif action == 8:
+            op["name"] = "activate_and_relayout"
+        elif action == 9:
+            op["name"] = "height"
+            op["value"] = str(HEIGHTS[op["choice"] % 4])
+        elif action == 10:
+            op["name"] = "presentation"
+            op["value"] = LAYOUTS[op["choice"] % 3]
+        elif action == 11:
+            op["name"] = "services"
+            op["value"] = "open" if op["choice"] % 2 else "close"
+        elif action == 12:
+            op["name"] = "restore"
+        elif action == 13:
+            op["name"] = "reorder"
+        elif action == 14:
+            op["name"] = "detach"
+        elif action == 15:
+            op["name"] = "quick"
+            op["value"] = "1" if op["choice"] % 2 else "0"
+        else:
+            op["name"] = "instance"
+        ops.append(op)
+    return ops
+
+
+def apply_stress_op(s, op, probes, extras):
+    live = shell_windows(s)
+    name = op.get("name")
+    choice = int(op.get("choice") or 0)
+    if name == "launch" and len(live) + len(probes) < 8:
+        probe, _wid = s.probe(200 + int(op.get("step") or 0), "--static")
+        probes.append(probe)
+    elif name == "activate" and live:
+        compositor.activate(live[choice % len(live)]["id"])
+    elif name == "group" and len(live) >= 2:
+        a = live[choice % len(live)]["id"]
+        b = live[(choice // 3) % len(live)]["id"]
+        if a != b:
+            s.control("organise", "group", f"{a},{b}")
+    elif name == "expand_collapse":
+        stacks = inventory(s).get("stacks") or []
+        if stacks:
+            s.control("organise", "expand", stacks[0]["id"])
+            s.control("organise", "collapse", stacks[0]["id"])
+    elif name == "composition":
+        s.control("desktop", "composition", op.get("value") or COMPOSITIONS[choice % 3])
+    elif name == "close" and probes:
+        s.drop(probes.pop())
+    elif name == "minimise" and live:
+        compositor.minimize(live[choice % len(live)]["id"])
+    elif name == "ungroup":
+        stacks = inventory(s).get("stacks") or []
+        if stacks:
+            s.control("organise", "ungroup", stacks[0]["id"])
+    elif name == "activate_and_relayout" and live:
+        compositor.activate(live[choice % len(live)]["id"])
+        compositor.place(live[0]["id"], 48, 36, 720 + (choice % 200), 280 + (choice % 120))
+    elif name == "height":
+        s.control("desktop", "height", op.get("value") or str(HEIGHTS[choice % 4]))
+    elif name == "presentation":
+        s.control("desktop", "layout", op.get("value") or LAYOUTS[choice % 3])
+    elif name == "services":
+        s.control("services", op.get("value") or ("open" if choice % 2 else "close"))
+    elif name == "restore" and live:
+        compositor.activate(live[choice % len(live)]["id"])
+    elif name == "reorder" and live:
+        entries = inventory(s).get("organisationEntries") or []
+        if entries:
+            entry = entries[choice % len(entries)]
+            s.control("organise", "move", f"{entry.get('id')},{choice % max(1, len(entries))}")
+    elif name == "detach" and live:
+        stacks = inventory(s).get("stacks") or []
+        if stacks and stacks[0].get("windows"):
+            member = stacks[0]["windows"][choice % len(stacks[0]["windows"])]
+            s.control("organise", "detach", member)
+    elif name == "quick":
+        s.control("tray", "quick", op.get("value") or "0")
+    elif name == "instance" and len(live) < 8:
+        launch_named(extras, f"kate-extra-{op.get('step')}",
+                     ["kate", "--startanon", str(ROOT / "docs/specification.md")])
+        wait_shell_count(s, len(live) + 1, 8)
+
+
+def stress(s, seed, operations, replay=None):
+    apps = []
+    extras = []
+    launch_named(apps, "kate-a", ["kate", "--startanon", str(ROOT / "README.md")])
+    launch_named(apps, "dolphin-a", ["dolphin", "--new-window", "/home/repo"])
+    wait_shell_count(s, 2)
+    probes = []
+    ops = replay if replay is not None else generate_stress_ops(seed, operations)
+    log = []
+    start_frames(s)
+    for op in ops:
+        record = dict(op)
+        record["live"] = [w["id"] for w in shell_windows(s)]
         try:
-            if action == 0 and len(live) + len(probes) < 8:
-                probe, wid = s.probe(200 + step, "--static")
-                probes.append(probe)
-                record["name"] = "launch"
-            elif action == 1 and live:
-                compositor.activate(live[nxt() % len(live)]["id"])
-                record["name"] = "activate"
-            elif action == 2 and len(live) >= 2:
-                a, b = live[nxt() % len(live)]["id"], live[nxt() % len(live)]["id"]
-                if a != b:
-                    s.control("organise", "group", f"{a},{b}")
-                record["name"] = "group"
-            elif action == 3:
-                stacks = inventory(s).get("stacks") or []
-                if stacks:
-                    s.control("organise", "expand", stacks[0]["id"])
-                    s.control("organise", "collapse", stacks[0]["id"])
-                record["name"] = "expand_collapse"
-            elif action == 4:
-                s.control("desktop", "composition", COMPOSITIONS[nxt() % 3])
-                record["name"] = "composition"
-            elif action == 5 and probes:
-                s.drop(probes.pop())
-                record["name"] = "close"
-            elif action == 6 and live:
-                compositor.minimize(live[nxt() % len(live)]["id"])
-                record["name"] = "minimise"
-            elif action == 7:
-                stacks = inventory(s).get("stacks") or []
-                if stacks:
-                    s.control("organise", "ungroup", stacks[0]["id"])
-                record["name"] = "ungroup"
+            apply_stress_op(s, op, probes, extras)
             time.sleep(0.05)
             snap = inventory(s)
             expected = {w["id"] for w in shell_windows(s)}
             record["invariants"] = snap.get("invariants")
             missing = sorted(expected - accounted_ids(snap))
-            if snap.get("invariants") or missing:
-                s.check(f"stress_{seed}_{step}", False, record=record, inventory=snap, missing=missing)
+            stacks = snap.get("stacks") or []
+            lost_stack = any(not stack_still_visible(s, group.get("windows") or []) for group in stacks)
+            if snap.get("invariants") or missing or lost_stack:
+                s.check(f"stress_{seed}_{op.get('step')}", False, record=record, inventory=snap, missing=missing,
+                        lost_stack=lost_stack)
+                Path(os.environ["BLACKSWAN_RUN"], f"m394-stress-{seed}-failure.json").write_text(
+                    json.dumps({"seed": seed, "step": op.get("step"), "log": log + [record],
+                                "inventory": snap, "replay":
+                                f"python3 tests/desktop/m394.py stress --headless --replay "
+                                f"{os.environ['BLACKSWAN_RUN']}/m394-stress-{seed}.json"},
+                               indent=2) + "\n")
                 break
         except Exception as error:
-            s.check(f"stress_{seed}_{step}", False, error=str(error), record=record)
+            s.check(f"stress_{seed}_{op.get('step')}", False, error=str(error), record=record)
             break
         log.append(record)
     else:
-        s.check(f"stress_{seed}_completed", True, operations=operations, seed=seed)
+        s.check(f"stress_{seed}_completed", True, operations=len(ops), seed=seed)
     account(s, f"stress_{seed}_final", {w["id"] for w in shell_windows(s)})
     frames = stop_frames(s).get("frames") or []
     inspect_frames(s, f"stress_{seed}", frames)
     Path(os.environ["BLACKSWAN_RUN"], f"m394-stress-{seed}.json").write_text(json.dumps(log, indent=2) + "\n")
     for probe in list(probes):
         s.drop(probe)
+    stop_apps(extras)
     stop_apps(apps)
 
 
@@ -478,9 +604,19 @@ def matrix(s):
                 if independent:
                     compositor.activate(independent["id"])
                     time.sleep(0.08)
+                probe, wid = s.probe(300 + passed + failed, "--static")
+                wait_for(lambda wid=wid: any(w["id"] == wid for w in shell_windows(s)), 8)
+                launched = inventory(s)
+                launch_ok = (not launched.get("invariants") and stack_still_visible(s, members)
+                             and expected <= accounted_ids(launched))
+                s.drop(probe)
+                wait_for(lambda wid=wid: wid not in {w["id"] for w in shell_windows(s)}, 6)
+                restored = account(s, f"{label}_close", expected)
                 ok = (not snap.get("invariants") and stack_still_visible(s, members)
-                      and expected <= accounted_ids(inventory(s)))
-                s.check(f"{label}_focus_keeps_stack", ok, members=members, inventory=inventory(s))
+                      and expected <= accounted_ids(inventory(s)) and launch_ok
+                      and expected <= accounted_ids(restored))
+                s.check(f"{label}_focus_keeps_stack", ok, members=members, inventory=inventory(s),
+                        launch_ok=launch_ok)
                 if ok:
                     passed += 1
                 else:
@@ -496,7 +632,10 @@ def inner(args):
     try:
         s.start()
         if args.mode == "stress":
-            stress(s, args.seed, args.operations)
+            replay = json.loads(args.replay.read_text()) if args.replay else None
+            seeds = [int(v) for v in args.seeds.split(",") if v.strip()] if args.seeds else [args.seed]
+            for seed in seeds:
+                stress(s, seed, args.operations, replay=replay)
         elif args.mode == "matrix":
             matrix(s)
         else:
@@ -519,7 +658,7 @@ def inner(args):
 
 def session(args):
     name = f"m394-{args.mode}-{args.size}-{time.strftime('%Y%m%d-%H%M%S')}"
-    timeout = "1800" if args.mode == "matrix" else "900"
+    timeout = "3600" if args.mode in ("matrix", "stress") else "900"
     cmd = [sys.executable, str(ROOT / "tools/sandbox.py"), "kwin", "--name", name,
            "--size", args.size, "--env", "KDE_FULL_SESSION=true", "--setup", "src/platform/kwin/setup.sh",
            "--env", "QT_PLUGIN_PATH=/home/repo/build/workloads/monitor/plugins", "--timeout", timeout]
@@ -537,7 +676,9 @@ def main():
     parser.add_argument("--results", type=Path)
     parser.add_argument("--no-build", action="store_true")
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--seeds", default="", help="comma-separated stress seeds")
     parser.add_argument("--operations", type=int, default=200)
+    parser.add_argument("--replay", type=Path, help="replay a recorded stress log")
     parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(sys.argv[1:])
     args.debug = args.no_animations = args.demo = False

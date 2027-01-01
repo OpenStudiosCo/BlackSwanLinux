@@ -1,0 +1,5143 @@
+{
+  "mode": "stress",
+  "size": "1920x1080",
+  "session": "headless",
+  "seed": 1,
+  "operations": 200,
+  "checks": {
+    "stress_1_completed": {
+      "ok": true,
+      "operations": 200,
+      "seed": 1
+    },
+    "stress_1_final_inventory_ok": {
+      "ok": true,
+      "inventory": {
+        "activeWindow": "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+        "captureStates": {
+          "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{36a514a2-bae3-4414-9654-3915f11e9c64}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}": {
+            "content": "stale",
+            "organisationHidden": false,
+            "state": "paused",
+            "visible": true
+          },
+          "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}": {
+            "content": "stale",
+            "organisationHidden": false,
+            "state": "paused",
+            "visible": true
+          },
+          "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          }
+        },
+        "cellDebug": [
+          {
+            "barHeight": 84,
+            "barVisible": true,
+            "barWidth": 542.688,
+            "height": 76,
+            "id": "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 157.60000000000002
+          },
+          {
+            "barHeight": 84,
+            "barVisible": true,
+            "barWidth": 542.688,
+            "height": 76,
+            "id": "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 94
+          },
+          {
+            "barHeight": 84,
+            "barVisible": true,
+            "barWidth": 542.688,
+            "height": 76,
+            "id": "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 94
+          },
+          {
+            "barHeight": 84,
+            "barVisible": true,
+            "barWidth": 542.688,
+            "height": 76,
+            "id": "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 94
+          },
+          {
+            "barHeight": 84,
+            "barVisible": true,
+            "barWidth": 542.688,
+            "height": 76,
+            "id": "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 94
+          },
+          {
+            "barHeight": 84,
+            "barVisible": true,
+            "barWidth": 542.688,
+            "height": 76,
+            "id": "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 94
+          },
+          {
+            "barHeight": 84,
+            "barVisible": true,
+            "barWidth": 542.688,
+            "height": 76,
+            "id": "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 94
+          },
+          {
+            "barHeight": 84,
+            "barVisible": true,
+            "barWidth": 542.688,
+            "height": 76,
+            "id": "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 94
+          },
+          {
+            "barHeight": 84,
+            "barVisible": true,
+            "barWidth": 542.688,
+            "height": 76,
+            "id": "{36a514a2-bae3-4414-9654-3915f11e9c64}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 111
+          }
+        ],
+        "eligibleWindows": [
+          "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}",
+          "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}",
+          "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}",
+          "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}",
+          "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}",
+          "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}",
+          "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+          "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}",
+          "{36a514a2-bae3-4414-9654-3915f11e9c64}"
+        ],
+        "expandedStack": "",
+        "frameSeq": 2395,
+        "hiddenStackMembers": [],
+        "individualTasks": [
+          "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}",
+          "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}",
+          "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}",
+          "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}",
+          "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}",
+          "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}",
+          "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}",
+          "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+          "{36a514a2-bae3-4414-9654-3915f11e9c64}"
+        ],
+        "invariants": [],
+        "layout": "stacked",
+        "layoutGeneration": 71,
+        "logicalTaskCount": 9,
+        "ok": true,
+        "organisationEntries": [
+          {
+            "count": 1,
+            "id": "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}",
+            "stack": false,
+            "windows": [
+              "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}",
+            "stack": false,
+            "windows": [
+              "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}",
+            "stack": false,
+            "windows": [
+              "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}",
+            "stack": false,
+            "windows": [
+              "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}",
+            "stack": false,
+            "windows": [
+              "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}",
+            "stack": false,
+            "windows": [
+              "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}",
+            "stack": false,
+            "windows": [
+              "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+            "stack": false,
+            "windows": [
+              "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{36a514a2-bae3-4414-9654-3915f11e9c64}",
+            "stack": false,
+            "windows": [
+              "{36a514a2-bae3-4414-9654-3915f11e9c64}"
+            ]
+          }
+        ],
+        "overflow": {
+          "active": false,
+          "area": [
+            688.656,
+            10,
+            542.688,
+            84
+          ],
+          "left": false,
+          "max": 0,
+          "right": false,
+          "viewport": 0
+        },
+        "overflowTasks": [],
+        "revision": 41,
+        "stacks": [],
+        "visibleTasks": [
+          "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}",
+          "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}",
+          "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}",
+          "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}",
+          "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}",
+          "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}",
+          "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}",
+          "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+          "{36a514a2-bae3-4414-9654-3915f11e9c64}"
+        ],
+        "windows": [
+          {
+            "active": false,
+            "app_id": "org.kde.dolphin",
+            "application_id": "org.kde.dolphin",
+            "cell": [
+              828.0159912109375,
+              14,
+              157.60000000000002,
+              76
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              48,
+              36,
+              911,
+              351
+            ],
+            "hidden": false,
+            "id": "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 119,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                173,
+                150
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "832,23,150,58",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                760,
+                578
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 4031,
+              "cached": false,
+              "captured": 43,
+              "content": "live",
+              "discarded": 2,
+              "drawn": [
+                832.0159912109375,
+                23.18024149286498,
+                149.60000000000002,
+                57.63951701427004
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 10,
+              "generation": 5,
+              "mode": "limited",
+              "negotiation_ms": 61,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "visible",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 44,
+              "source": [
+                911,
+                351
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 3,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "repo \u2014 Dolphin",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              737.7760009765625,
+              14,
+              94,
+              76
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              218,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 118,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775722043,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "742,18,86,68",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775722332,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 2501,
+              "cached": false,
+              "captured": 168,
+              "content": "live",
+              "discarded": 2,
+              "drawn": [
+                741.9413553072711,
+                18,
+                85.66929133858268,
+                68
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 15,
+              "generation": 5,
+              "mode": "limited",
+              "negotiation_ms": 40,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "recent activity",
+              "refreshes": 1,
+              "refreshing": false,
+              "shown": 161,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 8,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 3,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "README.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              782.89599609375,
+              14,
+              94,
+              76
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              680,
+              238,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                25,
+                30,
+                33
+              ],
+              "icon": true,
+              "label": "stale",
+              "label_rect": [
+                61.96875,
+                57,
+                28.03125,
+                15
+              ],
+              "opacity": 0.6,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": true,
+            "pid": 272,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "787,18,86,68",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "estimated",
+              "age_ms": 26032,
+              "cached": true,
+              "captured": 33,
+              "content": "stale",
+              "discarded": 7,
+              "drawn": [
+                787.0613504244586,
+                18,
+                85.66929133858268,
+                68
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 0,
+              "generation": 15,
+              "mode": "intermittent",
+              "negotiation_ms": 32,
+              "path": "pipewire-dmabuf",
+              "period_ms": 2000,
+              "ready": false,
+              "reason": "minimized",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 27,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 9,
+              "state": "paused",
+              "stream": true,
+              "stream_active": false,
+              "streams": 8,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              692.656005859375,
+              14,
+              94,
+              76
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              218,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 362,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775716075,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "697,18,86,68",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775716354,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 3168,
+              "cached": false,
+              "captured": 116,
+              "content": "live",
+              "discarded": 3,
+              "drawn": [
+                696.8213601900836,
+                18,
+                85.66929133858268,
+                68
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 15,
+              "generation": 7,
+              "mode": "limited",
+              "negotiation_ms": 31,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "recent activity",
+              "refreshes": 3,
+              "refreshing": false,
+              "shown": 119,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 2,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 4,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              903.6640014648438,
+              14,
+              94,
+              76
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              720,
+              257,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                25,
+                30,
+                33
+              ],
+              "icon": true,
+              "label": "stale",
+              "label_rect": [
+                61.96875,
+                57,
+                28.03125,
+                15
+              ],
+              "opacity": 0.6,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": true,
+            "pid": 494,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "908,18,86,68",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "estimated",
+              "age_ms": 7902,
+              "cached": true,
+              "captured": 28,
+              "content": "stale",
+              "discarded": 3,
+              "drawn": [
+                907.8293557955524,
+                18,
+                85.66929133858268,
+                68
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 0,
+              "generation": 7,
+              "mode": "intermittent",
+              "negotiation_ms": 32,
+              "path": "pipewire-dmabuf",
+              "period_ms": 2000,
+              "ready": false,
+              "reason": "minimized",
+              "refreshes": 1,
+              "refreshing": false,
+              "shown": 20,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 7,
+              "state": "paused",
+              "stream": true,
+              "stream_active": false,
+              "streams": 4,
+              "wakeup_ms": 28
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              948.7839965820312,
+              14,
+              94,
+              76
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              234,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 611,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "953,18,86,68",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 328,
+              "cached": false,
+              "captured": 227,
+              "content": "live",
+              "discarded": 4,
+              "drawn": [
+                952.9493509127399,
+                18,
+                85.66929133858268,
+                68
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 10,
+              "generation": 9,
+              "mode": "limited",
+              "negotiation_ms": 59,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "visible",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 230,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 5,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": true,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              1039.0240478515625,
+              14,
+              94,
+              76
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              202,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+            "look": {
+              "accent": true,
+              "active": true,
+              "badge": false,
+              "border": [
+                255,
+                121,
+                103
+              ],
+              "color": [
+                32,
+                36,
+                39
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 702,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775725394,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "1045,18,82,65",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775725689,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 33,
+              "cached": false,
+              "captured": 120,
+              "content": "live",
+              "discarded": 1,
+              "drawn": [
+                1045.0791659617987,
+                18,
+                81.88976377952756,
+                65
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 3,
+              "mode": "limited",
+              "negotiation_ms": 31,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "focused",
+              "refreshes": 1,
+              "refreshing": false,
+              "shown": 113,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 8,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 2,
+              "wakeup_ms": 15
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              993.9039916992188,
+              14,
+              94,
+              76
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              202,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 878,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775716381,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "998,18,86,68",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775716653,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 3832,
+              "cached": false,
+              "captured": 45,
+              "content": "live",
+              "discarded": 5,
+              "drawn": [
+                998.0693460299274,
+                18,
+                85.66929133858268,
+                68
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 15,
+              "generation": 11,
+              "mode": "limited",
+              "negotiation_ms": 24,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "recent activity",
+              "refreshes": 1,
+              "refreshing": false,
+              "shown": 45,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 1,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 6,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "com.openstudiosco.blackswan.shell",
+            "application_id": "com.openstudiosco.blackswan.shell",
+            "cell": [
+              1116.343994140625,
+              14,
+              111,
+              76
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              680,
+              237,
+              920,
+              608
+            ],
+            "hidden": false,
+            "id": "{36a514a2-bae3-4414-9654-3915f11e9c64}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 89,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                640,
+                420
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "1120,18,103,68",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                920,
+                608
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 368,
+              "cached": false,
+              "captured": 14,
+              "content": "live",
+              "discarded": 0,
+              "drawn": [
+                1120.3966257195723,
+                18,
+                102.89473684210526,
+                68
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 15,
+              "generation": 1,
+              "mode": "limited",
+              "negotiation_ms": 41,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "recent activity",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 14,
+              "source": [
+                920,
+                608
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "Services",
+            "workspace": 0
+          }
+        ]
+      }
+    },
+    "stress_1_final_invariants": {
+      "ok": true,
+      "errors": []
+    },
+    "stress_1_final_eligible_match_shell": {
+      "ok": true,
+      "eligible": [
+        "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}",
+        "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+        "{36a514a2-bae3-4414-9654-3915f11e9c64}",
+        "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}",
+        "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}",
+        "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}",
+        "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}",
+        "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}",
+        "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}"
+      ],
+      "shell": [
+        "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}",
+        "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+        "{36a514a2-bae3-4414-9654-3915f11e9c64}",
+        "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}",
+        "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}",
+        "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}",
+        "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}",
+        "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}",
+        "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}"
+      ]
+    },
+    "stress_1_final_compositor_windows_remain": {
+      "ok": true,
+      "missing_from_compositor": []
+    },
+    "stress_1_final_eligible_accounted": {
+      "ok": true,
+      "missing": [],
+      "accounted": [
+        "{06204571-f6aa-4294-bf29-6d2ed32f1a5e}",
+        "{2c107eef-97bf-4fc0-b803-4c45b6cdc9db}",
+        "{36a514a2-bae3-4414-9654-3915f11e9c64}",
+        "{3bcb14dc-05ef-401f-b67c-a1e54e1e96dd}",
+        "{a65a504b-bf52-4c4c-ba19-97b4e8cfb4c2}",
+        "{b0495bf3-aff4-4ed5-a70a-0736d2121cfc}",
+        "{ccd29e17-a3c7-4e54-ac0e-20edc5638f6b}",
+        "{e54a21bd-fb21-4ec2-bc8b-a37ff0c12d59}",
+        "{ec23ae11-c4a4-473c-9d10-f9595d36eb1c}"
+      ]
+    },
+    "stress_1_final_no_stale_eligible_ids": {
+      "ok": true,
+      "extra": []
+    },
+    "stress_1_no_invalid_frames": {
+      "ok": true,
+      "invalid": [],
+      "frames": 1200
+    },
+    "stress_1_frame_log_recorded": {
+      "ok": true,
+      "frames": 1200
+    },
+    "stress_2_completed": {
+      "ok": true,
+      "operations": 200,
+      "seed": 2
+    },
+    "stress_2_final_inventory_ok": {
+      "ok": true,
+      "inventory": {
+        "activeWindow": "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}",
+        "captureStates": {
+          "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}": {
+            "content": "intermittent",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{743373cb-c371-4570-90d5-fc2b0ff25995}": {
+            "content": "cached",
+            "organisationHidden": true,
+            "state": "cached",
+            "visible": false
+          },
+          "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{d012e3f2-4587-48a0-99fc-93edbe395109}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{e21f3736-2268-479b-b3b0-b5c10b1792d9}": {
+            "content": "stale",
+            "organisationHidden": false,
+            "state": "paused",
+            "visible": true
+          },
+          "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          }
+        },
+        "cellDebug": [
+          {
+            "barHeight": 60,
+            "barVisible": true,
+            "barWidth": 507,
+            "height": 52,
+            "id": "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 96
+          },
+          {
+            "barHeight": 60,
+            "barVisible": true,
+            "barWidth": 507,
+            "height": 52,
+            "id": "{e21f3736-2268-479b-b3b0-b5c10b1792d9}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 63
+          },
+          {
+            "barHeight": 60,
+            "barVisible": true,
+            "barWidth": 507,
+            "height": 52,
+            "id": "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 63
+          },
+          {
+            "barHeight": 60,
+            "barVisible": true,
+            "barWidth": 507,
+            "height": 52,
+            "id": "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 63
+          },
+          {
+            "barHeight": 60,
+            "barVisible": true,
+            "barWidth": 507,
+            "height": 52,
+            "id": "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 63
+          },
+          {
+            "barHeight": 60,
+            "barVisible": true,
+            "barWidth": 507,
+            "height": 52,
+            "id": "{d012e3f2-4587-48a0-99fc-93edbe395109}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 63
+          },
+          {
+            "barHeight": 60,
+            "barVisible": true,
+            "barWidth": 507,
+            "height": 52,
+            "id": "{743373cb-c371-4570-90d5-fc2b0ff25995}",
+            "isWindow": true,
+            "organisationHidden": true,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": false,
+            "width": 63
+          },
+          {
+            "barHeight": 60,
+            "barVisible": true,
+            "barWidth": 507,
+            "height": 52,
+            "id": "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 63
+          }
+        ],
+        "eligibleWindows": [
+          "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}",
+          "{e21f3736-2268-479b-b3b0-b5c10b1792d9}",
+          "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}",
+          "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}",
+          "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}",
+          "{d012e3f2-4587-48a0-99fc-93edbe395109}",
+          "{743373cb-c371-4570-90d5-fc2b0ff25995}",
+          "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}"
+        ],
+        "expandedStack": "",
+        "frameSeq": 2261,
+        "hiddenStackMembers": [
+          "{743373cb-c371-4570-90d5-fc2b0ff25995}"
+        ],
+        "individualTasks": [
+          "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}",
+          "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}",
+          "{d012e3f2-4587-48a0-99fc-93edbe395109}",
+          "{e21f3736-2268-479b-b3b0-b5c10b1792d9}",
+          "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}",
+          "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}"
+        ],
+        "invariants": [],
+        "layout": "flat",
+        "layoutGeneration": 132,
+        "logicalTaskCount": 7,
+        "ok": true,
+        "organisationEntries": [
+          {
+            "count": 1,
+            "id": "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}",
+            "stack": false,
+            "windows": [
+              "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}",
+            "stack": false,
+            "windows": [
+              "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{d012e3f2-4587-48a0-99fc-93edbe395109}",
+            "stack": false,
+            "windows": [
+              "{d012e3f2-4587-48a0-99fc-93edbe395109}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{e21f3736-2268-479b-b3b0-b5c10b1792d9}",
+            "stack": false,
+            "windows": [
+              "{e21f3736-2268-479b-b3b0-b5c10b1792d9}"
+            ]
+          },
+          {
+            "count": 2,
+            "id": "stack:20",
+            "stack": true,
+            "windows": [
+              "{743373cb-c371-4570-90d5-fc2b0ff25995}",
+              "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}",
+            "stack": false,
+            "windows": [
+              "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}",
+            "stack": false,
+            "windows": [
+              "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}"
+            ]
+          }
+        ],
+        "overflow": {
+          "active": false,
+          "area": [
+            622.5,
+            10,
+            507,
+            60
+          ],
+          "left": false,
+          "max": 0,
+          "right": false,
+          "viewport": 0
+        },
+        "overflowTasks": [],
+        "revision": 87,
+        "stacks": [
+          {
+            "count": 2,
+            "id": "stack:20",
+            "windows": [
+              "{743373cb-c371-4570-90d5-fc2b0ff25995}",
+              "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}"
+            ]
+          }
+        ],
+        "visibleTasks": [
+          "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}",
+          "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}",
+          "{d012e3f2-4587-48a0-99fc-93edbe395109}",
+          "{e21f3736-2268-479b-b3b0-b5c10b1792d9}",
+          "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}",
+          "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}",
+          "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}"
+        ],
+        "windows": [
+          {
+            "active": false,
+            "app_id": "org.kde.dolphin",
+            "application_id": "org.kde.dolphin",
+            "cell": [
+              627,
+              14,
+              96,
+              52
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "flat",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              48,
+              36,
+              838,
+              358
+            ],
+            "hidden": false,
+            "id": "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                25,
+                30,
+                33
+              ],
+              "icon": true,
+              "label": "periodic",
+              "label_rect": [
+                47.703125,
+                33,
+                44.296875,
+                15
+              ],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": true,
+            "pid": 1023,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775758679,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                173,
+                150
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "631,21,88,38",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775758953,
+              "target": [
+                818,
+                378
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "estimated",
+              "age_ms": 2373,
+              "cached": true,
+              "captured": 64,
+              "content": "intermittent",
+              "discarded": 3,
+              "drawn": [
+                631,
+                21.202863961813843,
+                88,
+                37.59427207637231
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 0,
+              "generation": 7,
+              "mode": "intermittent",
+              "negotiation_ms": 35,
+              "path": "pipewire-dmabuf",
+              "period_ms": 2000,
+              "ready": false,
+              "reason": "minimized",
+              "refreshes": 6,
+              "refreshing": false,
+              "shown": 57,
+              "source": [
+                838,
+                358
+              ],
+              "stale_refreshes": 4,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 4,
+              "wakeup_ms": 41
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "repo \u2014 Dolphin",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              861,
+              14,
+              63,
+              52
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "flat",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              234,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{e21f3736-2268-479b-b3b0-b5c10b1792d9}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                25,
+                30,
+                33
+              ],
+              "icon": true,
+              "label": "stale",
+              "label_rect": [
+                30.96875,
+                33,
+                28.03125,
+                15
+              ],
+              "opacity": 0.6,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": true,
+            "pid": 1022,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775751072,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "865,18,55,44",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775751223,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "estimated",
+              "age_ms": 4690,
+              "cached": true,
+              "captured": 81,
+              "content": "stale",
+              "discarded": 5,
+              "drawn": [
+                865,
+                18.171875,
+                55,
+                43.65625
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 0,
+              "generation": 11,
+              "mode": "intermittent",
+              "negotiation_ms": 34,
+              "path": "pipewire-dmabuf",
+              "period_ms": 2000,
+              "ready": false,
+              "reason": "minimized",
+              "refreshes": 7,
+              "refreshing": false,
+              "shown": 78,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 2,
+              "state": "paused",
+              "stream": true,
+              "stream_active": false,
+              "streams": 6,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "README.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": true,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              928,
+              14,
+              63,
+              52
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "flat",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              760,
+              334,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}",
+            "look": {
+              "accent": true,
+              "active": true,
+              "badge": false,
+              "border": [
+                255,
+                121,
+                103
+              ],
+              "color": [
+                32,
+                36,
+                39
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 1175,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "934,18,52,41",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                507.99999999999994
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 6,
+              "cached": false,
+              "captured": 308,
+              "content": "live",
+              "discarded": 6,
+              "drawn": [
+                933.6732283464567,
+                18,
+                51.65354330708661,
+                41
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 13,
+              "mode": "limited",
+              "negotiation_ms": 35,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 314,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 7,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "stack:20",
+            "stack_anchor": true,
+            "stack_count": 2,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              727,
+              14,
+              63,
+              52
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "flat",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              680,
+              254,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 1278,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775742863,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "731,18,55,44",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775743153,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 15072,
+              "cached": false,
+              "captured": 92,
+              "content": "live",
+              "discarded": 1,
+              "drawn": [
+                731,
+                18.171875,
+                55,
+                43.65625
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 10,
+              "generation": 3,
+              "mode": "limited",
+              "negotiation_ms": 32,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "visible",
+              "refreshes": 2,
+              "refreshing": false,
+              "shown": 92,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 2,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 2,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              995,
+              14,
+              63,
+              52
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "flat",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              760,
+              347,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 1454,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "999,18,55,44",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                507.99999999999994
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 2771,
+              "cached": false,
+              "captured": 38,
+              "content": "live",
+              "discarded": 6,
+              "drawn": [
+                999,
+                18.171875,
+                55,
+                43.65625
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 10,
+              "generation": 13,
+              "mode": "limited",
+              "negotiation_ms": 73,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "visible",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 43,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 7,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              794,
+              14,
+              63,
+              52
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "flat",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              800,
+              368,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{d012e3f2-4587-48a0-99fc-93edbe395109}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 1572,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "798,18,55,44",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 10672,
+              "cached": false,
+              "captured": 18,
+              "content": "live",
+              "discarded": 1,
+              "drawn": [
+                798,
+                18.171875,
+                55,
+                43.65625
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 10,
+              "generation": 3,
+              "mode": "limited",
+              "negotiation_ms": 16,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "visible",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 21,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 2,
+              "wakeup_ms": 59
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "flat",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              246,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{743373cb-c371-4570-90d5-fc2b0ff25995}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                25,
+                30,
+                33
+              ],
+              "icon": false,
+              "label": "",
+              "label_rect": [],
+              "opacity": 0.6,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": true,
+            "pid": 1682,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775759724,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "0,0,0,0",
+              "publishes": false,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775760003,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "estimated",
+              "age_ms": 2304,
+              "cached": true,
+              "captured": 177,
+              "content": "cached",
+              "discarded": 6,
+              "drawn": [
+                1253.142822265625,
+                18.171875,
+                55,
+                43.65625
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 0,
+              "generation": 12,
+              "mode": "cached",
+              "negotiation_ms": 30,
+              "path": "cached",
+              "period_ms": 0,
+              "ready": false,
+              "reason": "preview off screen",
+              "refreshes": 1,
+              "refreshing": false,
+              "shown": 182,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 2,
+              "state": "cached",
+              "stream": false,
+              "stream_active": false,
+              "streams": 6,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "stack:20",
+            "stack_anchor": false,
+            "stack_count": 2,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              1062,
+              14,
+              63,
+              52
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "flat",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              218,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 1823,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "1066,18,55,44",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 2770,
+              "cached": false,
+              "captured": 11,
+              "content": "live",
+              "discarded": 5,
+              "drawn": [
+                1066,
+                18.171875,
+                55,
+                43.65625
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 10,
+              "generation": 11,
+              "mode": "limited",
+              "negotiation_ms": 49,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "visible",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 15,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 6,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          }
+        ]
+      }
+    },
+    "stress_2_final_invariants": {
+      "ok": true,
+      "errors": []
+    },
+    "stress_2_final_eligible_match_shell": {
+      "ok": true,
+      "eligible": [
+        "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}",
+        "{743373cb-c371-4570-90d5-fc2b0ff25995}",
+        "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}",
+        "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}",
+        "{d012e3f2-4587-48a0-99fc-93edbe395109}",
+        "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}",
+        "{e21f3736-2268-479b-b3b0-b5c10b1792d9}",
+        "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}"
+      ],
+      "shell": [
+        "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}",
+        "{743373cb-c371-4570-90d5-fc2b0ff25995}",
+        "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}",
+        "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}",
+        "{d012e3f2-4587-48a0-99fc-93edbe395109}",
+        "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}",
+        "{e21f3736-2268-479b-b3b0-b5c10b1792d9}",
+        "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}"
+      ]
+    },
+    "stress_2_final_compositor_windows_remain": {
+      "ok": true,
+      "missing_from_compositor": []
+    },
+    "stress_2_final_eligible_accounted": {
+      "ok": true,
+      "missing": [],
+      "accounted": [
+        "{23e0140f-0f8d-4f44-8374-c8c02e7dd15d}",
+        "{743373cb-c371-4570-90d5-fc2b0ff25995}",
+        "{a2b3e537-ca22-4fe2-a1f2-7e34a2275928}",
+        "{b08619c3-017d-4b18-ae0b-f0be12c38d3d}",
+        "{d012e3f2-4587-48a0-99fc-93edbe395109}",
+        "{d7def44f-1546-4609-a8bb-ce89cbd3f3e2}",
+        "{e21f3736-2268-479b-b3b0-b5c10b1792d9}",
+        "{e5f54f0c-21f4-4b7a-85ba-0250cd482f97}"
+      ]
+    },
+    "stress_2_final_no_stale_eligible_ids": {
+      "ok": true,
+      "extra": []
+    },
+    "stress_2_no_invalid_frames": {
+      "ok": true,
+      "invalid": [],
+      "frames": 1200
+    },
+    "stress_2_frame_log_recorded": {
+      "ok": true,
+      "frames": 1200
+    },
+    "stress_3_completed": {
+      "ok": true,
+      "operations": 200,
+      "seed": 3
+    },
+    "stress_3_final_inventory_ok": {
+      "ok": true,
+      "inventory": {
+        "activeWindow": "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+        "captureStates": {
+          "{06d9c967-5095-44e0-83de-9e193e11e0ac}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{30b83d84-7dd5-4a2f-b662-957a8797300b}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{560dbb6e-4899-4afa-91a7-f812cce48a4e}": {
+            "content": "stale",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{597975d4-065c-4a4a-8202-8e10e9efac6b}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          },
+          "{d5710fd9-a131-46fc-a1f6-d62270f76d09}": {
+            "content": "intermittent",
+            "organisationHidden": false,
+            "state": "paused",
+            "visible": true
+          },
+          "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}": {
+            "content": "live",
+            "organisationHidden": false,
+            "state": "streaming",
+            "visible": true
+          }
+        },
+        "cellDebug": [
+          {
+            "barHeight": 148,
+            "barVisible": true,
+            "barWidth": 977.0240000000002,
+            "height": 140,
+            "id": "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 298.40000000000003
+          },
+          {
+            "barHeight": 148,
+            "barVisible": true,
+            "barWidth": 977.0240000000002,
+            "height": 140,
+            "id": "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 174
+          },
+          {
+            "barHeight": 148,
+            "barVisible": true,
+            "barWidth": 977.0240000000002,
+            "height": 140,
+            "id": "{06d9c967-5095-44e0-83de-9e193e11e0ac}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 174
+          },
+          {
+            "barHeight": 148,
+            "barVisible": true,
+            "barWidth": 977.0240000000002,
+            "height": 140,
+            "id": "{597975d4-065c-4a4a-8202-8e10e9efac6b}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 174
+          },
+          {
+            "barHeight": 148,
+            "barVisible": true,
+            "barWidth": 977.0240000000002,
+            "height": 140,
+            "id": "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 174
+          },
+          {
+            "barHeight": 148,
+            "barVisible": true,
+            "barWidth": 977.0240000000002,
+            "height": 140,
+            "id": "{30b83d84-7dd5-4a2f-b662-957a8797300b}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 174
+          },
+          {
+            "barHeight": 148,
+            "barVisible": true,
+            "barWidth": 977.0240000000002,
+            "height": 140,
+            "id": "{560dbb6e-4899-4afa-91a7-f812cce48a4e}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 174
+          },
+          {
+            "barHeight": 148,
+            "barVisible": true,
+            "barWidth": 977.0240000000002,
+            "height": 140,
+            "id": "{d5710fd9-a131-46fc-a1f6-d62270f76d09}",
+            "isWindow": true,
+            "organisationHidden": false,
+            "parentVisible": true,
+            "representation": "preview",
+            "visible": true,
+            "width": 174
+          }
+        ],
+        "eligibleWindows": [
+          "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}",
+          "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+          "{06d9c967-5095-44e0-83de-9e193e11e0ac}",
+          "{597975d4-065c-4a4a-8202-8e10e9efac6b}",
+          "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}",
+          "{30b83d84-7dd5-4a2f-b662-957a8797300b}",
+          "{560dbb6e-4899-4afa-91a7-f812cce48a4e}",
+          "{d5710fd9-a131-46fc-a1f6-d62270f76d09}"
+        ],
+        "expandedStack": "",
+        "frameSeq": 1911,
+        "hiddenStackMembers": [],
+        "individualTasks": [
+          "{06d9c967-5095-44e0-83de-9e193e11e0ac}",
+          "{597975d4-065c-4a4a-8202-8e10e9efac6b}",
+          "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+          "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}",
+          "{30b83d84-7dd5-4a2f-b662-957a8797300b}",
+          "{560dbb6e-4899-4afa-91a7-f812cce48a4e}",
+          "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}",
+          "{d5710fd9-a131-46fc-a1f6-d62270f76d09}"
+        ],
+        "invariants": [],
+        "layout": "stacked",
+        "layoutGeneration": 177,
+        "logicalTaskCount": 8,
+        "ok": true,
+        "organisationEntries": [
+          {
+            "count": 1,
+            "id": "{06d9c967-5095-44e0-83de-9e193e11e0ac}",
+            "stack": false,
+            "windows": [
+              "{06d9c967-5095-44e0-83de-9e193e11e0ac}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{597975d4-065c-4a4a-8202-8e10e9efac6b}",
+            "stack": false,
+            "windows": [
+              "{597975d4-065c-4a4a-8202-8e10e9efac6b}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+            "stack": false,
+            "windows": [
+              "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}",
+            "stack": false,
+            "windows": [
+              "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{30b83d84-7dd5-4a2f-b662-957a8797300b}",
+            "stack": false,
+            "windows": [
+              "{30b83d84-7dd5-4a2f-b662-957a8797300b}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{560dbb6e-4899-4afa-91a7-f812cce48a4e}",
+            "stack": false,
+            "windows": [
+              "{560dbb6e-4899-4afa-91a7-f812cce48a4e}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}",
+            "stack": false,
+            "windows": [
+              "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}"
+            ]
+          },
+          {
+            "count": 1,
+            "id": "{d5710fd9-a131-46fc-a1f6-d62270f76d09}",
+            "stack": false,
+            "windows": [
+              "{d5710fd9-a131-46fc-a1f6-d62270f76d09}"
+            ]
+          }
+        ],
+        "overflow": {
+          "active": false,
+          "area": [
+            446.48799999999994,
+            10,
+            977.0240000000002,
+            148
+          ],
+          "left": false,
+          "max": 0,
+          "right": false,
+          "viewport": 0
+        },
+        "overflowTasks": [],
+        "revision": 125,
+        "stacks": [],
+        "visibleTasks": [
+          "{06d9c967-5095-44e0-83de-9e193e11e0ac}",
+          "{597975d4-065c-4a4a-8202-8e10e9efac6b}",
+          "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+          "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}",
+          "{30b83d84-7dd5-4a2f-b662-957a8797300b}",
+          "{560dbb6e-4899-4afa-91a7-f812cce48a4e}",
+          "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}",
+          "{d5710fd9-a131-46fc-a1f6-d62270f76d09}"
+        ],
+        "windows": [
+          {
+            "active": false,
+            "app_id": "org.kde.dolphin",
+            "application_id": "org.kde.dolphin",
+            "cell": [
+              1077.907958984375,
+              14,
+              298.40000000000003,
+              140
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              48,
+              36,
+              877,
+              317
+            ],
+            "hidden": false,
+            "id": "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 1969,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                173,
+                150
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "1082,32,290,105",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                838,
+                358
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 1506,
+              "cached": false,
+              "captured": 41,
+              "content": "live",
+              "discarded": 4,
+              "drawn": [
+                1081.907958984375,
+                31.516077537058145,
+                290.40000000000003,
+                104.96784492588371
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 10,
+              "generation": 9,
+              "mode": "limited",
+              "negotiation_ms": 64,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "visible",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 47,
+              "source": [
+                877,
+                317
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 5,
+              "wakeup_ms": 96
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "repo \u2014 Dolphin",
+            "workspace": 0
+          },
+          {
+            "active": true,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              645.8679809570312,
+              14,
+              174,
+              140
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              246,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+            "look": {
+              "accent": true,
+              "active": true,
+              "badge": false,
+              "border": [
+                255,
+                121,
+                103
+              ],
+              "color": [
+                32,
+                36,
+                39
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 1968,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "652,18,163,129",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 6,
+              "cached": false,
+              "captured": 286,
+              "content": "live",
+              "discarded": 1,
+              "drawn": [
+                651.6081384373463,
+                18,
+                162.51968503937007,
+                129
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 3,
+              "mode": "limited",
+              "negotiation_ms": 82,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "focused",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 287,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 2,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "README.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              450.9880065917969,
+              14,
+              174,
+              140
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              680,
+              267,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{06d9c967-5095-44e0-83de-9e193e11e0ac}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 2089,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "455,18,166,132",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                507.99999999999994
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 2404,
+              "cached": false,
+              "captured": 17,
+              "content": "live",
+              "discarded": 0,
+              "drawn": [
+                454.9880065917969,
+                18.11874999999999,
+                166,
+                131.76250000000002
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 10,
+              "generation": 1,
+              "mode": "limited",
+              "negotiation_ms": 303,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "visible",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 21,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": 96
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              548.427978515625,
+              14,
+              174,
+              140
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              720,
+              288,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{597975d4-065c-4a4a-8202-8e10e9efac6b}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 2189,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775796043,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "552,18,166,132",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775796328,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 73,
+              "cached": false,
+              "captured": 104,
+              "content": "live",
+              "discarded": 0,
+              "drawn": [
+                552.427978515625,
+                18.11874999999999,
+                166,
+                131.76250000000002
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 15,
+              "generation": 1,
+              "mode": "limited",
+              "negotiation_ms": 413,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "recent activity",
+              "refreshes": 1,
+              "refreshing": false,
+              "shown": 103,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 2,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              785.5880126953125,
+              14,
+              174,
+              140
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              202,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 2284,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 0,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "790,18,166,132",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 0,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 3738,
+              "cached": false,
+              "captured": 21,
+              "content": "live",
+              "discarded": 0,
+              "drawn": [
+                789.5880126953125,
+                18.11874999999999,
+                166,
+                131.76250000000002
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 15,
+              "generation": 1,
+              "mode": "limited",
+              "negotiation_ms": 275,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "recent activity",
+              "refreshes": 0,
+              "refreshing": false,
+              "shown": 26,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 0,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              883.0280151367188,
+              14,
+              174,
+              140
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              640,
+              202,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{30b83d84-7dd5-4a2f-b662-957a8797300b}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                53,
+                59,
+                62
+              ],
+              "icon": true,
+              "label": "",
+              "label_rect": [],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": false,
+            "pid": 2384,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775793818,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "887,18,166,132",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775794116,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "measured",
+              "age_ms": 506,
+              "cached": false,
+              "captured": 80,
+              "content": "live",
+              "discarded": 0,
+              "drawn": [
+                887.0280151367188,
+                18.11874999999999,
+                166,
+                131.76250000000002
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 30,
+              "generation": 1,
+              "mode": "limited",
+              "negotiation_ms": 82,
+              "path": "pipewire-dmabuf",
+              "period_ms": 0,
+              "ready": true,
+              "reason": "focused",
+              "refreshes": 1,
+              "refreshing": false,
+              "shown": 80,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 2,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              980.468017578125,
+              14,
+              174,
+              140
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              680,
+              221,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{560dbb6e-4899-4afa-91a7-f812cce48a4e}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                25,
+                30,
+                33
+              ],
+              "icon": true,
+              "label": "stale",
+              "label_rect": [
+                141.96875,
+                121,
+                28.03125,
+                15
+              ],
+              "opacity": 0.6,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": true,
+            "pid": 2462,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775793961,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "984,18,166,132",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775794254,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "estimated",
+              "age_ms": 3806,
+              "cached": true,
+              "captured": 60,
+              "content": "stale",
+              "discarded": 0,
+              "drawn": [
+                984.468017578125,
+                18.11874999999999,
+                166,
+                131.76250000000002
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 0,
+              "generation": 1,
+              "mode": "intermittent",
+              "negotiation_ms": 363,
+              "path": "pipewire-shm",
+              "period_ms": 2000,
+              "ready": false,
+              "reason": "minimized",
+              "refreshes": 1,
+              "refreshing": false,
+              "shown": 61,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 1,
+              "state": "streaming",
+              "stream": true,
+              "stream_active": true,
+              "streams": 1,
+              "wakeup_ms": -1
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          },
+          {
+            "active": false,
+            "app_id": "org.kde.kate",
+            "application_id": "org.kde.kate",
+            "cell": [
+              1245.011962890625,
+              14,
+              174,
+              140
+            ],
+            "controls": {
+              "add": [],
+              "can_new": true,
+              "close": [],
+              "coarse": false,
+              "focused": false,
+              "hover_effects": true,
+              "layout": "stacked",
+              "menu": [],
+              "more": [],
+              "shown": false,
+              "yaw": 0
+            },
+            "elsewhere": false,
+            "flyout": false,
+            "fullscreen": false,
+            "geometry": [
+              720,
+              240,
+              640,
+              508
+            ],
+            "hidden": false,
+            "id": "{d5710fd9-a131-46fc-a1f6-d62270f76d09}",
+            "look": {
+              "accent": false,
+              "active": false,
+              "badge": false,
+              "border": [
+                75,
+                77,
+                78
+              ],
+              "color": [
+                25,
+                30,
+                33
+              ],
+              "icon": true,
+              "label": "periodic",
+              "label_rect": [
+                125.703125,
+                121,
+                44.296875,
+                15
+              ],
+              "opacity": 1,
+              "placeholder": "",
+              "placeholder_rect": []
+            },
+            "maximized": false,
+            "minimized": true,
+            "pid": 2584,
+            "presentation": {
+              "accepted": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "busy": false,
+              "choice": "default",
+              "fallback": false,
+              "frame": [
+                0,
+                0
+              ],
+              "hidden_at": 1798775797485,
+              "in_flight": false,
+              "known": true,
+              "max": [
+                0,
+                0
+              ],
+              "min": [
+                296,
+                286
+              ],
+              "mode": "scale",
+              "original": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "published": "1249,18,166,132",
+              "publishes": true,
+              "reason": "default",
+              "reflowed": false,
+              "refresh": "",
+              "refresh_ms": -1,
+              "requested": [
+                0,
+                0
+              ],
+              "resizable": true,
+              "restore_ms": 0,
+              "restored": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "scale": 1,
+              "settle_ms": 0,
+              "shown_at": 1798775797778,
+              "target": [
+                640,
+                508
+              ],
+              "wake": false
+            },
+            "preview": {
+              "age_kind": "estimated",
+              "age_ms": 3073,
+              "cached": true,
+              "captured": 108,
+              "content": "intermittent",
+              "discarded": 0,
+              "drawn": [
+                1249.011962890625,
+                18.11874999999999,
+                166,
+                131.76250000000002
+              ],
+              "eligible": true,
+              "failures": 0,
+              "fps": 0,
+              "generation": 1,
+              "mode": "intermittent",
+              "negotiation_ms": 259,
+              "path": "pipewire-dmabuf",
+              "period_ms": 2000,
+              "ready": false,
+              "reason": "minimized",
+              "refreshes": 3,
+              "refreshing": false,
+              "shown": 108,
+              "source": [
+                640,
+                508
+              ],
+              "stale_refreshes": 1,
+              "state": "paused",
+              "stream": true,
+              "stream_active": false,
+              "streams": 1,
+              "wakeup_ms": 17
+            },
+            "representation": "preview",
+            "stack": "",
+            "stack_anchor": false,
+            "stack_count": 0,
+            "title": "specification.md \u2014 Kate",
+            "workspace": 0
+          }
+        ]
+      }
+    },
+    "stress_3_final_invariants": {
+      "ok": true,
+      "errors": []
+    },
+    "stress_3_final_eligible_match_shell": {
+      "ok": true,
+      "eligible": [
+        "{06d9c967-5095-44e0-83de-9e193e11e0ac}",
+        "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}",
+        "{30b83d84-7dd5-4a2f-b662-957a8797300b}",
+        "{560dbb6e-4899-4afa-91a7-f812cce48a4e}",
+        "{597975d4-065c-4a4a-8202-8e10e9efac6b}",
+        "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+        "{d5710fd9-a131-46fc-a1f6-d62270f76d09}",
+        "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}"
+      ],
+      "shell": [
+        "{06d9c967-5095-44e0-83de-9e193e11e0ac}",
+        "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}",
+        "{30b83d84-7dd5-4a2f-b662-957a8797300b}",
+        "{560dbb6e-4899-4afa-91a7-f812cce48a4e}",
+        "{597975d4-065c-4a4a-8202-8e10e9efac6b}",
+        "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+        "{d5710fd9-a131-46fc-a1f6-d62270f76d09}",
+        "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}"
+      ]
+    },
+    "stress_3_final_compositor_windows_remain": {
+      "ok": true,
+      "missing_from_compositor": []
+    },
+    "stress_3_final_eligible_accounted": {
+      "ok": true,
+      "missing": [],
+      "accounted": [
+        "{06d9c967-5095-44e0-83de-9e193e11e0ac}",
+        "{0a98dd64-bac3-4587-bab5-6c2fcb79c4cf}",
+        "{30b83d84-7dd5-4a2f-b662-957a8797300b}",
+        "{560dbb6e-4899-4afa-91a7-f812cce48a4e}",
+        "{597975d4-065c-4a4a-8202-8e10e9efac6b}",
+        "{7b4d1747-2b34-4b42-8b5d-27dacace3d80}",
+        "{d5710fd9-a131-46fc-a1f6-d62270f76d09}",
+        "{d7c8db88-edc0-4a8e-b6c0-430f1371de32}"
+      ]
+    },
+    "stress_3_final_no_stale_eligible_ids": {
+      "ok": true,
+      "extra": []
+    },
+    "stress_3_no_invalid_frames": {
+      "ok": true,
+      "invalid": [],
+      "frames": 1200
+    },
+    "stress_3_frame_log_recorded": {
+      "ok": true,
+      "frames": 1200
+    },
+    "m394_no_qml_warnings": {
+      "ok": true,
+      "warnings": []
+    }
+  }
+}

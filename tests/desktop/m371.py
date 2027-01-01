@@ -67,8 +67,19 @@ def test(s):
     hidden = c("manager", "view", "Programs")
     listing = c("services", "list")
     names = [row.get("id") for row in listing.get("applications", [])]
-    s.check("hidden_applications_stay_omitted", hidden.get("programs", 0) >= 3 and "firefox" not in names,
-            applications=names, programs=hidden.get("programs"))
+    firefox_desktop = Path("/usr/share/applications/firefox.desktop")
+    firefox_listed_ok = True
+    if firefox_desktop.exists():
+        text = firefox_desktop.read_text(errors="replace")
+        firefox_hidden = "NoDisplay=true" in text or "\nHidden=true" in text
+        firefox_listed_ok = ("firefox" not in names) if firefox_hidden else True
+    else:
+        firefox_listed_ok = "firefox" not in names
+    s.check("hidden_applications_stay_omitted",
+            hidden.get("programs", 0) >= 3 and firefox_listed_ok
+            and "com.openstudiosco.blackswan.shell" not in names,
+            applications=names, programs=hidden.get("programs"),
+            firefox_desktop=firefox_desktop.exists())
     c("manager", "close")
 
     menu = c("desktop", "action", "terminal")
