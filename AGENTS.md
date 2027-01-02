@@ -75,6 +75,85 @@ Prefer concise, meaningful reports that explain decisions, evidence and remainin
 
 Use the completing-a-contribution checklist in [CONVENTIONS.md](CONVENTIONS.md) before considering the work finished.
 
+## Development efficiency
+
+Development time, computational resources, agent tokens and owner attention are finite. Treat their efficient use as an extension of computational economy.
+
+- Test proportionately to the change.
+- Prefer focused reproduction over repeated regression.
+- Preserve existing test coverage while making expensive execution optional.
+- Avoid unnecessary rebuilding and repeated environment setup.
+- Avoid indefinite correction and regression loops.
+- Maintain concise documentation and reporting.
+- Return usable implementations for human evaluation promptly.
+
+Ordinary feature development should finish substantially sooner than the testing safety limit. Do not consume an available hour merely because it exists.
+
+### Testing tiers
+
+Use **Quick** for ordinary development. Target under two minutes where practical. Run relevant unit tests, targeted functional checks, 1920×1080, at most 20 pointer stress interactions, and focused reproduction. Do not run complete historical regression, comprehensive configuration matrices, extensive performance benchmarking or a complete screenshot gallery.
+
+Use **Standard** once the implementation is ready for milestone acceptance. Target under ten minutes where practical. Include relevant unit and integration tests, 100 deterministic pointer interactions where relevant, functional acceptance at 1920×1080, constrained layout at 1280×720, lightweight smoke checks at 1920×1200 and 3840×2160, relevant historical scenarios, screenshots of changed functionality, and targeted performance comparisons where justified. Run Standard once. If a failure occurs, reproduce and correct the affected scenario. Do not automatically repeat every passing test.
+
+Use **Extended** only when the owner explicitly requests it. Extended includes 500 or more pointer stress interactions, complete historical regression, comprehensive matrices, full rendering workloads, extensive performance comparisons, comprehensive screenshot galleries and extended compatibility testing. Extended never follows Quick or Standard automatically. Individual historical tests remain independently invocable.
+
+A documentation-only change ordinarily requires documentation validation. A visual adjustment ordinarily requires focused rendering and geometry checks. A configuration change ordinarily requires relevant configuration and persistence checks.
+
+Select tiers with the suite commands documented in [docs/development/environment.md](docs/development/environment.md). `m3962.py quick`, `standard` and `extended` are the current milestone entry points. `m341.py regression` and `m342.py regression` are Extended.
+
+### One-hour testing limit
+
+No automated testing campaign may run for more than 60 minutes without explicit owner approval. This is a hard maximum, not a recommended duration.
+
+The limit covers unit tests, integration tests, nested desktop tests, regression suites, stress tests, performance benchmarks, configuration matrices, automated visual validation, repeated failure investigation, automatically chained commands and agent-initiated automated testing. It applies to the cumulative duration of the campaign. Starting another command, changing suites, restarting a compositor or launching another subprocess does not reset the budget. Parallel tests share the same wall-clock budget. Do not split a large suite into smaller invocations to bypass the limit.
+
+`tools/isolated.py` and budgeted `tools/sandbox.py` sessions enforce the campaign through [`tools/test_budget.py`](tools/test_budget.py). Exit status 75 means the budget is exhausted.
+
+At 45 minutes the runner warns, reports completed checks and remaining work, estimates remaining duration where practical, and the agent must notify the owner. At 55 minutes, stop scheduling additional expensive scenarios, preserve evidence and finish bounded in-flight work. At 60 minutes, stop automated testing, terminate remaining test-owned workloads, preserve completed results, record incomplete tests separately, return control to the owner and request explicit approval before continuing.
+
+Do not assume permission because the owner is unavailable. Do not automatically resume after a cooldown. Do not create a new campaign to bypass the limit. Each approved continuation receives a further bounded 60-minute budget unless the owner specifies otherwise:
+
+```sh
+python3 tools/test_budget.py status
+python3 tools/test_budget.py continue --approve
+python3 tools/test_budget.py end --approve
+```
+
+Human-operated interactive review desktops, ordinary source editing, documentation editing, source investigation and waiting for owner instructions are outside automated testing time. A review desktop is not exempt while automated tests or benchmarks are actively running against it. Do not terminate an unrelated interactive desktop or user application when enforcing the limit.
+
+### Failure reproduction and retries
+
+A failure at interaction 444 should not automatically require repeating the preceding 443 interactions. Preserve seed, interaction index, intended and actual targets, window inventory, stack membership, taskbar configuration, pointer coordinates, animation and visibility state, relevant preceding interactions and timing where practical. Replay with `--replay-index` or `m3962.py probe-miss`. Where a failure depends on accumulated state, document that dependency and use the bounded reproduction window.
+
+Before repeating an expensive test, identify what changed, which failure is being investigated, why the proposed test is necessary, and whether a smaller reproduction is available.
+
+- Do not repeat a passing suite without a relevant reason.
+- Do not rerun an unchanged failing suite merely to obtain a clean result.
+- Do not silently retry failed interactions.
+- Do not repeat comprehensive acceptance for isolated cosmetic corrections.
+- Do not start another expensive suite while an equivalent suite is running.
+- Do not enter indefinite correction loops.
+
+After two unsuccessful focused correction attempts for the same defect, preserve diagnostics, summarise the remaining problem, explain the attempted corrections, continue independent work where possible, and request owner direction before further expensive investigation. Unresolved failures remain visible. Do not discard failed results or weaken assertions to obtain a passing result.
+
+### Agent token economy
+
+- Inspect Git status and relevant diffs before investigating.
+- Read applicable project instructions once per working context.
+- Avoid repeatedly reading unchanged documentation.
+- Inspect relevant functions and sections instead of repeatedly printing complete source files.
+- Avoid repeatedly reviewing unchanged screenshots.
+- Keep detailed test logs on disk.
+- Summarise successful output.
+- Quote only relevant failure diagnostics.
+- Avoid regenerating unchanged evidence.
+- Avoid verbose progress reports that repeat existing findings.
+- Avoid unnecessary architectural assessments during feature implementation.
+- Avoid speculative scope expansion.
+- Prefer completing the requested functionality over inventing additional milestones.
+
+Keep completion reports concise and actionable. Detailed engineering evidence belongs in the appropriate repository documentation and results directories.
+
 ## Testing isolation and host safety
 
 All testing must remain inside an approved isolated environment. This includes unit tests, integration tests, rendering workloads, desktop sessions, benchmarks, screenshot generation, interactive review, and installation or deployment validation.

@@ -340,11 +340,16 @@ These are development builds. They are not an end-user release.
 
 ## Testing commands
 
+Ordinary development uses Quick. Milestone acceptance uses Standard once. Extended, including `m342.py regression`, runs only when explicitly requested. Automated testing campaigns stop after 60 minutes unless the owner approves a continuation. See [docs/development/environment.md](docs/development/environment.md#testing-budget-and-tiers).
+
 ```sh
 tools/isolated.py -- build/custom-shell/test_layout
 tools/isolated.py --env QT_QPA_PLATFORM=offscreen -- build/custom-shell/test_qml
 tools/isolated.py -- python3 -m unittest discover benchmarks/tests
-tests/desktop/m342.py regression
+python3 tests/desktop/m3962.py quick
+python3 tests/desktop/m3962.py standard
+python3 tests/desktop/m3962.py test --size 1920x1080 --replay-index 444
+python3 tests/desktop/m3962.py probe-miss --size 1920x1080
 tests/desktop/m342.py scripts --headless
 tests/desktop/m342.py animations --headless
 tests/desktop/m342.py display --headless
@@ -352,10 +357,16 @@ tests/desktop/m39.py test --size 1280x720
 tests/desktop/m391.py test --size 1280x720
 tests/desktop/m392.py test --size 1280x720
 tests/desktop/m394.py test --size 1280x720
-tests/desktop/m394.py stress --size 1280x720 --seed 1 --operations 200
-tests/desktop/m394.py matrix --size 1280x720
 tests/desktop/m395.py test --size 1280x720
 python3 tests/desktop/m3962.py run --size 1920x1080
+python3 tools/test_budget.py status
+```
+
+Extended commands, used only when requested:
+
+```sh
+python3 tests/desktop/m3962.py extended
+tests/desktop/m342.py regression
 ```
 
 The review desktop command opens an isolated nested 1920×1080 session with Neon, Cinematic effects, Floating Islands, Large height, Angled Isometric blades, a Top retractable taskbar and blade titles on interaction. Hover the screen corner to deploy the bar. Equivalent sessions can use `--size 1280x720`, `1920x1080`, `1920x1200` or `3840x2160`. Curated M3.9.6 captures stay under `experiments/m3.9.6-results/desktop-showcase/`. M3.9.6.1 evidence stays under `experiments/m3.9.6.1-results/`. M3.9.6.2 evidence stays under `experiments/m3.9.6.2-results/`.

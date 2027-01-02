@@ -63,7 +63,7 @@ Run the desktop suites headless on the laptop:
 
 ```sh
 tools/build.py tests monitor workloads
-tests/desktop/m342.py regression --no-build
+tests/desktop/m342.py regression --no-build   # Extended; run only when requested
 ```
 
 Then exercise the installed session by hand: log in through SDDM, launch applications from Services, change appearance in System Settings, lock and unlock, log out and reboot.

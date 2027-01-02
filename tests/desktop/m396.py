@@ -25,6 +25,7 @@ import m33  # noqa: E402
 import workloads  # noqa: E402
 from m33 import wait_for  # noqa: E402
 from m3_hosts import REPO, RUN, spawn  # noqa: E402
+import test_budget  # noqa: E402
 
 m32 = m33.m32
 HERE = "tests/desktop"
@@ -411,8 +412,12 @@ def run_command(cmd, timeout=1800):
     lines = [line for line in (result.stdout or "").splitlines() if line.startswith("{")]
     payload = json.loads(lines[-1]) if lines else {"output": ((result.stdout or "") + (result.stderr or ""))[-1500:]}
     payload["ok"] = result.returncode == 0
+    payload["returncode"] = result.returncode
     payload["seconds"] = round(time.time() - started, 1)
     payload["command"] = cmd
+    if result.returncode == test_budget.BUDGET_EXIT:
+        payload["incomplete"] = True
+        payload["reason"] = "budget"
     return payload
 
 
@@ -482,25 +487,39 @@ def run_tier(args):
         report["deferred"] = ["2304-combination rendered matrix remains optional"]
     report["jobs"] = {}
     failed = []
+    incomplete = []
     if not report["units"]["ok"]:
         failed.append("units")
+    expensive = args.mode != "quick"
     for cmd in jobs:
         key = " ".join(cmd[1:])
+        blocked = test_budget.job_blocked(expensive=expensive)
+        if blocked:
+            report["jobs"][key] = {"ok": False, "incomplete": True, "reason": blocked}
+            incomplete.append(key)
+            print(json.dumps({key: report["jobs"][key]}), flush=True)
+            continue
         print(f"== {key}", flush=True)
         item = run_command(cmd, timeout=2400)
         report["jobs"][key] = item
         print(json.dumps({key: {"ok": item["ok"], "seconds": item["seconds"],
                                 "passed": item.get("passed"), "failed": item.get("failed")}}), flush=True)
-        if not item["ok"]:
+        if item.get("returncode") == test_budget.BUDGET_EXIT or item.get("incomplete"):
+            incomplete.append(key)
+        elif not item["ok"]:
             failed.append(key)
     after = host_fingerprint()
     report["isolation"] = {"before": before, "after": after, "host_unchanged": before == after}
     if before != after:
         failed.append("host-isolation")
     report["failed"] = failed
+    report["incomplete"] = incomplete
     report["seconds"] = round(time.time() - started, 1)
     (results / f"{args.mode}.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"tier": args.mode, "ok": not failed, "failed": failed, "seconds": report["seconds"]}))
+    print(json.dumps({"tier": args.mode, "ok": not failed and not incomplete, "failed": failed,
+                      "incomplete": incomplete, "seconds": report["seconds"]}))
+    if incomplete:
+        return test_budget.BUDGET_EXIT
     return 1 if failed else 0
 
 

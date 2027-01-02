@@ -24,6 +24,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
+sys.path.insert(0, str(HERE))
+import test_budget  # noqa: E402
+
 SANDBOX_ROOT = REPO / ".sandbox"
 
 INNER_HOME = Path("/home/blackswan")
@@ -251,13 +254,24 @@ def bwrap_command(run_dir, argv):
 def outer(argv, args):
     if not shutil.which("bwrap"):
         sys.exit("bubblewrap (bwrap) is required; isolation cannot start")
+    try:
+        test_budget.ensure_can_start()
+    except test_budget.BudgetExhausted as error:
+        print(f"testing-budget: {error}", file=sys.stderr, flush=True)
+        return test_budget.BUDGET_EXIT
+    remaining = test_budget.remaining_budget()
+    if args.timeout:
+        argv = test_budget.cap_timeout_argv(argv, remaining)
+        args.timeout = min(args.timeout, remaining)
     name = args.name or f"isolated-{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
     run_dir = SANDBOX_ROOT / name
     if run_dir.exists():
         sys.exit(f"{run_dir} already exists")
     for sub in ("home/.config", "home/.local/share", "home/.local/state", "home/.cache", "logs"):
         (run_dir / sub).mkdir(parents=True)
-    env = isolated_env(args.extra_env)
+    extra = dict(args.extra_env)
+    extra["BLACKSWAN_TEST_BUDGET_REMAINING"] = f"{remaining:.3f}"
+    env = isolated_env(extra)
     cmd = bwrap_command(run_dir, argv)
     print(f"isolated: {run_dir}", file=sys.stderr, flush=True)
     child = subprocess.Popen(["env", "-i", *(f"{k}={v}" for k, v in env.items()), *cmd],
@@ -268,11 +282,7 @@ def outer(argv, args):
 
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, request_stop)
-    while True:
-        try:
-            return child.wait(timeout=0.5)
-        except subprocess.TimeoutExpired:
-            continue
+    return test_budget.wait_owned(child, args.command, timeout=args.timeout)
 
 
 def run(command, capture_output=False, text=False, env=None, timeout=None, cwd=None, name=None):

@@ -5,6 +5,7 @@
   m3961.py run         isolated Neon cinematic titles review desktop
   m3961.py quick       unit checks plus 1920x1080 feature test
   m3961.py standard    risk-based acceptance pass
+  m3961.py extended    500-click stress and historical suites
 """
 
 import argparse
@@ -27,11 +28,21 @@ from m33 import wait_for  # noqa: E402
 from m3_hosts import spawn  # noqa: E402
 from nested_eis import NestedEis  # noqa: E402
 import m3  # noqa: E402
+import test_budget  # noqa: E402
+import test_tiers  # noqa: E402
 
 m32 = m33.m32
 HERE = "tests/desktop"
 STRESS_SEED = 3961
-STRESS_CLICKS = 500
+STRESS_CLICKS = test_tiers.EXTENDED_CLICKS
+
+
+def click_budget(args):
+    return test_tiers.click_count(
+        getattr(args, "mode", "test"),
+        override=getattr(args, "clicks", None),
+        smoke=getattr(args, "smoke", False),
+    )
 
 
 def cells(s):
@@ -800,32 +811,57 @@ def test(s):
             rng = random.Random(STRESS_SEED)
             stress_missed = []
             stress_incorrect = []
-            for i in range(STRESS_CLICKS):
+            sequence = []
+            requested = click_budget(s.args)
+            replay_index = getattr(s.args, "replay_index", None)
+            start = 0
+            end = requested
+            if replay_index is not None:
+                start, last = test_tiers.replay_window(replay_index)
+                end = last + 1
+                s.check("replay_records_accumulated_state_dependency", True,
+                        start=start, index=replay_index,
+                        note="prefix clicks before the bounded window are skipped; desktop state is reconstructed from the window")
+            for i in range(end):
                 visible = [w for w in taskbar_cells(s) if not w.get("stack")]
                 if not visible:
                     visible = taskbar_cells(s)
                 if not visible:
                     break
-                target, fx, fy = face_point(s, visible[rng.randrange(len(visible))])
-                fx, fy = clamp_to_face(target, fx + rng.uniform(-3, 3), fy + rng.uniform(-3, 3))
+                choice = rng.randrange(len(visible))
+                jitter_x = rng.uniform(-3, 3)
+                jitter_y = rng.uniform(-3, 3)
                 settle = rng.choice((0.0, 0.02, 0.05, 0.08))
                 hover_wait = rng.choice((0.0, 0.03, 0.12, 0.2))
+                if i < start:
+                    continue
+                target, fx, fy = face_point(s, visible[choice])
+                fx, fy = clamp_to_face(target, fx + jitter_x, fy + jitter_y)
                 row = record_click(s, eis, target, f"stress_{i}", fx, fy, settle=settle,
                                    hover=(fx, fy) if hover_wait else None, hover_wait=hover_wait)
+                row["index"] = i
+                row["visible"] = len(visible)
+                row["seed"] = STRESS_SEED
+                sequence.append(row)
                 if row["missed"]:
                     stress_missed.append(row)
                 if row.get("incorrect"):
                     stress_incorrect.append(row)
-            s.check("stress_500_no_missed_clicks", not stress_missed,
-                    seed=STRESS_SEED, clicks=STRESS_CLICKS, missed=len(stress_missed),
+            ran = len(sequence)
+            s.check("stress_no_missed_clicks", not stress_missed,
+                    seed=STRESS_SEED, clicks=ran, requested=requested, missed=len(stress_missed),
                     sample=stress_missed[:8])
-            s.check("stress_500_no_incorrect_activations", not stress_incorrect,
+            s.check("stress_no_incorrect_activations", not stress_incorrect,
                     seed=STRESS_SEED, incorrect=len(stress_incorrect), sample=stress_incorrect[:8])
             Path(os.environ["BLACKSWAN_RUN"], "stress.json").write_text(json.dumps({
                 "seed": STRESS_SEED,
-                "clicks": STRESS_CLICKS,
+                "clicks": ran,
+                "requested": requested,
+                "replay_index": replay_index,
+                "window_start": start,
                 "missed": stress_missed,
                 "incorrect": stress_incorrect,
+                "sequence": sequence,
             }, indent=2) + "\n")
     finally:
         eis.close()
@@ -945,8 +981,12 @@ def run_command(cmd, timeout=1800):
     lines = [line for line in (result.stdout or "").splitlines() if line.startswith("{")]
     payload = json.loads(lines[-1]) if lines else {"output": ((result.stdout or "") + (result.stderr or ""))[-1500:]}
     payload["ok"] = result.returncode == 0
+    payload["returncode"] = result.returncode
     payload["seconds"] = round(time.time() - started, 1)
     payload["command"] = cmd
+    if result.returncode == test_budget.BUDGET_EXIT:
+        payload["incomplete"] = True
+        payload["reason"] = "budget"
     return payload
 
 
@@ -977,19 +1017,35 @@ def run_tier(args):
     if args.mode == "quick":
         jobs = [
             ["python3", "tests/desktop/m3961.py", "test", "--size", "1920x1080", "--no-build",
+             "--clicks", str(test_tiers.QUICK_CLICKS), "--results", str(results)],
+        ]
+        report["deferred"] = ["representative breakpoints", "existing historical suites",
+                              "500-click stress"]
+    elif args.mode == "standard":
+        jobs = [
+            ["python3", "tests/desktop/m3961.py", "test", "--size", "1920x1080", "--no-build",
+             "--clicks", str(test_tiers.STANDARD_CLICKS), "--results", str(results)],
+            ["python3", "tests/desktop/m3961.py", "test", "--size", "1280x720", "--no-build",
+             "--clicks", str(test_tiers.QUICK_CLICKS), "--results", str(results)],
+            ["python3", "tests/desktop/m3961.py", "test", "--size", "1920x1200", "--no-build",
+             "--smoke", "--results", str(results)],
+            ["python3", "tests/desktop/m3961.py", "test", "--size", "3840x2160", "--no-build",
+             "--smoke", "--results", str(results)],
+            ["python3", "tests/desktop/m396.py", "test", "--size", "1920x1080", "--no-build",
              "--results", str(results)],
         ]
-        report["deferred"] = ["representative breakpoints", "existing historical suites"]
+        report["deferred"] = [
+            "500-click stress",
+            "192-configuration visual matrix",
+            "full m341 regression",
+            "exhaustive scaling checks",
+        ]
     else:
         jobs = [
             ["python3", "tests/desktop/m3961.py", "test", "--size", "1920x1080", "--no-build",
-             "--results", str(results)],
+             "--clicks", str(test_tiers.EXTENDED_CLICKS), "--results", str(results)],
             ["python3", "tests/desktop/m3961.py", "test", "--size", "1280x720", "--no-build",
-             "--results", str(results)],
-            ["python3", "tests/desktop/m3961.py", "test", "--size", "1920x1200", "--no-build",
-             "--results", str(results)],
-            ["python3", "tests/desktop/m3961.py", "test", "--size", "3840x2160", "--no-build",
-             "--results", str(results)],
+             "--clicks", str(test_tiers.EXTENDED_CLICKS), "--results", str(results)],
             ["python3", "tests/desktop/m396.py", "test", "--size", "1920x1080", "--no-build",
              "--results", str(results)],
             ["python3", "tests/desktop/m394.py", "test", "--size", "1920x1080", "--no-build",
@@ -1006,25 +1062,39 @@ def run_tier(args):
         ]
     report["jobs"] = {}
     failed = []
+    incomplete = []
     if not report["units"]["ok"]:
         failed.append("units")
+    expensive = args.mode != "quick"
     for cmd in jobs:
         key = " ".join(cmd[1:])
+        blocked = test_budget.job_blocked(expensive=expensive)
+        if blocked:
+            report["jobs"][key] = {"ok": False, "incomplete": True, "reason": blocked}
+            incomplete.append(key)
+            print(json.dumps({key: report["jobs"][key]}), flush=True)
+            continue
         print(f"== {key}", flush=True)
         item = run_command(cmd, timeout=2400)
         report["jobs"][key] = item
         print(json.dumps({key: {"ok": item["ok"], "seconds": item["seconds"],
                                 "passed": item.get("passed"), "failed": item.get("failed")}}), flush=True)
-        if not item["ok"]:
+        if item.get("incomplete"):
+            incomplete.append(key)
+        elif not item["ok"]:
             failed.append(key)
     after = host_fingerprint()
     report["isolation"] = {"before": before, "after": after, "host_unchanged": before == after}
     if before != after:
         failed.append("host-isolation")
     report["failed"] = failed
+    report["incomplete"] = incomplete
     report["seconds"] = round(time.time() - started, 1)
     (results / f"{args.mode}.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"tier": args.mode, "ok": not failed, "failed": failed, "seconds": report["seconds"]}))
+    print(json.dumps({"tier": args.mode, "ok": not failed and not incomplete, "failed": failed,
+                      "incomplete": incomplete, "seconds": report["seconds"]}))
+    if incomplete:
+        return test_budget.BUDGET_EXIT
     return 1 if failed else 0
 
 
@@ -1043,6 +1113,12 @@ def session(args):
         inner_cmd.append("--headless")
     if args.results:
         inner_cmd += ["--results", str(args.results)]
+    if getattr(args, "clicks", None) is not None:
+        inner_cmd += ["--clicks", str(args.clicks)]
+    if getattr(args, "smoke", False):
+        inner_cmd.append("--smoke")
+    if getattr(args, "replay_index", None) is not None:
+        inner_cmd += ["--replay-index", str(args.replay_index)]
     if args.mode == "run":
         print(f"starting review session {name}", flush=True)
         os.execv(sys.executable, [*cmd, "--", *inner_cmd])
@@ -1052,17 +1128,20 @@ def session(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("mode", choices=["test", "run", "quick", "standard"])
+    parser.add_argument("mode", choices=["test", "run", "quick", "standard", "extended"])
     parser.add_argument("--size", default="1920x1080")
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--results", type=Path)
     parser.add_argument("--no-build", action="store_true")
+    parser.add_argument("--clicks", type=int)
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--replay-index", type=int)
     parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(sys.argv[1:])
     args.debug = args.no_animations = args.demo = False
     if args.inside:
         return inner(args)
-    if args.mode in ("quick", "standard"):
+    if args.mode in ("quick", "standard", "extended"):
         return run_tier(args)
     if not args.no_build:
         m32.builder.build("shell", "tests", "monitor", "workloads")

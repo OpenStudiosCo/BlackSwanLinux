@@ -7,7 +7,7 @@
   m342.py display                  layout at this size, several scales and large fonts
   m342.py survey                   display checks across representative resolutions
   m342.py boundaries               platform boundary and provisioning checks
-  m342.py regression               every regression suite, as m341.py regression
+  m342.py regression               Extended: every regression suite, as m341.py regression
 """
 
 import argparse

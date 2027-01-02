@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests/desktop"))
 sys.path.insert(0, str(ROOT / "tools"))
 import isolated  # noqa: E402
+import test_budget  # noqa: E402
 import m33  # noqa: E402
 import m340  # noqa: E402
 from m33 import geometry, wait_for  # noqa: E402
@@ -565,11 +566,13 @@ def check_spec(out, size, units):
 
 
 def regression(args):
+    print("m341 regression is an Extended suite; invoke it only when explicitly requested", flush=True)
     if not args.no_build:
         m32.builder.build("shell", "tests", "monitor", "workloads")
     out = args.results or ROOT / "build/regression" / time.strftime("%Y%m%d-%H%M%S")
     m32.result_files.reserve_or_exit(out, "regression.json")
     summary = {}
+    incomplete = []
     units = {}
     for name in ("capture", "lock", "kpipewire", "services", "presentation", "layout", "popup", "organisation", "relations", "config", "metrics", "tray", "capabilities"):
         r = isolated.run([str(ROOT / f"build/custom-shell/test_{name}")], capture_output=True, text=True,
@@ -593,17 +596,35 @@ def regression(args):
     for size in SIZES:
         for script, mode in SUITES:
             key = f"{script}-{mode}-{size}"
+            blocked = test_budget.job_blocked(expensive=True)
+            if blocked:
+                summary[key] = {"ok": False, "incomplete": True, "reason": blocked}
+                incomplete.append(key)
+                print(json.dumps({key: summary[key]}), flush=True)
+                continue
             print(f"== {key}", flush=True)
             r = subprocess.run([sys.executable, str(ROOT / HERE / f"{script}.py"), mode, "--headless", "--no-build",
                                 "--size", size, "--results", str(out)], capture_output=True, text=True)
             lines = [line for line in r.stdout.splitlines() if line.startswith('{"passed"')]
             summary[key] = {"ok": r.returncode == 0, **(json.loads(lines[-1]) if lines else
                                                        {"output": (r.stdout + r.stderr)[-1500:]})}
+            if r.returncode == test_budget.BUDGET_EXIT:
+                summary[key]["incomplete"] = True
+                summary[key]["reason"] = "budget"
+                incomplete.append(key)
             print(json.dumps(summary[key]), flush=True)
-        summary[f"specification-{size}"] = check_spec(out, size, units)
+        if incomplete:
+            summary[f"specification-{size}"] = {"ok": False, "incomplete": True, "reason": "budget"}
+            incomplete.append(f"specification-{size}")
+        else:
+            summary[f"specification-{size}"] = check_spec(out, size, units)
         print(json.dumps({f"specification-{size}": summary[f"specification-{size}"]}), flush=True)
+    if incomplete:
+        summary["incomplete"] = incomplete
     m32.result_files.write_new(Path(out) / "regression.json", json.dumps(summary, indent=2) + "\n")
     print(f"results in {out}")
+    if incomplete:
+        return test_budget.BUDGET_EXIT
     return 0 if all(v["ok"] for v in summary.values()) else 1
 
 

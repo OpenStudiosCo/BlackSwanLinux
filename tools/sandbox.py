@@ -19,6 +19,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
+sys.path.insert(0, str(HERE))
+import test_budget  # noqa: E402
+
 SANDBOX_ROOT = REPO / ".sandbox"
 
 INNER_HOME = Path("/home/blackswan")
@@ -66,6 +69,7 @@ def parse_args(argv):
     parser.add_argument("--outputs", type=int, default=1, help="number of outputs (kwin only)")
     parser.add_argument("--name", help="run directory name under .sandbox")
     parser.add_argument("--timeout", type=float, default=0, help="stop the session after this many seconds")
+    parser.add_argument("--review", action="store_true", help="human-operated review desktop; exempt from the testing budget")
     parser.add_argument("--network", action="store_true", help="share the host network namespace")
     parser.add_argument("--dbus-activation", action="store_true", help="allow system D-Bus services to be activated")
     parser.add_argument("--env", action="append", default=[], metavar="KEY=VALUE", help="extra environment variable")
@@ -104,6 +108,19 @@ def outer(argv, args):
         sys.exit("no host Wayland display found; use --headless")
     if args.headless and args.backend not in ("kwin", "enlightenment"):
         sys.exit(f"{args.backend} has no headless mode")
+
+    review = bool(args.review) or test_budget.interactive_review_command(args.command)
+    remaining = None
+    if not review:
+        try:
+            test_budget.ensure_can_start()
+        except test_budget.BudgetExhausted as error:
+            print(f"testing-budget: {error}", file=sys.stderr, flush=True)
+            return test_budget.BUDGET_EXIT
+        remaining = test_budget.remaining_budget()
+        if args.timeout:
+            argv = test_budget.cap_timeout_argv(argv, remaining)
+            args.timeout = min(args.timeout, remaining)
 
     name = args.name or f"{args.backend}-{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
     run_dir = SANDBOX_ROOT / name
@@ -189,6 +206,8 @@ def outer(argv, args):
         "BLACKSWAN_RUN": str(INNER_RUN),
         "BLACKSWAN_BACKEND": args.backend,
     }
+    if remaining is not None:
+        env["BLACKSWAN_TEST_BUDGET_REMAINING"] = f"{remaining:.3f}"
     # Lets a software-rendered machine force KWin's compositing mode.
     if os.environ.get("KWIN_COMPOSE"):
         env["KWIN_COMPOSE"] = os.environ["KWIN_COMPOSE"]
@@ -217,13 +236,23 @@ def outer(argv, args):
 
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, request_stop)
-    while True:
-        try:
-            return child.wait(timeout=0.5)
-        except subprocess.TimeoutExpired:
-            stop = run_dir / "stop"
-            if stop.exists() and time.time() - stop.stat().st_mtime > 10:
-                child.kill()
+
+    def stop_if_requested():
+        stop = run_dir / "stop"
+        if stop.exists() and time.time() - stop.stat().st_mtime > 10:
+            child.kill()
+            return child.wait()
+        return None
+
+    if review:
+        while True:
+            try:
+                return child.wait(timeout=0.5)
+            except subprocess.TimeoutExpired:
+                code = stop_if_requested()
+                if code is not None:
+                    return code
+    return test_budget.wait_owned(child, args.command, timeout=args.timeout, on_tick=stop_if_requested)
 
 
 class Session:

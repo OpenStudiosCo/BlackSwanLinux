@@ -76,7 +76,8 @@ tools/build.py monitor workloads
 tools/isolated.py --env QT_QPA_PLATFORM=offscreen -- build/custom-shell/test_qml
 tests/desktop/m342.py boundaries
 tests/desktop/m342.py run --size 1280x720
-tests/desktop/m342.py regression
+python3 tests/desktop/m3962.py quick
+python3 tests/desktop/m3962.py standard
 tests/desktop/m39.py test --size 1280x720
 tests/desktop/m391.py test --size 1280x720
 tests/desktop/m394.py test --size 1280x720
@@ -85,7 +86,6 @@ tests/desktop/m394.py matrix --headless --size 1280x720
 tests/desktop/m395.py test --size 1280x720
 python3 tests/desktop/m396.py quick
 python3 tests/desktop/m396.py standard
-python3 tests/desktop/m396.py extended
 ```
 
 On 30 December 2026 this Yoga host completed that baseline. Nested sessions composited with OpenGL on Mesa Intel Iris Xe, and live previews used `pipewire-dmabuf`. The second full regression matched the committed M3.4.2 suite counts at 1280x720 and 1920x1080. An earlier run of the same suite failed `lifecycle` concurrent reflow and `capture:repeated_suspend_resume` at 1280x720; both checks passed on an isolated rerun and on the second full run. Those first-run failures were not treated as assertion changes.
@@ -177,9 +177,46 @@ CMAKE_BUILD_PARALLEL_LEVEL=2 tools/build.py shell tests
 
 A documented development environment installs `libkf6service-dev` and `libkf6kio-dev`. When those headers are absent, CMake can use `BLACKSWAN_KF6_DEV_PREFIX` or a local extract under `build/kf6-dev`. That extract is a host workaround, not a provisioning input. Ubuntu package names stay in `provisioning/ubuntu-26.04/packages.json`.
 
+## Testing budget and tiers
+
+Automated testing shares one campaign budget across `tools/isolated.py` and budgeted `tools/sandbox.py` invocations. The campaign accumulates while budgeted jobs run and pauses when none are running, so source editing, documentation work and waiting for the owner do not consume the hour. Starting another command does not reset elapsed time. Parallel jobs share the same wall-clock budget.
+
+The default limit is 60 minutes. The runner warns at 45 minutes, stops scheduling expensive scenarios at 55 minutes, and at 60 minutes terminates campaign-owned test processes, preserves results, records incomplete work separately and exits with status 75. Continuation requires explicit owner approval:
+
+```sh
+python3 tools/test_budget.py status
+python3 tools/test_budget.py continue --approve
+python3 tools/test_budget.py end --approve
+```
+
+Each approved continuation grants a further 60 minutes unless the owner specifies otherwise. There is no automatic renewal, cooldown resume or unlimited agent mode. Review desktops started with no command, `--review`, `--inside run` or `--leave-running` are exempt unless automated tests are actively running against them. Budget enforcement terminates only processes belonging to the campaign.
+
+Quick is the ordinary development tier: relevant checks, 1920×1080, at most 20 pointer interactions. Standard is milestone acceptance: 100 pointer interactions where relevant, 1280×720 constrained layout, smoke checks at 1920×1200 and 3840×2160, and relevant historical scenarios. Extended is explicit release validation, including 500-click stress and `m342.py regression`. Individual historical suites remain independently invocable.
+
+Failed pointer interactions can be replayed without repeating the whole prefix:
+
+```sh
+python3 tests/desktop/m3962.py test --size 1920x1080 --replay-index 444
+python3 tests/desktop/m3961.py test --size 1920x1080 --replay-index 444
+python3 tests/desktop/m3962.py probe-miss --size 1920x1080
+```
+
+`--replay-index` reconstructs a bounded window of eight preceding interactions. Failures that depend on accumulated desktop state still need that documented window. Override click counts with `--clicks`.
+
+Enforcement limitations: a process that bypasses `tools/isolated.py` and `tools/sandbox.py` is not budgeted; deleting `.sandbox/testing-campaign.json` starts a new campaign; host-side compilation between isolated jobs is not counted as testing time; review detection uses documented command markers rather than inspecting whether a human is present.
+
+Focused budget checks, using short injectable deadlines:
+
+```sh
+tools/isolated.py -- python3 tests/tools/test_budget.py BudgetLibraryTests TierSelectionTests
+python3 tests/tools/test_budget.py BudgetEnforcementTests
+```
+
 ## Tests
 
 ```sh
+python3 tests/desktop/m3962.py quick
+python3 tests/desktop/m3962.py standard
 tests/desktop/m342.py regression
 tests/desktop/m342.py scripts --headless
 tests/desktop/m342.py animations --headless
@@ -244,11 +281,11 @@ python3 tools/sandbox.py kwin --name m394-review-1280x720 --size 1280x720 \
 tests/desktop/m33.py run --demo --debug
 ```
 
-`m342.py regression`, which forwards to `m341.py regression`, runs the unit tests, the boundary checks and every desktop suite headless at 1280x720 and 1920x1080, including the tray suites, and confirms that each check named in the [desktop specification](../specification.md) passed. It also reports how many of those checks are portable and how many test the current platform. Results go to `build/regression` or `--results`. Each suite accepts `--size`. The System Settings checks need the KCMUtils development files to build `kcm_apply`. Full regression also needs the monitor and workload builds.
+`m342.py regression`, which forwards to `m341.py regression`, is an Extended suite. It runs the unit tests, the boundary checks and every desktop suite headless at 1280x720 and 1920x1080, including the tray suites, and confirms that each check named in the [desktop specification](../specification.md) passed. Invoke it only when Extended validation is requested. It also reports how many of those checks are portable and how many test the current platform. Results go to `build/regression` or `--results`. Each suite accepts `--size`. The System Settings checks need the KCMUtils development files to build `kcm_apply`. Full regression also needs the monitor and workload builds.
 
 `tests/desktop/m395.py run --size 1920x1080` opens a visible nested review desktop with Floating Islands, Large height and Angled Isometric cards. Equivalent sizes are 1280x720, 1920x1200 and 3840x2160. That session stays open until the terminal is stopped. The local comparison gallery is `experiments/m3.9.5.1-results/desktop-showcase/index.html`.
 
-`tests/desktop/m3961.py test --size 1920x1080` injects compositor pointer events into an isolated nested session and records intended versus actual window identity. `tests/desktop/m3962.py test --size 1920x1080` checks blade mounting, integrated titles, retractable visibility and compositor pointer reliability. Ordinary `test` runs use at most 20 pointer interactions unless `--clicks` is set. `tests/desktop/m3962.py quick` and `standard` run the proportionate milestone tiers. `tests/desktop/m3962.py extended` keeps the 500-click suite and historical coverage. `tests/desktop/m3962.py probe-miss --size 1920x1080` replays the recorded miss sequences. `tests/desktop/m3962.py run --size 1920x1080` opens the populated Top retractable Neon review desktop and leaves it running until the terminal is stopped.
+`tests/desktop/m3961.py test --size 1920x1080` injects compositor pointer events into an isolated nested session and records intended versus actual window identity. `tests/desktop/m3962.py test --size 1920x1080` checks blade mounting, integrated titles, retractable visibility and compositor pointer reliability. Ordinary `test` runs use at most 20 pointer interactions unless `--clicks` is set. `tests/desktop/m3962.py quick` and `standard` run the proportionate milestone tiers. `tests/desktop/m3962.py extended` keeps the 500-click suite and historical coverage, and runs only when requested. `tests/desktop/m3962.py probe-miss --size 1920x1080` and `--replay-index` replay recorded miss sequences. `tests/desktop/m3962.py run --size 1920x1080` opens the populated Top retractable Neon review desktop and leaves it running until the terminal is stopped.
 
 The unit tests need no display. The integration checks run inside the sandbox. `m341.py run`, `m33.py run` and `m32.py run` open visible nested sessions. `m342.py run` and `m341.py run` forward to `m33.py run`. `m33.py run` rebuilds only the shell binary when needed, and `--no-build` skips that.
 

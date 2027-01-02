@@ -440,6 +440,10 @@ Avoid introducing dependencies or architectural complexity without a demonstrate
 
 ## 15. Testing and host isolation
 
+Development time, computational resources, agent tokens and owner attention are finite. Their efficient use is part of computational economy. Test proportionately to the change. Prefer focused reproduction over repeated regression. Preserve existing coverage while making expensive execution optional. Avoid unnecessary rebuilding, repeated environment setup and indefinite correction loops. Return usable implementations for human evaluation promptly.
+
+Ordinary development uses the Quick tier. Milestone acceptance uses Standard once. Extended runs only when the owner explicitly requests it, and never follows Quick or Standard automatically. The one-hour automated testing campaign limit is a hard safety boundary, enforced by [`tools/test_budget.py`](tools/test_budget.py) through the isolated runners. Details are in [AGENTS.md](AGENTS.md) and [docs/development/environment.md](docs/development/environment.md).
+
 All testing must remain inside an approved isolated environment. This includes unit tests, integration tests, rendering workloads, desktop sessions, benchmarks, screenshot generation, interactive review, and installation or deployment validation.
 
 Preserve:
@@ -530,9 +534,10 @@ Use this checklist to support judgement. Routine contributions do not need a cer
 
 **Validation**
 
-- Have relevant behaviours and integration points been tested?
+- Have relevant behaviours and integration points been tested proportionately?
 - Have failure conditions been considered?
 - Are outstanding limitations accurately reported?
+- Was expensive historical regression reserved for explicit Extended validation?
 
 **Continuity**
 

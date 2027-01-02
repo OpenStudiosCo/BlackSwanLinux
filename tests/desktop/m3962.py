@@ -29,6 +29,8 @@ from m3_hosts import spawn  # noqa: E402
 from nested_eis import NestedEis  # noqa: E402
 import m3  # noqa: E402
 import m3961  # noqa: E402
+import test_budget  # noqa: E402
+import test_tiers  # noqa: E402
 
 m32 = m33.m32
 HERE = "tests/desktop"
@@ -393,6 +395,14 @@ def test(s):
     rng = random.Random(STRESS_SEED)
     sequence = []
     started = time.monotonic()
+    replay_index = getattr(s.args, "replay_index", None)
+    start = 0
+    if replay_index is not None:
+        start, last = test_tiers.replay_window(replay_index)
+        click_count = last + 1
+        s.check("replay_records_accumulated_state_dependency", True,
+                start=start, index=replay_index,
+                note="prefix settle values are replayed from the seed; compositor clicks begin at the bounded window")
 
     def faces_on_screen():
         cells_now = m3961.taskbar_cells(s)
@@ -419,6 +429,10 @@ def test(s):
         wait_for(lambda: layout(s).get("housing_progress", 0) > 0.95 and faces_on_screen(), 3)
 
     while clicks < click_count:
+        settle = 0.03 + (rng.random() * 0.04)
+        if clicks < start:
+            clicks += 1
+            continue
         ensure_housing()
         cells = [w for w in m3961.visual_order(m3961.taskbar_cells(s), False) if not w.get("stack")]
         if not cells:
@@ -439,8 +453,9 @@ def test(s):
         if not hovered:
             eis.move(sx, sy)
             wait_for(lambda: bool((m3961.fresh(s, target["id"]) or {}).get("hovered")), 0.6)
-        row = m3961.record_click(s, eis, target, f"stress_{clicks}", fx, fy,
-                                 settle=0.03 + (rng.random() * 0.04))
+        row = m3961.record_click(s, eis, target, f"stress_{clicks}", fx, fy, settle=settle)
+        row["index"] = clicks
+        row["seed"] = STRESS_SEED
         sequence.append(row)
         clicks += 1
         missed += int(bool(row.get("missed")))
@@ -453,6 +468,8 @@ def test(s):
         "seed": STRESS_SEED,
         "clicks": clicks,
         "requested": click_count,
+        "replay_index": replay_index,
+        "window_start": start,
         "missed": missed,
         "incorrect": incorrect,
         "seconds": round(time.monotonic() - started, 2),
@@ -728,7 +745,7 @@ def run_tier(args):
             ["python3", "tests/desktop/m3962.py", "test", "--size", "3840x2160", "--no-build",
              "--clicks", str(STANDARD_CLICKS), "--results", str(results)],
             ["python3", "tests/desktop/m3961.py", "test", "--size", "1920x1080", "--no-build",
-             "--results", str(results)],
+             "--clicks", str(EXTENDED_CLICKS), "--results", str(results)],
             ["python3", "tests/desktop/m396.py", "test", "--size", "1920x1080", "--no-build",
              "--results", str(results)],
             ["python3", "tests/desktop/m394.py", "test", "--size", "1920x1080", "--no-build",
@@ -745,25 +762,39 @@ def run_tier(args):
         ]
     report["jobs"] = {}
     failed = []
+    incomplete = []
     if not report["units"]["ok"]:
         failed.append("units")
+    expensive = args.mode != "quick"
     for cmd in jobs:
         key = " ".join(cmd[1:])
+        blocked = test_budget.job_blocked(expensive=expensive)
+        if blocked:
+            report["jobs"][key] = {"ok": False, "incomplete": True, "reason": blocked}
+            incomplete.append(key)
+            print(json.dumps({key: report["jobs"][key]}), flush=True)
+            continue
         print(f"== {key}", flush=True)
         item = run_command(cmd, timeout=2400)
         report["jobs"][key] = item
         print(json.dumps({key: {"ok": item["ok"], "seconds": item["seconds"],
                                 "passed": item.get("passed"), "failed": item.get("failed")}}), flush=True)
-        if not item["ok"]:
+        if item.get("incomplete"):
+            incomplete.append(key)
+        elif not item["ok"]:
             failed.append(key)
     after = host_fingerprint()
     report["isolation"] = {"before": before, "after": after, "host_unchanged": before == after}
     if before != after:
         failed.append("host-isolation")
     report["failed"] = failed
+    report["incomplete"] = incomplete
     report["seconds"] = round(time.time() - started, 1)
     (results / f"{args.mode}.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"tier": args.mode, "ok": not failed, "failed": failed, "seconds": report["seconds"]}))
+    print(json.dumps({"tier": args.mode, "ok": not failed and not incomplete, "failed": failed,
+                      "incomplete": incomplete, "seconds": report["seconds"]}))
+    if incomplete:
+        return test_budget.BUDGET_EXIT
     return 1 if failed else 0
 
 
@@ -786,6 +817,8 @@ def session(args):
         inner_cmd += ["--clicks", str(args.clicks)]
     if getattr(args, "smoke", False):
         inner_cmd.append("--smoke")
+    if getattr(args, "replay_index", None) is not None:
+        inner_cmd += ["--replay-index", str(args.replay_index)]
     if args.mode == "run":
         print(f"starting review session {name}", flush=True)
         os.execv(sys.executable, [*cmd, "--", *inner_cmd])
@@ -802,6 +835,7 @@ def main():
     parser.add_argument("--no-build", action="store_true")
     parser.add_argument("--clicks", type=int)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--replay-index", type=int)
     parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(sys.argv[1:])
     args.debug = args.no_animations = args.demo = False

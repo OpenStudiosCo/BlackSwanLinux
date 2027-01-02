@@ -41,6 +41,16 @@ tools/isolated.py --env QT_QPA_PLATFORM=offscreen -- build/custom-shell/test_qml
 tools/isolated.py -- python3 -m unittest discover benchmarks/tests
 ```
 
+Automated commands started through `tools/isolated.py` or `tools/sandbox.py` share one testing campaign budget. The default limit is 60 minutes of accumulated testing time. Interactive review sessions are exempt: omit the command, pass `--review`, or launch a documented `run` / `--leave-running` review desktop. Status, owner-approved continuation and campaign close-out:
+
+```sh
+python3 tools/test_budget.py status
+python3 tools/test_budget.py continue --approve
+python3 tools/test_budget.py end --approve
+```
+
+Exit status 75 means the campaign budget is exhausted. Runtime state lives in `.sandbox/testing-campaign.json` and is not committed. Short injectable deadlines are available only when `BLACKSWAN_TEST_BUDGET_STATE` points at a non-default path, which the focused budget tests use. There is no unlimited agent mode.
+
 ## Probe
 
 `probe/probe.sh` opens a real Qt Quick window. It counts presented frames and writes JSON events for readiness, focus and visibility. Options are `--x11`, `--id N`, `--static`, `--maximize`, `--minimize-after S`, `--quit-after S`, `--pulse MS` (toggles two flat colours for latency checks), `--second` (a second top-level window in the same process), `--second-animated` (the same with animated content) and `--resize-after S WxH`.
