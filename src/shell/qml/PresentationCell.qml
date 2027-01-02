@@ -27,6 +27,77 @@ Rectangle {
     readonly property size source: view.sourceSize.width > 0 ? view.sourceSize
                                    : Qt.size(handle.geometry.width || 4, handle.geometry.height || 3)
     readonly property bool verticalBar: !!(cell.bar && cell.bar.vertical)
+    readonly property var housing: cell.bar && cell.bar.servicesHost ? cell.bar.servicesHost.housing : null
+    readonly property string screenEdge: cell.bar && cell.bar.screenEdge ? cell.bar.screenEdge : "bottom"
+    function retractClipAlong() {
+        housing && housing.progress
+        cell.x
+        cell.y
+        var host = cell.bar && cell.bar.servicesHost ? cell.bar.servicesHost : null
+        if (!host)
+            return verticalBar ? cell.width : cell.height
+        if (!verticalBar) {
+            if (screenEdge === "bottom") {
+                var bottom = housing && housing.taskbarBoundary
+                             ? host.barY + host.chromeHeight + 1 : host.height
+                return cell.mapFromItem(null, 0, bottom).y
+            }
+            var top = housing && housing.taskbarBoundary ? host.barY : 0
+            return cell.mapFromItem(null, 0, top).y
+        }
+        if (screenEdge === "left") {
+            var left = housing && housing.taskbarBoundary ? host.barX : 0
+            return cell.mapFromItem(null, left, 0).x
+        }
+        var right = housing && housing.taskbarBoundary
+                    ? host.barX + host.chromeHeight : host.width
+        return cell.mapFromItem(null, right, 0).x
+    }
+    function restIdentityFar() {
+        var bounds = restAssemblyBounds()
+        if (!verticalBar) {
+            if (screenEdge === "bottom")
+                return restCardY() + (bezelOnUpper ? bezelBand : (isometricCard ? faceHeight + bezelBand : Math.max(1, height - hoverRoom)))
+            return restCardY() + (bezelOnLower ? (isometricCard ? faceHeight : 0) : 0)
+        }
+        if (screenEdge === "left")
+            return restCardX() + cardWidth
+        return restCardX()
+    }
+    function retractedKeep() {
+        var host = cell.bar && cell.bar.servicesHost ? cell.bar.servicesHost : null
+        var chrome = host && host.chromeHeight ? host.chromeHeight : barThickness
+        // Leave the full taskbar opening so a retracted blade still shows its preview.
+        return Math.max(48, chrome - 8)
+    }
+    readonly property real retractTravel: {
+        if (!housing || !housing.retractable || !housing.taskbarBoundary)
+            return 0
+        var bounds = restAssemblyBounds()
+        var keep = retractedKeep()
+        var span = verticalBar ? (bounds.right - bounds.left) : (bounds.bottom - bounds.top)
+        return Math.max(0, span - keep)
+    }
+    readonly property bool peeking: {
+        if (!housing || !housing.retractable || housing.progress > 0.98)
+            return false
+        var peek = cell.bar && cell.bar.peekCell ? cell.bar.peekCell : null
+        if (!peek)
+            return false
+        if (peek === cell)
+            return true
+        return cell.stackId !== "" && peek.stackId === cell.stackId
+    }
+    readonly property real retractShift: {
+        if (!housing || !housing.retractable || cell.peeking)
+            return 0
+        return (1 - housing.progress) * retractTravel
+    }
+    readonly property real boundaryRetractX: verticalBar
+                                            ? retractShift * (screenEdge === "left" ? -1 : 1) : 0
+    readonly property real boundaryRetractY: verticalBar
+                                            ? 0 : retractShift * (screenEdge === "top" ? -1 : 1)
+    readonly property real tipSize: Math.min(22, Math.max(16, (housing ? housing.exposure : 32) - 10))
     readonly property real barThickness: bar && bar.chromeCross > 0 ? bar.chromeCross : 136
     readonly property real faceHeight: flyoutMember ? 108
                                        : verticalBar ? Math.max(24, Math.round(Math.max(28, barThickness - 16) * 0.62))
@@ -53,6 +124,8 @@ Rectangle {
     readonly property real bezelBand: (bar && bar.bezelBand) ? bar.bezelBand
                                       : Math.max(16, Math.round(18 * Theme.fontScale))
     readonly property real titleBand: bezelBand
+    // Keep the identifying icon and titlebar on the desktop-facing edge so a
+    // retracted drawer still shows them. Bottom: top-left. Top: bottom-left.
     readonly property bool bezelOnUpper: !verticalBar && !(bar && bar.screenEdge === "top")
     readonly property bool bezelOnLower: !verticalBar && bar && bar.screenEdge === "top"
     readonly property real titleSpan: {
@@ -93,6 +166,8 @@ Rectangle {
     readonly property bool hoverMotion: isometricCard && cell.hovered && !cell.pointerHeld
                                         && (!cell.config || cell.config.taskbarAngledHover !== false)
                                         && (!cell.config || cell.config.animations)
+                                        && (!cell.housing || !cell.housing.retractable
+                                            || cell.housing.progress > 0.98 || cell.peeking)
     readonly property bool illuminated: config && config.taskbarIsometricMaterial === "illuminated"
     readonly property real edgeGain: config && config.taskbarIsometricEdge > 0 ? config.taskbarIsometricEdge
                                      : (illuminated ? 0.92 : 0.55)
@@ -178,21 +253,98 @@ Rectangle {
         }
         return { left: left, right: right, top: top, bottom: bottom }
     }
+    function housingPerimeterParent() {
+        var host = cell.bar && cell.bar.servicesHost ? cell.bar.servicesHost : null
+        if (!host || !cell.parent)
+            return null
+        if (cell.verticalBar) {
+            if (cell.bar.screenEdge === "left")
+                return cell.parent.mapFromItem(null, host.barX, 0).x
+            return cell.parent.mapFromItem(null, host.barX + host.chromeHeight, 0).x
+        }
+        if (cell.bar.screenEdge === "top")
+            return cell.parent.mapFromItem(null, 0, host.barY).y
+        return cell.parent.mapFromItem(null, 0, host.barY + host.chromeHeight).y
+    }
+    function renderedRestBounds() {
+        var fallback = restAssemblyBounds()
+        if (!card)
+            return fallback
+        var face = renderedFaceLocalPolygon()
+        if (!face || face.length < 4)
+            return fallback
+        var left = face[0][0], right = face[0][0], top = face[0][1], bottom = face[0][1]
+        for (var i = 1; i < face.length; i++) {
+            left = Math.min(left, face[i][0])
+            right = Math.max(right, face[i][0])
+            top = Math.min(top, face[i][1])
+            bottom = Math.max(bottom, face[i][1])
+        }
+        left -= cell.boundaryRetractX
+        right -= cell.boundaryRetractX
+        top -= cell.boundaryRetractY
+        bottom -= cell.boundaryRetractY
+        return {
+            left: Math.min(left, fallback.left),
+            right: Math.max(right, fallback.right),
+            top: Math.min(top, fallback.top),
+            bottom: Math.max(bottom, fallback.bottom)
+        }
+    }
     function mountToHousing() {
         if (cell.flyoutMember || !cell.bar)
             return
-        var bounds = restAssemblyBounds()
+        var bounds = renderedRestBounds()
         var edge = cell.bar.screenEdge
+        var peri = housingPerimeterParent()
         if (cell.verticalBar) {
             if (edge === "left")
-                cell.x = cell.mountPad - bounds.left
+                cell.x = (peri !== null ? peri : cell.mountPad) - bounds.left
             else
-                cell.x = cell.bar.width - cell.mountPad - bounds.right
+                cell.x = (peri !== null ? peri : cell.bar.width - cell.mountPad) - bounds.right
         } else if (edge === "top") {
-            cell.y = cell.mountPad - bounds.top
+            cell.y = (peri !== null ? peri : cell.mountPad) - bounds.top
         } else {
-            cell.y = cell.bar.height - cell.mountPad - bounds.bottom
+            cell.y = (peri !== null ? peri : cell.bar.height - cell.mountPad) - bounds.bottom
         }
+        cell.alignRenderedTipToPerimeter()
+        mountAlign.restart()
+    }
+    function alignRenderedTipToPerimeter() {
+        var host = cell.bar && cell.bar.servicesHost ? cell.bar.servicesHost : null
+        if (!host || !card || cell.flyoutMember || !cell.parent)
+            return
+        var face = renderedFaceWindowPolygon()
+        if (!face || face.length < 4)
+            return
+        if (cell.verticalBar) {
+            var edgeX = face[0][0]
+            for (var i = 1; i < face.length; i++)
+                edgeX = cell.bar.screenEdge === "left" ? Math.min(edgeX, face[i][0])
+                                                       : Math.max(edgeX, face[i][0])
+            edgeX -= cell.boundaryRetractX
+            var periX = cell.bar.screenEdge === "left" ? host.barX : host.barX + host.chromeHeight
+            if (Math.abs(periX - edgeX) > 0.4) {
+                var tipParentX = cell.parent.mapFromItem(null, edgeX, 0).x
+                var periParentX = cell.parent.mapFromItem(null, periX, 0).x
+                cell.x += periParentX - tipParentX
+            }
+            return
+        }
+        var edgeY = face[0][1]
+        for (var j = 1; j < face.length; j++)
+            edgeY = cell.bar.screenEdge === "top" ? Math.min(edgeY, face[j][1])
+                                                 : Math.max(edgeY, face[j][1])
+        edgeY -= cell.boundaryRetractY
+        var chrome = host.chromeHeight || (host.metrics ? host.metrics.chromeHeight : 124)
+        var periY = cell.bar.screenEdge === "top" ? host.barY : host.barY + chrome
+        if (Math.abs(periY - edgeY) > 0.4)
+            cell.y += periY - edgeY
+    }
+    Timer {
+        id: mountAlign
+        interval: 16
+        onTriggered: cell.alignRenderedTipToPerimeter()
     }
     radius: cell.config && cell.config.treatment === "classic" ? 0
             : cell.config && cell.config.treatment === "glass" ? 8
@@ -256,7 +408,7 @@ Rectangle {
             var host = cell.bar && cell.bar.servicesHost
             var look = host ? host.look : null
             return !!(look && look.reactive && cell.onScreen && cell.representation === "preview"
-                      && view.live && cell.bar.runtime && !cell.bar.runtime.locked
+                      && cell.bar.taskbarShown && view.live && cell.bar.runtime && !cell.bar.runtime.locked
                       && capture.mode !== "suspended")
         }
         onTriggered: cell.samplePreview()
@@ -343,29 +495,32 @@ Rectangle {
         width: cell.cardWidth
         height: cell.isometricCard ? cell.faceHeight + cell.bezelBand
                 : Math.max(1, cell.height - cell.hoverRoom)
-        x: cell.isometricCard
+        x: (cell.isometricCard
            ? (cell.bar && cell.bar.screenEdge === "right" ? cell.width - cell.cardWidth : 0)
              + (cell.hoverMotion ? (cell.bar && cell.bar.screenEdge === "right" ? cell.hoverForward : -cell.hoverForward) * Math.cos(cell.faceRad) : 0)
              + (cell.hoverMotion && cell.verticalBar
                 ? (cell.bar.screenEdge === "left" ? cell.hoverLift : -cell.hoverLift) : 0)
-           : (cell.width - width) / 2
-        y: cell.isometricCard
+           : (cell.width - width) / 2) + cell.boundaryRetractX
+        y: (cell.isometricCard
            ? cell.hoverRoom + cell.displayThickness * Math.sin(cell.faceRad)
              + (cell.hoverMotion && !cell.verticalBar
                 ? (cell.bar && cell.bar.screenEdge === "top" ? cell.hoverLift : -cell.hoverLift) : 0)
            : (cell.angledCard && cell.hovered && (!cell.config || cell.config.taskbarAngledHover !== false)
               && (!cell.config || cell.config.animations)
-              ? (cell.verticalBar ? 0 : (cell.bar && cell.bar.screenEdge === "top" ? 4 : -4)) : 0)
+              ? (cell.verticalBar ? 0 : (cell.bar && cell.bar.screenEdge === "top" ? 4 : -4)) : 0))
+          + cell.boundaryRetractY
         onXChanged: cell.requestMaskRefresh()
         onYChanged: cell.requestMaskRefresh()
         // Vertical hover emphasis travels toward the desktop interior.
         transformOrigin: cell.isometricCard ? Item.TopLeft : Item.Center
         Behavior on y {
             enabled: (!cell.config || cell.config.animations) && !cell.pointerHeld
-            NumberAnimation { duration: cell.isometricCard ? 110 : 140; easing.type: Easing.OutCubic }
+                     && !(cell.housing && cell.housing.retractable && !cell.peeking)
+            NumberAnimation { duration: cell.isometricCard ? 160 : 140; easing.type: Easing.OutCubic }
         }
         Behavior on x {
             enabled: cell.isometricCard && (!cell.config || cell.config.animations) && !cell.pointerHeld
+                     && !(cell.housing && cell.housing.retractable && !cell.peeking)
             NumberAnimation { duration: 110; easing.type: Easing.OutCubic }
         }
         transform: cell.isometricCard
@@ -453,6 +608,7 @@ Rectangle {
                 anchors.bottomMargin: cell.bezelOnLower ? cell.bezelBand : 0
                 anchors.leftMargin: cell.verticalBar && cell.bar && cell.bar.screenEdge === "left" ? 0 : 0
                 cell: cell
+                opacity: 1
             }
 
             BladeBezel {
@@ -702,6 +858,10 @@ Rectangle {
         cell.hoverLatched = next
         if (cell.bar.noteHover)
             cell.bar.noteHover(cell, cell.hovered)
+        if (cell.hovered && cell.bar.servicesHost && cell.bar.servicesHost.noteHousingPointerPosition) {
+            var at = cell.mapToItem(null, point.x, point.y)
+            cell.bar.servicesHost.noteHousingPointerPosition(at.x, at.y, true)
+        }
         cell.requestMaskRefresh()
     }
 
@@ -722,6 +882,17 @@ Rectangle {
                 titlePolygon.push([title[t].x, title[t].y])
             titlePolygon.push("polygon")
             entries.push(titlePolygon)
+        }
+        if (tipIcon.visible) {
+            var tip = tipIcon.mapToItem(null, 0, 0)
+            var tipPolygon = [
+                [tip.x, tip.y],
+                [tip.x + tipIcon.width, tip.y],
+                [tip.x + tipIcon.width, tip.y + tipIcon.height],
+                [tip.x, tip.y + tipIcon.height],
+                "polygon"
+            ]
+            entries.push(tipPolygon)
         }
         return entries
     }
@@ -772,6 +943,15 @@ Rectangle {
     function toggle() {
         if (cell.handle.active && !cell.handle.minimized) cell.hide()
         else cell.show()
+    }
+
+    function revealFromPointer() {
+        if (cell.housing && cell.housing.retractable && cell.housing.progress < 0.98) {
+            if (cell.bar.beginPeek)
+                cell.bar.beginPeek(cell)
+            return
+        }
+        cell.activateFromPointer()
     }
 
     function activateFromPointer() {
@@ -840,6 +1020,22 @@ Rectangle {
     onHeightChanged: cell.mountToHousing()
     onLayoutProjectedHeightChanged: cell.mountToHousing()
     onLayoutRiseChanged: cell.mountToHousing()
+    Connections {
+        target: cell.housing
+        function onModeChanged() { cell.mountToHousing() }
+    }
+    function remountLater() {
+        Qt.callLater(cell.mountToHousing)
+    }
+    Connections {
+        target: cell.bar
+        function onScreenEdgeChanged() { cell.remountLater() }
+    }
+    Connections {
+        target: cell.bar ? cell.bar.servicesHost : null
+        function onBarYChanged() { cell.remountLater() }
+        function onBarXChanged() { cell.remountLater() }
+    }
 
     Accessible.role: Accessible.Button
     Accessible.name: cell.accessibleName
@@ -893,7 +1089,8 @@ Rectangle {
             cell.forceActiveFocus()
             if (mouse.button === Qt.MiddleButton) cell.handle.close()
             else if (mouse.button === Qt.RightButton) cell.openMenu(mouse.x)
-            else cell.activateFromPointer()
+            else
+                cell.revealFromPointer()
         }
         onCanceled: cell.pointerHeld = false
     }
@@ -957,7 +1154,7 @@ Rectangle {
     activeFocusOnTab: true
     Keys.onPressed: function(event) {
         if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
-            cell.activateFromPointer()
+            cell.revealFromPointer()
             event.accepted = true
         } else if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && event.modifiers & Qt.ShiftModifier)) {
             cell.openMenu()
@@ -1319,6 +1516,79 @@ Rectangle {
     Connections {
         target: presentation
         function onPublishesChanged() { cell.bar.publishLater() }
+    }
+
+    function tipAnchor() {
+        var px = cell.verticalBar
+                 ? (cell.screenEdge === "left" ? cell.width - cell.tipSize - 3 : 3)
+                 : Math.max(2, (cell.width - cell.tipSize) / 2)
+        var py = cell.verticalBar
+                 ? Math.max(2, (cell.height - cell.tipSize) / 2)
+                 : (cell.screenEdge === "top" ? cell.height - cell.tipSize - 3 : 3)
+        if (cell.housing && cell.housing.taskbarBoundary && cell.bar) {
+            // Pin the identifying icon to the desktop-facing edge of the clipped housing.
+            if (cell.verticalBar) {
+                px = cell.screenEdge === "left"
+                     ? cell.bar.mapToItem(cell, cell.bar.width, 0).x - cell.tipSize - 3
+                     : cell.bar.mapToItem(cell, 0, 0).x + 3
+                py = Math.max(2, (cell.height - cell.tipSize) / 2)
+            } else {
+                px = Math.max(2, (cell.width - cell.tipSize) / 2)
+                py = cell.screenEdge === "top"
+                     ? cell.bar.mapToItem(cell, 0, cell.bar.height).y - cell.tipSize - 3
+                     : cell.bar.mapToItem(cell, 0, 0).y + 3
+            }
+        } else if (!(cell.housing && cell.housing.taskbarBoundary)) {
+            var mapped = card.mapToItem(cell, cell.verticalBar
+                                        ? (cell.screenEdge === "left" ? card.width - cell.tipSize - 3 : 3)
+                                        : Math.max(2, (card.width - cell.tipSize) / 2),
+                                        cell.verticalBar
+                                        ? Math.max(2, (card.height - cell.tipSize) / 2)
+                                        : (cell.screenEdge === "top" ? card.height - cell.tipSize - 3 : 3))
+            px = mapped.x
+            py = mapped.y
+        }
+        // Keep the identifying icon inside the housing when the blade overflows.
+        if (cell.bar) {
+            if (cell.verticalBar) {
+                px = Math.max(2 - cell.x, Math.min(px, cell.bar.width - cell.x - cell.tipSize - 2))
+            } else {
+                py = Math.max(2 - cell.y, Math.min(py, cell.bar.height - cell.y - cell.tipSize - 2))
+            }
+        }
+        px = Math.max(2, Math.min(px, cell.width - cell.tipSize - 2))
+        py = Math.max(2, Math.min(py, cell.height - cell.tipSize - 2))
+        return Qt.point(px, py)
+    }
+    ThemeIcon {
+        id: tipIcon
+        z: 9
+        width: cell.tipSize
+        height: cell.tipSize
+        source: cell.handle.icon || ""
+        visible: false
+        opacity: cell.handle.minimized ? 0.55 : 1
+        x: cell.tipAnchor().x
+        y: cell.tipAnchor().y
+        MouseArea {
+            anchors.fill: parent
+            onClicked: cell.revealFromPointer()
+        }
+    }
+    Rectangle {
+        x: tipIcon.x - 4
+        y: tipIcon.y - 4
+        width: tipIcon.width + 8
+        height: tipIcon.height + 8
+        radius: 4
+        z: 8
+        visible: tipIcon.visible
+        color: Theme.neon ? Theme.mix(Theme.surface, Theme.illumination, 0.18) : "transparent"
+        border.width: cell.handle.active ? 1.5 : 1
+        border.color: cell.handle.active ? Theme.accent
+                      : Theme.neon ? Theme.illumination
+                      : Theme.separator
+        opacity: cell.handle.active ? 0.95 : 0.55
     }
 
     Component.onCompleted: {

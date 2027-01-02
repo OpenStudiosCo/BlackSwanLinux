@@ -51,6 +51,8 @@ Item {
     property real chromeCross: 136
     property var arrivedIds: ({})
     property var hoverCell: null
+    property var peekCell: null
+    property var peekCandidate: null
     property var focusCell: null
     readonly property real thickness: chromeCross > 0 ? chromeCross : (vertical ? width : height)
 
@@ -672,6 +674,8 @@ Item {
                 cell.layoutHitY = cell.flyoutMember ? 0 : (spot.hitY || 0)
             if (cell.mountToHousing)
                 cell.mountToHousing()
+            if (cell.alignRenderedTipToPerimeter)
+                Qt.callLater(function() { cell.alignRenderedTipToPerimeter() })
             var span = spot.span !== undefined ? spot.span
                        : (vertical ? cell.height : (layoutMode === "angled" ? (spot.projectedWidth || cell.width) : cell.width))
             var along = spot.along !== undefined ? spot.along : (vertical ? cell.y : spot.x)
@@ -694,13 +698,118 @@ Item {
             bar.servicesHost.syncHousingPointer()
         else if (bar.servicesHost && bar.servicesHost.noteHousingPointer)
             bar.servicesHost.noteHousingPointer(!!hoverCell)
+        if (hoverCell)
+            beginPeek(hoverCell)
+        else if (!(bar.servicesHost && bar.servicesHost.housingPointerInside
+                   && bar.servicesHost.housingPointerInside()))
+            peekClearTimer.restart()
         relayout()
+    }
+
+    function beginPeek(cell) {
+        var housing = bar.servicesHost && bar.servicesHost.housing ? bar.servicesHost.housing : null
+        if (!cell || !housing || !housing.retractable || housing.progress > 0.98)
+            return
+        peekTimer.stop()
+        peekClearTimer.stop()
+        bar.peekCandidate = cell
+        bar.peekCell = cell
+        if (cell.stackId && bar.toggleStack && bar.expandedStack !== cell.stackId)
+            bar.toggleStack(cell.stackId)
+        if (bar.servicesHost && bar.servicesHost.maskSyncRestart)
+            bar.servicesHost.maskSyncRestart()
+    }
+
+    function cellNearPointer(x, y) {
+        if (bar.hoverCell)
+            return bar.hoverCell
+        var cells = visibleCells()
+        var best = null
+        var bestDist = 1e9
+        for (var i = 0; i < cells.length; i++) {
+            var cell = cells[i]
+            if (!cell || cell.flyoutMember)
+                continue
+            var at = cell.mapToItem(null, 0, 0)
+            if (x >= at.x && x <= at.x + cell.width)
+                return cell
+            var dist = Math.abs(x - (at.x + cell.width * 0.5))
+            if (dist < bestDist) {
+                bestDist = dist
+                best = cell
+            }
+        }
+        return best
+    }
+
+    function peekFromPointer(x, y, inside) {
+        var housing = bar.servicesHost && bar.servicesHost.housing ? bar.servicesHost.housing : null
+        if (!housing || !housing.retractable || housing.progress > 0.98) {
+            if (bar.peekCell)
+                peekClearTimer.restart()
+            return
+        }
+        if (!inside) {
+            peekTimer.stop()
+            peekClearTimer.stop()
+            if (bar.peekCell && bar.peekCell.stackId && bar.expandedStack === bar.peekCell.stackId
+                    && bar.collapseStack)
+                bar.collapseStack()
+            bar.peekCell = null
+            bar.peekCandidate = null
+            return
+        }
+        var candidate = cellNearPointer(x, y)
+        if (!candidate) {
+            var cells = visibleCells()
+            for (var i = 0; i < cells.length; i++) {
+                var cell = cells[i]
+                if (cell && cell.renderedFaceWindowPolygon
+                        && cell.pointInPolygon
+                        && cell.pointInPolygon(cell.renderedFaceWindowPolygon(), x, y)) {
+                    candidate = cell
+                    break
+                }
+            }
+        }
+        var overTasks = !!candidate || !!bar.hoverCell
+                        || !!(bar.servicesHost && bar.servicesHost.housingCentreHovered)
+                        || !!(bar.servicesHost && bar.servicesHost.housingChromeHovered)
+        if (!overTasks)
+            return
+        bar.peekCandidate = candidate || cellNearPointer(x, y)
+        if (bar.peekCandidate)
+            beginPeek(bar.peekCandidate)
+    }
+
+    Timer {
+        id: peekTimer
+        interval: 80
+        onTriggered: beginPeek(bar.hoverCell || bar.peekCandidate)
+    }
+
+    Timer {
+        id: peekClearTimer
+        interval: 180
+        onTriggered: {
+            if (bar.hoverCell || (bar.servicesHost && bar.servicesHost.housingPointerInside
+                    && bar.servicesHost.housingPointerInside()))
+                return
+            if (bar.peekCell && bar.peekCell.stackId && bar.expandedStack === bar.peekCell.stackId
+                    && bar.collapseStack)
+                bar.collapseStack()
+            bar.peekCell = null
+            if (bar.servicesHost && bar.servicesHost.maskSyncRestart)
+                bar.servicesHost.maskSyncRestart()
+        }
     }
 
     function noteFocus(cell, on) {
         if (on) focusCell = cell
         else if (focusCell === cell) focusCell = null
-        if (bar.servicesHost && bar.servicesHost.housing && on)
+        if (bar.servicesHost && bar.servicesHost.housing && on
+                && (!bar.servicesHost.housing.retractable
+                    || bar.servicesHost.housing.progress > 0.98))
             bar.servicesHost.housing.deploy(true)
         if (bar.servicesHost && bar.servicesHost.syncHousingPointer)
             bar.servicesHost.syncHousingPointer()
@@ -713,6 +822,8 @@ Item {
     onAngledStyleChanged: relayout()
     onCellSpacingChanged: relayout()
     onCellsChanged: relayout()
+    onScreenEdgeChanged: Qt.callLater(bar.relayout)
+    onVerticalChanged: Qt.callLater(bar.relayout)
     Connections {
         target: bar.config
         function onChanged() {

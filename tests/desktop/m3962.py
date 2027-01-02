@@ -165,10 +165,10 @@ def hold_housing(s, eis=None):
     state = layout(s)
     origin = state.get("origin") or [0, 0]
     if state.get("housing_progress", 0) < 0.9:
-        corner = state.get("deploy_corner") or [4, 4, 44, 44]
-        eis.move(origin[0] + corner[0] + corner[2] * 0.5,
-                 origin[1] + corner[1] + corner[3] * 0.5)
-        wait_for(lambda: layout(s).get("housing_progress", 0) > 0.95, 2)
+        strip = state.get("exposed_strip") or state.get("chrome") or [4, 4, 44, 44]
+        eis.move(origin[0] + strip[0] + strip[2] * 0.5,
+                 origin[1] + strip[1] + max(2, strip[3] * 0.5))
+        wait_for(lambda: layout(s).get("housing_progress", 0) > 0.95, 3)
         state = layout(s)
         origin = state.get("origin") or [0, 0]
     cells = m3961.taskbar_cells(s)
@@ -215,7 +215,7 @@ def test(s):
     desktop = c("desktop")
     state = layout(s)
     s.check("default_visibility_is_retractable",
-            desktop.get("taskbar_visibility") == "retractable", desktop=desktop)
+            desktop.get("taskbar_visibility") in ("screen_edge", "retractable"), desktop=desktop)
     s.check("default_blade_titles_are_interaction",
             desktop.get("blade_titles") == "interaction", desktop=desktop)
     s.check("default_housing_starts_retracted",
@@ -234,8 +234,9 @@ def test(s):
             len(inventory.get("eligibleWindows") or []) >= 5, inventory=inventory)
     retracted_streams = streams(s)
 
-    corner = layout(s).get("deploy_corner") or []
-    s.check("retracted_corner_is_present", len(corner) == 4 and corner[2] >= 28, corner=corner)
+    strip = layout(s).get("exposed_strip") or []
+    s.check("retracted_corner_is_present",
+            len(strip) == 4 and (strip[2] >= 24 or strip[3] >= 24), strip=strip)
 
     c("services", "open")
     wait_for(lambda: layout(s).get("housing_progress", 0) > 0.95, 3)
@@ -245,17 +246,17 @@ def test(s):
             layout(s).get("housing_state") in ("deployed", "deploying"), layout=layout(s))
     c("services", "close")
     NestedEis().move(W * 0.5, H * 0.55)
-    time.sleep(0.55)
+    time.sleep(0.9)
     wait_for(lambda: layout(s).get("housing_progress", 1) < 0.1, 3)
     s.check("housing_retracts_after_services_close",
             layout(s).get("housing_progress", 1) < 0.15, layout=layout(s))
 
     eis = NestedEis()
-    corner = layout(s).get("deploy_corner") or [4, 4, 44, 44]
+    strip = layout(s).get("exposed_strip") or [4, 4, 44, 44]
     origin = layout(s).get("origin") or [0, 0]
-    eis.move(origin[0] + corner[0] + corner[2] * 0.5,
-             origin[1] + corner[1] + corner[3] * 0.5)
-    wait_for(lambda: layout(s).get("housing_progress", 0) > 0.95, 2)
+    eis.move(origin[0] + strip[0] + strip[2] * 0.5,
+             origin[1] + strip[1] + max(2, strip[3] * 0.5))
+    wait_for(lambda: layout(s).get("housing_progress", 0) > 0.95, 3)
     wait_for(lambda: layout(s).get("housing_pointer_hold") is True, 1.2)
     held = layout(s)
     s.check("corner_hover_holds_housing_after_deploy",
@@ -360,7 +361,7 @@ def test(s):
             and any("CONVENTIONS" in title for title in kate_titles),
             titles=kate_titles)
 
-    apply_desktop(c, visibility="retractable", edge="top")
+    apply_desktop(c, visibility="screen_edge", edge="top")
     time.sleep(0.4)
     c("pointer", 1)
     eis = NestedEis()
@@ -516,10 +517,10 @@ def probe_misses(s):
     s.interaction_log = []
     apps = populate(s)
     wait_for(lambda: len(m3961.taskbar_cells(s)) >= 5, 20)
-    apply_desktop(c, visibility="retractable", blade_titles="always", composition="floating-islands",
+    apply_desktop(c, visibility="screen_edge", blade_titles="always", composition="floating-islands",
                   height="136", layout="angled", angled="isometric", edge="top",
                   sizing="manual", appearance="dark", effects="subtle")
-    wait_for(lambda: c("desktop").get("taskbar_visibility") == "retractable", 3)
+    wait_for(lambda: c("desktop").get("taskbar_visibility") in ("screen_edge", "retractable"), 3)
     c("pointer", 1)
     eis = NestedEis()
     deploy(s, eis)
@@ -618,7 +619,7 @@ def populate_review(s):
     apply_desktop(c, appearance="neon", effects="cinematic", glow="0.85", reactive="1",
                   composition="floating-islands", height="136", layout="angled",
                   angled="isometric", isometric_preset="taskbar", edge="top",
-                  sizing="manual", visibility="retractable", blade_titles="interaction")
+                  sizing="manual", visibility="screen_edge", blade_titles="interaction")
     apps = populate(s)
     launched = []
     for name in ("cube", "swarm", "field"):

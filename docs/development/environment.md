@@ -78,6 +78,8 @@ tests/desktop/m342.py boundaries
 tests/desktop/m342.py run --size 1280x720
 python3 tests/desktop/m3962.py quick
 python3 tests/desktop/m3962.py standard
+python3 tests/desktop/m3963.py quick
+python3 tests/desktop/m3963.py standard
 tests/desktop/m39.py test --size 1280x720
 tests/desktop/m391.py test --size 1280x720
 tests/desktop/m394.py test --size 1280x720
@@ -285,7 +287,7 @@ tests/desktop/m33.py run --demo --debug
 
 `tests/desktop/m395.py run --size 1920x1080` opens a visible nested review desktop with Floating Islands, Large height and Angled Isometric cards. Equivalent sizes are 1280x720, 1920x1200 and 3840x2160. That session stays open until the terminal is stopped. The local comparison gallery is `experiments/m3.9.5.1-results/desktop-showcase/index.html`.
 
-`tests/desktop/m3961.py test --size 1920x1080` injects compositor pointer events into an isolated nested session and records intended versus actual window identity. `tests/desktop/m3962.py test --size 1920x1080` checks blade mounting, integrated titles, retractable visibility and compositor pointer reliability. Ordinary `test` runs use at most 20 pointer interactions unless `--clicks` is set. `tests/desktop/m3962.py quick` and `standard` run the proportionate milestone tiers. `tests/desktop/m3962.py extended` keeps the 500-click suite and historical coverage, and runs only when requested. `tests/desktop/m3962.py probe-miss --size 1920x1080` and `--replay-index` replay recorded miss sequences. `tests/desktop/m3962.py run --size 1920x1080` opens the populated Top retractable Neon review desktop and leaves it running until the terminal is stopped.
+`tests/desktop/m3961.py test --size 1920x1080` injects compositor pointer events into an isolated nested session and records intended versus actual window identity. `tests/desktop/m3962.py test --size 1920x1080` checks blade mounting, integrated titles, retractable visibility and compositor pointer reliability. Ordinary `test` runs use at most 20 pointer interactions unless `--clicks` is set. `tests/desktop/m3962.py quick` and `standard` run the proportionate milestone tiers. `tests/desktop/m3962.py extended` keeps the 500-click suite and historical coverage, and runs only when requested. `tests/desktop/m3962.py probe-miss --size 1920x1080` and `--replay-index` replay recorded miss sequences. `tests/desktop/m3962.py run --size 1920x1080` opens the populated Top retractable Neon review desktop and leaves it running until the terminal is stopped. `tests/desktop/m3963.py test --size 1920x1080` checks partial retraction, persistent blade exposure, direct activation and hover deployment. `tests/desktop/m3963.py quick` and `standard` run the proportionate milestone tiers. `tests/desktop/m3963.py run --size 1920x1080` opens the populated Bottom Screen-edge Neon review desktop and leaves it running until the terminal is stopped.
 
 The unit tests need no display. The integration checks run inside the sandbox. `m341.py run`, `m33.py run` and `m32.py run` open visible nested sessions. `m342.py run` and `m341.py run` forward to `m33.py run`. `m33.py run` rebuilds only the shell binary when needed, and `--no-build` skips that.
 

@@ -254,6 +254,10 @@ ScheduledBar {
             else if (id === "blade_titles") bar.servicesHost.desktopConfig.bladeTitles = arg
             else if (id === "blade_title_sharpness") bar.servicesHost.desktopConfig.bladeTitleSharpness = arg === "1" || arg === "true"
             else if (id === "visibility") bar.servicesHost.desktopConfig.taskbarVisibility = arg
+            else if (id === "backplate") bar.servicesHost.desktopConfig.bladeBackplate = arg === "1" || arg === "true" || arg === "enabled"
+            else if (id === "exposure") bar.servicesHost.desktopConfig.retractedExposure = parseInt(arg)
+            else if (id === "reveal_delay") bar.servicesHost.desktopConfig.revealDelayMs = parseInt(arg)
+            else if (id === "retract_delay") bar.servicesHost.desktopConfig.retractDelayMs = parseInt(arg)
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
             var desktopMenu = bar.servicesHost.desktopSurface.desktopMenu
             var menuScreen = []
@@ -281,7 +285,11 @@ ScheduledBar {
                      show_window_titles: bar.servicesHost.desktopConfig.showWindowTitles,
                      blade_titles: bar.servicesHost.desktopConfig.bladeTitles,
                      blade_title_sharpness: bar.servicesHost.desktopConfig.bladeTitleSharpness,
-                     taskbar_visibility: bar.servicesHost.desktopConfig.taskbarVisibility }
+                     taskbar_visibility: bar.servicesHost.desktopConfig.taskbarVisibility,
+                     blade_backplate: bar.servicesHost.desktopConfig.bladeBackplate,
+                     retracted_exposure: bar.servicesHost.desktopConfig.retractedExposure,
+                     reveal_delay_ms: bar.servicesHost.desktopConfig.revealDelayMs,
+                     retract_delay_ms: bar.servicesHost.desktopConfig.retractDelayMs }
         case "launch":
             if (!bar.servicesHost || !bar.servicesHost.launchOperation)
                 return { ok: false, error: "launch unavailable" }

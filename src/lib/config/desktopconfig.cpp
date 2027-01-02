@@ -187,7 +187,13 @@ QString DesktopConfig::normalizeBladeTitles(const QString &value)
 QString DesktopConfig::normalizeTaskbarVisibility(const QString &value)
 {
     const QString name = value.trimmed().toLower();
-    if (name == QLatin1String("retractable") || name == QLatin1String("always"))
+    if (name == QLatin1String("retractable") || name == QLatin1String("screen_edge")
+        || name == QLatin1String("screen-edge"))
+        return QStringLiteral("screen_edge");
+    if (name == QLatin1String("taskbar_boundary") || name == QLatin1String("taskbar-boundary")
+        || name == QLatin1String("boundary"))
+        return QStringLiteral("taskbar_boundary");
+    if (name == QLatin1String("always"))
         return name;
     return {};
 }
@@ -660,6 +666,45 @@ void DesktopConfig::setTaskbarVisibility(const QString &value)
     emit changed();
 }
 
+void DesktopConfig::setBladeBackplate(bool value)
+{
+    if (value == m_bladeBackplate)
+        return;
+    m_bladeBackplate = value;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setRetractedExposure(int value)
+{
+    const int next = qBound(16, value, 96);
+    if (next == m_retractedExposure)
+        return;
+    m_retractedExposure = next;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setRevealDelayMs(int value)
+{
+    const int next = qBound(0, value, 2000);
+    if (next == m_revealDelayMs)
+        return;
+    m_revealDelayMs = next;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setRetractDelayMs(int value)
+{
+    const int next = qBound(0, value, 2000);
+    if (next == m_retractDelayMs)
+        return;
+    m_retractDelayMs = next;
+    save();
+    emit changed();
+}
+
 void DesktopConfig::setBladeTitleSharpness(bool value)
 {
     if (value == m_bladeTitleSharpness)
@@ -760,7 +805,11 @@ void DesktopConfig::resetAppearance()
     m_showWindowTitles = true;
     m_bladeTitles = QStringLiteral("interaction");
     m_bladeTitleSharpness = true;
-    m_taskbarVisibility = QStringLiteral("retractable");
+    m_taskbarVisibility = QStringLiteral("screen_edge");
+    m_bladeBackplate = true;
+    m_retractedExposure = 64;
+    m_revealDelayMs = 1000;
+    m_retractDelayMs = 500;
 }
 
 bool DesktopConfig::reload()
@@ -806,7 +855,11 @@ bool DesktopConfig::parse(const QString &text)
     bool visibilitySeen = false;
     m_bladeTitles = QStringLiteral("interaction");
     m_bladeTitleSharpness = true;
-    m_taskbarVisibility = QStringLiteral("retractable");
+    m_taskbarVisibility = QStringLiteral("screen_edge");
+    m_bladeBackplate = true;
+    m_retractedExposure = 64;
+    m_revealDelayMs = 1000;
+    m_retractDelayMs = 500;
     m_showWindowTitles = true;
     const QStringList lines = text.split(QLatin1Char('\n'));
     auto extraFor = [&](const QString &raw) {
@@ -998,6 +1051,35 @@ bool DesktopConfig::parse(const QString &text)
                     visibilitySeen = true;
                 }
             }
+            else if (key == QLatin1String("blade_backplate")) {
+                bool parsedOk = false;
+                const bool parsed = parseBool(value, &parsedOk);
+                if (parsedOk)
+                    m_bladeBackplate = parsed;
+                else
+                    m_taskbarExtra << raw;
+            }
+            else if (key == QLatin1String("retracted_exposure")) {
+                const int parsed = value.toInt(&ok);
+                if (ok)
+                    m_retractedExposure = qBound(16, parsed, 96);
+                else
+                    m_taskbarExtra << raw;
+            }
+            else if (key == QLatin1String("reveal_delay_ms")) {
+                const int parsed = value.toInt(&ok);
+                if (ok)
+                    m_revealDelayMs = qBound(0, parsed, 2000);
+                else
+                    m_taskbarExtra << raw;
+            }
+            else if (key == QLatin1String("retract_delay_ms")) {
+                const int parsed = value.toInt(&ok);
+                if (ok)
+                    m_retractDelayMs = qBound(0, parsed, 2000);
+                else
+                    m_taskbarExtra << raw;
+            }
             else if (key == QLatin1String("blade_title_sharpness")) {
                 bool parsed = false;
                 m_bladeTitleSharpness = parseBool(value, &parsed);
@@ -1105,7 +1187,7 @@ bool DesktopConfig::parse(const QString &text)
     }
     m_showWindowTitles = m_bladeTitles != QLatin1String("never");
     if (!visibilitySeen)
-        m_taskbarVisibility = QStringLiteral("retractable");
+        m_taskbarVisibility = QStringLiteral("screen_edge");
     return true;
 }
 
@@ -1181,6 +1263,10 @@ QString DesktopConfig::serialize() const
     out << "blade_titles = " << quote(m_bladeTitles) << "\n";
     out << "blade_title_sharpness = " << (m_bladeTitleSharpness ? "true" : "false") << "\n";
     out << "taskbar_visibility = " << quote(m_taskbarVisibility) << "\n";
+    out << "blade_backplate = " << (m_bladeBackplate ? "true" : "false") << "\n";
+    out << "retracted_exposure = " << m_retractedExposure << "\n";
+    out << "reveal_delay_ms = " << m_revealDelayMs << "\n";
+    out << "retract_delay_ms = " << m_retractDelayMs << "\n";
     for (const QString &extra : m_taskbarExtra)
         out << extra << "\n";
     QStringList ids = m_apps.keys();

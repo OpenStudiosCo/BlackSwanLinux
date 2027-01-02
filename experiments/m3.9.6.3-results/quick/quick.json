@@ -1,0 +1,118 @@
+{
+  "tier": "quick",
+  "started": "2027-01-02T13:16:54",
+  "deferred": [
+    "1280x720 acceptance",
+    "larger breakpoints",
+    "comparative shots",
+    "historical suites",
+    "Extended stress"
+  ],
+  "units": {
+    "ok": true,
+    "failed": [],
+    "suites": {
+      "config": {
+        "output": "********* Start testing of TestConfig *********\nConfig: Using QtTest library 6.10.2, Qt 6.10.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 26.04\nPASS   : TestConfig::initTestCase()\nPASS   : TestConfig::missingFileUsesDefaults()\nPASS   : TestConfig::persistsApplicationPreferences()\nPASS   : TestConfig::ignoresWindowIdentifiersAsKeys()\nPASS   : TestConfig::invalidFileKeepsDefaultsAndDoesNotRewrite()\nPASS   : TestConfig::preservesUnknownKeys()\nPASS   : TestConfig::preservesUnknownKeysInTheirOriginalSections()\nPASS   : TestConfig::rejectsUnsupportedSchemaVersions()\nPASS   : TestConfig::roundTripKeepsKnownSettings()\nPASS   : TestConfig::persistsWallpaperAndTaskbarPreferences()\nPASS   : TestConfig::persistsPlacementAppearanceAndEffects()\nPASS   : TestConfig::persistsTaskbarLayoutAndFallsBackFromInvalidValues()\nPASS   : TestConfig::persistsCompositionAndFallsBackFromInvalidValues()\nPASS   : TestConfig::persistsAngledStyleWithoutClearingLayout()\nPASS   : TestConfig::persistsIsometricGeometryAndRejectsInvalidPreset()\nPASS   : TestConfig::cleanupTestCase()\nTotals: 16 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms\n********* Finished testing of TestConfig *********\nisolated: /home/paul/git/openStudiosCo/BlackSwanLinux/.sandbox/isolated-20270102-131654-912187\n",
+        "ok": true,
+        "returncode": 0,
+        "seconds": 0.5,
+        "command": [
+          "/usr/bin/python3",
+          "/home/paul/git/openStudiosCo/BlackSwanLinux/tools/isolated.py",
+          "--",
+          "/home/paul/git/openStudiosCo/BlackSwanLinux/build/custom-shell/test_config"
+        ]
+      },
+      "layout": {
+        "output": "********* Start testing of TestLayout *********\nConfig: Using QtTest library 6.10.2, Qt 6.10.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 26.04\nPASS   : TestLayout::initTestCase()\nPASS   : TestLayout::unknownLayoutFallsBack()\nPASS   : TestLayout::flatKeepsIndependentCells()\nPASS   : TestLayout::verticalPlacesAlongHeight()\nPASS   : TestLayout::stackedOverlapsAndRaisesFocus()\nPASS   : TestLayout::isometricUsesSharedOrientation()\nPASS   : TestLayout::verticalIsometricKeepsTitleStripInFront()\nPASS   : TestLayout::isometricBasisKeepsVerticalEdges()\nPASS   : TestLayout::perspectiveTurnsTowardFocus()\nPASS   : TestLayout::projectedBoundsKeepAspectAndContainment()\nPASS   : TestLayout::hitTestingPrefersRaisedOverlap()\nPASS   : TestLayout::hoverRaisesWithoutChangingFace()\nPASS   : TestLayout::invalidGeometryFallsBack()\nPASS   : TestLayout::invalidModePlacesAsFlat()\nPASS   : TestLayout::cleanupTestCase()\nTotals: 15 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms\n********* Finished testing of TestLayout *********\nisolated: /home/paul/git/openStudiosCo/BlackSwanLinux/.sandbox/isolated-20270102-131655-912206\n",
+        "ok": true,
+        "returncode": 0,
+        "seconds": 0.5,
+        "command": [
+          "/usr/bin/python3",
+          "/home/paul/git/openStudiosCo/BlackSwanLinux/tools/isolated.py",
+          "--",
+          "/home/paul/git/openStudiosCo/BlackSwanLinux/build/custom-shell/test_layout"
+        ]
+      },
+      "metrics": {
+        "output": "********* Start testing of TestMetrics *********\nConfig: Using QtTest library 6.10.2, Qt 6.10.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 15.2.0), ubuntu 26.04\nPASS   : TestMetrics::initTestCase()\nPASS   : TestMetrics::compactStaysWithinScreen()\nPASS   : TestMetrics::compactHonoursMinimumAndMaximum()\nPASS   : TestMetrics::fullWidthUsesOutputWidth()\nPASS   : TestMetrics::islandsAnchorAndSeparate()\nPASS   : TestMetrics::islandsShiftWhenSidesAreAsymmetric()\nPASS   : TestMetrics::emptyCentreIslandIsHidden()\nPASS   : TestMetrics::heightPresetsDriveControlSizes()\nPASS   : TestMetrics::aspectRatioDoesNotInventHeight()\nPASS   : TestMetrics::invalidCompositionNormalizesEmpty()\nPASS   : TestMetrics::edgeDerivesOrientation()\nPASS   : TestMetrics::adaptiveThicknessFollowsLogicalSize()\nPASS   : TestMetrics::cleanupTestCase()\nTotals: 13 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms\n********* Finished testing of TestMetrics *********\nisolated: /home/paul/git/openStudiosCo/BlackSwanLinux/.sandbox/isolated-20270102-131655-912226\n",
+        "ok": true,
+        "returncode": 0,
+        "seconds": 0.5,
+        "command": [
+          "/usr/bin/python3",
+          "/home/paul/git/openStudiosCo/BlackSwanLinux/tools/isolated.py",
+          "--",
+          "/home/paul/git/openStudiosCo/BlackSwanLinux/build/custom-shell/test_metrics"
+        ]
+      },
+      "qml": {
+        "output": "dow. Not creating zwlr_layer_surface\nQWARN  : TestQml::createsPresentationShell() Could not connect to org.kde.KWin.VirtualDesktopManager.navigationWrappingAroundChanged signal\nQWARN  : TestQml::createsPresentationShell() PresentationShell_QMLTYPE_172(0x648c2c868a90) is not a wayland window. Not creating zwlr_layer_surface\nQWARN  : TestQml::createsPresentationShell() This plugin does not support setting window masks\nPASS   : TestQml::createsPresentationShell()\nQWARN  : TestQml::presentationRunsWithFixtureAdapter() QQuickWindowQmlImpl_QML_175(0x648c2c52e720) is not a wayland window. Not creating zwlr_layer_surface\nQWARN  : TestQml::presentationRunsWithFixtureAdapter() PresentationShell_QMLTYPE_172(0x648c2ce6d7b0) is not a wayland window. Not creating zwlr_layer_surface\nQWARN  : TestQml::presentationRunsWithFixtureAdapter() This plugin does not support setting window masks\nPASS   : TestQml::presentationRunsWithFixtureAdapter()\nPASS   : TestQml::createsThemeReview()\nPASS   : TestQml::createsCaptureStream()\nPASS   : TestQml::taskbarFollowsFakeAdapter()\nQWARN  : TestQml::taskModelProvidesUsedMembers() Could not connect to org.kde.KWin.VirtualDesktopManager.navigationWrappingAroundChanged signal\nPASS   : TestQml::taskModelProvidesUsedMembers()\nPASS   : TestQml::cleanupTestCase()\nTotals: 35 passed, 0 failed, 0 skipped, 0 blacklisted, 13072ms\n********* Finished testing of TestQml *********\nisolated: /home/paul/git/openStudiosCo/BlackSwanLinux/.sandbox/isolated-20270102-131656-912247\n",
+        "ok": true,
+        "returncode": 0,
+        "seconds": 13.6,
+        "command": [
+          "/usr/bin/python3",
+          "/home/paul/git/openStudiosCo/BlackSwanLinux/tools/isolated.py",
+          "--env",
+          "QT_QPA_PLATFORM=offscreen",
+          "--",
+          "/home/paul/git/openStudiosCo/BlackSwanLinux/build/custom-shell/test_qml"
+        ]
+      }
+    }
+  },
+  "jobs": {
+    "tests/desktop/m3963.py test --size 1920x1080 --no-build --clicks 20 --results /home/paul/git/openStudiosCo/BlackSwanLinux/experiments/m3.9.6.3-results/quick": {
+      "passed": 38,
+      "failed": [
+        "exposed_services_opens_immediately",
+        "top_screen_edge_exposure_remains"
+      ],
+      "error": null,
+      "ok": false,
+      "returncode": 1,
+      "seconds": 29.0,
+      "command": [
+        "python3",
+        "tests/desktop/m3963.py",
+        "test",
+        "--size",
+        "1920x1080",
+        "--no-build",
+        "--clicks",
+        "20",
+        "--results",
+        "/home/paul/git/openStudiosCo/BlackSwanLinux/experiments/m3.9.6.3-results/quick"
+      ]
+    }
+  },
+  "isolation": {
+    "before": {
+      "sha256": "4dcde53bd1eeb72f501cf18d636acf2eb7a9d98594e034cec2c623cde3a47a3d",
+      "present": {
+        "/home/paul/.config/kdeglobals": true,
+        "/home/paul/.config/kwinrc": true,
+        "/home/paul/.config/plasma-org.kde.desktop-appletsrc": false,
+        "/home/paul/.config/plasma-org.kde.plasma.desktop-appletsrc": true
+      }
+    },
+    "after": {
+      "sha256": "4dcde53bd1eeb72f501cf18d636acf2eb7a9d98594e034cec2c623cde3a47a3d",
+      "present": {
+        "/home/paul/.config/kdeglobals": true,
+        "/home/paul/.config/kwinrc": true,
+        "/home/paul/.config/plasma-org.kde.desktop-appletsrc": false,
+        "/home/paul/.config/plasma-org.kde.plasma.desktop-appletsrc": true
+      }
+    },
+    "host_unchanged": true
+  },
+  "failed": [
+    "tests/desktop/m3963.py test --size 1920x1080 --no-build --clicks 20 --results /home/paul/git/openStudiosCo/BlackSwanLinux/experiments/m3.9.6.3-results/quick"
+  ],
+  "incomplete": [],
+  "seconds": 44.0
+}

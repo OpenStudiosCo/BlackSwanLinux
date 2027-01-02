@@ -253,9 +253,79 @@ Rectangle {
             }
             ThemeComboBox {
                 width: parent.width
-                model: ["Retractable", "Always visible"]
-                currentIndex: config && config.taskbarVisibility === "always" ? 1 : 0
-                onActivated: if (config) config.taskbarVisibility = currentIndex === 1 ? "always" : "retractable"
+                model: ["Screen edge", "Taskbar boundary", "Always visible"]
+                currentIndex: config && config.taskbarVisibility === "always" ? 2
+                              : config && config.taskbarVisibility === "taskbar_boundary" ? 1 : 0
+                onActivated: if (config) config.taskbarVisibility = currentIndex === 2 ? "always"
+                                                         : currentIndex === 1 ? "taskbar_boundary" : "screen_edge"
+            }
+            CheckBox {
+                text: "Blade backplate"
+                checked: config ? config.bladeBackplate : true
+                onToggled: if (config) config.bladeBackplate = checked
+            }
+            Text {
+                text: "Retracted exposure"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            ThemeComboBox {
+                id: exposureBox
+                width: parent.width
+                property bool custom: config && config.retractedExposure !== 32 && config.retractedExposure !== 48
+                                      && config.retractedExposure !== 64 && config.retractedExposure !== 80
+                model: ["Compact (32 px)", "Standard (48 px)", "Open tips (64 px)", "Tall tips (80 px)", "Custom"]
+                currentIndex: {
+                    if (!config) return 2
+                    if (custom) return 4
+                    if (config.retractedExposure === 32) return 0
+                    if (config.retractedExposure === 48) return 1
+                    if (config.retractedExposure === 64) return 2
+                    if (config.retractedExposure === 80) return 3
+                    return 4
+                }
+                onActivated: {
+                    if (!config) return
+                    custom = currentIndex === 4
+                    if (currentIndex === 0) config.retractedExposure = 32
+                    else if (currentIndex === 1) config.retractedExposure = 48
+                    else if (currentIndex === 2) config.retractedExposure = 64
+                    else if (currentIndex === 3) config.retractedExposure = 80
+                }
+            }
+            SpinBox {
+                width: parent.width
+                visible: exposureBox.currentIndex === 4
+                from: 16
+                to: 96
+                value: config ? config.retractedExposure : 64
+                onValueModified: if (config) config.retractedExposure = value
+            }
+            Text {
+                text: "Reveal delay"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            Slider {
+                width: parent.width
+                from: 0
+                to: 2000
+                stepSize: 50
+                value: config ? config.revealDelayMs : 1000
+                onMoved: if (config) config.revealDelayMs = value
+            }
+            Text {
+                text: "Retraction delay"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            Slider {
+                width: parent.width
+                from: 0
+                to: 2000
+                stepSize: 50
+                value: config ? config.retractDelayMs : 500
+                onMoved: if (config) config.retractDelayMs = value
             }
             Text {
                 text: "Blade titles"

@@ -1211,9 +1211,61 @@ Window {
                                     Text { text: "Taskbar visibility"; color: Theme.textMuted; font: Theme.text10 }
                                     ThemeComboBox {
                                         width: 160
-                                        model: ["Retractable", "Always visible"]
-                                        currentIndex: config.taskbarVisibility === "always" ? 1 : 0
-                                        onActivated: config.taskbarVisibility = currentIndex === 1 ? "always" : "retractable"
+                                        model: ["Screen edge", "Taskbar boundary", "Always visible"]
+                                        currentIndex: config.taskbarVisibility === "always" ? 2
+                                                      : config.taskbarVisibility === "taskbar_boundary" ? 1 : 0
+                                        onActivated: config.taskbarVisibility = currentIndex === 2 ? "always"
+                                                                     : currentIndex === 1 ? "taskbar_boundary" : "screen_edge"
+                                    }
+                                    CheckBox {
+                                        text: "Blade backplate"
+                                        checked: config.bladeBackplate
+                                        onToggled: config.bladeBackplate = checked
+                                    }
+                                    Text { text: "Retracted exposure"; color: Theme.textMuted; font: Theme.text10 }
+                                    ThemeComboBox {
+                                        id: servicesExposureBox
+                                        width: 160
+                                        property bool custom: config.retractedExposure !== 32 && config.retractedExposure !== 48
+                                                              && config.retractedExposure !== 64 && config.retractedExposure !== 80
+                                        model: ["Compact (32 px)", "Standard (48 px)", "Open tips (64 px)", "Tall tips (80 px)", "Custom"]
+                                        currentIndex: custom ? 4
+                                                      : config.retractedExposure === 32 ? 0
+                                                      : config.retractedExposure === 48 ? 1
+                                                      : config.retractedExposure === 80 ? 3 : 2
+                                        onActivated: {
+                                            custom = currentIndex === 4
+                                            if (currentIndex === 0) config.retractedExposure = 32
+                                            else if (currentIndex === 1) config.retractedExposure = 48
+                                            else if (currentIndex === 2) config.retractedExposure = 64
+                                            else if (currentIndex === 3) config.retractedExposure = 80
+                                        }
+                                    }
+                                    SpinBox {
+                                        width: 160
+                                        visible: servicesExposureBox.currentIndex === 4
+                                        from: 16
+                                        to: 96
+                                        value: config.retractedExposure
+                                        onValueModified: config.retractedExposure = value
+                                    }
+                                    Text { text: "Reveal delay"; color: Theme.textMuted; font: Theme.text10 }
+                                    Slider {
+                                        width: 240
+                                        from: 0
+                                        to: 2000
+                                        stepSize: 50
+                                        value: config.revealDelayMs
+                                        onMoved: config.revealDelayMs = value
+                                    }
+                                    Text { text: "Retraction delay"; color: Theme.textMuted; font: Theme.text10 }
+                                    Slider {
+                                        width: 240
+                                        from: 0
+                                        to: 2000
+                                        stepSize: 50
+                                        value: config.retractDelayMs
+                                        onMoved: config.retractDelayMs = value
                                     }
                                     Text { text: "Blade titles"; color: Theme.textMuted; font: Theme.text10 }
                                     ThemeComboBox {

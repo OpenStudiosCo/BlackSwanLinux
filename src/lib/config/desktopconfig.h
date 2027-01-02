@@ -58,6 +58,10 @@ class DesktopConfig : public QObject
     Q_PROPERTY(QString bladeTitles READ bladeTitles WRITE setBladeTitles NOTIFY changed)
     Q_PROPERTY(bool bladeTitleSharpness READ bladeTitleSharpness WRITE setBladeTitleSharpness NOTIFY changed)
     Q_PROPERTY(QString taskbarVisibility READ taskbarVisibility WRITE setTaskbarVisibility NOTIFY changed)
+    Q_PROPERTY(bool bladeBackplate READ bladeBackplate WRITE setBladeBackplate NOTIFY changed)
+    Q_PROPERTY(int retractedExposure READ retractedExposure WRITE setRetractedExposure NOTIFY changed)
+    Q_PROPERTY(int revealDelayMs READ revealDelayMs WRITE setRevealDelayMs NOTIFY changed)
+    Q_PROPERTY(int retractDelayMs READ retractDelayMs WRITE setRetractDelayMs NOTIFY changed)
 
 public:
     static constexpr int CurrentVersion = 1;
@@ -161,6 +165,14 @@ public:
     void setBladeTitleSharpness(bool value);
     QString taskbarVisibility() const { return m_taskbarVisibility; }
     void setTaskbarVisibility(const QString &value);
+    bool bladeBackplate() const { return m_bladeBackplate; }
+    void setBladeBackplate(bool value);
+    int retractedExposure() const { return m_retractedExposure; }
+    void setRetractedExposure(int value);
+    int revealDelayMs() const { return m_revealDelayMs; }
+    void setRevealDelayMs(int value);
+    int retractDelayMs() const { return m_retractDelayMs; }
+    void setRetractDelayMs(int value);
 
     Q_INVOKABLE QString applicationId(const QString &appId) const;
     Q_INVOKABLE QString presentation(const QString &appId) const;
@@ -254,7 +266,11 @@ private:
     bool m_showWindowTitles = true;
     QString m_bladeTitles = QStringLiteral("interaction");
     bool m_bladeTitleSharpness = true;
-    QString m_taskbarVisibility = QStringLiteral("retractable");
+    QString m_taskbarVisibility = QStringLiteral("screen_edge");
+    bool m_bladeBackplate = true;
+    int m_retractedExposure = 64;
+    int m_revealDelayMs = 1000;
+    int m_retractDelayMs = 500;
     QHash<QString, AppPrefs> m_apps;
     QStringList m_presentationExtra;
     QStringList m_wallpaperExtra;

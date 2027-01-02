@@ -1,8 +1,8 @@
 # Taskbar composition
 
-M3.9.2 separates three independent taskbar preferences: arrangement, height and preview presentation. M3.9.6 adds placement, Adaptive sizing, appearance and effects as further independent preferences. M3.9.6.2 adds blade titles, title sharpness and taskbar visibility as further independent preferences. Changing one does not reset another.
+M3.9.2 separates three independent taskbar preferences: arrangement, height and preview presentation. M3.9.6 adds placement, Adaptive sizing, appearance and effects as further independent preferences. M3.9.6.2 adds blade titles, title sharpness and taskbar visibility as further independent preferences. M3.9.6.3 adds retracted exposure, reveal delay and retraction delay. Changing one does not reset another.
 
-The production shell remains [`PresentationShell.qml`](../../src/shell/PresentationShell.qml). Compact is the default arrangement, Bottom is the default edge, manual Large 136 px remains the default thickness, Dark remains the default appearance, Retractable is the default taskbar visibility, and blade titles appear on interaction until a later review chooses otherwise.
+The production shell remains [`PresentationShell.qml`](../../src/shell/PresentationShell.qml). Compact is the default arrangement, Bottom is the default edge, manual Large 136 px remains the default thickness, Dark remains the default appearance, Screen edge is the default taskbar visibility, and blade titles appear on interaction until a later review chooses otherwise. M3.9.6.3 replaces conventional show/hide retraction with partial retraction that keeps application identity visible.
 
 ## Preferences
 
@@ -22,7 +22,10 @@ layout = "flat"
 angled_style = "isometric"
 blade_titles = "interaction"
 blade_title_sharpness = true
-taskbar_visibility = "retractable"
+taskbar_visibility = "screen_edge"
+retracted_exposure = 32
+reveal_delay_ms = 1000
+retract_delay_ms = 500
 ```
 
 | Key | Values | Default |
@@ -35,12 +38,15 @@ taskbar_visibility = "retractable"
 | `angled_style` | `isometric`, `perspective` | `isometric` |
 | `blade_titles` | `interaction`, `always`, `never` | `interaction` |
 | `blade_title_sharpness` | `true`, `false` | `true` |
-| `taskbar_visibility` | `retractable`, `always` | `retractable` |
+| `taskbar_visibility` | `screen_edge`, `taskbar_boundary`, `always` | `screen_edge` |
+| `retracted_exposure` | `16` to `72` logical pixels | `32` |
+| `reveal_delay_ms` | `0` to `2000` | `1000` |
+| `retract_delay_ms` | `0` to `2000` | `500` |
 | `show_window_titles` | `true`, `false` | migrated into `blade_titles` |
 | `appearance.mode` | `dark`, `light`, `neon` | `dark` |
 | `appearance.effects` | `off`, `subtle`, `cinematic` | `subtle` |
 
-Orientation follows the selected edge. Bottom and Top are horizontal. Left and Right are vertical. There is no separate orientation setting. `height` remains the stored thickness key; `thickness` is accepted as an alias. Missing M3.9.6 keys keep Bottom, Dark, manual sizing and Subtle effects. Missing M3.9.6.2 keys keep Retractable visibility and titles on interaction. A legacy `show_window_titles = true` key with no `blade_titles` becomes Always. A legacy `show_window_titles = false` key becomes Never.
+Orientation follows the selected edge. Bottom and Top are horizontal. Left and Right are vertical. There is no separate orientation setting. `height` remains the stored thickness key; `thickness` is accepted as an alias. Missing M3.9.6 keys keep Bottom, Dark, manual sizing and Subtle effects. Missing M3.9.6.2 keys keep titles on interaction. Missing M3.9.6.3 keys keep Screen edge visibility, 32 px exposure and the default delays. A legacy `taskbar_visibility = "retractable"` value migrates to `screen_edge`. An explicit `always` value is preserved. A legacy `show_window_titles = true` key with no `blade_titles` becomes Always. A legacy `show_window_titles = false` key becomes Never.
 
 When Angled is selected, Taskbar settings offer the style choice. Perspective still uses optional `angled_yaw`, `angled_pitch`, `angled_depth` and `angled_hover`. Isometric uses `isometric_preset` (`taskbar` or `reference`), `isometric_material` (`restrained` or `illuminated`) and optional face, thickness, depth, rise, overlap, hover and edge values. Missing or invalid values use the safe defaults. Switching style does not clear stacks or other preferences.
 
@@ -70,9 +76,11 @@ The regions share padding, height, corner treatment and typography tokens from [
 
 The implementation uses one layer-shell surface. Compact and Full Width mask input to the visible chrome. Floating Islands mask input to the three island rectangles so the gaps remain desktop space. Rendered card faces and visible blade titles add their own polygons, including Isometric overflow above the closed chrome. While a menu, flyout, Services window or other overlay is open, the mask is cleared and the surface grows just enough for that overlay.
 
-When taskbar visibility is Always visible, the exclusive zone stays at the closed height. When the taskbar is Retractable, the exclusive zone is zero so maximised windows can use the reclaimed screen edge. A retracted bar leaves a reachable deploy corner. Hovering that corner, opening Services, or keeping the pointer on chrome or a blade deploys and holds the housing. The hold follows the pointer against the deployed chrome and blade faces, including after the deploy corner hides, remains while a blade is hovered or pressed, and reverses an in-progress retract if the pointer returns. Leaving those surfaces retracts it. Capture suspends while the housing is retracted.
+Visibility has three modes. Screen edge is the default. The whole assembly translates toward the configured display edge until only the configured exposure remains, including application icons, blade tips, stack counts, Services and System. Previews and titles withdraw beyond the display boundary. The exclusive zone is zero so maximised windows can use the reclaimed space. Taskbar boundary keeps the housing stationary and translates the blades into that housing, using the actual chrome geometry rather than assuming the housing is flush with the display edge. Services and System stay in the housing. The exclusive zone remains the closed height. Always visible keeps the complete deployed taskbar and live previews.
 
-A full-width exclusive zone is still reserved for Floating Islands when the taskbar is Always visible, because the layer-shell protocol used here takes one rectangular exclusion. Maximised windows therefore stop above the island row even where wallpaper is visible between islands. Retractable visibility releases that reservation.
+A retracted interface remains an application switcher. Clicking an exposed icon activates that application immediately. Hovering an exposed surface starts the reveal timer; leaving cancels a pending reveal. The default reveal delay is 1000 ms and the default retraction delay is 500 ms. Capture and reactive illumination suspend while the housing is retracted and resume when it deploys. Input follows the remaining visible chrome, islands and blade geometry.
+
+A full-width exclusive zone is still reserved for Floating Islands when the taskbar is Always visible or in Taskbar boundary mode, because the layer-shell protocol used here takes one rectangular exclusion. Maximised windows therefore stop above the island row even where wallpaper is visible between islands. Screen edge visibility releases that reservation.
 
 ## Placement
 

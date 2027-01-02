@@ -22,8 +22,10 @@ Item {
         return value
     }
 
-    opacity: revealed ? 1 : 0
-    enabled: revealed
+    readonly property bool retractedIdentity: !!(cell && cell.housing && cell.housing.retractable
+                                                 && cell.housing.progress < 0.98)
+    opacity: revealed || retractedIdentity ? 1 : 0
+    enabled: revealed || retractedIdentity
     clip: true
     antialiasing: true
     smooth: true
@@ -64,7 +66,7 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: 4
         source: cell && cell.handle ? (cell.handle.icon || "") : ""
-        visible: source !== "" && parent.width > width + 36
+        visible: source !== "" && (bezel.retractedIdentity || parent.width > width + 36)
         smooth: true
     }
 
@@ -80,6 +82,7 @@ Item {
         horizontalAlignment: Text.AlignLeft
         elide: Text.ElideMiddle
         textFormat: Text.PlainText
+        visible: bezel.revealed
         text: cell ? cell.titleText : ""
         font: bezel.titleFont
         renderType: bezel.projected ? Text.QtRendering : Text.NativeRendering

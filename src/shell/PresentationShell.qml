@@ -20,6 +20,7 @@ Window {
     readonly property bool vertical: screenEdge === "left" || screenEdge === "right"
     readonly property string composition: desktopConfig.taskbarComposition || "compact"
     readonly property bool islands: composition === "floating-islands"
+    readonly property bool bladeBackplate: desktopConfig.bladeBackplate !== false
     readonly property bool fullWidth: composition === "full-width"
     readonly property bool floatingBar: !fullWidth
     readonly property int closedHeight: metrics.thickness || desktopConfig.taskbarHeight
@@ -74,14 +75,36 @@ Window {
     TaskbarVisibility {
         id: housing
         shell: shell
-        mode: desktopConfig.taskbarVisibility || "retractable"
+        mode: desktopConfig.taskbarVisibility || "screen_edge"
     }
     readonly property alias housing: housing
 
     Binding {
         target: bar
         property: "taskbarShown"
-        value: !housing.retractable || housing.progress > 0.02 || housing.holds()
+        value: shell.interfaceShown
+    }
+    readonly property bool interfaceShown: !housing.retractable || !housing.fullscreenCovered()
+    readonly property real exposedExtent: housing.exposure
+    readonly property real restBarY: screenEdge === "top" ? metrics.chromeY
+                                     : vertical ? 0
+                                     : height - closedHeight + metrics.chromeY
+    readonly property real restBarX: screenEdge === "right" ? width - closedHeight + metrics.chromeY
+                                     : metrics.chromeY
+    readonly property real screenHideDistance: {
+        var e = exposedExtent
+        if (!housing.screenEdge)
+            return 0
+        // Withdraw the whole assembly, including raised or hanging blades,
+        // and leave the configured exposure strip with live identity.
+        var rise = Math.max(0, previewRoom)
+        if (screenEdge === "bottom")
+            return Math.max(0, height - e - (restBarY - rise))
+        if (screenEdge === "top")
+            return Math.max(0, restBarY + chromeHeight + rise - e)
+        if (screenEdge === "left")
+            return Math.max(0, restBarX + chromeHeight + rise - e)
+        return Math.max(0, width - e - (restBarX - rise))
     }
 
     readonly property int visibleTaskCount: {
@@ -117,7 +140,7 @@ Window {
                                         ? ((fullWidth || islands) ? Screen.height : height)
                                         : ((fullWidth || islands) ? Screen.width : width)
     // Keep the bar on the selected edge when the layer surface grows for menus.
-    readonly property real housingShift: housing.retractable ? (1 - housing.progress) * closedHeight : 0
+    readonly property real housingShift: housing.screenEdge ? (1 - housing.progress) * screenHideDistance : 0
     readonly property real barY: (screenEdge === "top" ? metrics.chromeY
                                  : vertical ? 0
                                  : height - closedHeight + metrics.chromeY)
@@ -251,7 +274,7 @@ Window {
                    : LayerShell.Window.AnchorBottom
         return (fullWidth || islands) ? (edge | along) : edge
     }
-    LayerShell.Window.exclusionZone: housing.retractable ? 0 : closedHeight
+    LayerShell.Window.exclusionZone: housing.screenEdge ? 0 : closedHeight
     LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityOnDemand
     LayerShell.Window.scope: "dock"
     LayerShell.Window.activateOnShow: false
@@ -549,15 +572,117 @@ Window {
         return inside
     }
 
+    function clipToWindow(rect) {
+        if (!rect || rect.length < 4)
+            return []
+        var x1 = Math.max(0, rect[0])
+        var y1 = Math.max(0, rect[1])
+        var x2 = Math.min(width, rect[0] + rect[2])
+        var y2 = Math.min(height, rect[1] + rect[3])
+        if (x2 - x1 < 1 || y2 - y1 < 1)
+            return []
+        return [x1, y1, x2 - x1, y2 - y1]
+    }
+
+    function exposedStrip() {
+        // Remaining interactive housing, clipped to the layer surface.
+        if (islands) {
+            var parts = []
+            if (leftIsland.visible)
+                parts.push(clipToWindow(regionRect(leftIsland)))
+            if (centreIsland.visible)
+                parts.push(clipToWindow(regionRect(centreIsland)))
+            if (rightIsland.visible)
+                parts.push(clipToWindow(regionRect(rightIsland)))
+            return parts.length ? parts[0] : []
+        }
+        return clipToWindow(regionRect(chrome))
+    }
+
+    function exposedRects() {
+        var rects = []
+        if (islands) {
+            if (leftIsland.visible) {
+                var left = clipToWindow(regionRect(leftIsland))
+                if (left.length === 4)
+                    rects.push(left)
+            }
+            if (centreIsland.visible) {
+                var centre = clipToWindow(regionRect(centreIsland))
+                if (centre.length === 4)
+                    rects.push(centre)
+            } else if (visibleTaskCount > 0) {
+                var logical = clipToWindow([islandPlace.centreX || 0, barY,
+                                            islandPlace.centreWidth || 0, chromeHeight])
+                if (logical.length === 4)
+                    rects.push(logical)
+            }
+            if (rightIsland.visible) {
+                var right = clipToWindow(regionRect(rightIsland))
+                if (right.length === 4)
+                    rects.push(right)
+            }
+        } else if (chrome.visible) {
+            var chromeRectClipped = clipToWindow(regionRect(chrome))
+            if (chromeRectClipped.length === 4)
+                rects.push(chromeRectClipped)
+        } else {
+            var services = clipToWindow(regionRect(servicesRegion))
+            var system = clipToWindow(regionRect(systemRegion))
+            if (services.length === 4)
+                rects.push(services)
+            if (system.length === 4)
+                rects.push(system)
+        }
+        // Screen-edge retraction can move the chrome off the layer surface.
+        // Keep the remaining display-edge exposure reachable for hover reveal.
+        if (rects.length === 0 && housing.screenEdge && housing.retractable
+                && housing.progress < 0.98) {
+            var e = exposedExtent
+            if (screenEdge === "bottom")
+                rects.push(clipToWindow([0, height - e, width, e]))
+            else if (screenEdge === "top")
+                rects.push(clipToWindow([0, 0, width, e]))
+            else if (screenEdge === "left")
+                rects.push(clipToWindow([0, 0, e, height]))
+            else
+                rects.push(clipToWindow([width - e, 0, e, height]))
+            if (rects.length && rects[rects.length - 1].length !== 4)
+                rects.pop()
+        }
+        return rects
+    }
+
+    function exposedStripContains(x, y) {
+        var rects = exposedRects()
+        for (var i = 0; i < rects.length; i++) {
+            if (rectContains(rects[i], x, y))
+                return true
+        }
+        if (!bar || !bar.cells)
+            return false
+        for (var c = 0; c < bar.cells.length; c++) {
+            var cell = bar.cells[c]
+            if (!cell || !cell.visible || cell.flyoutMember)
+                continue
+            if (cell.renderedFaceWindowPolygon
+                    && pointInPolygon(cell.renderedFaceWindowPolygon(), x, y))
+                return true
+        }
+        return false
+    }
+
     function housingContainsPointer(x, y) {
-        if (housing.retractable && rectContains(regionRect(deployCorner), x, y))
-            return true
-        if (housing.retracted && !housing.holds())
+        if (housing.retracted && !housing.holds() && !exposedStripContains(x, y))
             return false
         if (islands) {
             if (leftIsland.visible && rectContains(regionRect(leftIsland), x, y))
                 return true
             if (centreIsland.visible && rectContains(regionRect(centreIsland), x, y))
+                return true
+            if (!centreIsland.visible && visibleTaskCount > 0
+                    && rectContains([islandPlace.centreX || 0, barY,
+                                     islandPlace.centreWidth || 0, chromeHeight], x, y))
                 return true
             if (rightIsland.visible && rectContains(regionRect(rightIsland), x, y))
                 return true
@@ -612,7 +737,10 @@ Window {
     }
 
     function syncHousingPointer() {
-        noteHousingPointer(housingPointerInside())
+        var inside = housingPointerInside()
+        noteHousingPointer(inside)
+        if (bar && bar.peekFromPointer)
+            bar.peekFromPointer(housingPointerX, housingPointerY, inside)
     }
 
     function noteHousingSurfaceHover(surface, hovered) {
@@ -639,35 +767,116 @@ Window {
             metricsEngine.applyInputMask(shell, [[-8, -8, 1, 1]])
             return
         }
-        if (housing.retracted && !housing.holds()) {
-            var corner = deployCorner.mapToItem(shell.contentItem, 0, 0)
-            metricsEngine.applyInputMask(shell, [[corner.x, corner.y, deployCorner.width, deployCorner.height]])
-            return
-        }
         var rects = []
-        if (housing.retractable) {
-            var corner = deployCorner.mapToItem(shell.contentItem, 0, 0)
-            rects.push([corner.x, corner.y, deployCorner.width, deployCorner.height])
-        }
-        if (islands) {
+        if (housing.retracted && !housing.holds()) {
+            rects = exposedRects()
+        } else if (islands) {
             rects.push([leftIsland.x, leftIsland.y, leftIsland.width, leftIsland.height])
             if (centreIsland.visible)
                 rects.push(shell.chromeMask(centreIsland))
             rects.push([rightIsland.x, rightIsland.y, rightIsland.width, rightIsland.height])
-        } else {
+        } else if (chrome.visible) {
             rects.push(shell.chromeMask(chrome))
+        } else {
+            rects.push(shell.chromeMask(servicesRegion))
+            rects.push(shell.chromeMask(systemRegion))
         }
-        if ((shell.previewRoom > 0 || shell.isoRoom > 0) && bar.cells) {
+        if (bar.cells) {
             for (var i = 0; i < bar.cells.length; i++) {
                 var cell = bar.cells[i]
                 if (!cell || !cell.visible || cell.flyoutMember)
                     continue
                 var mapped = cell.renderedMaskPolygons ? cell.renderedMaskPolygons() : []
-                for (var m = 0; m < mapped.length; m++)
-                    rects.push(mapped[m])
+                for (var m = 0; m < mapped.length; m++) {
+                    var clipped = clipMaskPolygon(mapped[m])
+                    if (clipped)
+                        rects.push(clipped)
+                }
             }
         }
         metricsEngine.applyInputMask(shell, rects)
+    }
+
+    function visibleClipRect() {
+        if (housing.taskbarBoundary && housing.progress < 0.98
+                && !(bar && (bar.peekCell || bar.expandedStack !== ""))) {
+            if (screenEdge === "bottom")
+                return [0, 0, width, barY + chromeHeight + 1]
+            if (screenEdge === "top")
+                return [0, barY, width, Math.max(0, height - barY)]
+            if (screenEdge === "left")
+                return [barX, 0, Math.max(0, width - barX), height]
+            return [0, 0, barX + chromeHeight + 1, height]
+        }
+        return [0, 0, width, height]
+    }
+
+    function clipMaskPolygon(entry) {
+        if (!entry || entry.length < 4)
+            return null
+        var clip = visibleClipRect()
+        var points = []
+        var tagged = entry[entry.length - 1] === "polygon"
+        var count = tagged ? entry.length - 1 : entry.length
+        for (var i = 0; i < count; i++) {
+            var pair = entry[i]
+            if (!pair || pair.length < 2)
+                continue
+            points.push([pair[0], pair[1]])
+        }
+        if (points.length < 3)
+            return null
+        var clipped = clipPolygonRect(points, clip[0], clip[1], clip[0] + clip[2], clip[1] + clip[3])
+        if (clipped.length < 3)
+            return null
+        clipped.push("polygon")
+        return clipped
+    }
+
+    function clipPolygonRect(points, left, top, right, bottom) {
+        function clipEdge(poly, inside, intersect) {
+            var out = []
+            if (!poly.length)
+                return out
+            var prev = poly[poly.length - 1]
+            var prevIn = inside(prev)
+            for (var i = 0; i < poly.length; i++) {
+                var cur = poly[i]
+                var curIn = inside(cur)
+                if (curIn) {
+                    if (!prevIn)
+                        out.push(intersect(prev, cur))
+                    out.push(cur)
+                } else if (prevIn) {
+                    out.push(intersect(prev, cur))
+                }
+                prev = cur
+                prevIn = curIn
+            }
+            return out
+        }
+        var poly = points
+        poly = clipEdge(poly, function(p) { return p[0] >= left },
+                        function(a, b) {
+                            var t = (left - a[0]) / ((b[0] - a[0]) || 1e-9)
+                            return [left, a[1] + t * (b[1] - a[1])]
+                        })
+        poly = clipEdge(poly, function(p) { return p[0] <= right },
+                        function(a, b) {
+                            var t = (right - a[0]) / ((b[0] - a[0]) || 1e-9)
+                            return [right, a[1] + t * (b[1] - a[1])]
+                        })
+        poly = clipEdge(poly, function(p) { return p[1] >= top },
+                        function(a, b) {
+                            var t = (top - a[1]) / ((b[1] - a[1]) || 1e-9)
+                            return [a[0] + t * (b[0] - a[0]), top]
+                        })
+        poly = clipEdge(poly, function(p) { return p[1] <= bottom },
+                        function(a, b) {
+                            var t = (bottom - a[1]) / ((b[1] - a[1]) || 1e-9)
+                            return [a[0] + t * (b[0] - a[0]), bottom]
+                        })
+        return poly
     }
 
     function chromeMask(item) {
@@ -844,10 +1053,22 @@ Window {
             blade_titles: desktopConfig.bladeTitles,
             blade_title_sharpness: desktopConfig.bladeTitleSharpness,
             taskbar_visibility: desktopConfig.taskbarVisibility,
+            blade_backplate: desktopConfig.bladeBackplate,
+            retracted_exposure: desktopConfig.retractedExposure,
+            reveal_delay_ms: desktopConfig.revealDelayMs,
+            retract_delay_ms: desktopConfig.retractDelayMs,
             housing_state: housing.state,
             housing_progress: housing.progress,
             housing_pointer_hold: housing.pointerHold,
-            exclusive_zone: housing.retractable ? 0 : closedHeight,
+            housing_holds: housing.holds(),
+            housing_hover_cell: !!(bar && bar.hoverCell),
+            housing_peek_cell: !!(bar && bar.peekCell),
+            housing_focus_cell: !!(bar && bar.focusCell),
+            housing_exposure: exposedExtent,
+            housing_hide_distance: screenHideDistance,
+            exclusive_zone: housing.screenEdge ? 0 : closedHeight,
+            exposed_strip: shell.exposedStrip(),
+            exposed_rects: shell.exposedRects(),
             deploy_corner: deployCorner.visible
                            ? [deployCorner.x, deployCorner.y, deployCorner.width, deployCorner.height] : [],
             height_preset: metrics.preset,
@@ -900,7 +1121,7 @@ Window {
         restoreOrganisation()
         shell.appliedEdge = screenEdge
         shell.appliedComposition = composition
-        housing.mode = desktopConfig.taskbarVisibility || "retractable"
+        housing.mode = desktopConfig.taskbarVisibility || "screen_edge"
         housing.applyMode()
         if (housing.retractable) {
             housing.state = "retracted"
@@ -912,11 +1133,15 @@ Window {
     Connections {
         target: desktopConfig
         function onChanged() {
-            housing.mode = desktopConfig.taskbarVisibility || "retractable"
-            if (!housing.retractable)
-                housing.applyMode()
-            else if (housing.progress > 0.98)
-                housing.applyMode()
+            var nextMode = desktopConfig.taskbarVisibility || "screen_edge"
+            housing.mode = nextMode
+            housing.applyMode()
+            // applyMode() stops the retract timer. Edge, exposure and other
+            // preference changes must reschedule retraction while the housing
+            // is still deployed and the pointer is elsewhere.
+            if (housing.retractable && housing.progress > 0.98
+                    && !housing.holds() && !housing.pointerHold)
+                housing.releaseHold()
             bar.titlesInteractive = housing.pointerHold || housing.holds() || !!bar.focusCell
         }
     }
@@ -1252,8 +1477,7 @@ Window {
     Item {
         id: deployCorner
         z: 8
-        visible: housing.retractable && !housing.fullscreenCovered()
-                 && (housing.progress < 0.98 || housing.retracted)
+        visible: false
         width: 44
         height: 44
         x: shell.screenEdge === "right" ? shell.width - width - 4 : 4
@@ -1314,8 +1538,8 @@ Window {
     TaskbarSurface {
         id: chrome
         look: look
-        visible: bar.taskbarShown && !shell.islands
-        opacity: housing.retractable ? housing.progress : 1
+        visible: shell.interfaceShown && !shell.islands && shell.bladeBackplate
+        opacity: 1
         x: shell.vertical ? shell.barX : (shell.fullWidth ? 0 : shell.compactX)
         y: shell.vertical ? (shell.fullWidth ? 0 : shell.compactX) : shell.barY
         width: shell.vertical ? chromeHeight : (shell.fullWidth ? shell.width : shell.compactWidth)
@@ -1338,8 +1562,8 @@ Window {
     TaskbarSurface {
         id: leftIsland
         look: look
-        visible: bar.taskbarShown && shell.islands
-        opacity: housing.retractable ? housing.progress : 1
+        visible: shell.interfaceShown && shell.islands
+        opacity: 1
         x: shell.vertical ? shell.barX : shell.metrics.edge
         y: shell.vertical ? shell.metrics.edge : shell.barY
         width: shell.vertical ? chromeHeight : shell.leftIslandWidth
@@ -1358,8 +1582,8 @@ Window {
     TaskbarSurface {
         id: centreIsland
         look: look
-        visible: bar.taskbarShown && shell.islands && shell.visibleTaskCount > 0
-        opacity: housing.retractable ? housing.progress : 1
+        visible: shell.interfaceShown && shell.islands && shell.visibleTaskCount > 0 && shell.bladeBackplate
+        opacity: 1
         x: shell.vertical ? shell.barX : (shell.islandPlace.centreX || 0)
         y: shell.vertical ? (shell.islandPlace.centreX || 0) : shell.barY
         width: shell.vertical ? chromeHeight : (shell.islandPlace.centreWidth || 0)
@@ -1386,8 +1610,8 @@ Window {
     TaskbarSurface {
         id: rightIsland
         look: look
-        visible: bar.taskbarShown && shell.islands
-        opacity: housing.retractable ? housing.progress : 1
+        visible: shell.interfaceShown && shell.islands
+        opacity: 1
         x: shell.vertical ? shell.barX
            : (shell.islandPlace.rightX !== undefined ? shell.islandPlace.rightX
               : Math.max(shell.metrics.edge, shell.width - shell.metrics.edge - shell.rightIslandWidth))
@@ -1419,8 +1643,8 @@ Window {
         width: shell.vertical ? chromeHeight : shell.metrics.launcher
         height: shell.vertical ? shell.metrics.launcher : chromeHeight
         z: 2
-        visible: bar.taskbarShown
-        opacity: housing.retractable ? housing.progress : 1
+        visible: shell.interfaceShown
+        opacity: 1
 
         ServicesButton {
             id: servicesButton
@@ -1433,6 +1657,7 @@ Window {
             theme: Theme
             look: look
             onToggled: {
+                housing.noteClick()
                 if (!manager.visible)
                     shell.dismissTransient("services")
                 shell.setServicesOpen(!manager.visible)
@@ -1442,7 +1667,7 @@ Window {
 
     Rectangle {
         id: servicesSplit
-        visible: bar.taskbarShown && !shell.islands
+        visible: shell.interfaceShown && !shell.islands && shell.bladeBackplate
         x: shell.vertical ? chrome.x + (chrome.width - width) / 2
                           : servicesRegion.x + servicesRegion.width + shell.metrics.spacing
         width: shell.vertical ? shell.metrics.splitHeight : 1
@@ -1455,28 +1680,56 @@ Window {
     }
 
     Item {
-        id: tasksRegion
-        x: shell.vertical ? (shell.islands ? centreIsland.x : chrome.x) + 4
-                          : (shell.islands ? centreIsland.x + shell.metrics.pad
-                             : servicesSplit.x + servicesSplit.width + shell.metrics.spacing)
-        y: shell.vertical
-           ? (shell.islands ? centreIsland.y + shell.metrics.pad
-              : servicesSplit.y + servicesSplit.height + shell.metrics.spacing)
-           : (shell.islands ? shell.barY : chrome.y) + 4
-        width: shell.vertical ? Math.max(32, chromeHeight - 8)
-                              : (shell.islands ? Math.max(0, centreIsland.width - shell.metrics.pad * 2)
-                                 : Math.max(0, systemRegion.x - x - shell.metrics.spacing))
-        height: shell.vertical
-                ? (shell.islands ? Math.max(0, centreIsland.height - shell.metrics.pad * 2)
-                   : Math.max(0, systemRegion.y - y - shell.metrics.spacing))
-                : Math.max(32, chromeHeight - 8)
+        id: bladeHost
+        readonly property real tasksX: shell.vertical ? (shell.islands ? centreIsland.x : chrome.x) + 4
+                                       : (shell.islands ? centreIsland.x + shell.metrics.pad
+                                          : servicesSplit.x + servicesSplit.width + shell.metrics.spacing)
+        readonly property real tasksY: shell.vertical
+                                       ? (shell.islands ? centreIsland.y + shell.metrics.pad
+                                          : servicesSplit.y + servicesSplit.height + shell.metrics.spacing)
+                                       : (shell.islands ? shell.barY : chrome.y) + 4
+        readonly property real tasksW: shell.vertical ? Math.max(32, chromeHeight - 8)
+                                       : (shell.islands ? Math.max(0, centreIsland.width - shell.metrics.pad * 2)
+                                          : Math.max(0, systemRegion.x - tasksX - shell.metrics.spacing))
+        readonly property real tasksH: shell.vertical
+                                       ? (shell.islands ? Math.max(0, centreIsland.height - shell.metrics.pad * 2)
+                                          : Math.max(0, systemRegion.y - tasksY - shell.metrics.spacing))
+                                       : Math.max(32, chromeHeight - 8)
+        x: shell.screenEdge === "left" ? shell.barX
+           : shell.screenEdge === "right" ? 0
+           : 0
+        y: shell.screenEdge === "top" ? shell.barY
+           : shell.screenEdge === "bottom" ? 0
+           : 0
+        width: shell.screenEdge === "left" ? Math.max(0, shell.width - shell.barX)
+               : shell.screenEdge === "right" ? (housing.taskbarBoundary ? shell.barX + chromeHeight + 1
+                                                : shell.barX + chromeHeight)
+               : shell.width
+        height: shell.screenEdge === "top"
+                ? ((housing.taskbarBoundary && housing.progress < 0.98
+                    && !(bar && (bar.peekCell || bar.expandedStack !== "")))
+                   ? chromeHeight + 1
+                   : Math.max(0, shell.height - shell.barY))
+                : shell.screenEdge === "bottom" ? (housing.taskbarBoundary ? shell.barY + chromeHeight + 1 : shell.height)
+                : shell.height
         z: 2
-        visible: bar.taskbarShown && (!shell.islands || shell.visibleTaskCount > 0)
-        opacity: housing.retractable ? housing.progress : 1
+        visible: shell.interfaceShown && (!shell.islands || shell.visibleTaskCount > 0)
+        clip: housing.taskbarBoundary
+
+        Item {
+        id: tasksRegion
+        x: bladeHost.tasksX - bladeHost.x
+        y: bladeHost.tasksY - bladeHost.y
+        width: bladeHost.tasksW
+        height: bladeHost.tasksH
+        visible: true
+        opacity: 1
+        clip: false
 
         PresentationBar {
             id: bar
             anchors.fill: parent
+            clip: false
             preferredHeight: parent.height
             vertical: shell.vertical
             screenEdge: shell.screenEdge
@@ -1497,11 +1750,12 @@ Window {
             placement: popupPlacement
             organisation: organisation
         }
+        }
     }
 
     Rectangle {
         id: traySplit
-        visible: bar.taskbarShown && !shell.islands
+        visible: shell.interfaceShown && !shell.islands && shell.bladeBackplate
         x: shell.vertical ? chrome.x + (chrome.width - width) / 2
                           : systemRegion.x - shell.metrics.spacing - 1
         width: shell.vertical ? shell.metrics.splitHeight : 1
@@ -1530,8 +1784,8 @@ Window {
               : chrome.y + chrome.height - height - shell.metrics.pad)
            : (shell.islands ? rightIsland.y : chrome.y)
         z: 2
-        visible: bar.taskbarShown
-        opacity: housing.retractable ? housing.progress : 1
+        visible: shell.interfaceShown
+        opacity: 1
 
         Rectangle {
             id: showDesktopButton
@@ -1676,6 +1930,14 @@ Window {
     }
     onScreenEdgeChanged: {
         shell.dismissTransient("")
+        housingChromeHovered = false
+        housingLeftHovered = false
+        housingCentreHovered = false
+        housingRightHovered = false
+        housingCornerHovered = false
+        housingPointerKnown = false
+        if (housing.retractable && !housing.holds())
+            housing.releaseHold()
         maskSync.restart()
     }
 

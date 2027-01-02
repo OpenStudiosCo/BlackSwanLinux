@@ -41,7 +41,11 @@ private Q_SLOTS:
         QCOMPARE(config.taskbarAngledStyle(), QStringLiteral("isometric"));
         QVERIFY(config.showWindowTitles());
         QCOMPARE(config.bladeTitles(), QStringLiteral("interaction"));
-        QCOMPARE(config.taskbarVisibility(), QStringLiteral("retractable"));
+        QCOMPARE(config.taskbarVisibility(), QStringLiteral("screen_edge"));
+        QVERIFY(config.bladeBackplate());
+        QCOMPARE(config.retractedExposure(), 64);
+        QCOMPARE(config.revealDelayMs(), 1000);
+        QCOMPARE(config.retractDelayMs(), 500);
     }
 
     void persistsApplicationPreferences()
@@ -209,7 +213,7 @@ private Q_SLOTS:
         QVERIFY(legacy.showWindowTitles());
         QCOMPARE(legacy.bladeTitles(), QStringLiteral("interaction"));
         QVERIFY(legacy.bladeTitleSharpness());
-        QCOMPARE(legacy.taskbarVisibility(), QStringLiteral("retractable"));
+        QCOMPARE(legacy.taskbarVisibility(), QStringLiteral("screen_edge"));
         write(QStringLiteral("version = 1\n\n[taskbar]\nshow_window_titles = false\n"));
         DesktopConfig hidden;
         hidden.setPath(path());
@@ -231,15 +235,35 @@ private Q_SLOTS:
         config.setBladeTitles(QStringLiteral("interaction"));
         config.setTaskbarVisibility(QStringLiteral("always"));
         config.setBladeTitleSharpness(false);
+        config.setRetractedExposure(48);
+        config.setRevealDelayMs(800);
+        config.setRetractDelayMs(400);
+        config.setBladeBackplate(false);
         DesktopConfig later;
         later.setPath(path());
         QVERIFY(later.loaded());
         QCOMPARE(later.bladeTitles(), QStringLiteral("interaction"));
         QCOMPARE(later.taskbarVisibility(), QStringLiteral("always"));
+        QCOMPARE(later.retractedExposure(), 48);
+        QCOMPARE(later.revealDelayMs(), 800);
+        QCOMPARE(later.retractDelayMs(), 400);
+        QVERIFY(!later.bladeBackplate());
         QVERIFY(!later.bladeTitleSharpness());
         QVERIFY(later.describe().contains(QStringLiteral("blade_titles")));
         QVERIFY(later.describe().contains(QStringLiteral("blade_title_sharpness")));
         QVERIFY(later.describe().contains(QStringLiteral("taskbar_visibility")));
+        QVERIFY(later.describe().contains(QStringLiteral("retracted_exposure")));
+        QVERIFY(later.describe().contains(QStringLiteral("blade_backplate")));
+        write(QStringLiteral("version = 1\n\n[taskbar]\ntaskbar_visibility = \"retractable\"\n"));
+        DesktopConfig migrated;
+        migrated.setPath(path());
+        QVERIFY(migrated.loaded());
+        QCOMPARE(migrated.taskbarVisibility(), QStringLiteral("screen_edge"));
+        write(QStringLiteral("version = 1\n\n[taskbar]\ntaskbar_visibility = \"always\"\n"));
+        DesktopConfig kept;
+        kept.setPath(path());
+        QVERIFY(kept.loaded());
+        QCOMPARE(kept.taskbarVisibility(), QStringLiteral("always"));
     }
 
     void persistsTaskbarLayoutAndFallsBackFromInvalidValues()

@@ -70,7 +70,7 @@ Implemented today:
 - Scheduled preview capture, frame budgets, hidden-window handling and fullscreen suspension
 - Angled blades with an integrated title bezel on the projected display, including vertical Isometric cards
 - Blade titles on interaction by default, or always or never
-- Retractable taskbar by default, with an Always visible option
+- Screen-edge taskbar retraction by default, with Taskbar boundary and Always visible modes
 
 The production default remains Compact at 136 px with Flat previews, pending visual review of the newer arrangements. Preview, Icon and Hidden representations remain available. Scale keeps a window’s size; Reflow can resize a minimised window so the preview stays readable.
 
@@ -161,7 +161,9 @@ Taskbar settings and the taskbar context menu write the same preferences. Change
 | Presentation | Flat, Stacked, Angled. Angled uses Isometric or Perspective cards |
 | Blade titles | On interaction by default; Always or Never |
 | Title sharpness | On by default for projected Angled titles; can be turned off |
-| Taskbar visibility | Retractable by default; Always visible remains available |
+| Taskbar visibility | Screen edge by default; Taskbar boundary or Always visible |
+| Retracted exposure | Minimal 16, Compact 24, Standard 32, Generous 48, or a custom value |
+| Reveal and retraction delay | 1000 ms hover reveal and 500 ms retraction by default |
 | Visual effects | Off, Subtle, Cinematic, with independent glow, reactive illumination, materialisation and stack-transition controls |
 
 | Thickness preset | Logical thickness |
@@ -186,8 +188,13 @@ layout = "flat"
 angled_style = "isometric"
 blade_titles = "interaction"
 blade_title_sharpness = true
-taskbar_visibility = "retractable"
+taskbar_visibility = "screen_edge"
+retracted_exposure = 32
+reveal_delay_ms = 1000
+retract_delay_ms = 500
 ```
+
+Screen edge retracts the whole assembly toward the display edge and leaves a persistent strip of icons, blade tips, Services and System. Taskbar boundary keeps the housing stationary and slides the application blades into it. Always visible keeps the complete deployed taskbar and live previews. A previous `retractable` preference migrates to Screen edge. Hovering the exposed interface deploys it after the reveal delay; clicking an exposed icon activates that application immediately.
 
 The schema, compatibility with the older `floating` flag, and remaining limitations are in [docs/architecture/taskbar-composition.md](docs/architecture/taskbar-composition.md). Established behaviour is recorded in [docs/specification.md](docs/specification.md).
 

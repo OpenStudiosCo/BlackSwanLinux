@@ -46,7 +46,11 @@ Visible task surfaces, including hover-elevated Isometric cards and optional win
 
 ## M3.9.6.2 blades, integrated bezels and retractable taskbar
 
-Angled live cards are presented as blades mounted on a shared housing edge. The title is an integrated bezel on the projected display. The preview cover-fills the remaining face. Blade titles default to on interaction. The taskbar is retractable by default and can remain always visible. Vertical Isometric titles follow the same projection as the card and stay left-to-right readable. Retractable housing stays deployed while the pointer remains on the deploy corner, chrome or a blade, including after the corner hides, and while a blade is pressed. A click starts a drag only after the pointer moves past the drag threshold in screen space.
+Angled live cards are presented as blades mounted on a shared housing edge. The title is an integrated bezel on the projected display. The preview cover-fills the remaining face. Blade titles default to on interaction. Vertical Isometric titles follow the same projection as the card and stay left-to-right readable. A click starts a drag only after the pointer moves past the drag threshold in screen space.
+
+## M3.9.6.3 partial retraction and persistent blade exposure
+
+The taskbar retracts as a physical assembly rather than fading out. Screen edge is the default: the housing translates toward the display edge and leaves a configurable strip of the actual interface, including application icons. Taskbar boundary keeps the housing and slides the blades into it. Always visible preserves the complete live-preview taskbar. Exposed icons activate immediately. Hover deploys the live-preview interface after a configurable delay.
 
 ## Implemented work
 
