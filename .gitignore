@@ -37,6 +37,24 @@ experiments/m3.9.5.1-results/performance/
 experiments/m3.9.5.1-results/comparisons/
 experiments/m3.9.5.1-results/visual/
 
+# M3.9.6.2 generated blade, visibility and review artefacts
+experiments/m3.9.6.2-results/quick/
+experiments/m3.9.6.2-results/standard/
+experiments/m3.9.6.2-results/performance/
+experiments/m3.9.6.2-results/screenshots/
+experiments/m3.9.6.2-results/gallery/
+experiments/m3.9.6.2-results/recordings/
+experiments/m3.9.6.2-results/review/
+experiments/m3.9.6.2-results/probe/
+experiments/m3.9.6.2-results/probe-vertical-iso/
+experiments/m3.9.6.2-results/probe-cover/
+experiments/m3.9.6.2-results/probe-sharp/
+experiments/m3.9.6.2-results/baseline/
+experiments/m3.9.6.2-results/standard-revised/
+experiments/m3.9.6.2-results/probe-miss/
+experiments/m3.9.6.2-results/probe-miss-hold/
+experiments/m3.9.6.2-results/probe-miss-stress10/
+
 # M3.9.6.1 generated interaction, performance and review artefacts
 experiments/m3.9.6.1-results/quick/
 experiments/m3.9.6.1-results/standard/

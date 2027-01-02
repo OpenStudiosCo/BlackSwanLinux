@@ -246,10 +246,43 @@ Rectangle {
                 checked: config ? config.stackTransitions : true
                 onToggled: if (config) config.stackTransitions = checked
             }
+            Text {
+                text: "Taskbar visibility"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            ThemeComboBox {
+                width: parent.width
+                model: ["Retractable", "Always visible"]
+                currentIndex: config && config.taskbarVisibility === "always" ? 1 : 0
+                onActivated: if (config) config.taskbarVisibility = currentIndex === 1 ? "always" : "retractable"
+            }
+            Text {
+                text: "Blade titles"
+                color: Theme.textMuted
+                font: Theme.text10
+            }
+            ThemeComboBox {
+                width: parent.width
+                model: ["On interaction", "Always", "Never"]
+                currentIndex: config && config.bladeTitles === "always" ? 1
+                              : config && config.bladeTitles === "never" ? 2 : 0
+                onActivated: if (config) {
+                    config.bladeTitles = currentIndex === 1 ? "always"
+                                         : currentIndex === 2 ? "never" : "interaction"
+                }
+            }
             CheckBox {
-                text: "Show window titles"
-                checked: config ? config.showWindowTitles : true
-                onToggled: if (config) config.showWindowTitles = checked
+                text: "Sharp blade titles"
+                checked: config ? config.bladeTitleSharpness : true
+                onToggled: if (config) config.bladeTitleSharpness = checked
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                text: "Supersamples projected Angled titles so the lettering stays crisp. Turn this off to save graphics memory."
+                color: Theme.textMuted
+                font: Theme.text10
             }
 
             Text {

@@ -137,7 +137,7 @@ A heavy 3D window and a light 2D window consume the same share of the budget.
 
 ### Stability
 
-One timer serves every deadline. Nothing polls, and no timer runs while nothing is pending. A preview keeps its policy for at least 1.5 seconds unless it becomes ineligible, unavailable, hovered, covered by fullscreen, hidden with the taskbar, or moved on or off the visible taskbar. A held policy is dropped early if it no longer fits the budget.
+One timer serves every deadline. Nothing polls, and no timer runs while nothing is pending. A preview keeps its policy for at least 1.5 seconds unless it becomes ineligible, unavailable, hovered, covered by fullscreen, hidden with the taskbar, the retractable housing is retracted, or moved on or off the visible taskbar. A held policy is dropped early if it no longer fits the budget.
 
 ### Inspection
 

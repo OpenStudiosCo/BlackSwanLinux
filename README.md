@@ -8,7 +8,7 @@ Black Swan Linux is an experimental desktop Linux distribution. It changes the d
 
 [![Black Swan desktop at 1920×1080: Floating Islands, Large taskbar, Angled previews, Black Swan Dark and Perth at dusk](docs/screenshots/desktop-signature.webp)](docs/screenshots/desktop-signature.webp)
 
-*Signature desktop, M3.9.6.1: 1920×1080, Floating Islands, Large (136 px), Angled Isometric, Black Swan Dark, window titles, 100% scale.*
+*Signature desktop, M3.9.6.1: 1920×1080, Floating Islands, Large (136 px), Angled Isometric, Black Swan Dark, window titles, 100% scale. M3.9.6.2 replaces those detached titles with integrated blade bezels; the public captures will be refreshed after visual review.*
 
 ## About Black Swan Linux
 
@@ -68,7 +68,9 @@ Implemented today:
 - Black Swan Dark, Light and Neon appearance modes, with KDE appearance integration
 - Optional visual effects: glow, reactive illumination, application materialisation and spatial stack transitions
 - Scheduled preview capture, frame budgets, hidden-window handling and fullscreen suspension
-- Optional window titles above live previews, enabled by default and clickable with the associated task
+- Angled blades with an integrated title bezel on the projected display, including vertical Isometric cards
+- Blade titles on interaction by default, or always or never
+- Retractable taskbar by default, with an Always visible option
 
 The production default remains Compact at 136 px with Flat previews, pending visual review of the newer arrangements. Preview, Icon and Hidden representations remain available. Scale keeps a window’s size; Reflow can resize a minimised window so the preview stays readable.
 
@@ -157,7 +159,9 @@ Taskbar settings and the taskbar context menu write the same preferences. Change
 | Arrangement | Compact, Full Width or Full Height, Floating Islands |
 | Thickness | Small, Medium, Large, Spacious, Adaptive |
 | Presentation | Flat, Stacked, Angled. Angled uses Isometric or Perspective cards |
-| Window titles | Shown above task previews by default; can be hidden |
+| Blade titles | On interaction by default; Always or Never |
+| Title sharpness | On by default for projected Angled titles; can be turned off |
+| Taskbar visibility | Retractable by default; Always visible remains available |
 | Visual effects | Off, Subtle, Cinematic, with independent glow, reactive illumination, materialisation and stack-transition controls |
 
 | Thickness preset | Logical thickness |
@@ -180,7 +184,9 @@ edge = "bottom"
 sizing = "manual"
 layout = "flat"
 angled_style = "isometric"
-show_window_titles = true
+blade_titles = "interaction"
+blade_title_sharpness = true
+taskbar_visibility = "retractable"
 ```
 
 The schema, compatibility with the older `floating` flag, and remaining limitations are in [docs/architecture/taskbar-composition.md](docs/architecture/taskbar-composition.md). Established behaviour is recorded in [docs/specification.md](docs/specification.md).
@@ -249,7 +255,7 @@ Earlier candidate studies — Enlightenment, a Plasma applet on KWin, and compos
 
 ## Development status
 
-**Implemented.** Nested desktop shell, live previews, window controls, presentation preferences, overflow, tray, Services, wallpaper, visual identity, capture reliability, capability boundaries, Flat/Stacked/Angled layouts, taskbar organisation, expanded-stack usability, M3.9.2 arrangements and heights, M3.9.4 window-inventory reliability, M3.9.4.1 flyout preview content, M3.9.5 Isometric and Perspective Angled cards, M3.9.6 placement, appearance modes and optional cinematic effects, and M3.9.6.1 reliable task interaction with optional window titles.
+**Implemented.** Nested desktop shell, live previews, window controls, presentation preferences, overflow, tray, Services, wallpaper, visual identity, capture reliability, capability boundaries, Flat/Stacked/Angled layouts, taskbar organisation, expanded-stack usability, M3.9.2 arrangements and heights, M3.9.4 window-inventory reliability, M3.9.4.1 flyout preview content, M3.9.5 Isometric and Perspective Angled cards, M3.9.6 placement, appearance modes and optional cinematic effects, M3.9.6.1 reliable task interaction with optional window titles, and M3.9.6.2 blades, integrated bezels and a retractable taskbar.
 
 **Under development.** Visual review of the default arrangement, further Services depth, and continued isolated testing. Flat remains the default pending that review.
 
@@ -261,15 +267,16 @@ There is no installable distribution yet.
 
 ## Testing and validation
 
-M3.9.6 introduced three testing tiers. Quick covers the feature under development. Standard is the milestone acceptance pass. Extended retains the historical comprehensive suites. The older 192-configuration visual matrix remains available for Extended validation. The newer 2,304-combination rendered matrix is not required during ordinary feature work. M3.9.6.1 adds compositor pointer injection so click reliability is not judged only by harness window events.
+M3.9.6 introduced three testing tiers. Quick covers the feature under development: isolated unit checks, the 1920×1080 feature suite and at most 20 compositor pointer interactions. Standard is the milestone acceptance pass: relevant unit checks, 100 deterministic pointer interactions at 1920×1080, constrained-layout acceptance at 1280×720, lightweight 1920×1200 and 3840×2160 smoke tests, and screenshots of changed functionality. Extended retains 500 or more pointer interactions, historical suites, configuration matrices, rendering workloads, detailed benchmarks and the screenshot gallery. Extended is independently selectable and is not part of ordinary feature development. The older 192-configuration visual matrix remains available for Extended validation. The newer 2,304-combination rendered matrix is not required during ordinary feature work. M3.9.6.1 adds compositor pointer injection so click reliability is not judged only by harness window events.
 
 ```sh
-python3 tests/desktop/m3961.py quick
-python3 tests/desktop/m3961.py standard
-python3 tests/desktop/m396.py extended
+python3 tests/desktop/m3962.py quick
+python3 tests/desktop/m3962.py standard
+python3 tests/desktop/m3962.py extended
+python3 tests/desktop/m3962.py probe-miss --size 1920x1080
 ```
 
-These figures are milestone results, not continuously updated CI status. Standard results are recorded in [experiments/m3.9.6.1-results](experiments/m3.9.6.1-results/README.md).
+These figures are milestone results, not continuously updated CI status. Standard results are recorded in [experiments/m3.9.6.2-results](experiments/m3.9.6.2-results/README.md). A previous 500-click 1920×1080 run recorded two unexplained misses. The later 100-click Standard run recorded one remaining miss. That evidence is preserved under `experiments/m3.9.6.2-results/preserved-500/` and `experiments/m3.9.6.2-results/preserved-100/`.
 
 Gallery screenshots are presentation artefacts, not independent functional tests.
 
@@ -348,14 +355,14 @@ tests/desktop/m394.py test --size 1280x720
 tests/desktop/m394.py stress --size 1280x720 --seed 1 --operations 200
 tests/desktop/m394.py matrix --size 1280x720
 tests/desktop/m395.py test --size 1280x720
-python3 tests/desktop/m3961.py run --size 1920x1080
+python3 tests/desktop/m3962.py run --size 1920x1080
 ```
 
-The review desktop command opens an isolated nested 1920×1080 session with Neon, Cinematic effects, Floating Islands, Large height, Angled Isometric cards and window titles. Equivalent sessions can use `--size 1280x720`, `1920x1080`, `1920x1200` or `3840x2160`. Curated M3.9.6 captures stay under `experiments/m3.9.6-results/desktop-showcase/`. M3.9.6.1 evidence stays under `experiments/m3.9.6.1-results/`.
+The review desktop command opens an isolated nested 1920×1080 session with Neon, Cinematic effects, Floating Islands, Large height, Angled Isometric blades, a Top retractable taskbar and blade titles on interaction. Hover the screen corner to deploy the bar. Equivalent sessions can use `--size 1280x720`, `1920x1080`, `1920x1200` or `3840x2160`. Curated M3.9.6 captures stay under `experiments/m3.9.6-results/desktop-showcase/`. M3.9.6.1 evidence stays under `experiments/m3.9.6.1-results/`. M3.9.6.2 evidence stays under `experiments/m3.9.6.2-results/`.
 
 ## Roadmap
 
-Completed desktop work now runs through M3.9.6.1. The taskbar can sit on any screen edge, Adaptive thickness is optional, and Dark, Light and Neon appearance modes share one shell. Optional effects include glow, reactive illumination, application materialisation and spatial stack transitions. Isometric cards keep the M3.9.5.1 parallel projection of upright display planes. Window titles identify live surfaces and stay optional. Flat remains the default pending visual review. Later work remains the unfinished Services inspection features, broader application and service integration, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md), [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md) and [docs/architecture/window-inventory.md](docs/architecture/window-inventory.md).
+Completed desktop work now runs through M3.9.6.2. The taskbar can sit on any screen edge, Adaptive thickness is optional, and Dark, Light and Neon appearance modes share one shell. Optional effects include glow, reactive illumination, application materialisation and spatial stack transitions. Isometric cards keep the M3.9.5.1 parallel projection of upright display planes. Angled cards are blades with an integrated title bezel. The taskbar is retractable by default. Flat remains the default pending visual review. Later work remains the unfinished Services inspection features, broader application and service integration, and physical hardware validation. No release date is set. See [docs/vision.md](docs/vision.md), [docs/specification.md](docs/specification.md), [docs/architecture/taskbar-organisation.md](docs/architecture/taskbar-organisation.md) and [docs/architecture/window-inventory.md](docs/architecture/window-inventory.md).
 
 | Milestone | Topic |
 | --- | --- |
@@ -370,6 +377,7 @@ Completed desktop work now runs through M3.9.6.1. The taskbar can sit on any scr
 | M3.9.5.1 | Parallel isometric projection of live application displays |
 | M3.9.6 | Adaptive placement, Dark, Light and Neon appearance, optional cinematic effects |
 | M3.9.6.1 | Reliable task interaction and optional window titles |
+| M3.9.6.2 | Blades, integrated bezels and retractable taskbar |
 | Later | Inspect, Widget/MPRIS, shared object model, physical validation, distribution work |
 
 ## Contributing

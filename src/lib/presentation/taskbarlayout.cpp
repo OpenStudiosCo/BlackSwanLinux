@@ -360,7 +360,8 @@ qreal TaskbarLayout::projectedOverflow(qreal faceHeight, qreal faceWidth) const
     const qreal extraH = projected.value(QStringLiteral("height")).toDouble() - faceHeight;
     const qreal extraW = projected.value(QStringLiteral("width")).toDouble() - faceWidth;
     const qreal extra = m_orientation == QLatin1String("vertical") ? extraW : extraH;
-    const qreal rise = m_isometricRise * qMax(0, m_isometricRiseCap);
+    const bool spatialRise = m_isometricPreset == QLatin1String("reference");
+    const qreal rise = spatialRise ? m_isometricRise * qMax(0, m_isometricRiseCap) : 0;
     return qMax<qreal>(0, extra + rise + 16);
 }
 
@@ -485,7 +486,10 @@ QVariantList TaskbarLayout::placeCards(const QString &mode, const QString &style
             z = count + 1;
         else if (!isometric && focused >= 0)
             z = count - std::abs(i - focused);
-        const int riseSteps = isometric ? qMin(i, m_isometricRiseCap) : 0;
+        // The Taskbar preset mounts every blade on one housing edge. Cumulative
+        // rise remains available only on the experimental Reference preset.
+        const bool spatialRise = isometric && m_isometricPreset == QLatin1String("reference");
+        const int riseSteps = spatialRise ? qMin(i, m_isometricRiseCap) : 0;
         const qreal rise = riseSteps * m_isometricRise;
         QVariantList hitPolygon;
         for (const QVariant &value : polygons[i]) {

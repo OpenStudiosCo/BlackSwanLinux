@@ -55,6 +55,9 @@ class DesktopConfig : public QObject
     Q_PROPERTY(bool stackTransitions READ stackTransitions WRITE setStackTransitions NOTIFY changed)
     Q_PROPERTY(qreal motionIntensity READ motionIntensity WRITE setMotionIntensity NOTIFY changed)
     Q_PROPERTY(bool showWindowTitles READ showWindowTitles WRITE setShowWindowTitles NOTIFY changed)
+    Q_PROPERTY(QString bladeTitles READ bladeTitles WRITE setBladeTitles NOTIFY changed)
+    Q_PROPERTY(bool bladeTitleSharpness READ bladeTitleSharpness WRITE setBladeTitleSharpness NOTIFY changed)
+    Q_PROPERTY(QString taskbarVisibility READ taskbarVisibility WRITE setTaskbarVisibility NOTIFY changed)
 
 public:
     static constexpr int CurrentVersion = 1;
@@ -150,8 +153,14 @@ public:
     void setStackTransitions(bool value);
     qreal motionIntensity() const { return m_motionIntensity; }
     void setMotionIntensity(qreal value);
-    bool showWindowTitles() const { return m_showWindowTitles; }
+    bool showWindowTitles() const { return m_bladeTitles != QLatin1String("never"); }
     void setShowWindowTitles(bool value);
+    QString bladeTitles() const { return m_bladeTitles; }
+    void setBladeTitles(const QString &value);
+    bool bladeTitleSharpness() const { return m_bladeTitleSharpness; }
+    void setBladeTitleSharpness(bool value);
+    QString taskbarVisibility() const { return m_taskbarVisibility; }
+    void setTaskbarVisibility(const QString &value);
 
     Q_INVOKABLE QString applicationId(const QString &appId) const;
     Q_INVOKABLE QString presentation(const QString &appId) const;
@@ -196,6 +205,8 @@ private:
     static QString normalizeTaskbarSizing(const QString &value);
     static QString normalizeAppearanceMode(const QString &value);
     static QString normalizeEffectsLevel(const QString &value);
+    static QString normalizeBladeTitles(const QString &value);
+    static QString normalizeTaskbarVisibility(const QString &value);
 
     QString m_path;
     int m_version = CurrentVersion;
@@ -241,6 +252,9 @@ private:
     bool m_stackTransitions = true;
     qreal m_motionIntensity = 1.0;
     bool m_showWindowTitles = true;
+    QString m_bladeTitles = QStringLiteral("interaction");
+    bool m_bladeTitleSharpness = true;
+    QString m_taskbarVisibility = QStringLiteral("retractable");
     QHash<QString, AppPrefs> m_apps;
     QStringList m_presentationExtra;
     QStringList m_wallpaperExtra;

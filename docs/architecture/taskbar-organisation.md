@@ -33,7 +33,7 @@ The file is not stored in `desktop.toml`. Window UUIDs, PIDs and compositor hand
 
 ## Drag and keyboard organisation
 
-A left-button drag begins after the platform drag threshold. Dropping on the centre of another entry groups or adds to a stack. Dropping beside an entry reorders. Escape cancels the drag and restores the previous order.
+A left-button drag begins after the platform drag threshold, measured in screen space so an Isometric hover settle on press cannot start a drag. Dropping on the centre of another entry groups or adds to a stack. Dropping beside an entry reorders. Escape cancels the drag and restores the previous order.
 
 Ctrl+Left and Ctrl+Right, and the window-menu actions Move left and Move right, provide the keyboard alternative. Stack with next, Remove from stack and Ungroup stack are menu actions.
 

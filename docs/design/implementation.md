@@ -44,6 +44,10 @@ The taskbar can sit on any screen edge. Orientation follows that edge. Dark, Lig
 
 Visible task surfaces, including hover-elevated Isometric cards and optional window titles, receive pointer input. Titles use the application-provided window title, stay upright, and can be hidden. Collapsed stacks show the representative title; expanded members show their own titles. The M3.9.6 visual direction is preserved.
 
+## M3.9.6.2 blades, integrated bezels and retractable taskbar
+
+Angled live cards are presented as blades mounted on a shared housing edge. The title is an integrated bezel on the projected display. The preview cover-fills the remaining face. Blade titles default to on interaction. The taskbar is retractable by default and can remain always visible. Vertical Isometric titles follow the same projection as the card and stay left-to-right readable. Retractable housing stays deployed while the pointer remains on the deploy corner, chrome or a blade, including after the corner hides, and while a blade is pressed. A click starts a drag only after the pointer moves past the drag threshold in screen space.
+
 ## Implemented work
 
 - Map v0.2 roles onto existing theme tokens without copying every CSS pixel.

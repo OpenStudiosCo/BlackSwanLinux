@@ -19,9 +19,6 @@ Item {
     CaptureView {
         id: preview
         anchors.fill: parent
-        anchors.margins: cell.config && cell.config.previewPadding !== undefined ? cell.config.previewPadding : 5
-        anchors.bottomMargin: (cell.config && cell.config.previewPadding !== undefined ? cell.config.previewPadding : 5)
-                              + (cell.handle.active ? 3 : 0)
         capture: cell.capture
         streamFactory: cell.bar.adapter.captureStream
         visible: cell.representation === "preview"
@@ -68,11 +65,11 @@ Item {
 
     ThemeIcon {
         id: icon
-        x: cell.representation === "icon" ? (content.width - width) / 2 : 6
-        y: cell.representation === "icon" ? (content.height - height) / 2 - (cell.handle.active ? 1 : 0) : 6
-        width: cell.representation === "icon" ? Math.min(52, content.height - 36) : 18
+        x: (content.width - width) / 2
+        y: (content.height - height) / 2 - (cell.handle.active ? 1 : 0)
+        width: Math.min(52, content.height - 36)
         height: width
         source: cell.handle.icon || ""
-        visible: !cell.presentation.inFlight && !!cell.handle.icon
+        visible: cell.representation === "icon" && !cell.presentation.inFlight && !!cell.handle.icon
     }
 }

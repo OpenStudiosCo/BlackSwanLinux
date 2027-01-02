@@ -40,6 +40,8 @@ private Q_SLOTS:
         QCOMPARE(config.taskbarLayout(), QStringLiteral("flat"));
         QCOMPARE(config.taskbarAngledStyle(), QStringLiteral("isometric"));
         QVERIFY(config.showWindowTitles());
+        QCOMPARE(config.bladeTitles(), QStringLiteral("interaction"));
+        QCOMPARE(config.taskbarVisibility(), QStringLiteral("retractable"));
     }
 
     void persistsApplicationPreferences()
@@ -205,11 +207,39 @@ private Q_SLOTS:
         QCOMPARE(legacy.appearanceMode(), QStringLiteral("dark"));
         QCOMPARE(legacy.taskbarHeight(), 136);
         QVERIFY(legacy.showWindowTitles());
+        QCOMPARE(legacy.bladeTitles(), QStringLiteral("interaction"));
+        QVERIFY(legacy.bladeTitleSharpness());
+        QCOMPARE(legacy.taskbarVisibility(), QStringLiteral("retractable"));
+        write(QStringLiteral("version = 1\n\n[taskbar]\nshow_window_titles = false\n"));
+        DesktopConfig hidden;
+        hidden.setPath(path());
+        QVERIFY(hidden.loaded());
+        QCOMPARE(hidden.bladeTitles(), QStringLiteral("never"));
+        QVERIFY(!hidden.showWindowTitles());
+        write(QStringLiteral("version = 1\n\n[taskbar]\nshow_window_titles = true\n"));
+        DesktopConfig shown;
+        shown.setPath(path());
+        QVERIFY(shown.loaded());
+        QCOMPARE(shown.bladeTitles(), QStringLiteral("always"));
+        QVERIFY(shown.showWindowTitles());
         config.setShowWindowTitles(false);
         DesktopConfig titled;
         titled.setPath(path());
         QVERIFY(titled.loaded());
         QVERIFY(!titled.showWindowTitles());
+        QCOMPARE(titled.bladeTitles(), QStringLiteral("never"));
+        config.setBladeTitles(QStringLiteral("interaction"));
+        config.setTaskbarVisibility(QStringLiteral("always"));
+        config.setBladeTitleSharpness(false);
+        DesktopConfig later;
+        later.setPath(path());
+        QVERIFY(later.loaded());
+        QCOMPARE(later.bladeTitles(), QStringLiteral("interaction"));
+        QCOMPARE(later.taskbarVisibility(), QStringLiteral("always"));
+        QVERIFY(!later.bladeTitleSharpness());
+        QVERIFY(later.describe().contains(QStringLiteral("blade_titles")));
+        QVERIFY(later.describe().contains(QStringLiteral("blade_title_sharpness")));
+        QVERIFY(later.describe().contains(QStringLiteral("taskbar_visibility")));
     }
 
     void persistsTaskbarLayoutAndFallsBackFromInvalidValues()

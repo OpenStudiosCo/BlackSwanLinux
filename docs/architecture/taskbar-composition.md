@@ -1,8 +1,8 @@
 # Taskbar composition
 
-M3.9.2 separates three independent taskbar preferences: arrangement, height and preview presentation. M3.9.6 adds placement, Adaptive sizing, appearance and effects as further independent preferences. Changing one does not reset another.
+M3.9.2 separates three independent taskbar preferences: arrangement, height and preview presentation. M3.9.6 adds placement, Adaptive sizing, appearance and effects as further independent preferences. M3.9.6.2 adds blade titles, title sharpness and taskbar visibility as further independent preferences. Changing one does not reset another.
 
-The production shell remains [`PresentationShell.qml`](../../src/shell/PresentationShell.qml). Compact is the default arrangement, Bottom is the default edge, manual Large 136 px remains the default thickness, and Dark remains the default appearance until a later review chooses otherwise.
+The production shell remains [`PresentationShell.qml`](../../src/shell/PresentationShell.qml). Compact is the default arrangement, Bottom is the default edge, manual Large 136 px remains the default thickness, Dark remains the default appearance, Retractable is the default taskbar visibility, and blade titles appear on interaction until a later review chooses otherwise.
 
 ## Preferences
 
@@ -20,7 +20,9 @@ edge = "bottom"
 sizing = "manual"
 layout = "flat"
 angled_style = "isometric"
-show_window_titles = true
+blade_titles = "interaction"
+blade_title_sharpness = true
+taskbar_visibility = "retractable"
 ```
 
 | Key | Values | Default |
@@ -31,15 +33,18 @@ show_window_titles = true
 | `sizing` | `manual`, `adaptive` | `manual` |
 | `layout` | `flat`, `stacked`, `angled` | `flat` |
 | `angled_style` | `isometric`, `perspective` | `isometric` |
-| `show_window_titles` | `true`, `false` | `true` |
+| `blade_titles` | `interaction`, `always`, `never` | `interaction` |
+| `blade_title_sharpness` | `true`, `false` | `true` |
+| `taskbar_visibility` | `retractable`, `always` | `retractable` |
+| `show_window_titles` | `true`, `false` | migrated into `blade_titles` |
 | `appearance.mode` | `dark`, `light`, `neon` | `dark` |
 | `appearance.effects` | `off`, `subtle`, `cinematic` | `subtle` |
 
-Orientation follows the selected edge. Bottom and Top are horizontal. Left and Right are vertical. There is no separate orientation setting. `height` remains the stored thickness key; `thickness` is accepted as an alias. Missing M3.9.6 keys keep Bottom, Dark, manual sizing and Subtle effects.
+Orientation follows the selected edge. Bottom and Top are horizontal. Left and Right are vertical. There is no separate orientation setting. `height` remains the stored thickness key; `thickness` is accepted as an alias. Missing M3.9.6 keys keep Bottom, Dark, manual sizing and Subtle effects. Missing M3.9.6.2 keys keep Retractable visibility and titles on interaction. A legacy `show_window_titles = true` key with no `blade_titles` becomes Always. A legacy `show_window_titles = false` key becomes Never.
 
 When Angled is selected, Taskbar settings offer the style choice. Perspective still uses optional `angled_yaw`, `angled_pitch`, `angled_depth` and `angled_hover`. Isometric uses `isometric_preset` (`taskbar` or `reference`), `isometric_material` (`restrained` or `illuminated`) and optional face, thickness, depth, rise, overlap, hover and edge values. Missing or invalid values use the safe defaults. Switching style does not clear stacks or other preferences.
 
-Missing `composition` keeps compatibility with the older `floating` flag: `floating = false` becomes Full Width. Invalid composition names fall back to Compact. A missing `show_window_titles` key keeps titles enabled. Existing keys survive a rewrite. Appearance integration still uses `kdeglobals`. Disabling titles reclaims the space they occupied without restarting the shell or recreating capture streams.
+Missing `composition` keeps compatibility with the older `floating` flag: `floating = false` becomes Full Width. Invalid composition names fall back to Compact. Existing keys survive a rewrite. Appearance integration still uses `kdeglobals`. Hiding blade titles reclaims the bezel without restarting the shell or recreating capture streams. The live preview cover-fills the blade; the integrated bezel is the title only.
 
 Control Panel Taskbar settings, the taskbar context menu and the desktop harness all write the same `DesktopConfig` properties. Changes apply immediately and persist across shell restart.
 
@@ -63,15 +68,17 @@ The regions share padding, height, corner treatment and typography tokens from [
 
 **Floating Islands** anchors Services near the bottom-left, System near the bottom-right, and centres Tasks when space allows. An empty Tasks island is hidden. Side islands keep a minimum gap. If the centre island cannot stay centred, it shifts and then uses existing compaction and overflow.
 
-The implementation uses one layer-shell surface. Compact and Full Width mask input to the visible chrome. Floating Islands mask input to the three island rectangles so the gaps remain desktop space. Rendered card faces and optional window titles add their own polygons, including Isometric overflow above the closed chrome. While a menu, flyout, Services window or other overlay is open, the mask is cleared and the surface grows just enough for that overlay. The exclusive zone stays at the closed height.
+The implementation uses one layer-shell surface. Compact and Full Width mask input to the visible chrome. Floating Islands mask input to the three island rectangles so the gaps remain desktop space. Rendered card faces and visible blade titles add their own polygons, including Isometric overflow above the closed chrome. While a menu, flyout, Services window or other overlay is open, the mask is cleared and the surface grows just enough for that overlay.
 
-A full-width exclusive zone is still reserved for Floating Islands because the layer-shell protocol used here takes one rectangular exclusion. Maximised windows therefore stop above the island row even where wallpaper is visible between islands.
+When taskbar visibility is Always visible, the exclusive zone stays at the closed height. When the taskbar is Retractable, the exclusive zone is zero so maximised windows can use the reclaimed screen edge. A retracted bar leaves a reachable deploy corner. Hovering that corner, opening Services, or keeping the pointer on chrome or a blade deploys and holds the housing. The hold follows the pointer against the deployed chrome and blade faces, including after the deploy corner hides, remains while a blade is hovered or pressed, and reverses an in-progress retract if the pointer returns. Leaving those surfaces retracts it. Capture suspends while the housing is retracted.
+
+A full-width exclusive zone is still reserved for Floating Islands when the taskbar is Always visible, because the layer-shell protocol used here takes one rectangular exclusion. Maximised windows therefore stop above the island row even where wallpaper is visible between islands. Retractable visibility releases that reservation.
 
 ## Placement
 
 The selected edge sets the reserved work area, popup direction and hover emphasis. Horizontal bars keep Services on the left, Tasks in the centre and System on the right. Vertical bars place Services at the top, Tasks in the centre and System at the bottom. Popups open toward the desktop interior. Compact stays content-sized along the primary axis. Full Length spans that axis. Floating Islands keep three separate regions and the same gaps, centring and overflow rules.
 
-Vertical layout is designed for a sidebar. Icons, preview contents, clock text, menus and tray items stay upright. The System region reflows into a compact column.
+Vertical layout is designed for a sidebar. Icons, preview contents, clock text, menus and tray items stay upright. Blade titles stay left-to-right readable and shear with the isometric card. The System region reflows into a compact column.
 
 [`TaskbarMetrics`](../../src/lib/presentation/taskbarmetrics.cpp) reports primary extent, thickness, orientation and inward direction. [`TaskbarLayout`](../../src/lib/presentation/taskbarlayout.cpp) places cards along the primary axis. The shell maps those values onto layer-shell anchors rather than duplicating the taskbar.
 
@@ -108,12 +115,12 @@ Arrangement and height change presentation geometry only. They do not create a s
 Ordinary development uses three tiers:
 
 ```sh
-python3 tests/desktop/m396.py quick
-python3 tests/desktop/m396.py standard
-python3 tests/desktop/m396.py extended
+python3 tests/desktop/m3962.py quick
+python3 tests/desktop/m3962.py standard
+python3 tests/desktop/m3962.py extended
 ```
 
-Quick runs isolated unit checks and the 1920×1080 feature suite. Standard adds representative 1280×720, 1920×1200 and 3840×2160 coverage plus inventory, composition, Isometric and maximised-work-area checks. Extended keeps the historical full regression, 192-configuration matrix and seeded stress tests. The older primary matrix remains 4 resolutions × 3 arrangements × 4 heights × 4 treatments = 192 configurations. Placement, appearance and effects make a larger theoretical matrix; that rendered matrix is optional and is not required for ordinary feature work. Cheap unit tests may still enumerate configuration combinations.
+Quick runs isolated unit checks, the 1920×1080 feature suite and at most 20 compositor pointer interactions. Standard is the milestone acceptance pass: 100 deterministic pointer interactions at 1920×1080, constrained-layout checks at 1280×720, lightweight smoke tests at 1920×1200 and 3840×2160, and screenshots of changed functionality. Extended keeps 500-click stress, historical suites, the 192-configuration matrix and detailed benchmarks, and is not run during ordinary feature work. The older primary matrix remains 4 resolutions × 3 arrangements × 4 heights × 4 treatments = 192 configurations. Placement, appearance and effects make a larger theoretical matrix; that rendered matrix is optional and is not required for ordinary feature work. Cheap unit tests may still enumerate configuration combinations.
 
 Generated screenshots stay under the matching `experiments/` results directory and are not production source.
 
@@ -133,7 +140,7 @@ Primary captures use a visible nested output. Supplementary scale captures use a
 ## Limitations
 
 - Nested geometry, scaling and interaction checks are not physical hardware results. AMD A9, Intel Iris Xe native-session, battery, thermal, touch and convertible behaviour remain future physical tests.
-- Floating Islands still reserve a full-width exclusive zone, so maximised windows stop above the island row.
+- Floating Islands still reserve a full-width exclusive zone when the taskbar is Always visible, so maximised windows stop above the island row. Retractable visibility sets that exclusive zone to zero.
 - Compact remains the default pending visual review of the new arrangements.
 - M3.9.3 promoted selected showcase captures into public `docs/screenshots/`. The bulk gallery remains a generated artefact.
 - M3.9.4 keeps logical task membership independent of arrangement, height and presentation. Changing those preferences must not drop a live window or manual stack from the inventory.

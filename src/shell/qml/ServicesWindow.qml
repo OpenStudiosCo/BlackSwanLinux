@@ -1208,7 +1208,25 @@ Window {
                                     Text { text: "Screen-edge margin"; color: Theme.textMuted; font: Theme.text10 }
                                     Slider { width: 240; from: 0; to: 24; stepSize: 1; value: config.taskbarMargin; onMoved: config.taskbarMargin = value }
                                     CheckBox { text: "Overlay window controls"; checked: config.overlayControls; onToggled: config.overlayControls = checked }
-                                    CheckBox { text: "Show window titles"; checked: config.showWindowTitles; onToggled: config.showWindowTitles = checked }
+                                    Text { text: "Taskbar visibility"; color: Theme.textMuted; font: Theme.text10 }
+                                    ThemeComboBox {
+                                        width: 160
+                                        model: ["Retractable", "Always visible"]
+                                        currentIndex: config.taskbarVisibility === "always" ? 1 : 0
+                                        onActivated: config.taskbarVisibility = currentIndex === 1 ? "always" : "retractable"
+                                    }
+                                    Text { text: "Blade titles"; color: Theme.textMuted; font: Theme.text10 }
+                                    ThemeComboBox {
+                                        width: 160
+                                        model: ["On interaction", "Always", "Never"]
+                                        currentIndex: config.bladeTitles === "always" ? 1 : config.bladeTitles === "never" ? 2 : 0
+                                        onActivated: config.bladeTitles = currentIndex === 1 ? "always" : currentIndex === 2 ? "never" : "interaction"
+                                    }
+                                    CheckBox {
+                                        text: "Sharp blade titles"
+                                        checked: config.bladeTitleSharpness
+                                        onToggled: config.bladeTitleSharpness = checked
+                                    }
                                     Text { text: "Presentation"; color: Theme.textMuted; font: Theme.text10 }
                                     ThemeComboBox {
                                         width: 160

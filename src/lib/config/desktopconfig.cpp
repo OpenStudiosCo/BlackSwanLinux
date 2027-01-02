@@ -175,6 +175,23 @@ QString DesktopConfig::normalizeEffectsLevel(const QString &value)
     return {};
 }
 
+QString DesktopConfig::normalizeBladeTitles(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("interaction") || name == QLatin1String("always")
+        || name == QLatin1String("never"))
+        return name;
+    return {};
+}
+
+QString DesktopConfig::normalizeTaskbarVisibility(const QString &value)
+{
+    const QString name = value.trimmed().toLower();
+    if (name == QLatin1String("retractable") || name == QLatin1String("always"))
+        return name;
+    return {};
+}
+
 void DesktopConfig::setPath(const QString &path)
 {
     m_path = path;
@@ -619,9 +636,35 @@ void DesktopConfig::setMotionIntensity(qreal value)
 
 void DesktopConfig::setShowWindowTitles(bool value)
 {
-    if (value == m_showWindowTitles)
+    setBladeTitles(value ? QStringLiteral("always") : QStringLiteral("never"));
+}
+
+void DesktopConfig::setBladeTitles(const QString &value)
+{
+    const QString name = normalizeBladeTitles(value);
+    if (name.isEmpty() || name == m_bladeTitles)
         return;
-    m_showWindowTitles = value;
+    m_bladeTitles = name;
+    m_showWindowTitles = name != QLatin1String("never");
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setTaskbarVisibility(const QString &value)
+{
+    const QString name = normalizeTaskbarVisibility(value);
+    if (name.isEmpty() || name == m_taskbarVisibility)
+        return;
+    m_taskbarVisibility = name;
+    save();
+    emit changed();
+}
+
+void DesktopConfig::setBladeTitleSharpness(bool value)
+{
+    if (value == m_bladeTitleSharpness)
+        return;
+    m_bladeTitleSharpness = value;
     save();
     emit changed();
 }
@@ -715,6 +758,9 @@ void DesktopConfig::resetAppearance()
     m_stackTransitions = true;
     m_motionIntensity = 1.0;
     m_showWindowTitles = true;
+    m_bladeTitles = QStringLiteral("interaction");
+    m_bladeTitleSharpness = true;
+    m_taskbarVisibility = QStringLiteral("retractable");
 }
 
 bool DesktopConfig::reload()
@@ -755,6 +801,13 @@ bool DesktopConfig::parse(const QString &text)
     QString appId;
     bool compositionSeen = false;
     bool floatingSeen = false;
+    bool bladeTitlesSeen = false;
+    bool legacyTitlesSeen = false;
+    bool visibilitySeen = false;
+    m_bladeTitles = QStringLiteral("interaction");
+    m_bladeTitleSharpness = true;
+    m_taskbarVisibility = QStringLiteral("retractable");
+    m_showWindowTitles = true;
     const QStringList lines = text.split(QLatin1Char('\n'));
     auto extraFor = [&](const QString &raw) {
         if (section == QLatin1String("presentation"))
@@ -924,6 +977,32 @@ bool DesktopConfig::parse(const QString &text)
                 m_showWindowTitles = parseBool(value, &ok);
                 if (!ok)
                     m_taskbarExtra << raw;
+                else
+                    legacyTitlesSeen = true;
+            }
+            else if (key == QLatin1String("blade_titles")) {
+                const QString name = normalizeBladeTitles(unquote(value));
+                if (name.isEmpty())
+                    m_taskbarExtra << raw;
+                else {
+                    m_bladeTitles = name;
+                    bladeTitlesSeen = true;
+                }
+            }
+            else if (key == QLatin1String("taskbar_visibility")) {
+                const QString name = normalizeTaskbarVisibility(unquote(value));
+                if (name.isEmpty())
+                    m_taskbarExtra << raw;
+                else {
+                    m_taskbarVisibility = name;
+                    visibilitySeen = true;
+                }
+            }
+            else if (key == QLatin1String("blade_title_sharpness")) {
+                bool parsed = false;
+                m_bladeTitleSharpness = parseBool(value, &parsed);
+                if (!parsed)
+                    m_taskbarExtra << raw;
             }
             else if (key == QLatin1String("edge")) {
                 const QString name = normalizeTaskbarEdge(value);
@@ -1018,6 +1097,15 @@ bool DesktopConfig::parse(const QString &text)
     } else if (floatingSeen && !m_taskbarFloating) {
         m_taskbarComposition = QStringLiteral("full-width");
     }
+    if (!bladeTitlesSeen) {
+        if (legacyTitlesSeen)
+            m_bladeTitles = m_showWindowTitles ? QStringLiteral("always") : QStringLiteral("never");
+        else
+            m_bladeTitles = QStringLiteral("interaction");
+    }
+    m_showWindowTitles = m_bladeTitles != QLatin1String("never");
+    if (!visibilitySeen)
+        m_taskbarVisibility = QStringLiteral("retractable");
     return true;
 }
 
@@ -1090,6 +1178,9 @@ QString DesktopConfig::serialize() const
         out << "isometric_edge = " << m_taskbarIsometricEdge << "\n";
     out << "composition = " << quote(m_taskbarComposition) << "\n";
     out << "show_window_titles = " << (m_showWindowTitles ? "true" : "false") << "\n";
+    out << "blade_titles = " << quote(m_bladeTitles) << "\n";
+    out << "blade_title_sharpness = " << (m_bladeTitleSharpness ? "true" : "false") << "\n";
+    out << "taskbar_visibility = " << quote(m_taskbarVisibility) << "\n";
     for (const QString &extra : m_taskbarExtra)
         out << extra << "\n";
     QStringList ids = m_apps.keys();

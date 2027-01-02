@@ -154,6 +154,7 @@ ScheduledBar {
         entry.hidden = c.representation === "hidden"
         entry.title_visible = !!(c.titlesShown)
         entry.title_rect = c.titleWindowRect ? c.titleWindowRect() : []
+        entry.title_polygon = c.titleWindowPolygon ? c.titleWindowPolygon() : []
         entry.face_polygon = c.renderedFaceWindowPolygon ? c.renderedFaceWindowPolygon() : []
         entry.accessible_name = c.accessibleName || ""
         entry.hovered = !!c.hovered
@@ -244,7 +245,15 @@ ScheduledBar {
             else if (id === "reactive") bar.servicesHost.desktopConfig.reactiveIllumination = arg === "1" || arg === "true"
             else if (id === "materialisation") bar.servicesHost.desktopConfig.materialisation = arg === "1" || arg === "true"
             else if (id === "stack_transitions") bar.servicesHost.desktopConfig.stackTransitions = arg === "1" || arg === "true"
-            else if (id === "titles") bar.servicesHost.desktopConfig.showWindowTitles = arg === "1" || arg === "true"
+            else if (id === "titles") {
+                if (arg === "interaction" || arg === "always" || arg === "never")
+                    bar.servicesHost.desktopConfig.bladeTitles = arg
+                else
+                    bar.servicesHost.desktopConfig.showWindowTitles = arg === "1" || arg === "true"
+            }
+            else if (id === "blade_titles") bar.servicesHost.desktopConfig.bladeTitles = arg
+            else if (id === "blade_title_sharpness") bar.servicesHost.desktopConfig.bladeTitleSharpness = arg === "1" || arg === "true"
+            else if (id === "visibility") bar.servicesHost.desktopConfig.taskbarVisibility = arg
             else if (id === "restore") bar.servicesHost.desktopConfig.restoreAppearance()
             var desktopMenu = bar.servicesHost.desktopSurface.desktopMenu
             var menuScreen = []
@@ -269,7 +278,10 @@ ScheduledBar {
                      reactive: bar.servicesHost.desktopConfig.reactiveIllumination,
                      materialisation: bar.servicesHost.desktopConfig.materialisation,
                      stack_transitions: bar.servicesHost.desktopConfig.stackTransitions,
-                     show_window_titles: bar.servicesHost.desktopConfig.showWindowTitles }
+                     show_window_titles: bar.servicesHost.desktopConfig.showWindowTitles,
+                     blade_titles: bar.servicesHost.desktopConfig.bladeTitles,
+                     blade_title_sharpness: bar.servicesHost.desktopConfig.bladeTitleSharpness,
+                     taskbar_visibility: bar.servicesHost.desktopConfig.taskbarVisibility }
         case "launch":
             if (!bar.servicesHost || !bar.servicesHost.launchOperation)
                 return { ok: false, error: "launch unavailable" }

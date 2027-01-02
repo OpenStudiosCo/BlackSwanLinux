@@ -1,0 +1,8151 @@
+{
+  "seed": 3962,
+  "clicks": 100,
+  "requested": 100,
+  "missed": 2,
+  "incorrect": 0,
+  "seconds": 118.44,
+  "sequence": [
+    {
+      "label": "stress_0",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        642.4,
+        133.0
+      ],
+      "window_point": [
+        642.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 37,
+      "elapsed_ms": 242,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_1",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 58,
+      "elapsed_ms": 264,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_2",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 58,
+      "elapsed_ms": 286,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_3",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 40,
+      "elapsed_ms": 256,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_4",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 62,
+      "elapsed_ms": 258,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_5",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 38,
+      "elapsed_ms": 255,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_6",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 66,
+      "elapsed_ms": 272,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_7",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 43,
+      "elapsed_ms": 260,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_8",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 41,
+      "elapsed_ms": 257,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_9",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 30,
+      "elapsed_ms": 237,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_10",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 61,
+      "elapsed_ms": 268,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_11",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 52,
+      "elapsed_ms": 269,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_12",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 50,
+      "elapsed_ms": 256,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_13",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 34,
+      "elapsed_ms": 241,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_14",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 61,
+      "elapsed_ms": 287,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_15",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 58,
+      "elapsed_ms": 274,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_16",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 38,
+      "elapsed_ms": 254,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_17",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 57,
+      "elapsed_ms": 274,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_18",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "actual": "",
+      "pointer": [
+        652.4,
+        -3.0
+      ],
+      "window_point": [
+        652.4,
+        -3.0
+      ],
+      "cell": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "face": [
+        [
+          579.6619873046875,
+          -118
+        ],
+        [
+          725.1542525291443,
+          -34
+        ],
+        [
+          725.1542525291443,
+          112
+        ],
+        [
+          579.6619873046875,
+          28
+        ]
+      ],
+      "hovered": false,
+      "expect": "activate",
+      "settle_ms": 51,
+      "elapsed_ms": 1479,
+      "missed": true,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": [],
+      "after_activate": [],
+      "at_click": [],
+      "after_click": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "cell": [
+            571.8745830937337,
+            1,
+            148.95636945092346,
+            247
+          ],
+          "face": [
+            [
+              564.0803833007812,
+              31
+            ],
+            [
+              709.572648525238,
+              115
+            ],
+            [
+              709.572648525238,
+              261
+            ],
+            [
+              564.0803833007812,
+              177
+            ]
+          ],
+          "z": 8,
+          "active": false,
+          "hovered": true
+        },
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "cell": [
+            692.060551265454,
+            1,
+            192.2576396401454,
+            272
+          ],
+          "face": [
+            [
+              692.060546875,
+              18
+            ],
+            [
+              880.8540815114975,
+              127
+            ],
+            [
+              880.8540815114975,
+              273
+            ],
+            [
+              692.060546875,
+              164
+            ]
+          ],
+          "z": 5,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "cell": [
+            825.25059342795,
+            1,
+            192.2576396401454,
+            272
+          ],
+          "face": [
+            [
+              825.2506103515625,
+              18
+            ],
+            [
+              1014.04414498806,
+              127
+            ],
+            [
+              1014.04414498806,
+              273
+            ],
+            [
+              825.2506103515625,
+              164
+            ]
+          ],
+          "z": 4,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "cell": [
+            958.4406355904459,
+            1,
+            186.19546181365433,
+            268.5
+          ],
+          "face": [
+            [
+              958.4406127929688,
+              18
+            ],
+            [
+              1141.1719697117805,
+              123.5
+            ],
+            [
+              1141.1719697117805,
+              269.5
+            ],
+            [
+              958.4406127929688,
+              164
+            ]
+          ],
+          "z": 3,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "cell": [
+            1087.6296403874578,
+            1,
+            148.95636945092346,
+            247
+          ],
+          "face": [
+            [
+              1087.629638671875,
+              18
+            ],
+            [
+              1233.1219038963318,
+              102
+            ],
+            [
+              1233.1219038963318,
+              248
+            ],
+            [
+              1087.629638671875,
+              164
+            ]
+          ],
+          "z": 2,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "cell": [
+            1192.2408442250671,
+            1,
+            155.884572681199,
+            251
+          ],
+          "face": [
+            [
+              1192.2408447265625,
+              18
+            ],
+            [
+              1344.6613130569458,
+              106
+            ],
+            [
+              1344.6613130569458,
+              252
+            ],
+            [
+              1192.2408447265625,
+              164
+            ]
+          ],
+          "z": 1,
+          "active": false,
+          "hovered": false
+        }
+      ]
+    },
+    {
+      "label": "stress_19",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 50,
+      "elapsed_ms": 256,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_20",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 62,
+      "elapsed_ms": 259,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_21",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 66,
+      "elapsed_ms": 282,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_22",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 46,
+      "elapsed_ms": 263,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_23",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 55,
+      "elapsed_ms": 261,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_24",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 42,
+      "elapsed_ms": 259,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_25",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 60,
+      "elapsed_ms": 267,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_26",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 43,
+      "elapsed_ms": 249,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_27",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 31,
+      "elapsed_ms": 237,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_28",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 43,
+      "elapsed_ms": 260,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_29",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 62,
+      "elapsed_ms": 257,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_30",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 46,
+      "elapsed_ms": 1465,
+      "missed": true,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        12,
+        -130,
+        124,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        -126,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "cell": [
+            572.2510422890114,
+            1,
+            148.95636945092346,
+            247
+          ],
+          "face": [
+            [
+              564.5110473632812,
+              30.909547805786133
+            ],
+            [
+              710.003312587738,
+              114.90954780578613
+            ],
+            [
+              710.003312587738,
+              260.90954780578613
+            ],
+            [
+              564.5110473632812,
+              176.90954780578613
+            ]
+          ],
+          "z": 8,
+          "active": false,
+          "hovered": true
+        },
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "cell": [
+            692.4370104607317,
+            1,
+            192.2576396401454,
+            272
+          ],
+          "face": [
+            [
+              692.43701171875,
+              18
+            ],
+            [
+              881.2305463552475,
+              127
+            ],
+            [
+              881.2305463552475,
+              273
+            ],
+            [
+              692.43701171875,
+              164
+            ]
+          ],
+          "z": 5,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "cell": [
+            825.6270526232277,
+            1,
+            192.2576396401454,
+            272
+          ],
+          "face": [
+            [
+              825.6270751953125,
+              18
+            ],
+            [
+              1014.42060983181,
+              127
+            ],
+            [
+              1014.42060983181,
+              273
+            ],
+            [
+              825.6270751953125,
+              164
+            ]
+          ],
+          "z": 4,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "cell": [
+            958.8170947857236,
+            1,
+            186.19546181365433,
+            268.5
+          ],
+          "face": [
+            [
+              958.8170776367188,
+              18
+            ],
+            [
+              1141.5484345555305,
+              123.5
+            ],
+            [
+              1141.5484345555305,
+              269.5
+            ],
+            [
+              958.8170776367188,
+              164
+            ]
+          ],
+          "z": 3,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "cell": [
+            1088.0060995827355,
+            1,
+            148.95636945092346,
+            247
+          ],
+          "face": [
+            [
+              1088.006103515625,
+              18
+            ],
+            [
+              1233.4983687400818,
+              102
+            ],
+            [
+              1233.4983687400818,
+              248
+            ],
+            [
+              1088.006103515625,
+              164
+            ]
+          ],
+          "z": 2,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "cell": [
+            1192.6173034203448,
+            1,
+            155.884572681199,
+            251
+          ],
+          "face": [
+            [
+              1192.5631103515625,
+              18.090452194213867
+            ],
+            [
+              1344.9835786819458,
+              106.09045219421387
+            ],
+            [
+              1344.9835786819458,
+              252.09045219421387
+            ],
+            [
+              1192.5631103515625,
+              164.09045219421387
+            ]
+          ],
+          "z": 1,
+          "active": true,
+          "hovered": false
+        }
+      ],
+      "after_activate": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "cell": [
+            571.8745830937337,
+            1,
+            148.95636945092346,
+            247
+          ],
+          "face": [
+            [
+              564.0803833007812,
+              31
+            ],
+            [
+              709.572648525238,
+              115
+            ],
+            [
+              709.572648525238,
+              261
+            ],
+            [
+              564.0803833007812,
+              177
+            ]
+          ],
+          "z": 8,
+          "active": false,
+          "hovered": true
+        },
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "cell": [
+            692.060551265454,
+            1,
+            192.2576396401454,
+            272
+          ],
+          "face": [
+            [
+              692.060546875,
+              18
+            ],
+            [
+              880.8540815114975,
+              127
+            ],
+            [
+              880.8540815114975,
+              273
+            ],
+            [
+              692.060546875,
+              164
+            ]
+          ],
+          "z": 5,
+          "active": true,
+          "hovered": false
+        },
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "cell": [
+            825.25059342795,
+            1,
+            192.2576396401454,
+            272
+          ],
+          "face": [
+            [
+              825.2506103515625,
+              18
+            ],
+            [
+              1014.04414498806,
+              127
+            ],
+            [
+              1014.04414498806,
+              273
+            ],
+            [
+              825.2506103515625,
+              164
+            ]
+          ],
+          "z": 4,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "cell": [
+            958.4406355904459,
+            1,
+            186.19546181365433,
+            268.5
+          ],
+          "face": [
+            [
+              958.4406127929688,
+              18
+            ],
+            [
+              1141.1719697117805,
+              123.5
+            ],
+            [
+              1141.1719697117805,
+              269.5
+            ],
+            [
+              958.4406127929688,
+              164
+            ]
+          ],
+          "z": 3,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "cell": [
+            1087.6296403874578,
+            1,
+            148.95636945092346,
+            247
+          ],
+          "face": [
+            [
+              1087.629638671875,
+              18
+            ],
+            [
+              1233.1219038963318,
+              102
+            ],
+            [
+              1233.1219038963318,
+              248
+            ],
+            [
+              1087.629638671875,
+              164
+            ]
+          ],
+          "z": 2,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "cell": [
+            1192.2408442250671,
+            1,
+            155.884572681199,
+            251
+          ],
+          "face": [
+            [
+              1192.2408447265625,
+              18
+            ],
+            [
+              1344.6613130569458,
+              106
+            ],
+            [
+              1344.6613130569458,
+              252
+            ],
+            [
+              1192.2408447265625,
+              164
+            ]
+          ],
+          "z": 1,
+          "active": false,
+          "hovered": false
+        }
+      ],
+      "at_click": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "cell": [
+            571.8745830937337,
+            1,
+            148.95636945092346,
+            247
+          ],
+          "face": [
+            [
+              564.0803833007812,
+              31
+            ],
+            [
+              709.572648525238,
+              115
+            ],
+            [
+              709.572648525238,
+              261
+            ],
+            [
+              564.0803833007812,
+              177
+            ]
+          ],
+          "z": 8,
+          "active": false,
+          "hovered": true
+        },
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "cell": [
+            692.060551265454,
+            1,
+            192.2576396401454,
+            272
+          ],
+          "face": [
+            [
+              692.060546875,
+              18
+            ],
+            [
+              880.8540815114975,
+              127
+            ],
+            [
+              880.8540815114975,
+              273
+            ],
+            [
+              692.060546875,
+              164
+            ]
+          ],
+          "z": 5,
+          "active": true,
+          "hovered": false
+        },
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "cell": [
+            825.25059342795,
+            1,
+            192.2576396401454,
+            272
+          ],
+          "face": [
+            [
+              825.2506103515625,
+              18
+            ],
+            [
+              1014.04414498806,
+              127
+            ],
+            [
+              1014.04414498806,
+              273
+            ],
+            [
+              825.2506103515625,
+              164
+            ]
+          ],
+          "z": 4,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "cell": [
+            958.4406355904459,
+            1,
+            186.19546181365433,
+            268.5
+          ],
+          "face": [
+            [
+              958.4406127929688,
+              18
+            ],
+            [
+              1141.1719697117805,
+              123.5
+            ],
+            [
+              1141.1719697117805,
+              269.5
+            ],
+            [
+              958.4406127929688,
+              164
+            ]
+          ],
+          "z": 3,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "cell": [
+            1087.6296403874578,
+            1,
+            148.95636945092346,
+            247
+          ],
+          "face": [
+            [
+              1087.629638671875,
+              18
+            ],
+            [
+              1233.1219038963318,
+              102
+            ],
+            [
+              1233.1219038963318,
+              248
+            ],
+            [
+              1087.629638671875,
+              164
+            ]
+          ],
+          "z": 2,
+          "active": false,
+          "hovered": false
+        },
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "cell": [
+            1192.2408442250671,
+            1,
+            155.884572681199,
+            251
+          ],
+          "face": [
+            [
+              1192.2408447265625,
+              18
+            ],
+            [
+              1344.6613130569458,
+              106
+            ],
+            [
+              1344.6613130569458,
+              252
+            ],
+            [
+              1192.2408447265625,
+              164
+            ]
+          ],
+          "z": 1,
+          "active": false,
+          "hovered": false
+        }
+      ],
+      "after_click": []
+    },
+    {
+      "label": "stress_31",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        768.6,
+        145.5
+      ],
+      "window_point": [
+        768.6,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 45,
+      "elapsed_ms": 261,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_32",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 33,
+      "elapsed_ms": 240,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_33",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 48,
+      "elapsed_ms": 266,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_34",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 48,
+      "elapsed_ms": 255,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_35",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 60,
+      "elapsed_ms": 256,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_36",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 43,
+      "elapsed_ms": 270,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_37",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 64,
+      "elapsed_ms": 281,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_38",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 65,
+      "elapsed_ms": 272,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_39",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 43,
+      "elapsed_ms": 238,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_40",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 30,
+      "elapsed_ms": 237,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_41",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 48,
+      "elapsed_ms": 253,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_42",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 33,
+      "elapsed_ms": 240,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_43",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 43,
+      "elapsed_ms": 260,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_44",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 35,
+      "elapsed_ms": 242,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_45",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 59,
+      "elapsed_ms": 255,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_46",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 63,
+      "elapsed_ms": 270,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_47",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 38,
+      "elapsed_ms": 234,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_48",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 46,
+      "elapsed_ms": 252,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_49",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 32,
+      "elapsed_ms": 238,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_50",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 40,
+      "elapsed_ms": 266,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_51",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 45,
+      "elapsed_ms": 264,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_52",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 62,
+      "elapsed_ms": 279,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_53",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 30,
+      "elapsed_ms": 247,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_54",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 34,
+      "elapsed_ms": 240,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_55",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 65,
+      "elapsed_ms": 271,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_56",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 40,
+      "elapsed_ms": 236,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_57",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 59,
+      "elapsed_ms": 265,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_58",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 30,
+      "elapsed_ms": 246,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_59",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 69,
+      "elapsed_ms": 277,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_60",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 30,
+      "elapsed_ms": 247,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_61",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 41,
+      "elapsed_ms": 258,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_62",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 45,
+      "elapsed_ms": 262,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_63",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 52,
+      "elapsed_ms": 259,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_64",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 31,
+      "elapsed_ms": 238,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_65",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 39,
+      "elapsed_ms": 256,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_66",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 68,
+      "elapsed_ms": 284,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_67",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 40,
+      "elapsed_ms": 247,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_68",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 38,
+      "elapsed_ms": 255,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_69",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 53,
+      "elapsed_ms": 259,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_70",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 60,
+      "elapsed_ms": 256,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_71",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 42,
+      "elapsed_ms": 259,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_72",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 69,
+      "elapsed_ms": 275,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_73",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 31,
+      "elapsed_ms": 237,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_74",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 41,
+      "elapsed_ms": 247,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_75",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 48,
+      "elapsed_ms": 265,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_76",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 66,
+      "elapsed_ms": 283,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_77",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 43,
+      "elapsed_ms": 260,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_78",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 30,
+      "elapsed_ms": 236,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_79",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 61,
+      "elapsed_ms": 278,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_80",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 48,
+      "elapsed_ms": 255,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_81",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 49,
+      "elapsed_ms": 266,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_82",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 56,
+      "elapsed_ms": 262,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_83",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 69,
+      "elapsed_ms": 285,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_84",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 66,
+      "elapsed_ms": 283,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_85",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 51,
+      "elapsed_ms": 256,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_86",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 33,
+      "elapsed_ms": 240,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_87",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 40,
+      "elapsed_ms": 236,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_88",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 34,
+      "elapsed_ms": 231,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_89",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 30,
+      "elapsed_ms": 237,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_90",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 54,
+      "elapsed_ms": 261,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_91",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 40,
+      "elapsed_ms": 238,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_92",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 37,
+      "elapsed_ms": 243,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_93",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 60,
+      "elapsed_ms": 277,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_94",
+      "intended": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "title": "docs \u2014 Dolphin",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+      "pointer": [
+        1162.6,
+        133.0
+      ],
+      "window_point": [
+        1162.6,
+        133.0
+      ],
+      "cell": [
+        1072.054876053347,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          1064.2606201171875,
+          31
+        ],
+        [
+          1209.7528853416443,
+          115
+        ],
+        [
+          1209.7528853416443,
+          261
+        ],
+        [
+          1064.2606201171875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 68,
+      "elapsed_ms": 275,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{7f42924c-b83f-4970-935f-0d29e89c4e49}",
+          "title": "docs \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_95",
+      "intended": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "title": "Quick Settings \u2014 System Settings",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+      "pointer": [
+        1268.5,
+        135.0
+      ],
+      "window_point": [
+        1268.5,
+        135.0
+      ],
+      "cell": [
+        1184.4534620580118,
+        1,
+        155.884572681199,
+        251
+      ],
+      "face": [
+        [
+          1176.6591796875,
+          31
+        ],
+        [
+          1329.0796480178833,
+          119
+        ],
+        [
+          1329.0796480178833,
+          265
+        ],
+        [
+          1176.6591796875,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 30,
+      "elapsed_ms": 248,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c9560e0d-93de-49a1-b5e8-7a2d5443e646}",
+          "title": "Quick Settings \u2014 System Settings",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        565.6619652607892,
+        6,
+        788.6760694784216,
+        124
+      ],
+      "tasks_region": [
+        575.6619652607892,
+        10,
+        768.6760694784216,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_96",
+      "intended": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "title": "repo \u2014 Dolphin",
+      "before": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "actual": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "pointer": [
+        652.4,
+        133.0
+      ],
+      "window_point": [
+        652.4,
+        133.0
+      ],
+      "cell": [
+        571.8745830937337,
+        1,
+        148.95636945092346,
+        247
+      ],
+      "face": [
+        [
+          564.0803833007812,
+          31
+        ],
+        [
+          709.572648525238,
+          115
+        ],
+        [
+          709.572648525238,
+          261
+        ],
+        [
+          564.0803833007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 69,
+      "elapsed_ms": 276,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+          "title": "repo \u2014 Dolphin",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        557.8745830937337,
+        6,
+        804.2508338125325,
+        124
+      ],
+      "tasks_region": [
+        567.8745830937337,
+        10,
+        784.2508338125325,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_97",
+      "intended": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "title": "README.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+      "pointer": [
+        786.5,
+        145.5
+      ],
+      "window_point": [
+        786.5,
+        145.5
+      ],
+      "cell": [
+        673.8877107199899,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          666.093505859375,
+          31
+        ],
+        [
+          854.8870404958725,
+          140
+        ],
+        [
+          854.8870404958725,
+          286
+        ],
+        [
+          666.093505859375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 58,
+      "elapsed_ms": 254,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{b18206c1-8916-4eab-8862-ef38f344653b}",
+          "title": "README.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_98",
+      "intended": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "title": "CONVENTIONS.md \u2014 Kate",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+      "pointer": [
+        922.2,
+        145.5
+      ],
+      "window_point": [
+        922.2,
+        145.5
+      ],
+      "cell": [
+        807.0777528824858,
+        1,
+        192.2576396401454,
+        272
+      ],
+      "face": [
+        [
+          799.2835083007812,
+          31
+        ],
+        [
+          988.0770429372787,
+          140
+        ],
+        [
+          988.0770429372787,
+          286
+        ],
+        [
+          799.2835083007812,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 45,
+      "elapsed_ms": 251,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{c1995f59-7fb3-49a9-99fe-d1e4a6fb1df1}",
+          "title": "CONVENTIONS.md \u2014 Kate",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.2765068823804,
+        6,
+        809.4469862352391,
+        124
+      ],
+      "tasks_region": [
+        565.2765068823804,
+        10,
+        789.4469862352391,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    },
+    {
+      "label": "stress_99",
+      "intended": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "title": "repo : bash \u2014 Konsole",
+      "before": "{4e191825-67be-40ec-8374-b732d26e6a54}",
+      "actual": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+      "pointer": [
+        1052.4,
+        143.8
+      ],
+      "window_point": [
+        1052.4,
+        143.8
+      ],
+      "cell": [
+        940.6315257145714,
+        1,
+        186.19546181365433,
+        268.5
+      ],
+      "face": [
+        [
+          932.8372802734375,
+          31
+        ],
+        [
+          1115.5686371922493,
+          136.5
+        ],
+        [
+          1115.5686371922493,
+          282.5
+        ],
+        [
+          932.8372802734375,
+          177
+        ]
+      ],
+      "hovered": true,
+      "expect": "activate",
+      "settle_ms": 38,
+      "elapsed_ms": 264,
+      "missed": false,
+      "incorrect": false,
+      "point_on_intended_at_click": true,
+      "faces_at_point": [
+        {
+          "id": "{6998c067-a088-4dc3-b9d2-8c396c751194}",
+          "title": "repo : bash \u2014 Konsole",
+          "z": 8,
+          "where": "face"
+        }
+      ],
+      "chrome": [
+        555.6402375519699,
+        6,
+        808.7195248960602,
+        124
+      ],
+      "tasks_region": [
+        565.6402375519699,
+        10,
+        788.7195248960602,
+        116
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "sampled": null,
+      "after_activate": null,
+      "at_click": null,
+      "after_click": null
+    }
+  ]
+}

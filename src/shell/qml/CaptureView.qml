@@ -6,6 +6,10 @@ import BlackSwan.Capture 1.0
 // The snapshot is a downscaled copy taken with grabToImage. ShaderEffectSource
 // was tried first and lost its contents once the stream item was destroyed.
 // Dropping the cache destroys the image item.
+//
+// Live and cached frames cover the view like CSS object-fit: cover. The stream
+// keeps the source aspect, the holder clips overflow, and the published drawn
+// rectangle is the visible preview rather than a letterboxed contain fit.
 Item {
     id: view
 
@@ -16,26 +20,38 @@ Item {
     property Item cache: null
     property size sourceSize: Qt.size(0, 0)
 
+    clip: true
+
     readonly property bool live: capture.content === "live" && !!stream
-    readonly property rect drawnRect: {
+    readonly property rect coverRect: {
         var s = sourceSize
-        if (s.width <= 0 || s.height <= 0) return Qt.rect(0, 0, 0, 0)
-        var f = Math.min(width / s.width, height / s.height)
+        if (width <= 0 || height <= 0)
+            return Qt.rect(0, 0, width, height)
+        if (s.width <= 0 || s.height <= 0)
+            return Qt.rect(0, 0, width, height)
+        var f = Math.max(width / s.width, height / s.height)
         var w = s.width * f, h = s.height * f
         return Qt.rect((width - w) / 2, (height - h) / 2, w, h)
+    }
+    readonly property rect drawnRect: {
+        var s = sourceSize
+        if (s.width <= 0 || s.height <= 0 || width <= 0 || height <= 0)
+            return Qt.rect(0, 0, 0, 0)
+        return Qt.rect(0, 0, width, height)
     }
     readonly property string path: stream && stream.transport !== "" ? stream.transport : (cache ? "cached" : "none")
 
     Item {
         id: holder
         anchors.fill: parent
+        clip: true
         opacity: view.live ? 1 : 0
     }
 
     Component {
         id: cacheComponent
         Image {
-            fillMode: Image.Stretch
+            fillMode: Image.PreserveAspectCrop
             cache: false
             visible: false
             source: ""
@@ -53,6 +69,16 @@ Item {
             item.destroy()
     }
 
+    function layoutStream() {
+        if (!stream)
+            return
+        var r = coverRect
+        stream.x = r.x
+        stream.y = r.y
+        stream.width = Math.max(1, r.width)
+        stream.height = Math.max(1, r.height)
+    }
+
     function syncStream() {
         var g = capture.generation
         if (stream && stream.generation !== g) {
@@ -62,8 +88,7 @@ Item {
         }
         if (g !== 0 && !stream && capture.streamWindow && streamFactory) {
             stream = streamFactory.createObject(holder, { capture: capture, generation: g, windowId: capture.streamWindow })
-            if (stream)
-                stream.anchors.fill = holder
+            layoutStream()
         }
     }
 
@@ -76,6 +101,11 @@ Item {
         if (!stream) sourceSize = Qt.size(0, 0)
     }
 
+    onWidthChanged: layoutStream()
+    onHeightChanged: layoutStream()
+    onSourceSizeChanged: layoutStream()
+    onCoverRectChanged: layoutStream()
+
     Connections {
         target: view.capture
         function onStreamChanged() { view.syncStream() }
@@ -86,7 +116,8 @@ Item {
                 return
             }
             var dpr = Screen.devicePixelRatio
-            var size = Qt.size(Math.max(1, Math.round(view.width * dpr)), Math.max(1, Math.round(view.height * dpr)))
+            var size = Qt.size(Math.max(1, Math.round(view.stream.width * dpr)),
+                               Math.max(1, Math.round(view.stream.height * dpr)))
             var started = view.stream.source.grabToImage(function(result) {
                 if (!view.capture.awaitsSnapshot(generation, snapshot)) return
                 if (!result || String(result.url) === "") {

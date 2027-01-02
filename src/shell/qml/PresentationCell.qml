@@ -31,7 +31,7 @@ Rectangle {
     readonly property real faceHeight: flyoutMember ? 108
                                        : verticalBar ? Math.max(24, Math.round(Math.max(28, barThickness - 16) * 0.62))
                                        : Math.max(24, barThickness - 8)
-    readonly property real innerHeight: Math.max(1, faceHeight - 8)
+    readonly property real innerHeight: Math.max(1, faceHeight)
     property real yaw: 0
     property real pitch: 0
     property real roll: 0
@@ -43,37 +43,32 @@ Rectangle {
     property var layoutHitPolygon: []
     property real layoutHitX: 0
     property real layoutHitY: 0
-    readonly property bool titlesShown: !!(config && config.showWindowTitles)
-    readonly property real titleBand: titlesShown ? ((bar && bar.titleBand) || 18) : 0
+    readonly property string bladeTitlePolicy: (config && config.bladeTitles) ? config.bladeTitles : "interaction"
+    readonly property bool titlesAllowed: bladeTitlePolicy !== "never"
+    readonly property bool titlesRevealed: titlesAllowed && (bladeTitlePolicy === "always"
+                                           || (bar && bar.titlesInteractive)
+                                           || cell.hovered || cell.activeFocus
+                                           || (bar && bar.expandedStack !== ""))
+    readonly property bool titlesShown: titlesRevealed
+    readonly property real bezelBand: (bar && bar.bezelBand) ? bar.bezelBand
+                                      : Math.max(16, Math.round(18 * Theme.fontScale))
+    readonly property real titleBand: bezelBand
+    readonly property bool bezelOnUpper: !verticalBar && !(bar && bar.screenEdge === "top")
+    readonly property bool bezelOnLower: !verticalBar && bar && bar.screenEdge === "top"
     readonly property real titleSpan: {
         cell.bar && cell.bar.organisationTick
-        if (!cell.titlesShown)
-            return 0
-        if (cell.verticalBar)
-            // Vertical cards are narrow. Let the upright title extend toward the
-            // desktop so filenames remain distinguishable.
-            return Math.max(cell.width, Math.min(210, Math.round(168 * Theme.fontScale)))
-        if (!cell.isometricCard)
-            return cell.width
-        return Math.max(48, cell.neighbourTitleSpan())
+        // Integrated bezels belong to the blade. Neighbouring overlap may hide
+        // part of a title, but each title keeps the width of its own display.
+        return cell.cardWidth
     }
     readonly property real titleLeft: {
         cell.bar && cell.bar.organisationTick
-        if (!cell.isometricCard)
-            return 0
-        // Keep the title on the resting card origin so hover lift cannot drag
-        // the label, and so neighbouring titles stay in their own columns.
-        if (cell.verticalBar && cell.bar && cell.bar.screenEdge === "right")
-            return Math.min(0, cell.width - cell.titleSpan)
-        return cell.bar && cell.bar.screenEdge === "right" ? Math.max(0, cell.width - cell.cardWidth) : 0
+        if (cell.verticalBar)
+            return card.x
+        return cell.isometricCard && cell.bar && cell.bar.screenEdge === "right"
+               ? Math.max(0, cell.width - cell.cardWidth) : 0
     }
-    readonly property real titleWidth: {
-        if (!cell.titlesShown)
-            return 0
-        if (cell.verticalBar || !cell.isometricCard)
-            return cell.titleSpan
-        return Math.max(48, Math.min(cell.width - cell.titleLeft, cell.titleSpan))
-    }
+    readonly property real titleWidth: cell.cardWidth
     readonly property real hoverRoom: isometricCard ? hoverLift + 2 : 0
     readonly property string accessibleName: (handle.title && handle.title.length) ? handle.title
                                             : (handle.appName || "Window")
@@ -123,26 +118,81 @@ Rectangle {
     readonly property real cardWidth: flyoutMember ? 140
            : verticalBar ? Math.max(28, barThickness - 16)
            : representation === "icon" ? faceHeight
-           : Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height)))) + 8
+           : Math.max(28, Math.min(bar.cellMax, Math.round(innerHeight * source.width / Math.max(1, source.height))))
     width: flyoutMember ? 140
            : isometricCard && layoutProjectedWidth > 0 ? layoutProjectedWidth
            : angledCard && layoutProjectedWidth > 0 ? layoutProjectedWidth
            : cardWidth
-    height: (flyoutMember ? 108
+    height: (flyoutMember ? 108 + bezelBand
             : isometricCard && layoutProjectedHeight > 0 ? layoutProjectedHeight
-            : verticalBar ? faceHeight
-            : Math.max(24, barThickness - 8)) + titleBand + hoverRoom
+            : verticalBar ? faceHeight + bezelBand
+            : Math.max(24, barThickness - 8)) + hoverRoom
     Binding {
         target: cell
         property: "y"
-        when: cell.flyoutMember || !cell.verticalBar
-        value: cell.flyoutMember ? 0
-               : cell.isometricCard && cell.bar && cell.bar.screenEdge === "top"
-                 // Top overflow grows downward. Keep titles inside the window
-                 // instead of lifting the cell above the output.
-                 ? 10 + cell.layoutRise
-               : cell.isometricCard ? Math.min(4, (cell.bar.height - 8) - cell.height) + cell.layoutRise
-               : 4 - (cell.titlesShown && !cell.verticalBar ? cell.titleBand : 0)
+        when: cell.flyoutMember
+        value: 0
+    }
+    readonly property real mountPad: 6
+    function restCardX() {
+        if (!cell.isometricCard)
+            return (cell.width - card.width) / 2
+        return cell.bar && cell.bar.screenEdge === "right" ? cell.width - cell.cardWidth : 0
+    }
+    function restCardY() {
+        if (cell.isometricCard)
+            return cell.hoverRoom + cell.displayThickness * Math.sin(cell.faceRad)
+        return 0
+    }
+    function projectCardPoint(px, py, cx, cy) {
+        if (!cell.isometricCard)
+            return { x: cx + px, y: cy + py }
+        var shear = ((cell.bar && cell.bar.screenEdge === "right") ? -1 : 1) * Math.sin(cell.faceRad)
+        return { x: cx + px * Math.cos(cell.faceRad), y: cy + px * shear + py }
+    }
+    function restAssemblyBounds() {
+        var cx = restCardX()
+        var cy = restCardY()
+        var w = cell.cardWidth
+        var h = cell.isometricCard ? (cell.faceHeight + cell.bezelBand) : Math.max(1, cell.height - cell.hoverRoom)
+        var corners = [
+            projectCardPoint(0, 0, cx, cy),
+            projectCardPoint(w, 0, cx, cy),
+            projectCardPoint(w, h, cx, cy),
+            projectCardPoint(0, h, cx, cy)
+        ]
+        if (cell.isometricCard) {
+            var tx = cx + ((cell.bar && cell.bar.screenEdge === "right") ? -1 : 1) * cell.displayThickness * Math.cos(cell.faceRad)
+            var ty = cy - cell.displayThickness * Math.sin(cell.faceRad)
+            corners.push(projectCardPoint(0, 0, tx, ty))
+            corners.push(projectCardPoint(w, 0, tx, ty))
+            corners.push(projectCardPoint(w, h, tx, ty))
+            corners.push(projectCardPoint(0, h, tx, ty))
+        }
+        var left = corners[0].x, right = corners[0].x, top = corners[0].y, bottom = corners[0].y
+        for (var i = 1; i < corners.length; i++) {
+            left = Math.min(left, corners[i].x)
+            right = Math.max(right, corners[i].x)
+            top = Math.min(top, corners[i].y)
+            bottom = Math.max(bottom, corners[i].y)
+        }
+        return { left: left, right: right, top: top, bottom: bottom }
+    }
+    function mountToHousing() {
+        if (cell.flyoutMember || !cell.bar)
+            return
+        var bounds = restAssemblyBounds()
+        var edge = cell.bar.screenEdge
+        if (cell.verticalBar) {
+            if (edge === "left")
+                cell.x = cell.mountPad - bounds.left
+            else
+                cell.x = cell.bar.width - cell.mountPad - bounds.right
+        } else if (edge === "top") {
+            cell.y = cell.mountPad - bounds.top
+        } else {
+            cell.y = cell.bar.height - cell.mountPad - bounds.bottom
+        }
     }
     radius: cell.config && cell.config.treatment === "classic" ? 0
             : cell.config && cell.config.treatment === "glass" ? 8
@@ -156,6 +206,8 @@ Rectangle {
     readonly property bool stackExpanded: cell.stackId !== "" && cell.bar.expandedStack === cell.stackId
     property bool dragMoved: false
     property real dragOrigin: 0
+    property real dragScreenX: 0
+    property real dragScreenY: 0
     visible: handle.isWindow && representation !== "hidden" && !organisationHidden
     color: angledCard ? "transparent"
            : presentation.inFlight ? Theme.surfaceSunken
@@ -289,7 +341,8 @@ Rectangle {
     Item {
         id: card
         width: cell.cardWidth
-        height: cell.isometricCard ? cell.faceHeight : Math.max(1, cell.height - cell.titleBand - cell.hoverRoom)
+        height: cell.isometricCard ? cell.faceHeight + cell.bezelBand
+                : Math.max(1, cell.height - cell.hoverRoom)
         x: cell.isometricCard
            ? (cell.bar && cell.bar.screenEdge === "right" ? cell.width - cell.cardWidth : 0)
              + (cell.hoverMotion ? (cell.bar && cell.bar.screenEdge === "right" ? cell.hoverForward : -cell.hoverForward) * Math.cos(cell.faceRad) : 0)
@@ -297,10 +350,10 @@ Rectangle {
                 ? (cell.bar.screenEdge === "left" ? cell.hoverLift : -cell.hoverLift) : 0)
            : (cell.width - width) / 2
         y: cell.isometricCard
-           ? cell.titleBand + cell.hoverRoom + cell.displayThickness * Math.sin(cell.faceRad)
+           ? cell.hoverRoom + cell.displayThickness * Math.sin(cell.faceRad)
              + (cell.hoverMotion && !cell.verticalBar
                 ? (cell.bar && cell.bar.screenEdge === "top" ? cell.hoverLift : -cell.hoverLift) : 0)
-           : cell.titleBand + (cell.angledCard && cell.hovered && (!cell.config || cell.config.taskbarAngledHover !== false)
+           : (cell.angledCard && cell.hovered && (!cell.config || cell.config.taskbarAngledHover !== false)
               && (!cell.config || cell.config.animations)
               ? (cell.verticalBar ? 0 : (cell.bar && cell.bar.screenEdge === "top" ? 4 : -4)) : 0)
         onXChanged: cell.requestMaskRefresh()
@@ -374,7 +427,7 @@ Rectangle {
             id: cardFill
             anchors.fill: parent
             radius: cell.radius
-            clip: cell.isometricCard
+            clip: true
             color: cell.presentation.inFlight ? Theme.surfaceSunken
                    : cell.handle.minimized ? Theme.surfaceSunken
                    : cell.handle.active ? Theme.surface
@@ -396,7 +449,20 @@ Rectangle {
             PreviewContent {
                 id: previewContent
                 anchors.fill: parent
+                anchors.topMargin: cell.bezelOnUpper || cell.verticalBar ? cell.bezelBand : 0
+                anchors.bottomMargin: cell.bezelOnLower ? cell.bezelBand : 0
+                anchors.leftMargin: cell.verticalBar && cell.bar && cell.bar.screenEdge === "left" ? 0 : 0
                 cell: cell
+            }
+
+            BladeBezel {
+                id: cardBezel
+                cell: cell
+                x: 0
+                y: cell.bezelOnLower ? parent.height - cell.bezelBand : 0
+                width: parent.width
+                height: cell.bezelBand
+                z: 4
             }
         }
     }
@@ -405,7 +471,7 @@ Rectangle {
         id: thicknessPlate
         visible: cell.isometricCard
         width: cell.cardWidth
-        height: cell.faceHeight
+        height: cell.isometricCard ? cell.faceHeight + cell.bezelBand : cell.faceHeight
         x: card.x + (cell.bar && cell.bar.screenEdge === "right" ? -1 : 1) * cell.displayThickness * Math.cos(cell.faceRad)
         y: card.y - cell.displayThickness * Math.sin(cell.faceRad)
         z: -2
@@ -538,8 +604,12 @@ Rectangle {
                 mapCellPoint(card, 0, card.height)
             ]
         }
-        var top = cell.titleBand
-        return [[0, top], [cell.width, top], [cell.width, cell.height], [0, cell.height]]
+        return [
+            mapCellPoint(card, 0, 0),
+            mapCellPoint(card, card.width, 0),
+            mapCellPoint(card, card.width, card.height),
+            mapCellPoint(card, 0, card.height)
+        ]
     }
 
     function renderedFaceWindowPolygon() {
@@ -573,7 +643,11 @@ Rectangle {
     function titleLocalRect() {
         if (!cell.titlesShown)
             return []
-        return [cell.titleLeft, 0, cell.titleWidth, cell.titleBand]
+        var bezel = cardBezel
+        var tl = bezel.mapToItem(cell, 0, 0)
+        var br = bezel.mapToItem(cell, bezel.width, bezel.height)
+        return [Math.min(tl.x, br.x), Math.min(tl.y, br.y),
+                Math.abs(br.x - tl.x), Math.abs(br.y - tl.y)]
     }
 
     function titleWindowRect() {
@@ -581,7 +655,21 @@ Rectangle {
         if (local.length < 4)
             return []
         var at = cell.mapToItem(null, local[0], local[1])
-        return [at.x, at.y, local[2], local[3]]
+        var br = cell.mapToItem(null, local[0] + local[2], local[1] + local[3])
+        return [Math.min(at.x, br.x), Math.min(at.y, br.y),
+                Math.abs(br.x - at.x), Math.abs(br.y - at.y)]
+    }
+
+    function titleWindowPolygon() {
+        if (!cell.titlesShown)
+            return []
+        var item = cardBezel
+        return [
+            item.mapToItem(null, 0, 0),
+            item.mapToItem(null, item.width, 0),
+            item.mapToItem(null, item.width, item.height),
+            item.mapToItem(null, 0, item.height)
+        ]
     }
 
     function pointInPolygon(polygon, x, y) {
@@ -601,19 +689,13 @@ Rectangle {
     }
 
     function containsInteractive(x, y) {
-        if (cell.titlesShown) {
-            var title = titleLocalRect()
-            if (title.length === 4 && x >= title[0] && x <= title[0] + title[2]
-                    && y >= title[1] && y <= title[1] + title[3])
-                return true
-        }
         return pointInPolygon(renderedFaceLocalPolygon(), x, y)
     }
 
     function syncHoverLatch() {
         var point = hover.point.position
-        var onSurface = hover.hovered && (containsInteractive(point.x, point.y) || titleHover.hovered)
-        var next = cell.pointerHeld || titleHover.hovered || onSurface
+        var onSurface = hover.hovered && containsInteractive(point.x, point.y)
+        var next = cell.pointerHeld || onSurface
                    || (cell.hoverLatched && hover.hovered)
         if (next === cell.hoverLatched)
             return
@@ -633,9 +715,14 @@ Rectangle {
             polygon.push("polygon")
             entries.push(polygon)
         }
-        var title = titleWindowRect()
-        if (title.length === 4)
-            entries.push(title)
+        var title = titleWindowPolygon()
+        if (title.length >= 3) {
+            var titlePolygon = []
+            for (var t = 0; t < title.length; t++)
+                titlePolygon.push([title[t].x, title[t].y])
+            titlePolygon.push("polygon")
+            entries.push(titlePolygon)
+        }
         return entries
     }
 
@@ -725,7 +812,13 @@ Rectangle {
     readonly property bool coarsePointer: !Qt.styleHints.useHoverEffects
     property bool hoverLatched: false
     property bool pointerHeld: false
-    onPointerHeldChanged: cell.requestMaskRefresh()
+    onPointerHeldChanged: {
+        cell.requestMaskRefresh()
+        if (cell.bar && cell.bar.noteHover)
+            cell.bar.noteHover(cell, cell.hovered)
+        if (cell.bar && cell.bar.servicesHost && cell.bar.servicesHost.syncHousingPointer)
+            cell.bar.servicesHost.syncHousingPointer()
+    }
     readonly property bool hovered: hoverLatched || pointerHeld
     readonly property bool controlsShown: (!cell.config || cell.config.overlayControls)
                                           && !presentation.inFlight && (hovered || activeFocus || coarsePointer
@@ -744,82 +837,9 @@ Rectangle {
         onPointChanged: cell.syncHoverLatch()
     }
 
-    Item {
-        id: titleStrip
-        visible: cell.titlesShown
-        x: cell.titleLeft
-        y: 0
-        width: cell.titleWidth
-        height: cell.titleBand
-        z: 9
-        onWidthChanged: cell.requestMaskRefresh()
-        onXChanged: cell.requestMaskRefresh()
-        Rectangle {
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            height: 1
-            color: Theme.neon ? Theme.illumination : Theme.accent
-            opacity: cell.handle.active || cell.hovered ? 0.55 : (Theme.neon ? 0.28 : 0.18)
-        }
-        Text {
-            id: titleLabel
-            anchors.fill: parent
-            anchors.leftMargin: 2
-            anchors.rightMargin: 2
-            anchors.bottomMargin: 1
-            verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: cell.verticalBar ? Text.AlignHCenter : Text.AlignLeft
-            elide: Text.ElideMiddle
-            textFormat: Text.PlainText
-            text: cell.titleText
-            font: Theme.text11
-            color: {
-                if (cell.handle.active || cell.hovered)
-                    return Theme.neon ? Theme.illumination : Theme.accent
-                if (Theme.neon)
-                    return Theme.mix(Theme.text, Theme.illumination, 0.35)
-                if (Theme.light)
-                    return Theme.mix(Theme.text, "#1b1f24", 0.15)
-                return Theme.text
-            }
-            style: Theme.neon && cell.config && cell.config.effectsLevel !== "off" ? Text.Outline : Text.Normal
-            styleColor: Theme.neon ? Qt.rgba(0.08, 0.04, 0.12, 0.85) : Qt.rgba(0, 0, 0, 0.55)
-        }
-        Text {
-            anchors.fill: titleLabel
-            anchors.topMargin: 1
-            visible: !Theme.neon
-            verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: titleLabel.horizontalAlignment
-            elide: Text.ElideMiddle
-            textFormat: Text.PlainText
-            text: cell.titleText
-            font: Theme.text11
-            color: Qt.rgba(0, 0, 0, Theme.light ? 0.42 : 0.62)
-            z: -1
-        }
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-            onPressed: cell.pointerHeld = true
-            onReleased: function(mouse) {
-                cell.pointerHeld = false
-                cell.forceActiveFocus()
-                if (mouse.button === Qt.MiddleButton) cell.handle.close()
-                else if (mouse.button === Qt.RightButton) cell.openMenu()
-                else cell.activateFromPointer()
-            }
-            onCanceled: cell.pointerHeld = false
-        }
-        HoverHandler {
-            id: titleHover
-            onHoveredChanged: cell.syncHoverLatch()
-        }
-        ToolTip.visible: titleHover.hovered && titleLabel.truncated
-        ToolTip.text: cell.accessibleName
-        ToolTip.delay: 400
-    }
+    onHeightChanged: cell.mountToHousing()
+    onLayoutProjectedHeightChanged: cell.mountToHousing()
+    onLayoutRiseChanged: cell.mountToHousing()
 
     Accessible.role: Accessible.Button
     Accessible.name: cell.accessibleName
@@ -835,14 +855,20 @@ Rectangle {
             cell.pointerHeld = true
             cell.dragMoved = false
             cell.dragOrigin = cell.verticalBar ? mouse.y : mouse.x
+            // Screen space, so an isometric hover settle on press cannot look like a drag.
+            var screen = pointer.mapToItem(null, mouse.x, mouse.y)
+            cell.dragScreenX = screen.x
+            cell.dragScreenY = screen.y
             cell.forceActiveFocus()
         }
         onPositionChanged: function(mouse) {
             if (!pressed || !(mouse.buttons & Qt.LeftButton))
                 return
             var threshold = Qt.styleHints.startDragDistance || 10
-            var delta = cell.verticalBar ? Math.abs(mouse.y - cell.dragOrigin) : Math.abs(mouse.x - cell.dragOrigin)
-            if (!cell.dragMoved && delta < threshold)
+            var screen = pointer.mapToItem(null, mouse.x, mouse.y)
+            var dx = screen.x - cell.dragScreenX
+            var dy = screen.y - cell.dragScreenY
+            if (!cell.dragMoved && (dx * dx + dy * dy) < threshold * threshold)
                 return
             cell.dragMoved = true
             if (cell.bar.beginDrag && !cell.bar.dragCell)
@@ -1300,6 +1326,7 @@ Rectangle {
         applyStoredPreview()
         beginArrival()
         bar.publishLater()
+        cell.mountToHousing()
     }
     Connections {
         target: cell.config

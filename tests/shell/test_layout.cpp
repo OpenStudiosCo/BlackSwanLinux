@@ -71,8 +71,16 @@ private Q_SLOTS:
         QVERIFY(placed[0].toMap().value(QStringLiteral("projectedWidth")).toDouble() > 0);
         QVERIFY(placed[0].toMap().value(QStringLiteral("projectedHeight")).toDouble()
                 > placed[0].toMap().value(QStringLiteral("cardHeight")).toDouble());
-        QVERIFY(placed[1].toMap().value(QStringLiteral("y")).toDouble()
-                < placed[0].toMap().value(QStringLiteral("y")).toDouble());
+        QCOMPARE(placed[1].toMap().value(QStringLiteral("y")).toDouble(),
+                 placed[0].toMap().value(QStringLiteral("y")).toDouble());
+        QCOMPARE(placed[2].toMap().value(QStringLiteral("y")).toDouble(),
+                 placed[0].toMap().value(QStringLiteral("y")).toDouble());
+        TaskbarLayout reference;
+        reference.applyIsometricPreset(QStringLiteral("reference"));
+        const QVariantList risen = reference.placeCards(QStringLiteral("angled"), QStringLiteral("isometric"),
+                                                        {100, 100, 100}, {72, 72, 72}, 4, 800, -1, -1);
+        QVERIFY(risen[1].toMap().value(QStringLiteral("y")).toDouble()
+                < risen[0].toMap().value(QStringLiteral("y")).toDouble());
         QVERIFY(placed[0].toMap().value(QStringLiteral("z")).toDouble()
                 > placed[2].toMap().value(QStringLiteral("z")).toDouble()
                 || placed[1].toMap().value(QStringLiteral("raised")).toBool());

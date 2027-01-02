@@ -243,6 +243,12 @@ class Suite(m32.Suite):
         super().start()
         self.control("pointer", 0)
         wait_for(lambda: self.settings()["connected"], 8)
+        # Historical suites exercise a deployed housing and persistent titles.
+        # M3.9.6.2 defaults are retractable and titles-on-interaction; those
+        # behaviours are covered by tests/desktop/m3962.py.
+        if getattr(self.args, "pin_housing", True):
+            self.control("desktop", "visibility", "always")
+            self.control("desktop", "blade_titles", "always")
 
     def settings(self, key="list", value=""):
         return self.control("presentation", key, *([value] if value != "" else []))["presentation"]

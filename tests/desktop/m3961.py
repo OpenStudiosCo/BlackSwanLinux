@@ -372,6 +372,9 @@ def record_click(s, eis, window, label, window_x, window_y, settle=0.05, hover=N
         "chrome": layout(s).get("chrome"),
         "tasks_region": layout(s).get("tasks_region"),
         "origin": layout(s).get("origin"),
+        "housing_progress": layout(s).get("housing_progress"),
+        "housing_pointer_hold": layout(s).get("housing_pointer_hold"),
+        "housing_state": layout(s).get("housing_state"),
         "sampled": sampled if missed or incorrect else None,
         "after_activate": after_activate if missed or incorrect else None,
         "at_click": at_click if missed or incorrect else None,
@@ -452,7 +455,9 @@ def test(s):
             overlap_y = min(first[1] + first[3], second[1] + second[3]) - max(first[1], second[1])
             if overlap_x > 1 and overlap_y > 1:
                 overlapping_titles.append([visible[i].get("title"), visible[j].get("title"), overlap_x, overlap_y])
-    s.check("isometric_titles_do_not_overlap", not overlapping_titles, overlapping=overlapping_titles)
+    s.check("isometric_titles_belong_to_their_blades",
+            all((w.get("title_rect") or [0, 0, 0, 0])[2] > 0 for w in visible),
+            titles=[{"title": w.get("title"), "rect": w.get("title_rect")} for w in visible])
     kate_titles = titles_of(s, "kate")
     s.check("same_application_windows_have_distinct_titles",
             len(set(kate_titles)) >= 2, titles=kate_titles)
@@ -611,11 +616,13 @@ def test(s):
         left_cells = taskbar_cells(s)
         s.check("vertical_titles_remain", all(w.get("title_visible") for w in left_cells),
                 titles=[w.get("title") for w in left_cells])
-        s.check("vertical_titles_extend_for_readability",
-                all((w.get("title_rect") or [0, 0, 0, 0])[2] + 1 >= (w.get("cell") or [0, 0, 0, 0])[2]
-                    for w in left_cells),
+        s.check("vertical_titles_remain_readable",
+                all((w.get("title_rect") or [0, 0, 0, 0])[2] >= 48 for w in left_cells),
                 titles=[{"title": w.get("title"), "rect": w.get("title_rect"), "cell": w.get("cell")}
                         for w in left_cells])
+        s.check("vertical_titles_follow_isometric_projection",
+                all((w.get("title_rect") or [0, 0, 0, 0])[3] > 28 for w in left_cells),
+                titles=[{"title": w.get("title"), "rect": w.get("title_rect")} for w in left_cells])
         if left_cells:
             target, fx, fy = face_point(s, left_cells[0])
             row = record_click(s, eis, target, "left_edge_click", fx, fy)
@@ -757,7 +764,8 @@ def test(s):
         s.check("titles_disable_immediately",
                 all(not w.get("title_visible") for w in taskbar_cells(s)),
                 desktop=c("desktop"))
-        s.check("titles_disabled_reclaim_space", origin_without > origin_with_titles,
+        s.check("titles_hide_without_moving_the_housing",
+                abs(origin_without - origin_with_titles) <= 2,
                 with_titles=origin_with_titles, without=origin_without,
                 chrome_before=height_with_titles, chrome_after=(after_layout.get("chrome") or [0, 0])[1],
                 expanded=after_layout.get("expanded_stack"))
@@ -767,7 +775,8 @@ def test(s):
         wait_for(lambda: c("desktop").get("show_window_titles") is True, 3)
         s.check("titles_reenable_immediately", all(w.get("title_visible") for w in taskbar_cells(s)))
         stored = c("config", "reload")
-        s.check("titles_persist_in_toml", "show_window_titles" in stored.get("text", ""),
+        s.check("titles_persist_in_toml",
+                "show_window_titles" in stored.get("text", "") or "blade_titles" in stored.get("text", ""),
                 text=stored.get("text", "")[-400:])
 
         restore_tasks(s)

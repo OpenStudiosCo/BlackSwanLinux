@@ -71,6 +71,19 @@ Window {
         id: metricsEngine
     }
 
+    TaskbarVisibility {
+        id: housing
+        shell: shell
+        mode: desktopConfig.taskbarVisibility || "retractable"
+    }
+    readonly property alias housing: housing
+
+    Binding {
+        target: bar
+        property: "taskbarShown"
+        value: !housing.retractable || housing.progress > 0.02 || housing.holds()
+    }
+
     readonly property int visibleTaskCount: {
         organisation.revision
         bar.organisationTick
@@ -104,11 +117,16 @@ Window {
                                         ? ((fullWidth || islands) ? Screen.height : height)
                                         : ((fullWidth || islands) ? Screen.width : width)
     // Keep the bar on the selected edge when the layer surface grows for menus.
-    readonly property real barY: screenEdge === "top" ? metrics.chromeY
+    readonly property real housingShift: housing.retractable ? (1 - housing.progress) * closedHeight : 0
+    readonly property real barY: (screenEdge === "top" ? metrics.chromeY
                                  : vertical ? 0
-                                 : height - closedHeight + metrics.chromeY
-    readonly property real barX: screenEdge === "right" ? width - closedHeight + metrics.chromeY
-                                 : metrics.chromeY
+                                 : height - closedHeight + metrics.chromeY)
+                                 + (!vertical && housing.retractable
+                                    ? (screenEdge === "top" ? -housingShift : housingShift) : 0)
+    readonly property real barX: (screenEdge === "right" ? width - closedHeight + metrics.chromeY
+                                 : metrics.chromeY)
+                                 + (vertical && housing.retractable
+                                    ? (screenEdge === "left" ? -housingShift : housingShift) : 0)
     readonly property real tasksFloor: visibleTaskCount > 0 ? Math.max(48, metrics.tasksMin || 48) : 0
     // Keep a reachable Tasks strip when the user's font enlarges the clock.
     readonly property real systemCeiling: {
@@ -214,9 +232,7 @@ Window {
         : bar.expandedStack !== "" ? Math.min(overlayLimit, Math.max(stackFlyout.height, stackFlyout.width) + 16)
         : taskbarMenuOpen ? Math.min(overlayLimit, taskbarMenu.implicitHeight + 8)
         : 0
-    readonly property real titleRoom: !desktopConfig.showWindowTitles ? 0
-                                      : vertical ? Math.max((bar.titleBand || 20) + 4, 168)
-                                      : (bar.titleBand || 20) + 4
+    readonly property real titleRoom: (bar.bezelBand || 20) + 4
     readonly property real isoRoom: desktopConfig.taskbarLayout === "angled"
                                     && desktopConfig.taskbarAngledStyle !== "perspective"
                                     ? Math.max(0, bar.isometricOverflow || 0) : 0
@@ -235,7 +251,7 @@ Window {
                    : LayerShell.Window.AnchorBottom
         return (fullWidth || islands) ? (edge | along) : edge
     }
-    LayerShell.Window.exclusionZone: closedHeight
+    LayerShell.Window.exclusionZone: housing.retractable ? 0 : closedHeight
     LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityOnDemand
     LayerShell.Window.scope: "dock"
     LayerShell.Window.activateOnShow: false
@@ -284,6 +300,7 @@ Window {
 
     function setServicesOpen(open) {
         if (open) {
+            housing.deploy(true)
             shell.dismissTransient("services")
             openManager("Overview")
         } else
@@ -334,6 +351,7 @@ Window {
         managerOpen = false
         servicesOpen = false
         monitor.sampling = false
+        housing.releaseHold()
     }
 
     function windowRows() {
@@ -497,13 +515,140 @@ Window {
         shell.refreshInputMask()
     }
 
+    property bool housingChromeHovered: false
+    property bool housingLeftHovered: false
+    property bool housingCentreHovered: false
+    property bool housingRightHovered: false
+    property bool housingCornerHovered: false
+    property real housingPointerX: -1
+    property real housingPointerY: -1
+    property bool housingPointerKnown: false
+
+    function rectContains(rect, x, y) {
+        return rect && rect.length === 4 && x >= rect[0] && y >= rect[1]
+               && x < rect[0] + rect[2] && y < rect[1] + rect[3]
+    }
+
+    function pointInPolygon(polygon, x, y) {
+        var inside = false
+        if (!polygon || polygon.length < 3)
+            return false
+        var j = polygon.length - 1
+        for (var i = 0; i < polygon.length; i++) {
+            var pi = polygon[i]
+            var pj = polygon[j]
+            var yi = pi.y !== undefined ? pi.y : pi[1]
+            var yj = pj.y !== undefined ? pj.y : pj[1]
+            var xi = pi.x !== undefined ? pi.x : pi[0]
+            var xj = pj.x !== undefined ? pj.x : pj[0]
+            if ((yi > y) !== (yj > y)
+                    && x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi)
+                inside = !inside
+            j = i
+        }
+        return inside
+    }
+
+    function housingContainsPointer(x, y) {
+        if (housing.retractable && rectContains(regionRect(deployCorner), x, y))
+            return true
+        if (housing.retracted && !housing.holds())
+            return false
+        if (islands) {
+            if (leftIsland.visible && rectContains(regionRect(leftIsland), x, y))
+                return true
+            if (centreIsland.visible && rectContains(regionRect(centreIsland), x, y))
+                return true
+            if (rightIsland.visible && rectContains(regionRect(rightIsland), x, y))
+                return true
+        } else if (chrome.visible && rectContains(regionRect(chrome), x, y)) {
+            return true
+        }
+        if (!bar || !bar.cells)
+            return false
+        for (var i = 0; i < bar.cells.length; i++) {
+            var cell = bar.cells[i]
+            if (!cell || !cell.visible || cell.flyoutMember)
+                continue
+            if (cell.renderedFaceWindowPolygon
+                    && pointInPolygon(cell.renderedFaceWindowPolygon(), x, y))
+                return true
+            if (cell.titleWindowPolygon
+                    && pointInPolygon(cell.titleWindowPolygon(), x, y))
+                return true
+        }
+        return false
+    }
+
+    function noteHousingPointerPosition(x, y, known) {
+        housingPointerX = x
+        housingPointerY = y
+        housingPointerKnown = known
+        syncHousingPointer()
+    }
+
+    function anyCellPointerHeld() {
+        if (!bar || !bar.cells)
+            return false
+        for (var i = 0; i < bar.cells.length; i++) {
+            if (bar.cells[i] && bar.cells[i].pointerHeld)
+                return true
+        }
+        return false
+    }
+
+    function housingPointerInside() {
+        if (housingChromeHovered || housingLeftHovered || housingCentreHovered
+                || housingRightHovered || housingCornerHovered
+                || !!(bar && (bar.hoverCell || bar.focusCell))
+                || anyCellPointerHeld())
+            return true
+        return housingPointerKnown && housingContainsPointer(housingPointerX, housingPointerY)
+    }
+
+    function noteHousingPointer(inside) {
+        housing.notePointer(inside)
+        bar.titlesInteractive = inside || housing.holds() || !!bar.focusCell || bar.expandedStack !== ""
+    }
+
+    function syncHousingPointer() {
+        noteHousingPointer(housingPointerInside())
+    }
+
+    function noteHousingSurfaceHover(surface, hovered) {
+        if (surface === "chrome")
+            housingChromeHovered = hovered
+        else if (surface === "left")
+            housingLeftHovered = hovered
+        else if (surface === "centre")
+            housingCentreHovered = hovered
+        else if (surface === "right")
+            housingRightHovered = hovered
+        else if (surface === "corner")
+            housingCornerHovered = hovered
+        syncHousingPointer()
+    }
+
     function refreshInputMask() {
         var overlays = overlayRoom > 0 || taskbarMenuOpen || managerOpen
         if (overlays) {
             metricsEngine.applyInputMask(shell, [])
             return
         }
+        if (housing.retractable && housing.fullscreenCovered()) {
+            metricsEngine.applyInputMask(shell, [[-8, -8, 1, 1]])
+            return
+        }
+        if (housing.retracted && !housing.holds()) {
+            var corner = deployCorner.mapToItem(shell.contentItem, 0, 0)
+            metricsEngine.applyInputMask(shell, [[corner.x, corner.y, deployCorner.width, deployCorner.height]])
+            return
+        }
         var rects = []
+        if (housing.retractable) {
+            var corner = deployCorner.mapToItem(shell.contentItem, 0, 0)
+            rects.push([corner.x, corner.y, deployCorner.width, deployCorner.height])
+        }
         if (islands) {
             rects.push([leftIsland.x, leftIsland.y, leftIsland.width, leftIsland.height])
             if (centreIsland.visible)
@@ -696,6 +841,15 @@ Window {
             layout: desktopConfig.taskbarLayout,
             angled_style: desktopConfig.taskbarAngledStyle,
             show_window_titles: desktopConfig.showWindowTitles,
+            blade_titles: desktopConfig.bladeTitles,
+            blade_title_sharpness: desktopConfig.bladeTitleSharpness,
+            taskbar_visibility: desktopConfig.taskbarVisibility,
+            housing_state: housing.state,
+            housing_progress: housing.progress,
+            housing_pointer_hold: housing.pointerHold,
+            exclusive_zone: housing.retractable ? 0 : closedHeight,
+            deploy_corner: deployCorner.visible
+                           ? [deployCorner.x, deployCorner.y, deployCorner.width, deployCorner.height] : [],
             height_preset: metrics.preset,
             metrics: metrics,
             compact_width: compactWidth,
@@ -746,7 +900,38 @@ Window {
         restoreOrganisation()
         shell.appliedEdge = screenEdge
         shell.appliedComposition = composition
+        housing.mode = desktopConfig.taskbarVisibility || "retractable"
+        housing.applyMode()
+        if (housing.retractable) {
+            housing.state = "retracted"
+            housing.progress = 0
+        }
         maskSync.restart()
+    }
+
+    Connections {
+        target: desktopConfig
+        function onChanged() {
+            housing.mode = desktopConfig.taskbarVisibility || "retractable"
+            if (!housing.retractable)
+                housing.applyMode()
+            else if (housing.progress > 0.98)
+                housing.applyMode()
+            bar.titlesInteractive = housing.pointerHold || housing.holds() || !!bar.focusCell
+        }
+    }
+
+    Timer {
+        id: fullscreenWatch
+        interval: 220
+        running: housing.retractable
+        repeat: true
+        onTriggered: {
+            if (housing.fullscreenCovered()) {
+                housing.progress = 0
+                housing.state = "retracted"
+            }
+        }
     }
 
     Connections {
@@ -891,6 +1076,7 @@ Window {
         onClosedByUser: {
             shell.managerOpen = false
             shell.servicesOpen = false
+            shell.housing.releaseHold()
         }
         onVisibleChanged: {
             shell.managerOpen = visible
@@ -901,6 +1087,7 @@ Window {
                 shell.refreshRelations()
             } else {
                 shell.requestActivate()
+                shell.housing.releaseHold()
             }
         }
     }
@@ -1055,10 +1242,80 @@ Window {
 
     readonly property real debugWidth: debugControls.active ? debugControls.width + 8 : 0
 
+    HoverHandler {
+        id: housingSurfacePointer
+        onHoveredChanged: shell.noteHousingPointerPosition(point.position.x, point.position.y, hovered)
+        onPointChanged: if (hovered)
+            shell.noteHousingPointerPosition(point.position.x, point.position.y, true)
+    }
+
+    Item {
+        id: deployCorner
+        z: 8
+        visible: housing.retractable && !housing.fullscreenCovered()
+                 && (housing.progress < 0.98 || housing.retracted)
+        width: 44
+        height: 44
+        x: shell.screenEdge === "right" ? shell.width - width - 4 : 4
+        y: shell.screenEdge === "bottom" ? shell.height - height - 4
+           : shell.screenEdge === "top" ? 4
+           : 4
+        opacity: housing.retractable ? Math.max(0.35, 1 - housing.progress) : 0
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 8
+            radius: look.swan ? 0 : 4
+            color: look.rail
+            border.width: 1
+            border.color: Theme.neon ? Theme.illumination : Theme.accent
+            opacity: 0.92
+        }
+        Column {
+            anchors.centerIn: parent
+            spacing: 3
+            Repeater {
+                model: 3
+                Rectangle {
+                    width: 14
+                    height: 2
+                    radius: 1
+                    color: Theme.neon ? Theme.illumination : Theme.controlText
+                }
+            }
+        }
+        HoverHandler {
+            onHoveredChanged: {
+                if (hovered)
+                    shell.noteHousingPointerPosition(point.position.x + deployCorner.x,
+                                                     point.position.y + deployCorner.y, true)
+                shell.noteHousingSurfaceHover("corner", hovered)
+            }
+            onPointChanged: if (hovered)
+                shell.noteHousingPointerPosition(point.position.x + deployCorner.x,
+                                                 point.position.y + deployCorner.y, true)
+        }
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {
+                housing.noteClick()
+                shell.setServicesOpen(true)
+            }
+        }
+        Accessible.role: Accessible.Button
+        Accessible.name: "Services"
+        Accessible.onPressAction: {
+            housing.noteClick()
+            shell.setServicesOpen(true)
+        }
+    }
+
+
     TaskbarSurface {
         id: chrome
         look: look
         visible: bar.taskbarShown && !shell.islands
+        opacity: housing.retractable ? housing.progress : 1
         x: shell.vertical ? shell.barX : (shell.fullWidth ? 0 : shell.compactX)
         y: shell.vertical ? (shell.fullWidth ? 0 : shell.compactX) : shell.barY
         width: shell.vertical ? chromeHeight : (shell.fullWidth ? shell.width : shell.compactWidth)
@@ -1073,12 +1330,16 @@ Window {
             acceptedButtons: Qt.RightButton
             onClicked: shell.setTaskbarMenuOpen(true)
         }
+        HoverHandler {
+            onHoveredChanged: shell.noteHousingSurfaceHover("chrome", hovered)
+        }
     }
 
     TaskbarSurface {
         id: leftIsland
         look: look
         visible: bar.taskbarShown && shell.islands
+        opacity: housing.retractable ? housing.progress : 1
         x: shell.vertical ? shell.barX : shell.metrics.edge
         y: shell.vertical ? shell.metrics.edge : shell.barY
         width: shell.vertical ? chromeHeight : shell.leftIslandWidth
@@ -1089,12 +1350,16 @@ Window {
             acceptedButtons: Qt.RightButton
             onClicked: shell.setTaskbarMenuOpen(true)
         }
+        HoverHandler {
+            onHoveredChanged: shell.noteHousingSurfaceHover("left", hovered)
+        }
     }
 
     TaskbarSurface {
         id: centreIsland
         look: look
         visible: bar.taskbarShown && shell.islands && shell.visibleTaskCount > 0
+        opacity: housing.retractable ? housing.progress : 1
         x: shell.vertical ? shell.barX : (shell.islandPlace.centreX || 0)
         y: shell.vertical ? (shell.islandPlace.centreX || 0) : shell.barY
         width: shell.vertical ? chromeHeight : (shell.islandPlace.centreWidth || 0)
@@ -1113,12 +1378,16 @@ Window {
             acceptedButtons: Qt.RightButton
             onClicked: shell.setTaskbarMenuOpen(true)
         }
+        HoverHandler {
+            onHoveredChanged: shell.noteHousingSurfaceHover("centre", hovered)
+        }
     }
 
     TaskbarSurface {
         id: rightIsland
         look: look
         visible: bar.taskbarShown && shell.islands
+        opacity: housing.retractable ? housing.progress : 1
         x: shell.vertical ? shell.barX
            : (shell.islandPlace.rightX !== undefined ? shell.islandPlace.rightX
               : Math.max(shell.metrics.edge, shell.width - shell.metrics.edge - shell.rightIslandWidth))
@@ -1134,6 +1403,9 @@ Window {
             acceptedButtons: Qt.RightButton
             onClicked: shell.setTaskbarMenuOpen(true)
         }
+        HoverHandler {
+            onHoveredChanged: shell.noteHousingSurfaceHover("right", hovered)
+        }
     }
 
     Item {
@@ -1148,6 +1420,7 @@ Window {
         height: shell.vertical ? shell.metrics.launcher : chromeHeight
         z: 2
         visible: bar.taskbarShown
+        opacity: housing.retractable ? housing.progress : 1
 
         ServicesButton {
             id: servicesButton
@@ -1199,6 +1472,7 @@ Window {
                 : Math.max(32, chromeHeight - 8)
         z: 2
         visible: bar.taskbarShown && (!shell.islands || shell.visibleTaskCount > 0)
+        opacity: housing.retractable ? housing.progress : 1
 
         PresentationBar {
             id: bar
@@ -1257,6 +1531,7 @@ Window {
            : (shell.islands ? rightIsland.y : chrome.y)
         z: 2
         visible: bar.taskbarShown
+        opacity: housing.retractable ? housing.progress : 1
 
         Rectangle {
             id: showDesktopButton
@@ -1525,10 +1800,14 @@ Window {
                     width: 140
                     height: 108 + (shell.titleRoom > 0 ? bar.titleBand : 0)
                     radius: 4
+                    clip: true
                     color: cell && cell.handle && cell.handle.active ? Theme.surface : Theme.surfaceRaised
                     border.width: cell && cell.handle && cell.handle.active ? 1 : 0
                     border.color: Theme.accent
                     visible: cell !== null
+                    readonly property bool titled: shell.desktopConfig.bladeTitles !== "never"
+                                                   && (shell.desktopConfig.bladeTitles === "always"
+                                                       || bar.titlesInteractive || bar.expandedStack !== "")
                     function captureSnapshot() {
                         snapshot = ""
                         if (!cell)
@@ -1540,7 +1819,7 @@ Window {
                         })
                     }
                     Text {
-                        visible: shell.desktopConfig.showWindowTitles
+                        visible: representativeTile.titled
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.top: parent.top
@@ -1556,9 +1835,8 @@ Window {
                     }
                     Image {
                         anchors.fill: parent
-                        anchors.margins: 5
-                        anchors.topMargin: shell.desktopConfig.showWindowTitles ? bar.titleBand : 5
-                        fillMode: Image.PreserveAspectFit
+                        anchors.topMargin: representativeTile.titled ? bar.titleBand : 0
+                        fillMode: Image.PreserveAspectCrop
                         source: representativeTile.snapshot
                         visible: representativeTile.snapshot !== ""
                                  && representativeTile.cell
@@ -1573,7 +1851,7 @@ Window {
                         visible: representativeTile.cell && representativeTile.cell.representation === "icon"
                     }
                     Text {
-                        visible: !shell.desktopConfig.showWindowTitles
+                        visible: false
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
